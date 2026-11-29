@@ -35,23 +35,23 @@ Komutları depo kökünden çalıştırın.
 
    ```powershell
    cd uygulama\sunucu
-   npm install
-   npm run db:migrate
+   npm.cmd install
+   npm.cmd run db:migrate
    ```
 
 4. API sunucusunu başlatın:
 
    ```powershell
    cd uygulama\sunucu
-   npm start
+   npm.cmd start
    ```
 
 5. Uygulamayı ayrı terminalden başlatın:
 
    ```powershell
    cd uygulama
-   npm install
-   npx expo start --web
+   npm.cmd install
+   npx.cmd expo start --web
    ```
 
    Telefonda `EXPO_PUBLIC_API_URL`, web geliştirmede `EXPO_PUBLIC_WEB_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın (ör. `http://192.168.1.100:3002`) ve API `.env` içindeki `CORS_ORIGINS` listesini web origin'inize göre düzenleyin. PostgreSQL veya bootstrap yöneticisi yapılandırılmamışsa hesap uç noktaları açıkça hata verir. Web'de `EXPO_PUBLIC_WEB_API_URL` boş bırakılırsa Expo Router aynı-origin API route'ları kullanılır; Expo Hosting'de bu route'ların Express'e proxy yapması için server ortamında `API_SERVER_URL` gerekir. Canlı yayın için API ve PostgreSQL'in ayrıca HTTPS ile barındırılması gerekir.
@@ -61,14 +61,14 @@ Komutları depo kökünden çalıştırın.
 Uygulama klasöründe (`cd uygulama`):
 
 ```powershell
-npm test
-npm run typecheck
-npm run lint
-npx expo-doctor
-npx expo export --platform web
+npm.cmd test
+npm.cmd run typecheck
+npm.cmd run lint
+npx.cmd expo-doctor
+npx.cmd expo export --platform web
 ```
 
-`sunucu/npm run test:gemini` gerçek Gemini isteği gönderir ve sağlayıcı kotası/ücreti kullanabilir. Yalnızca açık onayla çalıştırın. Otomatik testler provider çağrılarını mock'lar.
+`sunucu/npm.cmd run test:gemini` gerçek Gemini isteği gönderir ve sağlayıcı kotası/ücreti kullanabilir. Yalnızca açık onayla çalıştırın. Otomatik testler provider çağrılarını mock'lar.
 
 ## API ve yayın
 

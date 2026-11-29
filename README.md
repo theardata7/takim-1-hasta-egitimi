@@ -56,8 +56,8 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
 
    ```powershell
    cd uygulama\sunucu
-   npm install
-   npm run db:migrate
+   npm.cmd install
+   npm.cmd run db:migrate
    ```
 
    Migrasyon 60 günlük programı ve tabloları oluşturur. `INITIAL_ADMIN_*` değerleri verilmediyse yönetici hesabı oluşturulmaz; daha sonra sunucu ortamında ayarlanıp migrasyon yeniden çalıştırılabilir.
@@ -66,29 +66,29 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
 
    ```powershell
    cd uygulama\sunucu
-   npm start
+   npm.cmd start
    ```
 
 5. Uygulamayı ayrı terminalde başlatın:
 
    ```powershell
    cd uygulama
-   npm install
-   npx expo start --web
+   npm.cmd install
+   npx.cmd expo start --web
    ```
 
    Telefonda test için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. Yerel web'de de istemci Express adresine gider; `CORS_ORIGINS` içine web origin'ini ekleyin. Üretimde Express API ve PostgreSQL ayrı bir HTTPS hizmetinde barındırılmalıdır. EAS web'de aynı-origin proxy için EAS server ortamına `API_SERVER_URL` (Express adresi) ekleyin, `EXPO_PUBLIC_WEB_API_URL` değişkenini boş bırakın ve Express `CORS_ORIGINS` listesine EAS origin'ini koyun. Mobil release için `EXPO_PUBLIC_API_URL` public backend adresine ayarlanır. `GEMINI_API_KEY`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` yalnızca server-side secrets olarak yapılandırılmalıdır. Hiçbir canlı servis bu çalışma sırasında açılmadı.
 
-   Gemini model bağlantı testi `npm run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın.
+   Gemini model bağlantı testi `npm.cmd run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın.
 
 Uygulama testleri ve yerel üretim web dışa aktarımı:
 
 ```powershell
 cd uygulama
-npm test
-npm run typecheck
-npm run lint
-npx expo export --platform web
+npm.cmd test
+npm.cmd run typecheck
+npm.cmd run lint
+npx.cmd expo export --platform web
 ```
 
 ## Mimari
