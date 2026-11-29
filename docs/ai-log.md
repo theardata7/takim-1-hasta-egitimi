@@ -79,3 +79,24 @@ Değişiklikler `ozellik/uygulama-sayfalari` dalına `4e9b625` commit'iyle gönd
 ### Sonuç
 
 Web ve mobil için Gemini tabanlı yerel prototip, yedek model akışı ve güvenlik kuralları hazırlandı. Derleme ve sınırlı yerel testler başarılıdır; bu sonuçlar herkese açık yayının veya ürün sahibi onayının tamamlandığı anlamına gelmez.
+
+## Kullanılan yapay zekâ araçları ve kaynakça
+
+### Yapay zekâ araçları
+
+- **ChatGPT (OpenAI):** 10. hafta kaydında belirtilen kod oluşturma, açıklama ve hata ayıklama desteği.
+- **GitHub Copilot SDK (VS Code):** Bu çalışma oturumunda kod ve dokümantasyon düzenleme desteği.
+- **Gemini API (Google):** Uygulamanın Sor özelliğinde kullanılan model servisi; 11. haftadaki denemelerde `gemini-3.8-flash` ve yedek `gemini-3.5-flash-lite` kullanıldı.
+- **Groq API / GPT-OSS 120B:** 10. haftada alternatif sağlayıcı ve model olarak denenip yerel soru-cevap testlerinde kullanıldı.
+
+Yapay zekâ araçları destek amacıyla kullanıldı. Üretilen içerik ve kodlar projeye eklenmeden önce geliştirici tarafından gözden geçirildi; sağlık içeriği ayrıca ürün sahibinin incelemesini beklemektedir.
+
+### Kaynaklar
+
+1. OpenAI, [ChatGPT](https://chatgpt.com/overview/).
+2. GitHub, [Copilot SDK hızlı başlangıç kılavuzu](https://docs.github.com/en/copilot/get-started/sdk-quickstart).
+3. Google AI for Developers, [Gemini API model dokümantasyonu](https://ai.google.dev/gemini-api/docs/models).
+4. Google AI for Developers, [Gemini Interactions API dokümantasyonu](https://ai.google.dev/gemini-api/docs/interactions).
+5. Groq, [GroqCloud model listesi](https://console.groq.com/docs/models).
+
+Erişim tarihi: 29 Kasım 2026.
