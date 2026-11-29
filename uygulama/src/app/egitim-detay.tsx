@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { fetchPublishedArticle } from "../services/auth-client";
 
 const icerikler = {
   "el-hijyeni": {
@@ -51,6 +52,37 @@ const icerikler = {
 
 export default function EgitimDetayEkrani() {
   const { id } = useLocalSearchParams<{ id?: string }>();
+  const [dynamicArticle, setDynamicArticle] = useState<{
+    title: string;
+    body: string;
+  } | null>(null);
+  const [dynamicError, setDynamicError] = useState("");
+  const dynamicLoading =
+    typeof id === "string" &&
+    id.startsWith("admin-") &&
+    dynamicArticle === null &&
+    !dynamicError;
+
+  useEffect(() => {
+    if (typeof id !== "string" || !id.startsWith("admin-")) return;
+    let active = true;
+    fetchPublishedArticle(id.slice("admin-".length))
+      .then((article) => {
+        if (active) setDynamicArticle(article);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setDynamicError(
+            error instanceof Error
+              ? error.message
+              : "Eğitim içeriği yüklenemedi."
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   const icerik =
     typeof id === "string"
@@ -64,19 +96,30 @@ export default function EgitimDetayEkrani() {
           <Text style={styles.back}>← Geri</Text>
         </Pressable>
 
-        {!icerik ? (
-          <Text style={styles.title}>Eğitim bulunamadı.</Text>
-        ) : (
+        {dynamicArticle ? (
+          <>
+            <Text style={styles.icon}>📘</Text>
+            <Text style={styles.title}>{dynamicArticle.title}</Text>
+            <View style={styles.card}>
+              <Text style={styles.sectionTitle}>Eğitim içeriği</Text>
+              {dynamicArticle.body
+                .split(/\n{2,}/)
+                .filter(Boolean)
+                .map((paragraph, index) => (
+                  <Text key={index} style={styles.itemText}>
+                    {paragraph}
+                  </Text>
+                ))}
+            </View>
+          </>
+        ) : icerik ? (
           <>
             <Text style={styles.icon}>{icerik.ikon}</Text>
             <Text style={styles.title}>{icerik.baslik}</Text>
             <Text style={styles.intro}>{icerik.giris}</Text>
 
             <View style={styles.card}>
-              <Text style={styles.sectionTitle}>
-                Bilmeniz Gerekenler
-              </Text>
-
+              <Text style={styles.sectionTitle}>Bilmeniz Gerekenler</Text>
               {icerik.maddeler.map((madde, index) => (
                 <View key={index} style={styles.listRow}>
                   <Text style={styles.number}>{index + 1}.</Text>
@@ -85,6 +128,17 @@ export default function EgitimDetayEkrani() {
               ))}
             </View>
           </>
+        ) : (
+          <View>
+            <Text style={styles.title}>
+              {dynamicLoading ? "Eğitim yükleniyor..." : "Eğitim bulunamadı."}
+            </Text>
+            {!!dynamicError && (
+              <Text accessibilityRole="alert" style={styles.intro}>
+                {dynamicError}
+              </Text>
+            )}
+          </View>
         )}
 {id === "saglikli-beslenme" && (
   <Pressable

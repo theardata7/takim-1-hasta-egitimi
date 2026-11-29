@@ -14,6 +14,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  accountStorageKey,
+  migrateLegacyGuestValue,
+} from "../services/account-storage";
 
 const KAYIT_ANAHTARI = "@saglik/su-takibi-v1";
 const BARDAK_ML = 250;
@@ -73,17 +77,21 @@ export default function SuTakibi() {
   const [loadError, setLoadError] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [feedback, setFeedback] = useState("");
+  const [storageKey, setStorageKey] = useState(KAYIT_ANAHTARI);
 
   const readWaterRecord = useCallback(async () => {
-    const serialized = await AsyncStorage.getItem(KAYIT_ANAHTARI);
-    return parseSuKaydi(serialized);
+    const key = await accountStorageKey(KAYIT_ANAHTARI);
+    await migrateLegacyGuestValue(key, KAYIT_ANAHTARI);
+    const serialized = await AsyncStorage.getItem(key);
+    return { key, record: parseSuKaydi(serialized) };
   }, []);
 
   useEffect(() => {
     let active = true;
     readWaterRecord()
-      .then((record) => {
+      .then(({ key, record }) => {
         if (!active) return;
+        setStorageKey(key);
         if (record) {
           setHedef(record.hedef);
           setHedefGirdisi(String(record.hedef));
@@ -108,12 +116,12 @@ export default function SuTakibi() {
     if (loadState !== "ready") return;
 
     AsyncStorage.setItem(
-      KAYIT_ANAHTARI,
+      storageKey,
       JSON.stringify({ tarih, bardak, hedef })
     ).catch(() => {
       setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
     });
-  }, [tarih, bardak, hedef, loadState]);
+  }, [tarih, bardak, hedef, loadState, storageKey]);
 
   function bardakDegistir(degisim: number) {
     if (loadState !== "ready") return;

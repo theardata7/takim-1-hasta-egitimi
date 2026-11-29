@@ -17,7 +17,9 @@ type Rota =
   | "/egitim"
   | "/ilaclarim"
   | "/sor"
-  | "/su-takibi";
+  | "/su-takibi"
+  | "/beslenme"
+  | "/kalori";
 
 const ozellikler: {
   baslik: string;
@@ -75,6 +77,22 @@ const ozellikler: {
     etiketi: "İYİ YAŞAM",
     yol: "/su-takibi",
   },
+  {
+    baslik: "Beslenme Günlüğü",
+    aciklama: "Günlük öğünlerini ve besin değerlerini kaydet.",
+    ikon: "🥗",
+    tonu: "#E6F3E2",
+    etiketi: "BESLENME",
+    yol: "/beslenme",
+  },
+  {
+    baslik: "Kalori Hesaplayıcı",
+    aciklama: "Besin miktarlarına göre yaklaşık değerleri incele.",
+    ikon: "◉",
+    tonu: "#FCE8D8",
+    etiketi: "BİLGİLENDİRME",
+    yol: "/kalori",
+  },
 ];
 
 const gezinme = [
@@ -85,6 +103,8 @@ const gezinme = [
   { baslik: "İlaçlarım", ikon: "✳", yol: "/ilaclarim" as const },
   { baslik: "Su Takibi", ikon: "滴", yol: "/su-takibi" as const },
   { baslik: "Yapay Zekâya Sor", ikon: "✦", yol: "/sor" as const },
+  { baslik: "Beslenme Günlüğü", ikon: "🥗", yol: "/beslenme" as const },
+  { baslik: "Kalori Hesaplayıcı", ikon: "◉", yol: "/kalori" as const },
 ];
 
 export default function AnaSayfa() {
@@ -173,13 +193,23 @@ export default function AnaSayfa() {
               </View>
             )}
             <View style={styles.topbarSpacer} />
-            <View style={styles.profileBadge}>
-              <Text style={styles.profileBadgeText}>✦</Text>
-            </View>
-            <View>
-              <Text style={styles.profileName}>Sağlık yolculuğun</Text>
-              <Text style={styles.profileCaption}>Bugün kendin için bir adım</Text>
-            </View>
+            <Pressable
+              onPress={() => router.push("/auth")}
+              accessibilityRole="button"
+              accessibilityLabel="Hesap oluştur veya giriş yap"
+              style={({ pressed }) => [
+                styles.accountShortcut,
+                pressed && styles.pressed,
+              ]}
+            >
+              <View style={styles.profileBadge}>
+                <Text style={styles.profileBadgeText}>✦</Text>
+              </View>
+              <View>
+                <Text style={styles.profileName}>Hesap / Giriş</Text>
+                <Text style={styles.profileCaption}>Kişisel alanın</Text>
+              </View>
+            </Pressable>
           </View>
 
           <View style={styles.intro}>
@@ -478,6 +508,13 @@ const styles = StyleSheet.create({
   },
   topbarSpacer: {
     flex: 1,
+  },
+  accountShortcut: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 14,
+    paddingVertical: 3,
+    paddingLeft: 8,
   },
   profileBadge: {
     width: 40,

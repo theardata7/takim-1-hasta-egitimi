@@ -1,6 +1,14 @@
 const STORAGE_VERSION = 1;
 const MILESTONES = [7, 15, 30, 45, 60];
 
+function isDateKey(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function createEmptyProgress() {
   return {
     version: STORAGE_VERSION,
@@ -30,22 +38,26 @@ function isProgressRecord(value) {
         Number.isInteger(Number(day)) &&
         Number(day) >= 1 &&
         Number(day) <= 60 &&
-        typeof date === "string" &&
-        /^\d{4}-\d{2}-\d{2}$/.test(date)
+        value.completedDays.includes(Number(day)) &&
+        isDateKey(date)
     ) &&
     typeof value.minutesByDate === "object" &&
     value.minutesByDate !== null &&
     !Array.isArray(value.minutesByDate) &&
     Object.entries(value.minutesByDate).every(
       ([date, minutes]) =>
-        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        isDateKey(date) &&
         Number.isFinite(minutes) &&
-        minutes >= 0
+        minutes >= 0 &&
+        minutes <= 1440
     ) &&
     Number.isFinite(value.totalMinutes) &&
     value.totalMinutes >= 0 &&
+    value.totalMinutes <= 1_000_000 &&
     Number.isInteger(value.completedExercises) &&
-    value.completedExercises >= 0
+    value.completedExercises >= 0 &&
+    value.completedExercises <= 100_000 &&
+    new Set(value.completedDays).size === value.completedDays.length
   );
 }
 
@@ -60,6 +72,40 @@ function parseActivityProgress(serialized) {
   return {
     ...parsed,
     completedDays: [...new Set(parsed.completedDays)].sort((a, b) => a - b),
+  };
+}
+
+function mergeActivityProgress(localProgress, remoteProgress) {
+  if (!isProgressRecord(localProgress) || !isProgressRecord(remoteProgress)) {
+    throw new Error("Birleştirilecek aktivite kayıtlarından biri geçersiz.");
+  }
+  const completedDays = [
+    ...new Set([
+      ...localProgress.completedDays,
+      ...remoteProgress.completedDays,
+    ]),
+  ].sort((a, b) => a - b);
+  const completedDates = {
+    ...remoteProgress.completedDates,
+    ...localProgress.completedDates,
+  };
+  const minutesByDate = { ...remoteProgress.minutesByDate };
+  for (const [date, minutes] of Object.entries(localProgress.minutesByDate)) {
+    minutesByDate[date] = Math.max(minutesByDate[date] || 0, minutes);
+  }
+  return {
+    version: STORAGE_VERSION,
+    completedDays,
+    completedDates,
+    minutesByDate,
+    totalMinutes: Object.values(minutesByDate).reduce(
+      (total, minutes) => total + minutes,
+      0
+    ),
+    completedExercises: Math.max(
+      localProgress.completedExercises,
+      remoteProgress.completedExercises
+    ),
   };
 }
 
@@ -173,6 +219,7 @@ module.exports = {
   getActivitySummary,
   getLastSevenDays,
   isProgressRecord,
+  mergeActivityProgress,
   parseActivityProgress,
   recordCompletedDay,
 };

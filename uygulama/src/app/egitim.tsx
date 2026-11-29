@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -9,6 +9,22 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  fetchPublishedAnnouncements,
+  fetchPublishedArticles,
+} from "../services/auth-client";
+
+type PublishedArticle = {
+  id: string | number;
+  title: string;
+  body: string;
+};
+
+type PublishedAnnouncement = {
+  id: string | number;
+  title: string;
+  body: string;
+};
 
 const egitimler = [
   {
@@ -44,6 +60,31 @@ const egitimler = [
 ] as const;
 
 export default function EgitimEkrani() {
+  const [articles, setArticles] = useState<PublishedArticle[]>([]);
+  const [announcements, setAnnouncements] = useState<PublishedAnnouncement[]>([]);
+  const [remoteError, setRemoteError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchPublishedArticles(), fetchPublishedAnnouncements()])
+      .then(([publishedArticles, publishedAnnouncements]) => {
+        if (!active) return;
+        setArticles(publishedArticles);
+        setAnnouncements(publishedAnnouncements);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setRemoteError(
+          error instanceof Error
+            ? `Ek eğitimler ve duyurular şu an yüklenemedi: ${error.message}`
+            : "Ek eğitimler ve duyurular şu an yüklenemedi."
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -76,9 +117,25 @@ export default function EgitimEkrani() {
           </View>
         </View>
 
+        {announcements.map((announcement) => (
+          <View key={String(announcement.id)} style={styles.announcement}>
+            <Text style={styles.announcementLabel}>DUYURU</Text>
+            <Text style={styles.announcementTitle}>{announcement.title}</Text>
+            <Text style={styles.announcementBody}>{announcement.body}</Text>
+          </View>
+        ))}
+
+        {!!remoteError && (
+          <Text accessibilityRole="alert" style={styles.remoteError}>
+            {remoteError}
+          </Text>
+        )}
+
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Eğitimler</Text>
-          <Text style={styles.count}>3 içerik</Text>
+          <Text style={styles.count}>
+            {egitimler.length + articles.length} içerik
+          </Text>
         </View>
 
         {egitimler.map((egitim) => (
@@ -124,6 +181,36 @@ export default function EgitimEkrani() {
               </Text>
             </View>
 
+            <Text style={styles.arrow}>›</Text>
+          </Pressable>
+        ))}
+
+        {articles.map((article) => (
+          <Pressable
+            key={`article-${article.id}`}
+            style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+            onPress={() =>
+              router.push({
+                pathname: "/egitim-detay",
+                params: { id: `admin-${article.id}` },
+              })
+            }
+          >
+            <View style={[styles.iconBox, { backgroundColor: "#E8F0FB" }]}>
+              <Text style={styles.icon}>📘</Text>
+            </View>
+            <View style={styles.cardContent}>
+              <Text style={[styles.category, { color: "#4966A8" }]}>
+                YENİ EĞİTİM
+              </Text>
+              <Text style={styles.cardTitle}>{article.title}</Text>
+              <Text style={styles.cardDescription} numberOfLines={2}>
+                {article.body}
+              </Text>
+              <Text style={styles.duration}>
+                ◷ {Math.max(1, Math.ceil(article.body.length / 900))} dk okuma
+              </Text>
+            </View>
             <Text style={styles.arrow}>›</Text>
           </Pressable>
         ))}
@@ -186,6 +273,38 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 30,
+  },
+  announcement: {
+    backgroundColor: "#FFF7E8",
+    borderColor: "#F1E2C4",
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 14,
+  },
+  announcementLabel: {
+    color: "#9B6B25",
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
+  announcementTitle: {
+    color: "#4D3D25",
+    fontSize: 15,
+    fontWeight: "900",
+    marginTop: 6,
+  },
+  announcementBody: {
+    color: "#796B55",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 5,
+  },
+  remoteError: {
+    color: "#8C3434",
+    fontSize: 11,
+    lineHeight: 16,
+    marginBottom: 12,
   },
   bannerIcon: {
     fontSize: 30,

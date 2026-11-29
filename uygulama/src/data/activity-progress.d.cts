@@ -11,6 +11,10 @@ export const MILESTONES: number[];
 export function createEmptyProgress(): ActivityProgress;
 export function isProgressRecord(value: unknown): value is ActivityProgress;
 export function parseActivityProgress(serialized: string | null): ActivityProgress;
+export function mergeActivityProgress(
+  localProgress: ActivityProgress,
+  remoteProgress: ActivityProgress
+): ActivityProgress;
 export function recordCompletedDay(
   progress: ActivityProgress,
   day: number,

@@ -18,6 +18,10 @@ export default function RootLayout() {
       <Stack.Screen name="sor" />
       <Stack.Screen name="su-takibi" />
       <Stack.Screen name="tansiyon" />
+      <Stack.Screen name="auth" />
+      <Stack.Screen name="account" />
+      <Stack.Screen name="admin" />
+      <Stack.Screen name="admin-content" />
     </Stack>
   );
 }

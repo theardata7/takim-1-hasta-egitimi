@@ -15,6 +15,10 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  accountStorageKey,
+  migrateLegacyGuestValue,
+} from "../services/account-storage";
 
 type Olcum = {
   id: string;
@@ -57,7 +61,9 @@ export default function TansiyonEkrani() {
   const [kaydediliyor, setKaydediliyor] = useState(false);
 
   const readMeasurements = useCallback(async () => {
-    const serialized = await AsyncStorage.getItem(KAYIT_ANAHTARI);
+    const key = await accountStorageKey(KAYIT_ANAHTARI);
+    await migrateLegacyGuestValue(key, KAYIT_ANAHTARI);
+    const serialized = await AsyncStorage.getItem(key);
     if (serialized === null) return [];
 
     const records: unknown = JSON.parse(serialized);
@@ -66,6 +72,11 @@ export default function TansiyonEkrani() {
     }
     return records;
   }, []);
+
+  async function saveMeasurements(records: Olcum[]) {
+    const key = await accountStorageKey(KAYIT_ANAHTARI);
+    await AsyncStorage.setItem(key, JSON.stringify(records));
+  }
 
   useEffect(() => {
     let active = true;
@@ -135,10 +146,7 @@ export default function TansiyonEkrani() {
 
     setKaydediliyor(true);
     try {
-      await AsyncStorage.setItem(
-        KAYIT_ANAHTARI,
-        JSON.stringify(yeniListe)
-      );
+      await saveMeasurements(yeniListe);
       setOlcumler(yeniListe);
       setBuyuk("");
       setKucuk("");
@@ -158,10 +166,7 @@ export default function TansiyonEkrani() {
       setKaydediliyor(true);
       try {
         const yeniListe = olcumler.filter((olcum) => olcum.id !== id);
-        await AsyncStorage.setItem(
-          KAYIT_ANAHTARI,
-          JSON.stringify(yeniListe)
-        );
+        await saveMeasurements(yeniListe);
         setOlcumler(yeniListe);
       } catch {
         Alert.alert("Hata", "Ölçüm silinemedi.");

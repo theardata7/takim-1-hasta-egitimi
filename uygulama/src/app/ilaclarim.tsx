@@ -26,6 +26,10 @@ import {
   notificationPermissionStatus,
   scheduleMedicineReminders,
 } from "../features/medicine-notifications";
+import {
+  accountStorageKey,
+  migrateLegacyGuestValue,
+} from "../services/account-storage";
 
 const STORAGE_KEY = "@iyi-yasam/ilaclarim-v1";
 
@@ -66,7 +70,9 @@ export default function IlaclarimEkrani() {
   );
 
   const readMedicines = useCallback(async () => {
-    const saved = await AsyncStorage.getItem(STORAGE_KEY);
+    const key = await accountStorageKey(STORAGE_KEY);
+    await migrateLegacyGuestValue(key, STORAGE_KEY);
+    const saved = await AsyncStorage.getItem(key);
     return parseMedicineStorage(saved);
   }, []);
 
@@ -135,7 +141,8 @@ export default function IlaclarimEkrani() {
   }
 
   async function persist(next: MedicineRecord[]) {
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    const key = await accountStorageKey(STORAGE_KEY);
+    await AsyncStorage.setItem(key, JSON.stringify(next));
     setMedicines(next);
   }
 

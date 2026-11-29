@@ -26,7 +26,10 @@ type Mesaj = {
 type ApiDurumu = "kontrol" | "hazir" | "kapali";
 
 function apiAdresiniAl() {
-  if (Platform.OS === "web") return "/api/sor";
+  if (Platform.OS === "web") {
+    const webUrl = process.env.EXPO_PUBLIC_WEB_API_URL?.trim().replace(/\/+$/, "");
+    return webUrl ? `${webUrl}/api/sor` : "/api/sor";
+  }
 
   const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
   if (envUrl) return `${envUrl}/api/sor`;
@@ -257,7 +260,7 @@ export default function SorEkrani() {
     apiDurumu === "kontrol"
       ? "Bağlantı kontrol ediliyor"
       : apiDurumu === "hazir"
-        ? "API sunucusu hazır"
+        ? "API yapılandırıldı"
         : "Yapay zekâ bağlantısı yok";
   const gonderilebilir =
     (apiDurumu === "hazir" || isEmergency(girdi.trim())) && !yukleniyor;

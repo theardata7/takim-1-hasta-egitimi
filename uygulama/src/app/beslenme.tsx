@@ -19,6 +19,7 @@ import {
   aramaTerimleriOlustur,
   yemekAdiEslesir,
 } from "../data/turkce-arama";
+import { accountStorageKey } from "../services/account-storage";
 import yemekVeritabani from "../data/yemek-veritabani.json";
 
 type Yemek = {
@@ -86,6 +87,7 @@ export default function BeslenmeEkrani() {
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [storageBaseKey, setStorageBaseKey] = useState(KAYIT_ANAHTARI);
 
   const bugun = bugununAnahtari();
 
@@ -93,12 +95,26 @@ export default function BeslenmeEkrani() {
     let active = true;
     async function load() {
       try {
-        const saved = await AsyncStorage.getItem(`${KAYIT_ANAHTARI}/${bugun}`);
+        const key = await accountStorageKey(KAYIT_ANAHTARI);
+        const todayKey = `${key}/${bugun}`;
+        if (key.endsWith("/account-guest")) {
+          const legacyKey = `${KAYIT_ANAHTARI}/${bugun}`;
+          const existing = await AsyncStorage.getItem(todayKey);
+          const legacy = existing === null
+            ? await AsyncStorage.getItem(legacyKey)
+            : null;
+          if (legacy !== null) {
+            await AsyncStorage.setItem(todayKey, legacy);
+            await AsyncStorage.removeItem(legacyKey);
+          }
+        }
+        const saved = await AsyncStorage.getItem(todayKey);
         const parsed: unknown = saved ? JSON.parse(saved) : [];
         if (!Array.isArray(parsed) || !parsed.every(isOgun)) {
           throw new Error("Öğün kayıtları beklenen biçimde değil.");
         }
         if (active) {
+          setStorageBaseKey(key);
           setOgunler(parsed);
           setLoadState("ready");
         }
@@ -196,7 +212,7 @@ const sonuclar = useMemo(() => {
     setFeedback("");
     try {
       await AsyncStorage.setItem(
-        `${KAYIT_ANAHTARI}/${bugun}`,
+        `${storageBaseKey}/${bugun}`,
         JSON.stringify(yeniOgunler)
       );
       setOgunler(yeniOgunler);
@@ -216,7 +232,7 @@ const sonuclar = useMemo(() => {
     setFeedback("");
     try {
       await AsyncStorage.setItem(
-        `${KAYIT_ANAHTARI}/${bugun}`,
+        `${storageBaseKey}/${bugun}`,
         JSON.stringify(yeniListe)
       );
       setOgunler(yeniListe);

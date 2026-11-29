@@ -20,7 +20,6 @@ import { router } from "expo-router";
 import {
   PHASES,
   PROGRAM_DAYS,
-  getActivityDay,
   type ActivityDay,
   type ExercisePlan,
 } from "../data/activity-program.cjs";
@@ -28,6 +27,7 @@ import {
   createEmptyProgress,
   getActivitySummary,
   getLastSevenDays,
+  mergeActivityProgress,
   parseActivityProgress,
   recordCompletedDay,
   type ActivityProgress,
@@ -37,6 +37,16 @@ import {
   REMINDER_STORAGE_KEY,
   scheduleActivityReminder,
 } from "../features/activity-reminders";
+import {
+  fetchActivityProgress,
+  getStoredUser,
+  persistActivityProgress,
+  fetchPublicActivityProgram,
+} from "../services/auth-client";
+import {
+  accountStorageKey,
+  migrateLegacyGuestValue,
+} from "../services/account-storage";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
@@ -203,6 +213,8 @@ export default function ActivityScreen() {
   const [progress, setProgress] = useState<ActivityProgress>(
     createEmptyProgress()
   );
+  const [activityDays, setActivityDays] =
+    useState<ActivityDay[]>(PROGRAM_DAYS);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
     "loading"
   );
@@ -216,12 +228,16 @@ export default function ActivityScreen() {
   const [reminderTime, setReminderTime] = useState("08:00");
   const [reminderId, setReminderId] = useState<string | null>(null);
   const [milestone, setMilestone] = useState<number | null>(null);
+  const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
 
   const summary = useMemo(() => getActivitySummary(progress), [progress]);
   const week = useMemo(() => getLastSevenDays(progress), [progress]);
   const selectedDay = useMemo(
-    () => (selectedDayNumber ? getActivityDay(selectedDayNumber) : null),
-    [selectedDayNumber]
+    () =>
+      selectedDayNumber
+        ? activityDays.find((day) => day.day === selectedDayNumber) || null
+        : null,
+    [activityDays, selectedDayNumber]
   );
   const sessionSteps = useMemo(
     () => (selectedDay ? sessionStepsForDay(selectedDay) : []),
@@ -232,18 +248,87 @@ export default function ActivityScreen() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([
-      AsyncStorage.getItem(STORAGE_KEY),
-      AsyncStorage.getItem(REMINDER_STORAGE_KEY),
-    ])
-      .then(([savedProgress, savedReminder]) => {
-        if (!active) return;
-        const loadedProgress = parseActivityProgress(savedProgress);
+    (async () => {
+      const key = await accountStorageKey(STORAGE_KEY);
+      await migrateLegacyGuestValue(key, STORAGE_KEY);
+      const [savedProgress, savedReminder] = await Promise.all([
+        AsyncStorage.getItem(key),
+        AsyncStorage.getItem(REMINDER_STORAGE_KEY),
+      ]);
+      let loadedProgress = parseActivityProgress(savedProgress);
+      let syncWarning = "";
+      try {
+        const remoteProgram = await fetchPublicActivityProgram();
+        const updatedDays = PROGRAM_DAYS.map((day) => {
+          const remoteDay = remoteProgram.days.find(
+            (item) => item.day === day.day
+          );
+          if (!remoteDay) return day;
+          return {
+            ...day,
+            title:
+              typeof remoteDay.title === "string" &&
+              remoteDay.title.trim().length > 0
+                ? remoteDay.title
+                : day.title,
+            motivation:
+              typeof remoteDay.motivation === "string" &&
+              remoteDay.motivation.trim().length > 0
+                ? remoteDay.motivation
+                : day.motivation,
+            durationMinutes:
+              typeof remoteDay.durationMinutes === "number" &&
+              Number.isInteger(remoteDay.durationMinutes) &&
+              remoteDay.durationMinutes >= 1 &&
+              remoteDay.durationMinutes <= 180
+                ? remoteDay.durationMinutes
+                : day.durationMinutes,
+          };
+        });
+        if (active && updatedDays.length === 60) setActivityDays(updatedDays);
+      } catch (error) {
+        syncWarning =
+          error instanceof Error
+            ? `Program sunucuya bağlanamadı; uygulama içindeki program gösteriliyor. ${error.message}`
+            : "Program sunucuya bağlanamadı; uygulama içindeki program gösteriliyor.";
+      }
+      const user = await getStoredUser();
+      if (user) {
+        try {
+          const remoteProgress = await fetchActivityProgress<ActivityProgress>();
+          if (remoteProgress) {
+            const parsedRemote = parseActivityProgress(
+              JSON.stringify(remoteProgress)
+            );
+            loadedProgress = mergeActivityProgress(
+              loadedProgress,
+              parsedRemote
+            );
+            await AsyncStorage.setItem(key, JSON.stringify(loadedProgress));
+            if (JSON.stringify(loadedProgress) !== JSON.stringify(parsedRemote)) {
+              await persistActivityProgress(loadedProgress);
+            }
+          } else {
+            await persistActivityProgress(loadedProgress);
+          }
+        } catch (error) {
+          syncWarning = [
+            syncWarning,
+            error instanceof Error
+              ? `Cihazdaki ilerleme yüklendi; hesap eşitlemesi yapılamadı: ${error.message}`
+              : "Cihazdaki ilerleme yüklendi; hesap eşitlemesi yapılamadı."
+          ].filter(Boolean).join(" ");
+        }
+      }
+      if (active) {
+        setProgressStorageKey(key);
         setProgress(loadedProgress);
         setSelectedDayNumber(null);
         setReminderId(savedReminder);
         setLoadState("ready");
-      })
+        setFeedback(syncWarning);
+      }
+    })()
       .catch((error: unknown) => {
         if (!active) return;
         setLoadState("error");
@@ -280,12 +365,39 @@ export default function ActivityScreen() {
   async function retryLoad() {
     setLoadState("loading");
     try {
-      const saved = await AsyncStorage.getItem(STORAGE_KEY);
-      const loaded = parseActivityProgress(saved);
+      const saved = await AsyncStorage.getItem(progressStorageKey);
+      let loaded = parseActivityProgress(saved);
+      let syncWarning = "";
+      const user = await getStoredUser();
+      if (user) {
+        try {
+          const remoteProgress = await fetchActivityProgress<ActivityProgress>();
+          if (remoteProgress) {
+            const parsedRemote = parseActivityProgress(
+              JSON.stringify(remoteProgress)
+            );
+            loaded = mergeActivityProgress(loaded, parsedRemote);
+            await AsyncStorage.setItem(
+              progressStorageKey,
+              JSON.stringify(loaded)
+            );
+            if (JSON.stringify(loaded) !== JSON.stringify(parsedRemote)) {
+              await persistActivityProgress(loaded);
+            }
+          } else {
+            await persistActivityProgress(loaded);
+          }
+        } catch (error) {
+          syncWarning =
+            error instanceof Error
+              ? `Cihazdaki ilerleme yüklendi; hesap eşitlemesi yapılamadı: ${error.message}`
+              : "Cihazdaki ilerleme yüklendi; hesap eşitlemesi yapılamadı.";
+        }
+      }
       setProgress(loaded);
       setSelectedDayNumber(null);
       setLoadState("ready");
-      setFeedback("");
+      setFeedback(syncWarning);
     } catch (error) {
       setLoadState("error");
       setFeedback(
@@ -317,16 +429,33 @@ export default function ActivityScreen() {
       selectedDay.durationMinutes,
       selectedDay.exercises.length
     );
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      .then(() => {
+    AsyncStorage.setItem(progressStorageKey, JSON.stringify(next))
+      .then(async () => {
         const previous = progress.completedDays.length;
         setProgress(next);
         setSessionOpen(false);
+        let syncWarning = "";
+        try {
+          if (await getStoredUser()) {
+            await persistActivityProgress(next);
+          }
+        } catch (error) {
+          syncWarning =
+            error instanceof Error
+              ? ` Hesap eşitlemesi yapılamadı: ${error.message}`
+              : " Hesap eşitlemesi yapılamadı.";
+        }
         const achieved = [7, 15, 30, 45, 60].find(
           (target) => previous < target && next.completedDays.length >= target
         );
         if (achieved) setMilestone(achieved);
-        else setFeedback(`${selectedDay.day}. gün tamamlandı. Güzel iş!`);
+        if (syncWarning) {
+          setFeedback(
+            `${selectedDay.day}. gün bu cihazda kaydedildi.${syncWarning}`
+          );
+        } else if (!achieved) {
+          setFeedback(`${selectedDay.day}. gün tamamlandı. Güzel iş!`);
+        }
         setSelectedDayNumber(null);
       })
       .catch((error: unknown) => {
@@ -505,17 +634,17 @@ export default function ActivityScreen() {
                 </View>
                 <View style={styles.flex}>
                   <Text style={styles.phaseLabel}>
-                    {getActivityDay(summary.nextDay)?.phase}
+                    {activityDays.find((day) => day.day === summary.nextDay)?.phase}
                   </Text>
                   <Text style={styles.todayTitle}>
-                    {getActivityDay(summary.nextDay)?.title}
+                    {activityDays.find((day) => day.day === summary.nextDay)?.title}
                   </Text>
                   <Text style={styles.bodyText}>
-                    Yaklaşık {getActivityDay(summary.nextDay)?.durationMinutes}{" "}
-                    dakika · {getActivityDay(summary.nextDay)?.difficulty}
+                    Yaklaşık {activityDays.find((day) => day.day === summary.nextDay)?.durationMinutes}{" "}
+                    dakika ·                     {activityDays.find((day) => day.day === summary.nextDay)?.difficulty}
                   </Text>
                   <Text style={styles.todayMotivation}>
-                    {getActivityDay(summary.nextDay)?.motivation}
+                    {activityDays.find((day) => day.day === summary.nextDay)?.motivation}
                   </Text>
                 </View>
                 <Button
@@ -645,7 +774,7 @@ export default function ActivityScreen() {
                   </View>
                 </View>
                 <View style={styles.daysGrid}>
-                  {PROGRAM_DAYS.filter(
+                  {activityDays.filter(
                     (day) => day.day >= phase.start && day.day <= phase.end
                   ).map((day) => {
                     const complete = progress.completedDays.includes(day.day);

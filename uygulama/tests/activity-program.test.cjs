@@ -9,6 +9,7 @@ const {
   createEmptyProgress,
   getActivitySummary,
   getLastSevenDays,
+  mergeActivityProgress,
   parseActivityProgress,
   recordCompletedDay,
 } = require("../src/data/activity-progress.cjs");
@@ -106,4 +107,30 @@ test("rejects malformed or out-of-range progress", () => {
   assert.throws(() =>
     recordCompletedDay(createEmptyProgress(), 1, "not-a-date", 5, 1)
   );
+});
+
+test("merges offline progress without losing completed days or double-counting dates", () => {
+  const local = recordCompletedDay(
+    createEmptyProgress(),
+    2,
+    "2026-11-02",
+    12,
+    3
+  );
+  const remote = recordCompletedDay(
+    createEmptyProgress(),
+    1,
+    "2026-11-01",
+    10,
+    2
+  );
+  const merged = mergeActivityProgress(local, remote);
+
+  assert.deepEqual(merged.completedDays, [1, 2]);
+  assert.deepEqual(merged.completedDates, {
+    1: "2026-11-01",
+    2: "2026-11-02",
+  });
+  assert.equal(merged.totalMinutes, 22);
+  assert.equal(merged.completedExercises, 3);
 });

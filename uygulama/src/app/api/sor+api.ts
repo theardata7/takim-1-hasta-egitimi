@@ -20,7 +20,7 @@ export function GET() {
     {
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "API sunucusu hazır."
+        ? "API anahtarı yapılandırıldı; Gemini bağlantısı ilk soruda doğrulanır."
         : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
     },
     { status: apiAnahtariYapilandirilmis ? 200 : 503 }
