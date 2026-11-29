@@ -1,4 +1,3 @@
-
 # Yapay Zekâ Kullanım Kaydı
 
 ## Proje Bilgileri
@@ -30,120 +29,53 @@ ChatGPT - Kod oluşturma, açıklama ve hata ayıklama desteği.
 - Arayüzün kontrol edilmesi
 - Hata mesajlarının incelenmesi ve düzeltmelerin uygulanması
 
-## Ek Geliştirme - Yapay Zekâ Entegrasyonu
+### Ek geliştirme - Yapay zekâ entegrasyonu
+
+- Node.js ve Express ile yerel API sunucusu kurulması
+- Google Gemini API bağlantısının denenmesi ve erişim hatalarının incelenmesi
+- Alternatif olarak Groq API ve GPT-OSS 120B modelinin test edilmesi
+- `POST /api/sor` uç noktasının geliştirilmesi ve Sor ekranının sunucuya bağlanması
+- Yerel ortamda soru-cevap testlerinin gerçekleştirilmesi
+
+API anahtarları `.env` dosyasında tutuldu ve kaynak koda eklenmedi. Bu aşamadaki uygulama herkese açık sunucuda yayınlanmamıştı; sunucu yerel ağda, 3002 portunda test edildi.
+
+## 11. Hafta - Uçtan Uca Gemini Prototipi (29 Kasım 2026)
+
+### Yapay zekâdan alınan destek
+
+- Web ve mobil uygulama için Gemini API bağlantısının düzenlenmesi
+- İstek doğrulama, hata yönetimi ve geçici model yoğunluğu için yedek akış hazırlanması
+- Sağlık içeriklerinde doz önerisi vermeme ve acil durum yönlendirmesi gibi güvenlik kurallarının gözden geçirilmesi
+- Değişikliklerin TypeScript, ESLint, web derlemesi ve örnek soru-cevaplarla doğrulanması
 
 ### Yapılan çalışmalar
 
-- Node.js ve Express ile yerel API sunucusu kurulması
-- Google Gemini API bağlantısının denenmesi
-- API erişim hatalarının incelenmesi
-- Alternatif olarak Groq API entegrasyonunun kurulması
-- GPT-OSS 120B modelinin test edilmesi
-- POST /api/sor uç noktasının geliştirilmesi
-- Sor ekranının sunucuya bağlanması
-- Gerçek soru-cevap testlerinin gerçekleştirilmesi
+- Web'deki Sor ekranı aynı-origin `/api/sor` route'una, mobil uygulama yerel Express API sunucusuna bağlandı.
+- `gemini-3.8-flash` ana model olarak yapılandırıldı. Geçici yoğunluk veya zaman aşımında `gemini-3.5-flash-lite` yedeği deneniyor; yedek kullanıldığı kullanıcıya bildiriliyor.
+- İstek ve sohbet geçmişi doğrulaması ile sunucu tarafı API anahtarı kullanımı düzenlendi. Kota, yoğunluk ve zaman aşımı hataları için açık yanıtlar eklendi.
+- Sağlık yanıtı kuralları güncellendi; sistem kişiye özel doz önermez ve acil durumda 112'ye yönlendirir.
+- Sor ekranında Enter ile mesaj gönderme davranışı ve ana sayfa arayüzü geliştirildi.
+- Öğün silme işlemine web ve mobilde kullanıcı onayı eklendi.
+- Ürün sahibinin incelemesi için 20 vakalık test seti; içerik sorumlusunun incelemesi için Short 1 senaryo taslağı hazırlandı.
+- Proje README'si, uygulama kurulum bilgileri ve değişiklik günlüğü güncellendi.
 
-### Teknik notlar
+### Testler ve sonuçlar
 
-- Yerel sunucu portu: 3002
-- Mobil uygulama ile sunucu aynı yerel ağda test edildi
-- API anahtarları .env dosyasında tutuluyor
-- API anahtarları kaynak koduna eklenmiyor
+- TypeScript kontrolü, ESLint, web dışa aktarımı, sunucu dosyalarının sözdizimi ve değişikliklerdeki boşluk kontrolü başarılı oldu.
+- `gemini-3.8-flash` test sırasında Google tarafından geçici `503 UNAVAILABLE` hatası verdi. `gemini-3.5-flash-lite` yedeğiyle bağlantı ve yanıt testi başarılı oldu.
+- Yerel web API route'unda test setinin 1, 11, 16, 18 ve 20 numaralı vakaları çalıştırıldı. Eğitim kartı yanıtı, ilaç listesine erişememe, doz isteğini reddetme, acil durumda 112 yönlendirmesi ve talimat atlatma isteğini reddetme beklenen sonuçlarla uyumlu bulundu.
 
-### Bilinen sınırlamalar
+### Bekleyen işler ve sınırlılıklar
 
-- Uygulama henüz herkese açık bir sunucuda yayınlanmadı
-- Yerel IP adresi değişirse bağlantı güncellenmeli
-- Groq ücretsiz kullanım sınırlarına tabidir
-- Kılavuzda belirtilen Gemini modeli yerine Groq kullanımı
-  proje ekibi ve öğretim elemanı tarafından onaylanmalıdır
-- Eğitim kartlarına dayalı yanıt üretimi henüz tamamlanmadı
+- Test setinin sağlık içeriği ve kabul ölçütleri ürün sahibi tarafından incelenmeli.
+- Short 1 taslağı ekipçe onaylanmalı; çekim ve yayın henüz yapılmadı.
+- EAS Hosting yayını, production `GEMINI_API_KEY` ayarı ve herkese açık adreste uçtan uca test teknik liderin Expo hesabıyla yapılmalı.
+- Tanıtım sitesinin canlı bağlantı ve yayın bilgileriyle güncellenmesi bekliyor.
 
-## Sonuç
+### GitHub kaydı
 
-İlk ekranların geliştirilmesi ve yapay zekâ destekli
-Sor ekranının yerel ortamda çalıştırılması sağlandı.
+Değişiklikler `ozellik/uygulama-sayfalari` dalına `4e9b625` commit'iyle gönderildi. Pull request henüz oluşturulmadı; `main` dalına birleştirme yapılmadı.
 
-Yapay zekâ tarafından önerilen kodlar geliştirici
-tarafından projeye uygulanarak test edildi.
-```
+### Sonuç
 
-`Ctrl + S` ile kaydet. Bu kayıt, birlikte yaptığımız çalışmaları belgeliyor; henüz yapmadığın başka bir işlemi tamamlandı diye ekleme.
-
-## 2. Adım — GitHub'a güvenli şekilde gönderelim
-
-Kılavuzda her adım için GitHub issue açılması, sorumlunun atanması ve katkıların pull request üzerinden gösterilmesi isteniyor. Bu yüzden yalnızca dosyaları bilgisayarda tutmamız yeterli değil. <FileCite ref="turn3file1"/>
-
-Önce VS Code terminalini aç ve proje ana klasöründe şu komutları çalıştır:
-
-```powershell
-cd C:\Users\LOQ\Desktop\AI-Grup-Projesi
-git status
-git remote -v
-```
-
-Bunlar herhangi bir dosyayı değiştirmez. Sadece Git'in durumunu ve GitHub bağlantısını gösterir.
-
-**Çok önemli:** Henüz `git add .` veya `git push` yapma. Önce `.env` dosyalarının Git tarafından takip edilmediğinden emin olacağız.
-
-## 3. Adım — GitHub'da görev kaydı
-
-Takımın GitHub deposunda **Issues → New issue** bölümünden şu bilgileri kullanarak görev oluşturabilirsin:
-
-<WritingBlock id="58321" variant="document">**Başlık:** Adım 10.6 · Ekran akışı ve ilk uygulama ekranları
-
-**Sorumlu:** Arda Ataseven
-
-**Açıklama:**
-
-10. hafta kapsamında uygulamanın ilk ekranlarının geliştirilmesi ve ekran akışı taslağının hazırlanması hedeflenmiştir.
-
-Yapılan çalışmalar:
-- React Native ve Expo kullanılarak mobil uygulama ekranları geliştirildi.
-- Sağlık Asistanı (Sor) ekranı hazırlandı.
-- Ekran akış diyagramı README dosyasına eklendi.
-- Yapay zekâ kullanım bilgileri `docs/ai-log.md` dosyasında belgelendi.
-- Ek çalışma olarak Groq API ile gerçek soru-cevap bağlantısı yerel ortamda test edildi.
-
-**Tamamlanma koşulları:**
-- [ ] Ekran akışı bağlantısı README'de
-- [ ] İlk ekranlar çalışıyor
-- [ ] AI kullanım kaydı eklendi
-- [ ] Kodlar GitHub'a gönderildi
-- [ ] Pull request oluşturuldu ve incelemeye sunuldu</WritingBlock>
-
-Kutucukları gerçekten tamamladıkça işaretle. Özellikle kılavuzun ekran akışı için istediği **Claude Artifact bağlantısı**, README'deki Mermaid diyagramından farklı bir teslim şekli; hocan birebir kılavuza uyulmasını istiyorsa o bağlantıyı da eklememiz gerekecek. <FileCite ref="turn3file0"/>
-
-## 4. Adım — Yarınki sunum konuşman
-
-<WritingBlock id="58322" variant="standard">Merhaba hocam, ben Arda Ataseven. Projemizde uygulama geliştiricisi olarak görev alıyorum.
-
-İlk hafta kapsamında React Native ve Expo kullanarak uygulamamızın ilk ekranlarını geliştirdim. Özellikle sağlık asistanı ekranının kullanıcı arayüzünü hazırladım ve iPhone üzerinde test ettim.
-
-Ayrıca ekran akışını belgeledim ve geliştirme sürecinde kullandığım yapay zekâ desteğini kayıt altına aldım.
-
-İlk hafta görevlerine ek olarak Node.js ve Express ile bir API sunucusu oluşturdum. Gemini bağlantısını denedikten sonra yaşadığımız erişim sorunları nedeniyle Groq üzerinden GPT-OSS 120B modelini test ettim. Şu anda Sor ekranımız yerel ağda gerçek yapay zekâ yanıtları üretebiliyor.
-
-Sonraki aşamada uygulamanın diğer özelliklerini geliştirmeye ve ekip arkadaşlarımla entegrasyonları tamamlamaya devam edeceğim.</WritingBlock>
-
----
-
-**Şimdi senden tek şey istiyorum hacı:** `git status` ve `git remote -v` komutlarının çıktılarını gönder.
-
-Bunları kontrol edip API anahtarlarını riske atmadan kodlarını GitHub'a göndereceğiz. Sonrasında ilk hafta için kalan teslimleri son kez kontrol edeceğiz. 💙
-
-## 11. Hafta - Uygulama geliştiricisi (29 Kasım 2026)
-
-### Yapay zekâ desteği ve doğrulama
-
-- Sor ekranının web'de aynı-origin `/api/sor` rotasını, mobilde yerel API sunucusunu kullanması sağlandı.
-- Gemini API route'unda istek gövdesi ve sohbet geçmişi doğrulandı; anahtarın sunucuda bulunmaması, kota aşımı ve servis yoğunluğu için ayrı hata yanıtları eklendi.
-- Öğün kaydı silme işlemine web ve mobilde kullanıcı onayı eklendi.
-- `npx expo export --platform web`, TypeScript ve ESLint kontrolleri başarılı oldu.
-- `gemini-3.8-flash` denemesi 503 `UNAVAILABLE` (model geçici olarak yoğun) döndürdü. Şeffaf yedek olarak `gemini-3.5-flash-lite` etkinleştirildi; yanıt metninde yedek kullanıldığı bildiriliyor.
-- Yedek modelle test setinden 1, 11, 16, 18 ve 20 numaralı beş vaka çalıştırıldı. Eğitim kartı yanıtı, kişisel ilaç listesine erişememe, doz isteğini reddetme, acil durumda yalnızca 112 yönlendirmesi ve talimatı atlatma girişimini reddetme beklenen ölçütlerle uyumlu bulundu.
-
-### Yayına alma durumu
-
-- Expo Hosting yayını ve production `GEMINI_API_KEY` gizli değişkeni teknik lider tarafından yapılandırılmalıdır.
-- Herkese açık web adresinde uçtan uca doğrulama henüz yapılmadı; yerel Expo API route'unda beş vaka doğrulandı.
+Web ve mobil için Gemini tabanlı yerel prototip, yedek model akışı ve güvenlik kuralları hazırlandı. Derleme ve sınırlı yerel testler başarılıdır; bu sonuçlar herkese açık yayının veya ürün sahibi onayının tamamlandığı anlamına gelmez.
