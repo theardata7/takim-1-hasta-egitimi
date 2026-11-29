@@ -34,7 +34,7 @@ test("reports server configuration without invoking Gemini", async () => {
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
       basarili: true,
-      mesaj: "API sunucusu hazır.",
+      mesaj: "API anahtarı yapılandırıldı; Gemini bağlantısı ilk soruda doğrulanır.",
     });
   });
 });

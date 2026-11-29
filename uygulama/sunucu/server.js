@@ -1,13 +1,11 @@
 require("dotenv").config({
   path: require("path").join(__dirname, ".env"),
 });
-require("dotenv").config({
-  path: require("path").resolve(__dirname, "..", ".env"),
-});
 
 const express = require("express");
 const { createChatService } = require("../src/ai/chat-service.cjs");
 const { createFixedWindowLimiter } = require("../src/ai/rate-limit.cjs");
+const { getBearerToken } = require("../src/ai/auth-service.cjs");
 
 const DEFAULT_ORIGINS = [
   "http://localhost:8081",
@@ -28,6 +26,8 @@ function allowedOriginsFromEnvironment() {
 function createApp({
   chatService = createChatService(),
   rateLimit = createFixedWindowLimiter(),
+  authRateLimit = createFixedWindowLimiter({ limit: 8 }),
+  authService = null,
   allowedOrigins = allowedOriginsFromEnvironment(),
 } = {}) {
   const app = express();
@@ -50,8 +50,15 @@ function createApp({
       res.setHeader("Access-Control-Allow-Origin", origin);
       res.setHeader("Vary", "Origin");
     }
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    );
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, Authorization, X-Auth-Transport"
+    );
 
     if (req.method === "OPTIONS") {
       return res.sendStatus(204);
@@ -61,12 +68,299 @@ function createApp({
   });
   app.use(express.json({ limit: BODY_LIMIT, strict: true }));
 
+  function authUnavailable(res) {
+    return res.status(503).json({
+      basarili: false,
+      hata: "Hesap hizmeti şu anda kullanılamıyor. PostgreSQL bağlantısını kontrol edin.",
+    });
+  }
+
+  function limitAuthRequest(req, res) {
+    const clientKey = req.socket.remoteAddress || "bilinmeyen";
+    const limit = authRateLimit(clientKey);
+    res.setHeader("RateLimit-Limit", "8");
+    res.setHeader("RateLimit-Remaining", String(limit.remaining));
+    if (limit.allowed) return false;
+    res.setHeader("Retry-After", String(limit.retryAfterSeconds));
+    res.status(429).json({
+      basarili: false,
+      hata: "Çok fazla giriş denemesi yapıldı. Lütfen biraz bekleyip tekrar deneyin.",
+    });
+    return true;
+  }
+
+  function sendAuthResult(req, res, result) {
+    const body = { ...result.body };
+    if (body.token && req.get("X-Auth-Transport") === "cookie") {
+      const secureCookie = process.env.NODE_ENV === "production";
+      res.cookie("iyi_yasam_session", body.token, {
+        httpOnly: true,
+        secure: secureCookie,
+        sameSite: secureCookie ? "none" : "lax",
+        path: "/api",
+        maxAge: 14 * 24 * 60 * 60 * 1000,
+      });
+      delete body.token;
+    }
+    return res.status(result.status).json(body);
+  }
+
+  async function authenticatedUser(req, res, requireAdmin = false) {
+    if (!authService) {
+      authUnavailable(res);
+      return null;
+    }
+    const token = getBearerToken(req);
+    const user = token ? await authService.authenticate(token) : null;
+    if (!user) {
+      res.status(401).json({
+        basarili: false,
+        hata: "Devam etmek için hesabına giriş yap.",
+      });
+      return null;
+    }
+    if (requireAdmin && user.role !== "admin") {
+      res.status(403).json({
+        basarili: false,
+        hata: "Bu işlem için yönetici yetkisi gerekli.",
+      });
+      return null;
+    }
+    return user;
+  }
+
+  app.post("/api/auth/register", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    if (limitAuthRequest(req, res)) return;
+    const result = await authService.register(req.body);
+    return sendAuthResult(req, res, result);
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    if (limitAuthRequest(req, res)) return;
+    const result = await authService.login(req.body);
+    return sendAuthResult(req, res, result);
+  });
+
+  app.get("/api/auth/me", async (req, res) => {
+    const user = await authenticatedUser(req, res);
+    if (!user) return;
+    return res.json({ basarili: true, kullanici: user });
+  });
+
+  app.patch("/api/auth/profile", async (req, res) => {
+    const user = await authenticatedUser(req, res);
+    if (!user) return;
+    const result = await authService.updateProfile(user.id, req.body);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.post("/api/auth/logout", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    const token = getBearerToken(req);
+    if (token) await authService.logout(token);
+    const secureCookie = process.env.NODE_ENV === "production";
+    res.clearCookie("iyi_yasam_session", {
+      path: "/api",
+      secure: secureCookie,
+      sameSite: secureCookie ? "none" : "lax",
+    });
+    return res.json({ basarili: true });
+  });
+
+  app.delete("/api/auth/account", async (req, res) => {
+    const user = await authenticatedUser(req, res);
+    if (!user) return;
+    const result = await authService.deleteAccount(user.id, req.body?.password);
+    if (result.status === 200) {
+      const secureCookie = process.env.NODE_ENV === "production";
+      res.clearCookie("iyi_yasam_session", {
+        path: "/api",
+        secure: secureCookie,
+        sameSite: secureCookie ? "none" : "lax",
+      });
+    }
+    return res.status(result.status).json(result.body);
+  });
+
+  app.get("/api/me/activity-progress", async (req, res) => {
+    const user = await authenticatedUser(req, res);
+    if (!user) return;
+    const ilerleme = await authService.getActivityProgress(user.id);
+    return res.json({ basarili: true, ilerleme });
+  });
+
+  app.put("/api/me/activity-progress", async (req, res) => {
+    const user = await authenticatedUser(req, res);
+    if (!user) return;
+    const result = await authService.saveActivityProgress(
+      user.id,
+      req.body?.ilerleme
+    );
+    return res.status(result.status).json(result.body);
+  });
+
+  app.get("/api/activity/program", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    const program = await authService.getPublicActivityProgram();
+    if (!program) {
+      return res.status(503).json({
+        basarili: false,
+        hata: "Aktivite programı şu anda kullanılamıyor.",
+      });
+    }
+    res.setHeader("Cache-Control", "no-store");
+    return res.json({ basarili: true, program });
+  });
+
+  app.get("/api/education/articles", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    return res.json({
+      basarili: true,
+      articles: await authService.getPublishedArticles(),
+    });
+  });
+
+  app.get("/api/education/articles/:id", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    const article = await authService.getPublishedArticle(req.params.id);
+    if (!article) {
+      return res.status(404).json({
+        basarili: false,
+        hata: "Yayınlanmış eğitim içeriği bulunamadı.",
+      });
+    }
+    return res.json({ basarili: true, article });
+  });
+
+  app.get("/api/announcements", async (req, res) => {
+    if (!authService) return authUnavailable(res);
+    return res.json({
+      basarili: true,
+      announcements: await authService.getPublishedAnnouncements(),
+    });
+  });
+
+  app.get("/api/admin/summary", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    return res.json({
+      basarili: true,
+      ozet: await authService.getAdminSummary(),
+    });
+  });
+
+  app.get("/api/admin/users", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
+    const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);
+    if (
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 100 ||
+      !Number.isInteger(offset) ||
+      offset < 0 ||
+      offset > 100_000
+    ) {
+      return res.status(400).json({
+        basarili: false,
+        hata: "Sayfalama bilgisi geçersiz.",
+      });
+    }
+    return res.json({
+      basarili: true,
+      kullanicilar: await authService.listUsers({ limit, offset }),
+    });
+  });
+
+  app.get("/api/admin/content", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    return res.json({
+      basarili: true,
+      icerik: await authService.getAdminContent(),
+    });
+  });
+
+  app.post("/api/admin/articles", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.saveArticle(user.id, req.body);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.patch("/api/admin/articles/:id", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.saveArticle(
+      user.id,
+      req.body,
+      req.params.id
+    );
+    return res.status(result.status).json(result.body);
+  });
+
+  app.delete("/api/admin/articles/:id", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.deleteArticle(req.params.id);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.post("/api/admin/announcements", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.saveAnnouncement(user.id, req.body);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.patch("/api/admin/announcements/:id", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.saveAnnouncement(
+      user.id,
+      req.body,
+      req.params.id
+    );
+    return res.status(result.status).json(result.body);
+  });
+
+  app.delete("/api/admin/announcements/:id", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.deleteAnnouncement(req.params.id);
+    return res.status(result.status).json(result.body);
+  });
+
+  app.patch("/api/admin/program-days/:day", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.updateProgramDay(
+      req.params.day,
+      req.body
+    );
+    return res.status(result.status).json(result.body);
+  });
+
+  app.patch("/api/admin/users/:id/active", async (req, res) => {
+    const user = await authenticatedUser(req, res, true);
+    if (!user) return;
+    const result = await authService.setUserActive(
+      user.id,
+      req.params.id,
+      req.body?.isActive
+    );
+    return res.status(result.status).json(result.body);
+  });
+
   app.get("/api/durum", (req, res) => {
     const apiAnahtariYapilandirilmis = chatService.isConfigured();
     return res.status(apiAnahtariYapilandirilmis ? 200 : 503).json({
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "API sunucusu hazır."
+        ? "API anahtarı yapılandırıldı; Gemini bağlantısı ilk soruda doğrulanır."
         : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
     });
   });
@@ -106,6 +400,10 @@ function createApp({
       });
     }
 
+    console.error(
+      "API request failed:",
+      error?.code || error?.name || "unknown"
+    );
     return res.status(500).json({
       basarili: false,
       hata: "Sunucuda beklenmeyen bir hata oluştu.",
@@ -121,12 +419,40 @@ if (require.main === module) {
     throw new Error("PORT 1-65535 arasında bir tam sayı olmalı.");
   }
 
-  const app = createApp();
-  app.listen(port, "0.0.0.0", () => {
-    console.log(`İyi Yaşam API sunucusu ${port} portunda başlatıldı.`);
-    console.log(
-      `Gemini API anahtarı: ${process.env.GEMINI_API_KEY ? "yapılandırıldı" : "eksik"}`
+  async function start() {
+    const { createDatabasePool, initializeDatabase } = require("./database.cjs");
+    const { createAuthService } = require("../src/ai/auth-service.cjs");
+    let pool = createDatabasePool();
+    let authService = pool ? createAuthService({ pool }) : null;
+    if (pool) {
+      try {
+        await initializeDatabase(pool, authService);
+      } catch (error) {
+        console.error(
+          "PostgreSQL başlatılamadı; hesap uç noktaları kapalı:",
+          error?.code || error?.name || "bilinmeyen hata"
+        );
+        await pool.end();
+        pool = null;
+        authService = null;
+      }
+    }
+    const app = createApp({ authService });
+    app.listen(port, "0.0.0.0", () => {
+      console.log(`İyi Yaşam API sunucusu ${port} portunda başlatıldı.`);
+      console.log(
+        `Gemini API anahtarı: ${process.env.GEMINI_API_KEY ? "yapılandırıldı" : "eksik"}`
+      );
+      console.log(`PostgreSQL: ${pool ? "bağlandı" : "yapılandırılmadı"}`);
+    });
+  }
+
+  start().catch((error) => {
+    console.error(
+      "Sunucu başlatılamadı:",
+      error?.code || error?.name || "bilinmeyen hata"
     );
+    process.exitCode = 1;
   });
 }
 

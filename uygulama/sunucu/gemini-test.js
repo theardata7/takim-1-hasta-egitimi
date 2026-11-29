@@ -1,9 +1,6 @@
 require("dotenv").config({
   path: require("path").join(__dirname, ".env"),
 });
-require("dotenv").config({
-  path: require("path").resolve(__dirname, "..", ".env"),
-});
 
 const { GoogleGenAI } = require("@google/genai");
 const model = process.argv[2] || "gemini-3.8-flash";
