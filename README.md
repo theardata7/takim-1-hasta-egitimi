@@ -34,6 +34,8 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Gemini destekli “Yapay Zekâya Sor”
 - İlaçlarım: ilaç adı/saat CRUD, günlük kullanım işareti, cihaz içi kalıcılık; yerel bildirimler yalnızca iOS/Android'de
 - 60 Günde Zinde Kal: 60 farklı günlük başlangıç seviyesi planı, düşük yoğunluklu alternatifler, sayaç ve cihaz içi ilerleme takibi; sağlık uzmanı onayı bekleyen prototip
+- Hesap oluşturma/giriş, kullanıcıya özel aktivite ilerlemesi, profil ve yönetici paneli
+- Yönetici paneli: kullanıcı hesap durumu, anonim özetler, eğitim içerikleri, duyurular ve günlük program metinleri
 
 Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
 
@@ -48,8 +50,26 @@ Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sa
 
 Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya `EXPO_PUBLIC_` değişkenine koymayın.
 
-1. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. Google AI Studio'dan aldığınız anahtarı yalnızca `GEMINI_API_KEY` değişkenine yerel olarak ekleyin.
-2. Web uygulamasını ve API route'u başlatmak için:
+1. PostgreSQL veritabanı hazırlayın. `uygulama/sunucu/.env.example` dosyasını `uygulama/sunucu/.env` olarak kopyalayın; `DATABASE_URL`, Google AI Studio anahtarını (`GEMINI_API_KEY`) ve ilk yönetici için `INITIAL_ADMIN_EMAIL` / en az 12 karakterli `INITIAL_ADMIN_PASSWORD` değerlerini yalnızca burada tanımlayın. Sunucu ortamı eksikse hesap uç noktaları açıkça `503` döndürür.
+2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. `EXPO_PUBLIC_API_URL` mobil, `EXPO_PUBLIC_WEB_API_URL` yerel web geliştirmesi için API sunucusu adresini gösterir; bu dosyaya Gemini/DB/ilk yönetici parolası koymayın.
+3. Şemayı uygulayıp ilk yönetici hesabını hazırlayın:
+
+   ```powershell
+   cd uygulama\sunucu
+   npm install
+   npm run db:migrate
+   ```
+
+   Migrasyon 60 günlük programı ve tabloları oluşturur. `INITIAL_ADMIN_*` değerleri verilmediyse yönetici hesabı oluşturulmaz; daha sonra sunucu ortamında ayarlanıp migrasyon yeniden çalıştırılabilir.
+
+4. API sunucusunu başlatın:
+
+   ```powershell
+   cd uygulama\sunucu
+   npm start
+   ```
+
+5. Uygulamayı ayrı terminalde başlatın:
 
    ```powershell
    cd uygulama
@@ -57,15 +77,9 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
    npx expo start --web
    ```
 
-3. Fiziksel telefonda yerel API sunucusuyla test etmek için `.env` içindeki `EXPO_PUBLIC_API_URL` değerini bilgisayarınızın yerel IP adresine ayarlayın. İki cihaz aynı Wi-Fi ağında olmalı. Ardından ayrı terminalde:
+   Telefonda test için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. Yerel web'de de istemci Express adresine gider; `CORS_ORIGINS` içine web origin'ini ekleyin. Üretimde Express API ve PostgreSQL ayrı bir HTTPS hizmetinde barındırılmalıdır. EAS web'de aynı-origin proxy için EAS server ortamına `API_SERVER_URL` (Express adresi) ekleyin, `EXPO_PUBLIC_WEB_API_URL` değişkenini boş bırakın ve Express `CORS_ORIGINS` listesine EAS origin'ini koyun. Mobil release için `EXPO_PUBLIC_API_URL` public backend adresine ayarlanır. `GEMINI_API_KEY`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` yalnızca server-side secrets olarak yapılandırılmalıdır. Hiçbir canlı servis bu çalışma sırasında açılmadı.
 
-   ```powershell
-   cd uygulama\sunucu
-   npm install
-   npm start
-   ```
-
-   Gemini model bağlantı testi `npm run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek bir Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın. Web istemcisi aynı-origin Expo Router `/api/sor` route'unu kullanır; mobil istemci geliştirme sırasında yerel Express sunucusuna gider.
+   Gemini model bağlantı testi `npm run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın.
 
 Uygulama testleri ve yerel üretim web dışa aktarımı:
 
@@ -86,7 +100,9 @@ npx expo export --platform web
 - `uygulama/src/ai/chat-service.cjs`: web ve mobil için ortak Gemini istek/geçmiş/hata yönetimi
 - `uygulama/src/data/veri.json`: uygulamanın eğitim kartları
 - `uygulama/sunucu/server.js`: mobil geliştirme için yerel Express API'si
-- `GEMINI_API_KEY`: yalnızca yerel `.env` veya üretimde EAS gizli ortam değişkeninde tutulur
+- `GEMINI_API_KEY`: yalnızca `uygulama/sunucu/.env` veya sunucu hosting ortamında tutulur; Expo istemci `.env` dosyasına koyulmaz
+- `uygulama/src/ai/auth-service.cjs`: parola hash'i, oturum ve kullanıcı/yönetici iş mantığı
+- `uygulama/sunucu/migrations/001_init.sql`: PostgreSQL şeması
 
 Web yayını `web.output: "server"` ile API route'u da içerecek şekilde yapılandırılmıştır; yerel web export'u `/api/sor` route'unu üretecek şekilde doğrulanmıştır. EAS Hosting yayını ve production anahtarının eklenmesi henüz tamamlanmamıştır; bu işlem teknik liderin Expo hesabıyla yapılmalıdır. APK için `eas.json` içinde dahili `preview` APK profili bulunur; gerçek build için Expo projesi/hesabı, Android uygulama kimliği ve imzalama ayarları gerekir.
 
@@ -112,6 +128,8 @@ Sor route'u öncelikle `gemini-3.8-flash` modelini kullanır. Sağlayıcı geçi
 - İlaç kayıtları web'de kullanılabilir; web tarayıcısı yerel hatırlatma bildirimi desteklemez. iOS/Android bildirimleri fiziksel cihazda doğrulanmalıdır.
 - Herkese açık web yayını, gerçek iOS/Android derlemesi ve kurulum/PWA doğrulaması tamamlanmamıştır.
 - API rate limit'i bellek içi sabit pencerelidir; çoklu sunucu/worker arasında ortak kota sağlamaz.
+- Tansiyon, ilaç, su ve beslenme günlükleri cihazda kullanıcı hesabına göre ayrılır ancak sunucular arasında eşitlenmez; aktivite ilerlemesi hesapla PostgreSQL'e eşitlenir. Yönetici uç noktaları sağlık takip kayıtlarını açığa çıkarmaz.
+- PostgreSQL bağlantısı bu geliştirme oturumunda yapılandırılmadığı için migration, gerçek hesap oluşturma/giriş ve cihazlar arası DB testi çalıştırılmamıştır.
 - Ücretsiz kullanım kotası ve model kullanılabilirliği sağlayıcıya bağlıdır; kota veya geçici yoğunluk durumunda servis yanıt vermeyebilir.
 
 ## Katkı ve proje notları

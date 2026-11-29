@@ -65,4 +65,9 @@
 - Sayaçlı oturum, duraklat/devam, sıfırla ve hareketi geç kontrolleri; AsyncStorage ilerlemesi, takvim, haftalık görünüm, seri ve 7/15/30/45/60 gün rozetleri eklendi.
 - 60. gün için tamamlama paneli ve onayla açılan WhatsApp bağlantısı eklendi; sağlık verisi bağlantıya eklenmez.
 - Fiziksel aktivite içeriği sağlık uzmanı incelemesi bekleyen eğitim/prototip olarak etiketlendi. Animasyon yerine bu sürümde statik hareket adımları kullanılır.
-- Kimlik doğrulama/yönetici altyapısı için mevcut Node.js backend ve PostgreSQL tercih edildi; bağlantı bilgisi ve ilk yönetici kurulum yöntemi henüz yapılandırılmadı.
+- PostgreSQL tabanlı parola hash'i/oturum, hasta kaydı, profil ve hesap silme; HttpOnly web oturumu ve mobil SecureStore token akışı eklendi.
+- Kullanıcıya özel aktivite ilerlemesi, rol korumalı yönetici özeti/kullanıcı yönetimi, eğitim içeriği/duyuru/program yönetimi ve yayınlanan içerik ekranları eklendi.
+- Tansiyon, ilaç, su ve beslenme günlükleri yerel depolamada hesap kimliğine göre ayrıldı; bu kayıtlar sunucuya gönderilmez ve yönetici API'si tarafından okunmaz.
+- Gemini anahtarı istemci `.env.example` dosyasından kaldırıldı; Express API anahtarı yalnızca `uygulama/sunucu/.env` konumundan okur.
+- PostgreSQL bağlantı bilgisi bu ortamda bulunmadığı için şema migrasyonu, gerçek hasta/admin girişi ve gerçek veritabanı eşitlemesi henüz çalıştırılmadı. İlk yönetici bootstrap'i sunucu ortamındaki `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` ile yapılır.
+- Son QA turunda 31/31 otomatik test, TypeScript, ESLint, Expo Doctor (20/20), Node.js sözdizimi ve web production export kontrolleri geçti. Gerçek Gemini inference ve PostgreSQL bağlantısı bu turda çalıştırılmadı.

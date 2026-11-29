@@ -132,5 +132,17 @@ Erişim tarihi: 29 Kasım 2026.
 - Kullanıcının verdiği tasarım örneklerinden marka/arayüz kopyalamadan turkuaz-yeşil sağlık tasarım diliyle aktivite ekranı oluşturuldu.
 - 60 günlük plan, altı faz, toparlanma günleri, hareket dozları ve alternatifleri, statik görsel adım rehberi, geri sayım ve yerel ilerleme takibi eklendi.
 - Otomatik testler tüm 60 günün ayrı başlık ve eksiksiz hareket içeriği olduğunu; ilerleme, kaçırılan gün sonrası kalıcılık, rozet, seri ve haftalık görünümü kontrol ediyor.
-- Bu dalda kullanıcı Postgres ve mevcut Express backend'i tercih etti. Gerçek kimlik doğrulama/veri izolasyonu/yönetici yetkilendirmesi PostgreSQL bağlantı ve ilk admin kurulum kararı beklediğinden tamamlanmış sayılmıyor.
-- Sağlık uzmanı incelemesi, gerçek cihaz bildirimleri, animasyonlu hareket görselleri ve kullanıcı hesabına ilerleme eşitlemesi yapılmadı.
+- Bu dalda kullanıcı PostgreSQL ve mevcut Express backend'i tercih etti. Sonraki uygulama aşamasında parola hash'i, server-side session, rol korumalı kullanıcı/icerik API'leri, istemci hesap ekranları ve migration kodu eklendi.
+- Sağlık uzmanı incelemesi, gerçek cihaz bildirimleri ve animasyonlu hareket görselleri tamamlanmadı.
+
+## Hesap ve yönetim özelliklerinin uygulanması
+
+- Kod yazımı ve hata ayıklamada GitHub Copilot SDK (VS Code) desteği kullanıldı; Gemini API'ye yeni gerçek inference isteği gönderilmedi.
+- PostgreSQL şeması ve Express route'ları; hasta kayıt/giriş/oturum, profil, hesap silme, kullanıcıya özel aktivite ilerlemesi, yönetici özet/kullanıcı kontrolü, eğitim içeriği, duyuru ve program güncellemesini içerir.
+- Web'de HttpOnly cookie, mobilde Expo SecureStore kullanılır. Sağlık takip günlükleri cihazda hesap anahtarına göre ayrılır; DB'ye gönderilmez ve yönetici API'sinde yer almaz.
+- `npm test`: 31/31 başarılı. Aktivite ilerlemesi birleştirme, parola hash'i, hasta/yönetici yetkileri, oturum cookie'si, hesap silme hatası, API girdileri ve Gemini hata/fallback davranışları kapsandı.
+- `npm run typecheck`, `npm run lint`, `node --check`, `git diff --check` ve Expo Doctor (20/20) başarılı oldu. `npx expo export --platform web` `/api/sor` ve `/api/[...path]` route'larıyla tamamlandı.
+- Tarayıcıda ana sayfa, giriş, eğitim, aktivite, ilaçlarım, tansiyon, su, beslenme ve kalori ekranları açıldı. Enter ile sentetik acil durum sorusu yerel olarak 112'ye yönlendirildi; ilaç formunda boş ad reddedildi. API proxy yapılandırılmadığında 503 hatası açıkça gösterildi.
+- Gemini model adları Google'ın resmî model listesinde kontrol edildi. Bu turda gerçek inference isteği yapılmadı; canlı sağlayıcı erişimi, kota ve fallback yanıtı yeniden doğrulanmadı.
+- PostgreSQL sunucusu/erişilebilir bağlantı olmadığı için migration, gerçek hesap oluşturma/giriş ve DB eşitleme çalıştırılmadı. Uygulama `.env` dosyasındaki Gemini anahtarı kaldırıldı; istemci `.env.example` anahtar içermez.
+- API anahtarı Expo istemci `.env.example` dosyasından çıkarıldı; sunucu `.env` dosyası ayrıca kullanılmalıdır.
