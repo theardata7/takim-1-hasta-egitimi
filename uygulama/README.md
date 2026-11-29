@@ -10,11 +10,42 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npm install
    ```
 
-2. Start the app
+2. Copy `.env.example` to `.env` in the `uygulama` folder and add your Google AI
+   Studio API key as `GEMINI_API_KEY`. Keep it server-side: never rename it to
+   `EXPO_PUBLIC_GEMINI_API_KEY` or commit `.env`.
+
+3. For native development, set `EXPO_PUBLIC_API_URL` in the app's `.env` to the
+   address of your local API server:
+
+   ```env
+   EXPO_PUBLIC_API_URL=http://YOUR_COMPUTER_LAN_IP:3002
+   ```
+
+   Use your computer's LAN IP for a physical phone; both devices must be on the
+   same network. The web app uses the server-side Expo Router route at
+   `/api/sor`, so it does not use this native API URL.
+
+4. For native development, start the local Gemini API server in one terminal:
+
+   ```bash
+   cd sunucu
+   npm install
+   npm start
+   ```
+
+   The server reads `GEMINI_API_KEY` from `sunucu/.env` if present, otherwise
+   from the app's `.env`. Check `http://localhost:3002/api/durum`. To test the
+   Gemini model and key, run `npm run test:gemini` from `sunucu`.
+
+5. Start the app in another terminal:
 
    ```bash
    npx expo start
    ```
+
+For production web hosting, the technical lead must add `GEMINI_API_KEY` as a
+secret environment variable in Expo Hosting/EAS before deploying the server
+output. The key must never be embedded in the web bundle.
 
 In the output, you'll find options to open the app in a
 

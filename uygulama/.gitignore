@@ -43,3 +43,5 @@ example
 /android
 /sunucu/.env
 /sunucu/node_modules/
+# Gemini API guvenligi
+/.env

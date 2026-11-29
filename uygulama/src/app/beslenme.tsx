@@ -8,6 +8,8 @@ import {
   ScrollView,
   StyleSheet,
   Keyboard,
+  Alert,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -45,7 +47,6 @@ export default function BeslenmeEkrani() {
   const [gram, setGram] = useState("100");
   const [ogunler, setOgunler] = useState<Ogun[]>([]);
 
- 
 const sonuclar = useMemo(() => {
   const sorgu = arama.trim();
 
@@ -129,6 +130,23 @@ const sonuclar = useMemo(() => {
     ]);
 
     temizle();
+  }
+
+  function ogunSil(id: string) {
+    const sil = () =>
+      setOgunler((liste) => liste.filter((ogun) => ogun.id !== id));
+
+    if (Platform.OS === "web") {
+      if (globalThis.confirm("Bu öğün kaydını silmek istiyor musun?")) {
+        sil();
+      }
+      return;
+    }
+
+    Alert.alert("Öğünü sil", "Bu öğün kaydını silmek istiyor musun?", [
+      { text: "Vazgeç", style: "cancel" },
+      { text: "Sil", style: "destructive", onPress: sil },
+    ]);
   }
 
   const kalan = Math.max(
@@ -310,11 +328,7 @@ const sonuclar = useMemo(() => {
               </View>
 
               <Pressable
-                onPress={() =>
-                  setOgunler((liste) =>
-                    liste.filter((o) => o.id !== ogun.id)
-                  )
-                }
+                onPress={() => ogunSil(ogun.id)}
               >
                 <Text style={styles.sil}>Sil</Text>
               </Pressable>

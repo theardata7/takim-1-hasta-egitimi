@@ -13,6 +13,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
+import Constants from "expo-constants";
 
 type Mesaj = {
   id: string;
@@ -21,7 +22,22 @@ type Mesaj = {
   saat: string;
 };
 
-const API_ADRESI = "http://192.168.1.115:3002/api/sor";
+function apiAdresiniAl() {
+  if (Platform.OS === "web") return "/api/sor";
+
+  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  if (envUrl) return `${envUrl}/api/sor`;
+
+  const hostUri = Constants.expoConfig?.hostUri;
+  if (hostUri) {
+    const host = hostUri.split(":")[0];
+    return `http://${host}:3002/api/sor`;
+  }
+
+  throw new Error(
+    "API adresi bulunamadı. uygulama/.env dosyasına EXPO_PUBLIC_API_URL ekle."
+  );
+}
 
 const ONERILER = [
   {
@@ -72,6 +88,7 @@ export default function SorEkrani() {
   const [yukleniyor, setYukleniyor] = useState(false);
 
   const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
+  const mesajIdRef = useRef(0);
 
   useEffect(() => {
     scrollRef.current?.scrollToEnd({
@@ -85,7 +102,7 @@ export default function SorEkrani() {
     if (!metin || yukleniyor) return;
 
     const yeniMesaj: Mesaj = {
-      id: `${Date.now()}-k`,
+      id: `${++mesajIdRef.current}-k`,
       rol: "kullanici",
       metin,
       saat: saatAl(),
@@ -104,20 +121,21 @@ export default function SorEkrani() {
     setYukleniyor(true);
 
     try {
-      const yanit = await fetch(API_ADRESI, {
+      const yanit = await fetch(apiAdresiniAl(), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           mesaj: metin,
+          soru: metin,
           gecmis,
         }),
       });
 
       const veri = await yanit.json();
 
-      if (!yanit.ok || !veri.basarili) {
+      if (!yanit.ok || veri.basarili === false) {
         throw new Error(
           veri.hata || "Yapay zeka yaniti alinamadi."
         );
@@ -131,9 +149,14 @@ export default function SorEkrani() {
       }
 
       const cevap: Mesaj = {
-        id: `${Date.now()}-a`,
+        id: `${++mesajIdRef.current}-a`,
         rol: "asistan",
-        metin: veri.cevap.trim(),
+        metin: [
+          typeof veri.uyari === "string" ? veri.uyari : "",
+          veri.cevap.trim(),
+        ]
+          .filter(Boolean)
+          .join("\n\n"),
         saat: saatAl(),
       };
 
@@ -147,7 +170,7 @@ export default function SorEkrani() {
           : "Bilinmeyen bir hata olustu.";
 
       const hataMesaji: Mesaj = {
-        id: `${Date.now()}-h`,
+        id: `${++mesajIdRef.current}-h`,
         rol: "asistan",
         metin:
           "Şu anda yanıt oluşturamadım. 💙\n\n" +
@@ -320,7 +343,7 @@ export default function SorEkrani() {
         <View style={styles.altAlan}>
           <Text style={styles.uyari}>
             Bu uygulama tanı veya tedavi önermez.
-            Acil durumlarda 112'yi arayın.
+            Acil durumlarda 112&apos;yi arayın.
           </Text>
 
           <View style={styles.girdiSatiri}>
@@ -330,7 +353,8 @@ export default function SorEkrani() {
               placeholderTextColor="#94A3B8"
               value={girdi}
               onChangeText={setGirdi}
-              multiline
+              onSubmitEditing={() => mesajGonder()}
+              returnKeyType="send"
               maxLength={2000}
             />
 
