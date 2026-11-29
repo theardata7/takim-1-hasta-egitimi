@@ -1,4 +1,6 @@
 
+import { yemekAdiEslesir } from "./food-search.cjs";
+
 export const aramaSozlugu: Record<string, string[]> = {
   et: [
     "beef",
@@ -129,3 +131,5 @@ export function aramaTerimleriOlustur(
 
   return [...terimler];
 }
+
+export { yemekAdiEslesir };

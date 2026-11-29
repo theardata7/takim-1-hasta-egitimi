@@ -8,6 +8,8 @@ import {
   Pressable,
   StyleSheet,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -47,7 +49,7 @@ export default function KaloriEkrani() {
     const k = Number(kilo.replace(",", "."));
 
     if (
-      !Number.isFinite(y) ||
+      !Number.isInteger(y) ||
       !Number.isFinite(b) ||
       !Number.isFinite(k) ||
       y < 18 || y > 100 ||
@@ -56,7 +58,7 @@ export default function KaloriEkrani() {
     ) {
       Alert.alert(
         "Bilgileri kontrol et",
-        "18-100 yaş, 100-230 cm boy ve 30-350 kg aralığında geçerli bilgiler gir."
+        "18-100 yaşında tam sayı, 100-230 cm boy ve 30-350 kg aralığında geçerli bilgiler gir."
       );
       return;
     }
@@ -90,6 +92,10 @@ export default function KaloriEkrani() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.keyboard}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
@@ -115,7 +121,11 @@ export default function KaloriEkrani() {
             placeholder="Örn: 25"
             keyboardType="numeric"
             value={yas}
-            onChangeText={setYas}
+            onChangeText={(value) => {
+              setYas(value);
+              setSonuc(null);
+            }}
+            maxLength={3}
           />
 
           <Text style={styles.label}>Boy (cm)</Text>
@@ -124,7 +134,11 @@ export default function KaloriEkrani() {
             placeholder="Örn: 178"
             keyboardType="numeric"
             value={boy}
-            onChangeText={setBoy}
+            onChangeText={(value) => {
+              setBoy(value);
+              setSonuc(null);
+            }}
+            maxLength={5}
           />
 
           <Text style={styles.label}>Kilo (kg)</Text>
@@ -133,7 +147,11 @@ export default function KaloriEkrani() {
             placeholder="Örn: 80"
             keyboardType="numeric"
             value={kilo}
-            onChangeText={setKilo}
+            onChangeText={(value) => {
+              setKilo(value);
+              setSonuc(null);
+            }}
+            maxLength={5}
           />
 
           <Text style={styles.label}>Hesaplama formülü</Text>
@@ -263,12 +281,14 @@ export default function KaloriEkrani() {
           </Text>
         </View>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F6F9FC" },
+  keyboard: { flex: 1 },
   content: { padding: 22, paddingBottom: 45 },
   back: {
     fontSize: 16, color: "#087E80",

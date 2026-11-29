@@ -1,17 +1,20 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
   ScrollView,
+  KeyboardAvoidingView,
   StyleSheet,
   Alert,
   Keyboard,
+  Platform,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 type Olcum = {
   id: string;
@@ -23,36 +26,72 @@ type Olcum = {
 
 const KAYIT_ANAHTARI = "@saglik/tansiyon-v1";
 
+function isOlcum(value: unknown): value is Olcum {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.id === "string" &&
+    typeof record.buyuk === "number" &&
+    Number.isInteger(record.buyuk) &&
+    typeof record.kucuk === "number" &&
+    Number.isInteger(record.kucuk) &&
+    typeof record.nabiz === "number" &&
+    Number.isInteger(record.nabiz) &&
+    typeof record.tarih === "string" &&
+    Number.isFinite(Date.parse(record.tarih))
+  );
+}
+
 export default function TansiyonEkrani() {
   const [buyuk, setBuyuk] = useState("");
   const [kucuk, setKucuk] = useState("");
   const [nabiz, setNabiz] = useState("");
   const [olcumler, setOlcumler] = useState<Olcum[]>([]);
-  const [yuklendi, setYuklendi] = useState(false);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
+    "loading"
+  );
+  const [loadError, setLoadError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [kaydediliyor, setKaydediliyor] = useState(false);
 
-  useEffect(() => {
-    async function verileriYukle() {
-      try {
-        const veri = await AsyncStorage.getItem(KAYIT_ANAHTARI);
-        if (veri) {
-          const kayitlar = JSON.parse(veri);
-          if (Array.isArray(kayitlar)) {
-            setOlcumler(kayitlar);
-          }
-        }
-      } catch {
-        Alert.alert("Hata", "Önceki ölçümler yüklenemedi.");
-      } finally {
-        setYuklendi(true);
-      }
-    }
+  const readMeasurements = useCallback(async () => {
+    const serialized = await AsyncStorage.getItem(KAYIT_ANAHTARI);
+    if (serialized === null) return [];
 
-    verileriYukle();
+    const records: unknown = JSON.parse(serialized);
+    if (!Array.isArray(records) || !records.every(isOlcum)) {
+      throw new Error("Ölçüm kayıtları beklenen biçimde değil.");
+    }
+    return records;
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    readMeasurements()
+      .then((records) => {
+        if (!active) return;
+        setOlcumler(records);
+        setLoadError("");
+        setLoadState("ready");
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setLoadError(
+          error instanceof Error
+            ? error.message
+            : "Ölçüm kayıtları okunamadı."
+        );
+        setLoadState("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadAttempt, readMeasurements]);
+
   async function olcumKaydet() {
-    if (!yuklendi || kaydediliyor) return;
+    if (loadState !== "ready" || kaydediliyor) return;
 
     const sistolik = Number(buyuk.trim());
     const diyastolik = Number(kucuk.trim());
@@ -67,16 +106,17 @@ export default function TansiyonEkrani() {
       !Number.isInteger(sistolik) ||
       !Number.isInteger(diyastolik) ||
       !Number.isInteger(kalpAtisi) ||
-      sistolik < 1 ||
-      diyastolik < 1 ||
-      kalpAtisi < 1 ||
+      sistolik < 50 ||
+      diyastolik < 30 ||
+      kalpAtisi < 20 ||
       sistolik > 300 ||
       diyastolik > 250 ||
-      kalpAtisi > 250
+      kalpAtisi > 250 ||
+      sistolik <= diyastolik
     ) {
       Alert.alert(
         "Geçersiz değer",
-        "Lütfen ölçüm cihazında gördüğün pozitif tam sayı değerlerini gir."
+        "Ölçüm cihazındaki değerleri tekrar kontrol et. Büyük değer küçük değerden yüksek olmalı."
       );
       return;
     }
@@ -113,6 +153,30 @@ export default function TansiyonEkrani() {
   }
 
   function olcumSil(id: string) {
+    const sil = async () => {
+      if (kaydediliyor || loadState !== "ready") return;
+      setKaydediliyor(true);
+      try {
+        const yeniListe = olcumler.filter((olcum) => olcum.id !== id);
+        await AsyncStorage.setItem(
+          KAYIT_ANAHTARI,
+          JSON.stringify(yeniListe)
+        );
+        setOlcumler(yeniListe);
+      } catch {
+        Alert.alert("Hata", "Ölçüm silinemedi.");
+      } finally {
+        setKaydediliyor(false);
+      }
+    };
+
+    if (Platform.OS === "web") {
+      if (globalThis.confirm("Bu ölçüm kaydını silmek istiyor musun?")) {
+        void sil();
+      }
+      return;
+    }
+
     Alert.alert(
       "Ölçümü sil",
       "Bu ölçüm kaydını silmek istiyor musun?",
@@ -121,25 +185,7 @@ export default function TansiyonEkrani() {
         {
           text: "Sil",
           style: "destructive",
-          onPress: async () => {
-            if (kaydediliyor) return;
-
-            setKaydediliyor(true);
-            try {
-              const yeniListe = olcumler.filter(
-                (olcum) => olcum.id !== id
-              );
-              await AsyncStorage.setItem(
-                KAYIT_ANAHTARI,
-                JSON.stringify(yeniListe)
-              );
-              setOlcumler(yeniListe);
-            } catch {
-              Alert.alert("Hata", "Ölçüm silinemedi.");
-            } finally {
-              setKaydediliyor(false);
-            }
-          },
+          onPress: () => void sil(),
         },
       ]
     );
@@ -156,6 +202,11 @@ export default function TansiyonEkrani() {
   }
 
   return (
+    <SafeAreaView style={styles.safe}>
+      <KeyboardAvoidingView
+        style={styles.keyboard}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
     <ScrollView
       style={styles.sayfa}
       contentContainerStyle={styles.icerik}
@@ -212,10 +263,10 @@ export default function TansiyonEkrani() {
         <TouchableOpacity
           style={[
             styles.kaydetButonu,
-            (!yuklendi || kaydediliyor) && styles.pasifButon,
+            (loadState !== "ready" || kaydediliyor) && styles.pasifButon,
           ]}
           onPress={olcumKaydet}
-          disabled={!yuklendi || kaydediliyor}
+          disabled={loadState !== "ready" || kaydediliyor}
         >
           <Text style={styles.kaydetYazi}>
             {kaydediliyor ? "Kaydediliyor..." : "Ölçümü Kaydet"}
@@ -227,8 +278,20 @@ export default function TansiyonEkrani() {
         Geçmiş Ölçümler ({olcumler.length})
       </Text>
 
-      {!yuklendi ? (
+      {loadState === "loading" ? (
         <Text style={styles.bosMetin}>Kayıtlar yükleniyor...</Text>
+      ) : loadState === "error" ? (
+        <View style={styles.bosKart}>
+          <Text style={styles.bosMetin}>
+            Ölçüm kayıtları açılamadı: {loadError}
+          </Text>
+          <TouchableOpacity
+            style={styles.retryButton}
+            onPress={() => setLoadAttempt((attempt) => attempt + 1)}
+          >
+            <Text style={styles.retryText}>Yeniden dene</Text>
+          </TouchableOpacity>
+        </View>
       ) : olcumler.length === 0 ? (
         <View style={styles.bosKart}>
           <Text style={styles.bosIkon}>📋</Text>
@@ -281,17 +344,26 @@ export default function TansiyonEkrani() {
         </Text>
       </View>
     </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#F6F9FC",
+  },
+  keyboard: {
+    flex: 1,
+  },
   sayfa: {
     flex: 1,
     backgroundColor: "#F6F9FC",
   },
   icerik: {
     padding: 20,
-    paddingTop: 58,
+    paddingTop: 20,
     paddingBottom: 50,
   },
   geriButonu: {
@@ -382,6 +454,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#64748B",
     textAlign: "center",
+  },
+  retryButton: {
+    marginTop: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    backgroundColor: "#087E80",
+  },
+  retryText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
   },
   olcumKart: {
     backgroundColor: "#FFFFFF",

@@ -32,9 +32,30 @@
 - Ekran yonlendirmeleri duzenlendi.
 
 ### Gelecek Planlari
-- Tansiyon Gunlugu
-- Ilac Takvimi
 - Gunluk Saglik Durumu
 - Saglik Bilgi Testi
 - Acil Durum Rehberi
-- Herkese acik sunucu ve testler
+- EAS Hosting yayini ve gercek cihaz dogrulamasi
+
+## Kalite ve özellik tamamlama - güncel çalışma
+
+### Düzeltmeler ve eklenenler
+- Web ve mobil API'lerinde sohbet geçmişi aynı Interactions adımlarına normalize edildi; sistem talimatı kullanıcı mesajlarından ayrı tutuldu.
+- API istek sınırları, sunucu tarafı anahtar kontrolü, CORS allowlist'i, istek boyutu sınırı ve Türkçe hata yanıtları eklendi.
+- Acil belirti yanıtı bağlantı olmasa da sohbet ekranında yerel olarak 112'ye yönlendirir.
+- İlaç ekleme/düzenleme/silme, günlük kullanım işaretleme ve cihazda kalıcı kayıt tamamlandı. Yerel bildirim desteği yalnızca iOS/Android'de sunulur; web'de desteklenmediği açıklanır.
+- Tansiyon, su ve beslenme kayıtlarında veri doğrulama/yükleme hata durumları iyileştirildi; giriş ekranları klavye için düzenlendi.
+- Expo şablonu Explore ekranı kaldırıldı; sekme rotaları uygulama ekranlarına yönlendirildi.
+- Expo bağımlılıkları SDK 58 ile uyumlu sürümlere getirildi ve APK için dahili EAS preview profili eklendi.
+
+### Doğrulama
+- TypeScript, ESLint, Expo Doctor, web export ve sunucu sözdizimi kontrolleri geçti.
+- 17 otomatik test; sohbet geçmişi, hata/fallback eşlemesi, acil durum, prompt ayrımı, ilaç verisi, besin araması, rate limit, CORS ve istek boyutunu kapsar.
+- Web'de ekran geçişleri, kalori formu, geçersiz tansiyon verisinin reddi, ilaç ve öğün ekleme/silme/yeniden yüklemede kalıcılık, besin araması ve Enter ile sohbet gönderimi sentetik verilerle kontrol edildi. Sohbet yanıtı tarayıcı mock'u ile test edildi.
+- Gerçek Gemini inference isteği bu doğrulama turunda çalıştırılmadı; model listesi kontrolü inference/ücret kullanımı olmadan yapıldı.
+
+### Bekleyen işler
+- Expo Hosting'e canlı yayın, production API anahtarının hesabın gizli ortamına eklenmesi ve herkese açık uçtan uca test teknik liderin hesabını/onayını bekliyor.
+- Android/iOS yerel bildirimleri ve APK, fiziksel cihaz/Expo projesi/kimlik/imzalama bilgileriyle doğrulanmalı.
+- Tıbbi eğitim, kalori hesabı ve beslenme içeriği ürün sahibi/sağlık uzmanı incelemesi bekliyor.
+- `npm audit` Expo fingerprint bağımlılığında 3 orta seviye minimatch uyarısı bildiriyor. Otomatik düzeltme Expo SDK'sını 52'ye düşürmeyi önerdiğinden uygulanmadı.

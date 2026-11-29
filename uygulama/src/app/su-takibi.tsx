@@ -1,13 +1,15 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
   Text,
   ScrollView,
+  KeyboardAvoidingView,
   Pressable,
   StyleSheet,
   Alert,
   TextInput,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -15,6 +17,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const KAYIT_ANAHTARI = "@saglik/su-takibi-v1";
 const BARDAK_ML = 250;
+const VARSAYILAN_HEDEF = 2000;
 
 function bugun() {
   const tarih = new Date();
@@ -24,59 +27,96 @@ function bugun() {
   return `${yil}-${ay}-${gun}`;
 }
 
+type SuKaydi = {
+  bardak: number;
+  hedef: number;
+  tarih: string;
+};
+
+function parseSuKaydi(serialized: string | null): SuKaydi | null {
+  if (serialized === null) return null;
+
+  const value: unknown = JSON.parse(serialized);
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error("Su takibi kaydı beklenen biçimde değil.");
+  }
+  const record = value as Record<string, unknown>;
+  if (
+    !Number.isSafeInteger(record.bardak) ||
+    (record.bardak as number) < 0 ||
+    !Number.isInteger(record.hedef) ||
+    (record.hedef as number) < 250 ||
+    (record.hedef as number) > 10000 ||
+    typeof record.tarih !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(record.tarih)
+  ) {
+    throw new Error("Su takibi kaydı beklenen biçimde değil.");
+  }
+
+  return {
+    bardak: record.bardak as number,
+    hedef: record.hedef as number,
+    tarih: record.tarih,
+  };
+}
+
 export default function SuTakibi() {
   const [bardak, setBardak] = useState(0);
-  const [hedef, setHedef] = useState(2000);
-  const [hedefGirdisi, setHedefGirdisi] = useState("2000");
+  const [hedef, setHedef] = useState(VARSAYILAN_HEDEF);
+  const [hedefGirdisi, setHedefGirdisi] = useState(
+    String(VARSAYILAN_HEDEF)
+  );
   const [tarih, setTarih] = useState(bugun());
-  const [hazir, setHazir] = useState(false);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
+    "loading"
+  );
+  const [loadError, setLoadError] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [feedback, setFeedback] = useState("");
 
-  useEffect(() => {
-    async function verileriYukle() {
-      try {
-        const kayit = await AsyncStorage.getItem(KAYIT_ANAHTARI);
-
-        if (kayit) {
-          const veri = JSON.parse(kayit);
-
-          const kayitliHedef =
-            typeof veri.hedef === "number" && veri.hedef > 0
-              ? veri.hedef
-              : 2000;
-
-          setHedef(kayitliHedef);
-          setHedefGirdisi(String(kayitliHedef));
-
-          if (veri.tarih === bugun()) {
-            setBardak(
-              typeof veri.bardak === "number"
-                ? Math.max(0, veri.bardak)
-                : 0
-            );
-          }
-        }
-      } catch {
-        Alert.alert("Hata", "Su takibi verileri okunamadı.");
-      } finally {
-        setHazir(true);
-      }
-    }
-
-    verileriYukle();
+  const readWaterRecord = useCallback(async () => {
+    const serialized = await AsyncStorage.getItem(KAYIT_ANAHTARI);
+    return parseSuKaydi(serialized);
   }, []);
 
   useEffect(() => {
-    if (!hazir) return;
+    let active = true;
+    readWaterRecord()
+      .then((record) => {
+        if (!active) return;
+        if (record) {
+          setHedef(record.hedef);
+          setHedefGirdisi(String(record.hedef));
+          if (record.tarih === bugun()) setBardak(record.bardak);
+        }
+        setLoadError("");
+        setLoadState("ready");
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setLoadError(
+          error instanceof Error ? error.message : "Su takibi okunamadı."
+        );
+        setLoadState("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, [loadAttempt, readWaterRecord]);
+
+  useEffect(() => {
+    if (loadState !== "ready") return;
 
     AsyncStorage.setItem(
       KAYIT_ANAHTARI,
       JSON.stringify({ tarih, bardak, hedef })
     ).catch(() => {
-      Alert.alert("Hata", "Su takibi kaydedilemedi.");
+      setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
     });
-  }, [tarih, bardak, hedef, hazir]);
+  }, [tarih, bardak, hedef, loadState]);
 
   function bardakDegistir(degisim: number) {
+    if (loadState !== "ready") return;
     const simdi = bugun();
     const mevcut = tarih === simdi ? bardak : 0;
 
@@ -88,6 +128,7 @@ export default function SuTakibi() {
   }
 
   function hedefKaydet() {
+    if (loadState !== "ready") return;
     const yeniHedef = Number(hedefGirdisi);
 
     if (
@@ -103,6 +144,7 @@ export default function SuTakibi() {
     }
 
     setHedef(yeniHedef);
+    setFeedback("");
     Alert.alert("Kaydedildi", "Günlük hedef güncellendi.");
   }
 
@@ -112,10 +154,35 @@ export default function SuTakibi() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={styles.keyboard}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
       <ScrollView contentContainerStyle={styles.content}>
         <Pressable onPress={() => router.back()} style={styles.geri}>
           <Text style={styles.geriText}>‹ Geri</Text>
         </Pressable>
+
+        {loadState === "loading" ? (
+          <Text style={styles.uyari}>Su takibi yükleniyor...</Text>
+        ) : loadState === "error" ? (
+          <View style={styles.bilgiKarti}>
+            <Text style={styles.bilgiBaslik}>Kayıtlar açılamadı</Text>
+            <Text style={styles.uyari}>{loadError}</Text>
+            <Pressable
+              style={styles.kaydet}
+              onPress={() => setLoadAttempt((attempt) => attempt + 1)}
+            >
+              <Text style={styles.kaydetYazi}>Yeniden dene</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {feedback ? (
+          <Text accessibilityRole="alert" style={styles.uyari}>
+            {feedback}
+          </Text>
+        ) : null}
 
         <Text style={styles.baslik}>Su Takibi 💧</Text>
         <Text style={styles.aciklama}>
@@ -148,7 +215,7 @@ export default function SuTakibi() {
           <Pressable
             style={[styles.buton, styles.azalt]}
             onPress={() => bardakDegistir(-1)}
-            disabled={!hazir}
+            disabled={loadState !== "ready"}
           >
             <Text style={styles.azaltYazi}>− 1 Bardak</Text>
           </Pressable>
@@ -156,7 +223,7 @@ export default function SuTakibi() {
           <Pressable
             style={[styles.buton, styles.ekle]}
             onPress={() => bardakDegistir(1)}
-            disabled={!hazir}
+            disabled={loadState !== "ready"}
           >
             <Text style={styles.ekleYazi}>+ 1 Bardak</Text>
           </Pressable>
@@ -183,9 +250,15 @@ export default function SuTakibi() {
             onChangeText={setHedefGirdisi}
             keyboardType="number-pad"
             placeholder="Örneğin 2000"
+            maxLength={5}
+            editable={loadState === "ready"}
           />
 
-          <Pressable style={styles.kaydet} onPress={hedefKaydet}>
+          <Pressable
+            style={styles.kaydet}
+            onPress={hedefKaydet}
+            disabled={loadState !== "ready"}
+          >
             <Text style={styles.kaydetYazi}>Hedefi Kaydet</Text>
           </Pressable>
         </View>
@@ -195,6 +268,7 @@ export default function SuTakibi() {
           Günlük su ihtiyacı kişiye ve sağlık durumuna göre değişir.
         </Text>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -203,6 +277,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F6F9FC",
+  },
+  keyboard: {
+    flex: 1,
   },
   content: {
     padding: 22,

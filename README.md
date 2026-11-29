@@ -17,7 +17,7 @@ Klinik ve eczaneler için tasarlanan, sağlık eğitimini ve günlük takip ara�
 
 Kronik hastalığı olan yetişkinler ve yakınları sağlık eğitimini sade biçimde bulmak, günlük ölçümlerini takip etmek ve temel sağlık sorularını anlamak isteyebilir. Küçük klinik ve eczaneler de tekrarlayan hasta eğitimini destekleyecek anlaşılır materyallerden yararlanabilir.
 
-Uygulama; eğitim kartları, tansiyon ve su takibi ile genel sağlık soruları için bir arayüz sunar. Sağlık profesyonelinin yerini tutmaz. İlaç hatırlatma/listesi ekranı henüz tamamlanmamıştır; kişisel ilaç planı veya doz önerisi vermez.
+Uygulama; eğitim kartları, tansiyon, su ve beslenme takibi ile genel sağlık soruları için araçlar sunar. İlaçlarım ekranı, kullanıcının kendi belirlediği ilaç adını ve saatlerini cihazda saklar; iOS/Android'de yerel hatırlatmalar kurabilir. Web'de bildirim desteği yoktur. Uygulama sağlık profesyonelinin yerini tutmaz ve ilaç/doz önerisi vermez.
 
 ## Benimseme
 
@@ -30,8 +30,9 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Tansiyon günlüğü
 - Su takibi
 - Beslenme günlüğü
+- Kalori ve örnek makro hesaplayıcı
 - Gemini destekli “Yapay Zekâya Sor”
-- İlaçlarım ekranı: arayüz taslağı; ilaç listesi ve bildirimler geliştirme bekliyor
+- İlaçlarım: ilaç adı/saat CRUD, günlük kullanım işareti, cihaz içi kalıcılık; yerel bildirimler yalnızca iOS/Android'de
 
 Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
 
@@ -63,23 +64,34 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
    npm start
    ```
 
-   Gemini bağlantısını ayrıca `npm run test:gemini` ile kontrol edebilirsiniz. Web istemcisi aynı-origin Expo Router `/api/sor` route'unu kullanır; mobil istemci geliştirme sırasında yerel Express sunucusuna gider.
+   Gemini model bağlantı testi `npm run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek bir Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın. Web istemcisi aynı-origin Expo Router `/api/sor` route'unu kullanır; mobil istemci geliştirme sırasında yerel Express sunucusuna gider.
+
+Uygulama testleri ve yerel üretim web dışa aktarımı:
+
+```powershell
+cd uygulama
+npm test
+npm run typecheck
+npm run lint
+npx expo export --platform web
+```
 
 ## Mimari
 
 - Expo SDK 58, Expo Router, React Native ve TypeScript
 - `uygulama/src/app/api/sor+api.ts`: sunucu tarafı `POST /api/sor` route'u
 - `uygulama/src/app/sor.tsx`: sohbet arayüzü
-- `uygulama/src/ai/skill.ts`: sağlık asistanı yanıt kuralları
+- `uygulama/src/ai/skill.cjs`: ortak sağlık asistanı yanıt kuralları
+- `uygulama/src/ai/chat-service.cjs`: web ve mobil için ortak Gemini istek/geçmiş/hata yönetimi
 - `uygulama/src/data/veri.json`: uygulamanın eğitim kartları
 - `uygulama/sunucu/server.js`: mobil geliştirme için yerel Express API'si
 - `GEMINI_API_KEY`: yalnızca yerel `.env` veya üretimde EAS gizli ortam değişkeninde tutulur
 
-Web yayını `web.output: "server"` ile API route'u da içerecek şekilde yapılandırılmıştır. EAS Hosting yayını ve production anahtarının eklenmesi henüz tamamlanmamıştır; bu işlem teknik liderin Expo hesabıyla yapılmalıdır.
+Web yayını `web.output: "server"` ile API route'u da içerecek şekilde yapılandırılmıştır; yerel web export'u `/api/sor` route'unu üretecek şekilde doğrulanmıştır. EAS Hosting yayını ve production anahtarının eklenmesi henüz tamamlanmamıştır; bu işlem teknik liderin Expo hesabıyla yapılmalıdır. APK için `eas.json` içinde dahili `preview` APK profili bulunur; gerçek build için Expo projesi/hesabı, Android uygulama kimliği ve imzalama ayarları gerekir.
 
 ## AI bileşeni ve sınırlılıklar
 
-Sor route'u öncelikle `gemini-3.8-flash` modelini kullanır. Sağlayıcı geçici yoğunluk veya zaman aşımı döndürürse, uygulama bunu yanıtta belirterek `gemini-3.5-flash-lite` yedek modelini dener. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Gemini model adları ve API kullanımı için [Google Gemini API model dokümantasyonu](https://ai.google.dev/gemini-api/docs/models) temel alınmıştır.
+Sor route'u öncelikle `gemini-3.8-flash` modelini kullanır. Sağlayıcı geçici yoğunluk veya zaman aşımı döndürürse, uygulama bunu yanıtta belirterek `gemini-3.5-flash-lite` yedek modelini dener. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Kullanılan model adları resmî model listesinde doğrulanmıştır; bu QA turunda kota/ücret kullanabilecek gerçek bir model üretim isteği yapılmamıştır. Gemini model adları ve API kullanımı için [Google Gemini API model dokümantasyonu](https://ai.google.dev/gemini-api/docs/models) temel alınmıştır.
 
 11. hafta için [20 vakalık test seti taslağı](./docs/test-seti.csv) hazırlandı: 10 eğitim, 5 ilaç listesi ve 5 kenar durum vakası. Tıbbi içerik ve kabul ölçütleri ürün sahibi tarafından gözden geçirilmeden doğrulanmış sonuç sayılmamalıdır. [Short 1 senaryo taslağı](./docs/short-1-taslak.md) da çekim öncesi ekip incelemesi için eklendi. Model karşılaştırması ve kullanıcı testi henüz tamamlanmadı.
 
@@ -96,7 +108,9 @@ Sor route'u öncelikle `gemini-3.8-flash` modelini kullanır. Sağlayıcı geçi
 - Tanı, tedavi veya kişiye özel ilaç/doz önerisi vermez.
 - Acil belirtilerde uygulama yerine 112 aranmalıdır.
 - Yalnızca sentetik test verileri kullanılmalıdır; gerçek hasta bilgisi girilmemelidir.
-- İlaç hatırlatma/listesi özelliği ve herkese açık web yayını tamamlanmamıştır.
+- İlaç kayıtları web'de kullanılabilir; web tarayıcısı yerel hatırlatma bildirimi desteklemez. iOS/Android bildirimleri fiziksel cihazda doğrulanmalıdır.
+- Herkese açık web yayını, gerçek iOS/Android derlemesi ve kurulum/PWA doğrulaması tamamlanmamıştır.
+- API rate limit'i bellek içi sabit pencerelidir; çoklu sunucu/worker arasında ortak kota sağlamaz.
 - Ücretsiz kullanım kotası ve model kullanılabilirliği sağlayıcıya bağlıdır; kota veya geçici yoğunluk durumunda servis yanıt vermeyebilir.
 
 ## Katkı ve proje notları

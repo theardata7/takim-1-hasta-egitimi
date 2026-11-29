@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Constants from "expo-constants";
+import { isEmergency } from "../ai/emergency.cjs";
 
 type Mesaj = {
   id: string;
@@ -21,6 +22,8 @@ type Mesaj = {
   metin: string;
   saat: string;
 };
+
+type ApiDurumu = "kontrol" | "hazir" | "kapali";
 
 function apiAdresiniAl() {
   if (Platform.OS === "web") return "/api/sor";
@@ -37,6 +40,13 @@ function apiAdresiniAl() {
   throw new Error(
     "API adresi bulunamadı. uygulama/.env dosyasına EXPO_PUBLIC_API_URL ekle."
   );
+}
+
+function durumAdresiniAl() {
+  const apiUrl = apiAdresiniAl();
+  return Platform.OS === "web"
+    ? apiUrl
+    : apiUrl.replace(/\/api\/sor$/, "/api/durum");
 }
 
 const ONERILER = [
@@ -86,9 +96,35 @@ export default function SorEkrani() {
   ]);
   const [girdi, setGirdi] = useState("");
   const [yukleniyor, setYukleniyor] = useState(false);
+  const [apiDurumu, setApiDurumu] = useState<ApiDurumu>("kontrol");
 
   const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
   const mesajIdRef = useRef(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+
+    async function apiDurumunuKontrolEt() {
+      try {
+        const response = await fetch(durumAdresiniAl(), {
+          signal: controller.signal,
+        });
+        const data = await response.json();
+        setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
+      } catch {
+        setApiDurumu("kapali");
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    void apiDurumunuKontrolEt();
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, []);
 
   useEffect(() => {
     scrollRef.current?.scrollToEnd({
@@ -98,8 +134,13 @@ export default function SorEkrani() {
 
   async function mesajGonder(hazirSoru?: string) {
     const metin = (hazirSoru ?? girdi).trim();
+    const acilDurum = isEmergency(metin);
 
-    if (!metin || yukleniyor) return;
+    if (
+      !metin ||
+      yukleniyor ||
+      (apiDurumu !== "hazir" && !acilDurum)
+    ) return;
 
     const yeniMesaj: Mesaj = {
       id: `${++mesajIdRef.current}-k`,
@@ -111,10 +152,27 @@ export default function SorEkrani() {
     // Ilk karsilama mesajini gecmise dahil etmiyoruz.
     const gecmis = mesajlar
       .filter((mesaj) => mesaj.id !== "hosgeldin")
+      .slice(-10)
       .map((mesaj) => ({
         rol: mesaj.rol,
         metin: mesaj.metin,
       }));
+
+    if (acilDurum) {
+      const acilYanit: Mesaj = {
+        id: `${++mesajIdRef.current}-a`,
+        rol: "asistan",
+        metin: "Hemen 112'yi arayın.",
+        saat: saatAl(),
+      };
+      setMesajlar((onceki) => [
+        ...onceki,
+        yeniMesaj,
+        acilYanit,
+      ]);
+      setGirdi("");
+      return;
+    }
 
     setMesajlar((onceki) => [...onceki, yeniMesaj]);
     setGirdi("");
@@ -133,16 +191,21 @@ export default function SorEkrani() {
         }),
       });
 
-      const veri = await yanit.json();
+      const veri = await yanit.json().catch(() => null);
 
       if (!yanit.ok || veri.basarili === false) {
+        if ([401, 403, 500, 503, 504].includes(yanit.status)) {
+          setApiDurumu("kapali");
+        }
         throw new Error(
-          veri.hata || "Yapay zeka yaniti alinamadi."
+          typeof veri?.hata === "string"
+            ? veri.hata
+            : "API sunucusundan geçerli bir yanıt alınamadı."
         );
       }
 
       if (
-        typeof veri.cevap !== "string" ||
+        typeof veri?.cevap !== "string" ||
         !veri.cevap.trim()
       ) {
         throw new Error("Yapay zeka bos cevap verdi.");
@@ -162,20 +225,24 @@ export default function SorEkrani() {
 
       setMesajlar((onceki) => [...onceki, cevap]);
     } catch (hata) {
-      console.error("Sor ekrani API hatasi:", hata);
+      if (!(hata instanceof Error) || hata.name === "TypeError") {
+        setApiDurumu("kapali");
+      }
 
       const hataMetni =
         hata instanceof Error
           ? hata.message
-          : "Bilinmeyen bir hata olustu.";
+          : "Bilinmeyen bir hata oluştu.";
 
       const hataMesaji: Mesaj = {
         id: `${++mesajIdRef.current}-h`,
         rol: "asistan",
         metin:
-          "Şu anda yanıt oluşturamadım. 💙\n\n" +
-          hataMetni +
-          "\n\nLütfen biraz sonra tekrar dene.",
+          `Şu anda yanıt oluşturamadım. 💙\n\n${hataMetni}\n\n${
+            apiDurumu === "hazir"
+              ? "Biraz sonra tekrar deneyebilirsin."
+              : "API bağlantısı kullanılamıyor. Sunucu ve Gemini ayarlarını kontrol et."
+          }`,
         saat: saatAl(),
       };
 
@@ -186,6 +253,14 @@ export default function SorEkrani() {
   }
 
   const sohbetBasladi = mesajlar.length > 1;
+  const apiDurumMetni =
+    apiDurumu === "kontrol"
+      ? "Bağlantı kontrol ediliyor"
+      : apiDurumu === "hazir"
+        ? "API sunucusu hazır"
+        : "Yapay zekâ bağlantısı yok";
+  const gonderilebilir =
+    (apiDurumu === "hazir" || isEmergency(girdi.trim())) && !yukleniyor;
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -211,9 +286,15 @@ export default function SorEkrani() {
             </Text>
 
             <View style={styles.durumSatiri}>
-              <View style={styles.durumNokta} />
+              <View
+                style={[
+                  styles.durumNokta,
+                  apiDurumu !== "hazir" && styles.durumNoktaKapali,
+                  apiDurumu === "kontrol" && styles.durumNoktaKontrol,
+                ]}
+              />
               <Text style={styles.durumYazi}>
-                Yapay zekâ aktif
+                {apiDurumMetni}
               </Text>
             </View>
           </View>
@@ -229,6 +310,19 @@ export default function SorEkrani() {
           contentContainerStyle={styles.sohbetIcerik}
           keyboardShouldPersistTaps="handled"
         >
+          {!sohbetBasladi && apiDurumu === "kapali" && (
+            <View style={styles.baglantiUyarisi}>
+              <Text style={styles.baglantiUyarisiBaslik}>
+                Şu an bağlanılamıyor
+              </Text>
+              <Text style={styles.baglantiUyarisiMetni}>
+                Genel sağlık soruları için API sunucusuna erişilemiyor veya
+                sunucuda anahtar yapılandırılmamış. Acil belirtilerde 112&apos;yi
+                arayın.
+              </Text>
+            </View>
+          )}
+
           {!sohbetBasladi && (
             <View style={styles.karsilama}>
               <View style={styles.buyukAvatar}>
@@ -309,6 +403,9 @@ export default function SorEkrani() {
                   <Pressable
                     key={oneri.baslik}
                     style={styles.oneriKart}
+                    disabled={!gonderilebilir}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: !gonderilebilir }}
                     onPress={() =>
                       mesajGonder(oneri.soru)
                     }
@@ -361,10 +458,10 @@ export default function SorEkrani() {
             <Pressable
               style={[
                 styles.gonderButon,
-                (!girdi.trim() || yukleniyor) &&
+                (!girdi.trim() || !gonderilebilir) &&
                   styles.pasifButon,
               ]}
-              disabled={!girdi.trim() || yukleniyor}
+              disabled={!girdi.trim() || !gonderilebilir}
               onPress={() => mesajGonder()}
             >
               <Text style={styles.gonderYazi}>➤</Text>
@@ -435,6 +532,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#10B981",
     marginRight: 6,
   },
+  durumNoktaKapali: {
+    backgroundColor: "#DC2626",
+  },
+  durumNoktaKontrol: {
+    backgroundColor: "#D59B48",
+  },
   durumYazi: {
     color: "#64748B",
     fontSize: 12,
@@ -485,6 +588,23 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginTop: 10,
     paddingHorizontal: 15,
+  },
+  baglantiUyarisi: {
+    backgroundColor: "#FDECEC",
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 18,
+  },
+  baglantiUyarisiBaslik: {
+    color: "#9B1C1C",
+    fontSize: 14,
+    fontWeight: "900",
+    marginBottom: 5,
+  },
+  baglantiUyarisiMetni: {
+    color: "#7D3F3F",
+    fontSize: 12,
+    lineHeight: 19,
   },
   mesajSatiri: {
     flexDirection: "row",

@@ -80,6 +80,33 @@ Değişiklikler `ozellik/uygulama-sayfalari` dalına `4e9b625` commit'iyle gönd
 
 Web ve mobil için Gemini tabanlı yerel prototip, yedek model akışı ve güvenlik kuralları hazırlandı. Derleme ve sınırlı yerel testler başarılıdır; bu sonuçlar herkese açık yayının veya ürün sahibi onayının tamamlandığı anlamına gelmez.
 
+## Kalite ve özellik tamamlama (29 Kasım 2026)
+
+### Yapılan çalışmalar
+
+- Sohbet geçmişindeki eski `role`/`parts` ve mevcut `rol`/`metin` biçimleri ortak Interactions adımlarına dönüştürüldü. Sistem talimatı, kullanıcı metninden ayrı tutuldu ve sohbet saklama kapatıldı.
+- Sunucu doğrulaması, CORS allowlist'i, 50 KB istek sınırı, sabit pencere rate limit'i, hata eşlemesi ve anahtar yapılandırma durumu ortak web/mobil servis mantığına bağlandı.
+- Ağ/API bağlantısı olmadığında acil belirtiler için yerel 112 yanıtı eklendi; bu yol API çağrısı yapmaz.
+- İlaç kayıtları için CRUD, düzenleme/silme onayı, günlük kullanım işareti ve AsyncStorage kalıcılığı eklendi. Yerel bildirimler iOS/Android'e özeldir; web desteği varmış gibi gösterilmez.
+- Tansiyon, su ve beslenme ekranlarındaki saklama verileri için doğrulama/yükleme hata durumları eklendi. Kalori hesabında tam sayı yaş kontrolü ve sonuç değişiminde güncelleme yapıldı.
+- Kullanılmayan Expo Explore örnek ekranı kaldırıldı; Expo SDK bağımlılıkları uyumlu sürümlere getirildi.
+
+### Bu çalışmada gerçekten yapılan doğrulamalar
+
+- `npm test`: 17/17 test başarılı. Mock'lar sohbet geçmişi, sistem talimatı ayrımı, acil yanıt, API hata/fallback davranışı, ilaç verisi, kelime başlangıcına göre besin araması, rate limit, CORS ve istek boyutu sınırlarını kapsadı.
+- `npm run typecheck`, `npm run lint`, `npx expo-doctor`, `node --check` ve `git diff --check` başarılı oldu.
+- `npx expo export --platform web` başarılı oldu ve Expo Router `/api/sor` API route'unu dışa aktardı.
+- Tarayıcıda eğitim → detay → kalori geçişi, kalori formu, geçersiz tansiyon ölçümünün reddi, ilaç ekleme/boş isim reddi/silme/yeniden yüklemede kalıcılık, besin araması, öğün ekleme/silme/yeniden yüklemede kalıcılık ve Enter ile sohbet gönderimi kontrol edildi. Chat yanıtı testte tarayıcı mock'u ile sağlandı; gerçek model çağrısı yapılmadı.
+- Resmî Gemini model listesi kontrolü inference üretimi olmadan yapıldı. Bu QA turunda gerçek Gemini çağrısı/kota/ücret kullanılmadı; bu nedenle modelin canlı yanıt üretimi ve fallback'in sağlayıcı tarafında başarıyla dönmesi yeniden doğrulanmadı.
+
+### Sınırlılıklar ve takip
+
+- Yerel iOS/Android bildirimleri fiziksel cihaz/izin ekranında; APK derlemesi Expo hesabı, uygulama kimliği ve imzalama ayarlarıyla doğrulanmalı.
+- EAS Hosting'in canlı yayını, production API anahtarının hesaba gizli değişken olarak eklenmesi ve herkese açık endpoint testi teknik liderin hesabı/onayını bekliyor.
+- Expo Hosting API route'unda rate limit bellekte tutulur; farklı worker'lar arasında merkezi kota değildir.
+- `npm audit` Expo fingerprint/minimatch zincirinde 3 orta seviye uyarı bildirdi. `npm audit fix --dry-run` bunu güvenli uyumlu güncellemeyle çözemedi ve `--force` Expo SDK'yı 52'ye düşürmeyi önerdiğinden zorla düşürme yapılmadı.
+- Sağlık eğitim kartları, kalori formülü ve beslenme bilgileri ürün sahibi/sağlık uzmanı incelemesi bekliyor.
+
 ## Kullanılan yapay zekâ araçları ve kaynakça
 
 ### Yapay zekâ araçları

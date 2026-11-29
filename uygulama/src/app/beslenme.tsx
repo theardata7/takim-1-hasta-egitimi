@@ -1,11 +1,12 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   View,
   Text,
   TextInput,
   Pressable,
   ScrollView,
+  KeyboardAvoidingView,
   StyleSheet,
   Keyboard,
   Alert,
@@ -13,7 +14,11 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { aramaTerimleriOlustur } from "../data/turkce-arama";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  aramaTerimleriOlustur,
+  yemekAdiEslesir,
+} from "../data/turkce-arama";
 import yemekVeritabani from "../data/yemek-veritabani.json";
 
 type Yemek = {
@@ -38,14 +43,77 @@ type Ogun = {
 const yemekler = yemekVeritabani as Yemek[];
 
 const GUNLUK_HEDEF = 2200;
+const KAYIT_ANAHTARI = "@iyi-yasam/beslenme-v1";
 
 const sayi = (deger: number) => Math.round(deger * 10) / 10;
+
+function bugununAnahtari() {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function isOgun(value: unknown): value is Ogun {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.id === "string" &&
+    typeof record.ad === "string" &&
+    typeof record.gram === "number" &&
+    record.gram > 0 &&
+    record.gram <= 5000 &&
+    ["kalori", "protein", "karbonhidrat", "yag"].every(
+      (key) =>
+        typeof record[key] === "number" &&
+        Number.isFinite(record[key]) &&
+        record[key] >= 0
+    )
+  );
+}
 
 export default function BeslenmeEkrani() {
   const [arama, setArama] = useState("");
   const [seciliYemek, setSeciliYemek] = useState<Yemek | null>(null);
   const [gram, setGram] = useState("100");
   const [ogunler, setOgunler] = useState<Ogun[]>([]);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
+    "loading"
+  );
+  const [saving, setSaving] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [loadAttempt, setLoadAttempt] = useState(0);
+
+  const bugun = bugununAnahtari();
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const saved = await AsyncStorage.getItem(`${KAYIT_ANAHTARI}/${bugun}`);
+        const parsed: unknown = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(parsed) || !parsed.every(isOgun)) {
+          throw new Error("Öğün kayıtları beklenen biçimde değil.");
+        }
+        if (active) {
+          setOgunler(parsed);
+          setLoadState("ready");
+        }
+      } catch {
+        if (active) {
+          setLoadState("error");
+          setFeedback("Bugünkü öğün kayıtları yüklenemedi. Yeniden deneyin.");
+        }
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+    };
+  }, [bugun, loadAttempt]);
 
 const sonuclar = useMemo(() => {
   const sorgu = arama.trim();
@@ -58,11 +126,7 @@ const sonuclar = useMemo(() => {
 
   return yemekler
     .filter((yemek) => {
-      const ad = yemek.ad.toLocaleLowerCase("tr-TR");
-
-      return terimler.some((terim) =>
-        ad.includes(terim)
-      );
+      return terimler.some((terim) => yemekAdiEslesir(yemek.ad, terim));
     })
     .slice(0, 30);
 }, [arama, seciliYemek]);
@@ -116,36 +180,65 @@ const sonuclar = useMemo(() => {
     setGram("100");
   }
 
-  function ogunEkle() {
-    if (!seciliYemek || !hesap) return;
-
-    setOgunler((onceki) => [
-      ...onceki,
+  async function ogunEkle() {
+    if (!seciliYemek || !hesap || saving || loadState !== "ready") return;
+    const yeniOgunler = [
+      ...ogunler,
       {
         id: `${Date.now()}-${Math.random()}`,
         ad: seciliYemek.ad,
         gram: miktar,
         ...hesap,
       },
-    ]);
+    ];
 
-    temizle();
+    setSaving(true);
+    setFeedback("");
+    try {
+      await AsyncStorage.setItem(
+        `${KAYIT_ANAHTARI}/${bugun}`,
+        JSON.stringify(yeniOgunler)
+      );
+      setOgunler(yeniOgunler);
+      temizle();
+      setFeedback("Öğün bugünkü günlüğe kaydedildi.");
+    } catch {
+      setFeedback("Öğün kaydedilemedi. Depolama alanını kontrol edip tekrar dene.");
+    } finally {
+      setSaving(false);
+    }
   }
 
-  function ogunSil(id: string) {
-    const sil = () =>
-      setOgunler((liste) => liste.filter((ogun) => ogun.id !== id));
+  async function ogunSil(id: string) {
+    if (saving || loadState !== "ready") return;
+    const yeniListe = ogunler.filter((ogun) => ogun.id !== id);
+    setSaving(true);
+    setFeedback("");
+    try {
+      await AsyncStorage.setItem(
+        `${KAYIT_ANAHTARI}/${bugun}`,
+        JSON.stringify(yeniListe)
+      );
+      setOgunler(yeniListe);
+      setFeedback("Öğün kaydı silindi.");
+    } catch {
+      setFeedback("Öğün kaydı silinemedi. Tekrar deneyin.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
+  function silmeOnayi(id: string) {
     if (Platform.OS === "web") {
       if (globalThis.confirm("Bu öğün kaydını silmek istiyor musun?")) {
-        sil();
+        void ogunSil(id);
       }
       return;
     }
 
     Alert.alert("Öğünü sil", "Bu öğün kaydını silmek istiyor musun?", [
       { text: "Vazgeç", style: "cancel" },
-      { text: "Sil", style: "destructive", onPress: sil },
+      { text: "Sil", style: "destructive", onPress: () => void ogunSil(id) },
     ]);
   }
 
@@ -161,6 +254,10 @@ const sonuclar = useMemo(() => {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <KeyboardAvoidingView
+        style={styles.keyboard}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
       <ScrollView
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
@@ -173,6 +270,22 @@ const sonuclar = useMemo(() => {
         <Text style={styles.altBaslik}>
           Yemeğini bul, gramını yaz, gerisini bize bırak.
         </Text>
+
+        {feedback ? (
+          <View
+            accessibilityRole="alert"
+            style={[
+              styles.feedback,
+              loadState === "error" ||
+              feedback.includes("kaydedilemedi") ||
+              feedback.includes("silinemedi")
+                ? styles.feedbackError
+                : styles.feedbackSuccess,
+            ]}
+          >
+            <Text style={styles.feedbackText}>{feedback}</Text>
+          </View>
+        ) : null}
 
         <View style={styles.kart}>
           <Text style={styles.kucuk}>BUGÜNKÜ KALORİN</Text>
@@ -211,7 +324,7 @@ const sonuclar = useMemo(() => {
 
         <TextInput
           style={styles.input}
-          placeholder="Örn: beef, chicken, rice..."
+          placeholder="Örn. elma, tavuk, pirinç..."
           placeholderTextColor="#94A3B8"
           value={arama}
           onChangeText={(metin) => {
@@ -270,7 +383,14 @@ const sonuclar = useMemo(() => {
               onChangeText={setGram}
               keyboardType="decimal-pad"
               placeholder="Örn: 200"
+              maxLength={6}
             />
+
+            {Number.isFinite(miktar) && (miktar <= 0 || miktar > 5000) ? (
+              <Text style={styles.inputError}>
+                1 ile 5.000 gram arasında geçerli bir miktar gir.
+              </Text>
+            ) : null}
 
             {hesap && (
               <View style={styles.hesapKutusu}>
@@ -293,13 +413,15 @@ const sonuclar = useMemo(() => {
             <Pressable
               style={[
                 styles.buton,
-                !hesap && { opacity: 0.5 },
+                (!hesap || saving || loadState !== "ready") && {
+                  opacity: 0.5,
+                },
               ]}
-              disabled={!hesap}
-              onPress={ogunEkle}
+              disabled={!hesap || saving || loadState !== "ready"}
+              onPress={() => void ogunEkle()}
             >
               <Text style={styles.butonYazi}>
-                + Günlüğüme Ekle
+                {saving ? "Kaydediliyor..." : "+ Günlüğüme Ekle"}
               </Text>
             </Pressable>
           </View>
@@ -309,7 +431,23 @@ const sonuclar = useMemo(() => {
           📋 Bugünkü Öğünlerim
         </Text>
 
-        {ogunler.length === 0 ? (
+        {loadState === "loading" ? (
+          <View style={styles.bos}>
+            <Text style={styles.bosYazi}>Kayıtlar yükleniyor...</Text>
+          </View>
+        ) : loadState === "error" ? (
+          <View style={styles.bos}>
+            <Text style={styles.bosYazi}>
+              Kayıtlar açılamadı; bu oturumda değişiklikler kaydedilmeyecek.
+            </Text>
+            <Pressable
+              style={styles.retryButton}
+              onPress={() => setLoadAttempt((attempt) => attempt + 1)}
+            >
+              <Text style={styles.retryText}>Yeniden dene</Text>
+            </Pressable>
+          </View>
+        ) : ogunler.length === 0 ? (
           <View style={styles.bos}>
             <Text style={styles.bosYazi}>
               Henüz yemek eklemedin.
@@ -328,7 +466,8 @@ const sonuclar = useMemo(() => {
               </View>
 
               <Pressable
-                onPress={() => ogunSil(ogun.id)}
+                onPress={() => silmeOnayi(ogun.id)}
+                disabled={saving}
               >
                 <Text style={styles.sil}>Sil</Text>
               </Pressable>
@@ -340,11 +479,12 @@ const sonuclar = useMemo(() => {
           Besin değerleri USDA verilerinden alınan
           yaklaşık değerlerdir. Tarif ve pişirme
           yöntemine göre değişebilir. Günlük 2200 kcal
-          hedefi örnektir. Kayıtlar henüz uygulama
-          kapatıldığında saklanmaz. Bu uygulama tanı
+          hedefi yalnızca örnektir ve tıbbi öneri değildir.
+          Günlük kayıtlar bu cihazda saklanır. Uygulama tanı
           veya tedavi önermez.
         </Text>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -353,6 +493,9 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F4F8FA",
+  },
+  keyboard: {
+    flex: 1,
   },
   container: {
     padding: 20,
@@ -372,6 +515,22 @@ const styles = StyleSheet.create({
     color: "#64748B",
     marginTop: 8,
     marginBottom: 24,
+  },
+  feedback: {
+    borderRadius: 13,
+    padding: 13,
+    marginBottom: 14,
+  },
+  feedbackSuccess: {
+    backgroundColor: "#E4F6F2",
+  },
+  feedbackError: {
+    backgroundColor: "#FDECEC",
+  },
+  feedbackText: {
+    color: "#365B58",
+    fontSize: 13,
+    lineHeight: 19,
   },
   kart: {
     backgroundColor: "#FFFFFF",
@@ -483,6 +642,12 @@ const styles = StyleSheet.create({
     color: "#123047",
     marginBottom: 10,
   },
+  inputError: {
+    color: "#B42318",
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 10,
+  },
   hesapKutusu: {
     backgroundColor: "#F0F9F8",
     padding: 18,
@@ -519,6 +684,18 @@ const styles = StyleSheet.create({
   bosYazi: {
     textAlign: "center",
     color: "#94A3B8",
+  },
+  retryButton: {
+    marginTop: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    backgroundColor: "#087E80",
+    alignSelf: "center",
+  },
+  retryText: {
+    color: "#FFFFFF",
+    fontWeight: "700",
   },
   ogun: {
     backgroundColor: "#FFFFFF",
