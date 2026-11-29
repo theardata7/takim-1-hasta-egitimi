@@ -11,7 +11,13 @@ import {
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-type Rota = "/tansiyon" | "/egitim" | "/ilaclarim" | "/sor" | "/su-takibi";
+type Rota =
+  | "/aktivite"
+  | "/tansiyon"
+  | "/egitim"
+  | "/ilaclarim"
+  | "/sor"
+  | "/su-takibi";
 
 const ozellikler: {
   baslik: string;
@@ -21,6 +27,14 @@ const ozellikler: {
   etiketi: string;
   yol: Rota;
 }[] = [
+  {
+    baslik: "60 Günde Zinde Kal",
+    aciklama: "Başlangıç seviyesine uygun hareket programını keşfet.",
+    ikon: "↗",
+    tonu: "#E5F5EF",
+    etiketi: "FİZİKSEL AKTİVİTE",
+    yol: "/aktivite",
+  },
   {
     baslik: "Tansiyon Günlüğü",
     aciklama: "Ölçümlerini kaydet, değişimleri takip et.",
@@ -65,6 +79,7 @@ const ozellikler: {
 
 const gezinme = [
   { baslik: "Genel Bakış", ikon: "⌂", yol: "/" as const },
+  { baslik: "Fiziksel Aktivite", ikon: "↗", yol: "/aktivite" as const },
   { baslik: "Hasta Eğitimi", ikon: "▤", yol: "/egitim" as const },
   { baslik: "Tansiyon Günlüğü", ikon: "♡", yol: "/tansiyon" as const },
   { baslik: "İlaçlarım", ikon: "✳", yol: "/ilaclarim" as const },

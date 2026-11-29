@@ -59,3 +59,10 @@
 - Android/iOS yerel bildirimleri ve APK, fiziksel cihaz/Expo projesi/kimlik/imzalama bilgileriyle doğrulanmalı.
 - Tıbbi eğitim, kalori hesabı ve beslenme içeriği ürün sahibi/sağlık uzmanı incelemesi bekliyor.
 - `npm audit` Expo fingerprint bağımlılığında 3 orta seviye minimatch uyarısı bildiriyor. Otomatik düzeltme Expo SDK'sını 52'ye düşürmeyi önerdiğinden uygulanmadı.
+## Aktivite ve yönetim paneli dalı
+
+- `ozellik/aktivite-ve-yonetim-paneli` dalında 60 günlük fiziksel aktivite prototipi eklendi: her güne ayrı plan, altı aşama, toparlanma günleri, hareket açıklamaları ve düşük yoğunluklu alternatifler.
+- Sayaçlı oturum, duraklat/devam, sıfırla ve hareketi geç kontrolleri; AsyncStorage ilerlemesi, takvim, haftalık görünüm, seri ve 7/15/30/45/60 gün rozetleri eklendi.
+- 60. gün için tamamlama paneli ve onayla açılan WhatsApp bağlantısı eklendi; sağlık verisi bağlantıya eklenmez.
+- Fiziksel aktivite içeriği sağlık uzmanı incelemesi bekleyen eğitim/prototip olarak etiketlendi. Animasyon yerine bu sürümde statik hareket adımları kullanılır.
+- Kimlik doğrulama/yönetici altyapısı için mevcut Node.js backend ve PostgreSQL tercih edildi; bağlantı bilgisi ve ilk yönetici kurulum yöntemi henüz yapılandırılmadı.

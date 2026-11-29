@@ -127,3 +127,10 @@ Yapay zekâ araçları destek amacıyla kullanıldı. Üretilen içerik ve kodla
 5. Groq, [GroqCloud model listesi](https://console.groq.com/docs/models).
 
 Erişim tarihi: 29 Kasım 2026.
+## Aktivite ve yönetim paneli dalı - 30 Kasım 2026
+
+- Kullanıcının verdiği tasarım örneklerinden marka/arayüz kopyalamadan turkuaz-yeşil sağlık tasarım diliyle aktivite ekranı oluşturuldu.
+- 60 günlük plan, altı faz, toparlanma günleri, hareket dozları ve alternatifleri, statik görsel adım rehberi, geri sayım ve yerel ilerleme takibi eklendi.
+- Otomatik testler tüm 60 günün ayrı başlık ve eksiksiz hareket içeriği olduğunu; ilerleme, kaçırılan gün sonrası kalıcılık, rozet, seri ve haftalık görünümü kontrol ediyor.
+- Bu dalda kullanıcı Postgres ve mevcut Express backend'i tercih etti. Gerçek kimlik doğrulama/veri izolasyonu/yönetici yetkilendirmesi PostgreSQL bağlantı ve ilk admin kurulum kararı beklediğinden tamamlanmış sayılmıyor.
+- Sağlık uzmanı incelemesi, gerçek cihaz bildirimleri, animasyonlu hareket görselleri ve kullanıcı hesabına ilerleme eşitlemesi yapılmadı.

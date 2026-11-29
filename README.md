@@ -17,7 +17,7 @@ Klinik ve eczaneler için tasarlanan, sağlık eğitimini ve günlük takip ara�
 
 Kronik hastalığı olan yetişkinler ve yakınları sağlık eğitimini sade biçimde bulmak, günlük ölçümlerini takip etmek ve temel sağlık sorularını anlamak isteyebilir. Küçük klinik ve eczaneler de tekrarlayan hasta eğitimini destekleyecek anlaşılır materyallerden yararlanabilir.
 
-Uygulama; eğitim kartları, tansiyon, su ve beslenme takibi ile genel sağlık soruları için araçlar sunar. İlaçlarım ekranı, kullanıcının kendi belirlediği ilaç adını ve saatlerini cihazda saklar; iOS/Android'de yerel hatırlatmalar kurabilir. Web'de bildirim desteği yoktur. Uygulama sağlık profesyonelinin yerini tutmaz ve ilaç/doz önerisi vermez.
+Uygulama; eğitim kartları, tansiyon, su ve beslenme takibi ile genel sağlık soruları için araçlar sunar. İlaçlarım ekranı, kullanıcının kendi belirlediği ilaç adını ve saatlerini cihazda saklar; iOS/Android'de yerel hatırlatmalar kurabilir. Web'de bildirim desteği yoktur. Aktivite ve egzersiz içerikleri eğitim/prototip niteliğindedir; sağlık uzmanı değerlendirmesi yerine geçmez.
 
 ## Benimseme
 
@@ -33,6 +33,7 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Kalori ve örnek makro hesaplayıcı
 - Gemini destekli “Yapay Zekâya Sor”
 - İlaçlarım: ilaç adı/saat CRUD, günlük kullanım işareti, cihaz içi kalıcılık; yerel bildirimler yalnızca iOS/Android'de
+- 60 Günde Zinde Kal: 60 farklı günlük başlangıç seviyesi planı, düşük yoğunluklu alternatifler, sayaç ve cihaz içi ilerleme takibi; sağlık uzmanı onayı bekleyen prototip
 
 Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
 

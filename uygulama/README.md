@@ -10,8 +10,16 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 - Gemini destekli genel sağlık sohbeti
 - Kullanıcının kendi belirlediği ilaç adı/saatleri için cihaz içi kayıt ve kullanım işaretleme
 - iOS/Android yerel ilaç hatırlatmaları; web bildirimleri desteklenmez
+- 60 farklı günlük plan içeren başlangıç seviyesi fiziksel aktivite prototipi
+- Egzersiz adımları, mola sayacı, günlük ilerleme ve başarı rozetleri
 
 Kayıtlar AsyncStorage ile yerel cihazda tutulur. Gerçek hasta verileri geliştirme/test için kullanılmamalıdır. Sağlık içerikleri ve hesaplamalar sağlık uzmanı değerlendirmesini bekler.
+
+### Fiziksel aktivite prototipi
+
+`/aktivite` ekranındaki 60 günlük içerik genel eğitim/prototip niteliğindedir; tıbbi rehabilitasyon, tanı, tedavi veya sağlık sonucu garantisi değildir ve sağlık uzmanı incelemesinden geçmemiştir. Egzersiz gösterimleri bu sürümde statik yönergelerdir; sayaç ve seçenekler düşük yoğunluklu alternatifi, dinlenmeyi ve hareketi atlamayı destekler. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında hareket durdurulmalı; acil belirtilerde 112 aranmalıdır.
+
+Aktivite ilerlemesi şu an cihazdaki AsyncStorage alanında tutulur; kullanıcı hesabına veya başka cihaza eşitlenmez. iOS/Android günlük hatırlatması isteğe bağlıdır. Web üzerinde yerel bildirim desteklenmez. 60. gün tamamlanınca WhatsApp bağlantısı, kullanıcının onayıyla hazır mesajı açar; sağlık verisi eklenmez.
 
 ## Kurulum
 
