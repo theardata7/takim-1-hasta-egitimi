@@ -197,7 +197,7 @@ export default function SorEkrani() {
       const veri = await yanit.json().catch(() => null);
 
       if (!yanit.ok || veri.basarili === false) {
-        if ([401, 403, 500, 503, 504].includes(yanit.status)) {
+        if ([401, 403, 429, 500, 502, 503, 504].includes(yanit.status)) {
           setApiDurumu("kapali");
         }
         throw new Error(
