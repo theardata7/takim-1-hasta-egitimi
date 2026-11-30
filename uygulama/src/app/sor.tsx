@@ -47,9 +47,7 @@ function apiAdresiniAl() {
 
 function durumAdresiniAl() {
   const apiUrl = apiAdresiniAl();
-  return Platform.OS === "web"
-    ? apiUrl
-    : apiUrl.replace(/\/api\/sor$/, "/api/durum");
+  return apiUrl.replace(/\/api\/sor$/, "/api/durum");
 }
 
 const ONERILER = [
