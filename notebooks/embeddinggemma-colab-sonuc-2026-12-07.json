@@ -1,0 +1,14 @@
+{
+  "el-hijyeni": [
+    "saglikli-beslenme",
+    "fiziksel-aktivite"
+  ],
+  "saglikli-beslenme": [
+    "fiziksel-aktivite",
+    "el-hijyeni"
+  ],
+  "fiziksel-aktivite": [
+    "saglikli-beslenme",
+    "el-hijyeni"
+  ]
+}

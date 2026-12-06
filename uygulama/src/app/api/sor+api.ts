@@ -1,9 +1,9 @@
-import { createChatService } from "../../ai/chat-service.cjs";
+import { createGeminiChatService } from "../../ai/gemini-chat-service.cjs";
 import { createFixedWindowLimiter } from "../../ai/rate-limit.cjs";
 
 const MAX_BODY_BYTES = 50 * 1024;
 const rateLimit = createFixedWindowLimiter();
-const chatService = createChatService();
+const chatService = createGeminiChatService();
 
 function rateLimitKey(request: Request) {
   return (
@@ -20,8 +20,8 @@ export function GET() {
     {
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
-        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
+        ? "Gemini API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
     },
     { status: apiAnahtariYapilandirilmis ? 200 : 503 }
   );

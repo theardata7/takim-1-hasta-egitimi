@@ -1,0 +1,44 @@
+{
+  "source_file": "uygulama/src/data/veri.json#egitimler",
+  "records": [
+    {
+      "id": "el-hijyeni",
+      "baslik": "El Hijyeni",
+      "kategori": "Kişisel Bakım",
+      "giris": "El hijyeni, mikropların yayılmasını azaltmaya yardımcı olur.",
+      "maddeler": [
+        "Ellerinizi temiz, akan suyla ıslatın ve sabunlayın.",
+        "Avuç içlerini, el sırtlarını, parmak aralarını ve tırnak çevresini ovalayın.",
+        "Ellerinizi en az 20 saniye sabunla ovalayın.",
+        "Temiz suyla durulayın ve temiz havluyla kurulayın.",
+        "Yemek hazırlamadan önce ve tuvaletten sonra ellerinizi temizleyin."
+      ]
+    },
+    {
+      "id": "saglikli-beslenme",
+      "baslik": "Sağlıklı Beslenme",
+      "kategori": "Beslenme",
+      "giris": "Dengeli beslenme, vücudun ihtiyaç duyduğu besinleri almasını destekler.",
+      "maddeler": [
+        "Günlük öğünlerde farklı sebze ve meyvelere yer verin.",
+        "Tam tahıllı besinleri tercih etmeye çalışın.",
+        "Protein kaynaklarını çeşitlendirin.",
+        "Aşırı tuz ve ilave şeker tüketimini sınırlandırın.",
+        "Gün boyunca yeterli miktarda su tüketin."
+      ]
+    },
+    {
+      "id": "fiziksel-aktivite",
+      "baslik": "Fiziksel Aktivite",
+      "kategori": "Aktif Yaşam",
+      "giris": "Düzenli hareket, genel sağlığı ve yaşam kalitesini destekler.",
+      "maddeler": [
+        "Gün içinde uzun süre hareketsiz kalmamaya çalışın.",
+        "Yürüyüş gibi sevdiğiniz hareketlerle başlayın.",
+        "Aktivite süresini ve yoğunluğunu zamanla artırın.",
+        "Kendi fiziksel kapasitenize uygun hareketleri seçin.",
+        "Kronik hastalığınız varsa egzersiz konusunda sağlık uzmanına danışın."
+      ]
+    }
+  ]
+}
