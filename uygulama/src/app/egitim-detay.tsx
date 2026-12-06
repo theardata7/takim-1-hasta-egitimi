@@ -10,6 +10,8 @@ import {
 import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchPublishedArticle } from "../services/auth-client";
+import veri from "../data/veri.json";
+import benzerler from "../data/benzerler.json";
 
 const icerikler = {
   "el-hijyeni": {
@@ -88,6 +90,13 @@ export default function EgitimDetayEkrani() {
     typeof id === "string"
       ? icerikler[id as keyof typeof icerikler]
       : undefined;
+  const benzerIds =
+    typeof id === "string"
+      ? (benzerler as Record<string, string[]>)[id] ?? []
+      : [];
+  const benzerEgitimler = veri.egitimler.filter((egitim) =>
+    benzerIds.includes(egitim.id)
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -138,6 +147,30 @@ export default function EgitimDetayEkrani() {
                 {dynamicError}
               </Text>
             )}
+          </View>
+        )}
+        {icerik && benzerEgitimler.length > 0 && (
+          <View style={styles.relatedSection}>
+            <Text style={styles.sectionTitle}>Benzer öneriler</Text>
+            {benzerEgitimler.map((egitim) => (
+              <Pressable
+                key={egitim.id}
+                accessibilityRole="button"
+                onPress={() =>
+                  router.push({
+                    pathname: "/egitim-detay",
+                    params: { id: egitim.id },
+                  })
+                }
+                style={styles.relatedCard}
+              >
+                <View style={styles.relatedText}>
+                  <Text style={styles.relatedCategory}>{egitim.kategori}</Text>
+                  <Text style={styles.relatedTitle}>{egitim.baslik}</Text>
+                </View>
+                <Text style={styles.relatedArrow}>›</Text>
+              </Pressable>
+            ))}
           </View>
         )}
 {id === "saglikli-beslenme" && (
@@ -256,6 +289,39 @@ const styles = StyleSheet.create({
     color: "#45556C",
     fontSize: 15,
     lineHeight: 23,
+  },
+  relatedSection: {
+    marginTop: 24,
+    gap: 10,
+  },
+  relatedCard: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#E5ECF4",
+    padding: 16,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  relatedText: {
+    flex: 1,
+    gap: 4,
+  },
+  relatedCategory: {
+    color: "#147D83",
+    fontSize: 11,
+    fontWeight: "700",
+    textTransform: "uppercase",
+  },
+  relatedTitle: {
+    color: "#172B4D",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  relatedArrow: {
+    color: "#147D83",
+    fontSize: 26,
+    marginLeft: 12,
   },
   notice: {
     marginTop: 24,

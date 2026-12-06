@@ -7,7 +7,8 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 - Hasta eğitimi ve detay sayfaları
 - Tansiyon, su ve beslenme takibi
 - Yetişkinler için yaklaşık kalori/makro hesaplayıcı
-- Gemini destekli genel sağlık sohbeti
+- Groq API destekli genel sağlık sohbeti (ücretsiz plan kotasıyla)
+- Eğitim detaylarında benzer öneriler
 - Kullanıcının kendi belirlediği ilaç adı/saatleri için cihaz içi kayıt ve kullanım işaretleme
 - iOS/Android yerel ilaç hatırlatmaları; web bildirimleri desteklenmez
 - Hesap oluşturma/giriş ve kullanıcıya özel cihaz oturumu
@@ -29,7 +30,7 @@ Node.js ve npm gerekir.
 
 Komutları depo kökünden çalıştırın.
 
-1. `sunucu/.env.example` dosyasını `sunucu/.env` olarak kopyalayın. `GEMINI_API_KEY`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve (en az 12 karakterli) `INITIAL_ADMIN_PASSWORD` yalnızca bu sunucu dosyasında saklanır. `.env` dosyasını commit etmeyin.
+1. `sunucu/.env.example` dosyasını `sunucu/.env` olarak kopyalayın. Ücretsiz Groq planından alınan `GROQ_API_KEY`, isteğe bağlı `GROQ_MODEL`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve (en az 12 karakterli) `INITIAL_ADMIN_PASSWORD` yalnızca bu sunucu dosyasında saklanır. Anahtarı [Groq Console](https://console.groq.com/keys) üzerinden alın; ücretli plana/faturalandırmaya geçmeyin. `.env` dosyasını commit etmeyin.
 2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. Yerel mobil API için `EXPO_PUBLIC_API_URL`, web geliştirmede doğrudan Express API'ye bağlanmak için `EXPO_PUBLIC_WEB_API_URL` değerlerini yerel sunucu adresine ayarlayın. İkisi de herkese açık adreslerdir; API anahtarı veya veritabanı bilgisi koymayın.
 3. PostgreSQL şemasını kurup yönetici bootstrap işlemini çalıştırın:
 
@@ -68,16 +69,20 @@ npx.cmd expo-doctor
 npx.cmd expo export --platform web
 ```
 
-`sunucu/npm.cmd run test:gemini` gerçek Gemini isteği gönderir ve sağlayıcı kotası/ücreti kullanabilir. Yalnızca açık onayla çalıştırın. Otomatik testler provider çağrılarını mock'lar.
+`cd sunucu; npm.cmd run test:groq` gerçek Groq isteği gönderir ve ücretsiz kotayı tüketir. Otomatik testler sağlayıcıyı mock'lar. Bu çalışma sırasında sentetik eğitim sorusuyla bir canlı API denemesi başarılı oldu.
 
 ## API ve yayın
 
 - Ortak servis: `src/ai/chat-service.cjs`
+- Yanıt kuralları: `../skills/hasta-egitimi-asistani/SKILL.md` (runtime kuralı `src/ai/skill.cjs`)
+- Benzer öneriler: `src/data/benzerler.json`; EmbeddingGemma 2 Colab defteri `../notebooks/embeddinggemma.ipynb`
 - Web API route'u: `src/app/api/sor+api.ts`
 - Yerel mobil API: `sunucu/server.js`
-- API anahtarı yalnızca `sunucu/.env` veya üretimde server-side hosting secrets alanında tutulmalıdır.
+- `GROQ_API_KEY` yalnızca `sunucu/.env` veya üretimde server-side hosting secrets alanında tutulmalıdır.
 - PostgreSQL migration dosyası: `sunucu/migrations/001_init.sql`; migration 60 günlük içerikleri de ilk kez ekler.
 - Web'de üretimde `EXPO_PUBLIC_WEB_API_URL` boş bırakılıp Expo server ortamında `API_SERVER_URL` tanımlanmalıdır; Express `CORS_ORIGINS` içine EAS web origin'i eklenir. Bu oturumda canlı servis kurulmamış veya ücretli hizmet kullanılmamıştır.
 - EAS Hosting canlı yayını ve production gizli değişken ayarı teknik liderin Expo hesabını gerektirir; bu projede canlı yayın yapılmamıştır.
 - `eas.json` içindeki `preview` profili dahili Android APK çıktısı içindir. Cloud build için Expo hesabı/projesi, Android uygulama kimliği ve imzalama ayarları gerekir.
+- Android APK derlemesi bu çalışma turunda başlatılmadı: EAS CLI/oturumu ve kalıcı production API adresi bu ortamda yok.
+- YouTube Short 2 ve tanıtım sayfası yayınları içerik/web sorumlularının hesap ve incelemesini bekliyor.
 - iPhone/PWA, fiziksel cihaz bildirimleri ve herkese açık API testleri henüz tamamlanmamıştır.

@@ -9,7 +9,7 @@ Klinik ve eczaneler için tasarlanan, sağlık eğitimini ve günlük takip ara�
 | Ürün sahibi | Şevval Utku (Hemşirelik) | Sağlık içeriği, test vakaları, alan doğruluğu ve kullanıcı testi |
 | İçerik ve yayın sorumlusu | Hasan Ege Yaşar (İşletme) | YouTube videoları, tanıtım metinleri, benimseme planı ve sunum |
 | Teknik lider | Şehid Şemma (BP) | Mimari, repo düzeni, PR incelemesi, web ve APK yayını |
-| Uygulama geliştiricisi | Arda Ataseven (BP) | Uygulama ekranları, API route ve Gemini bağlantısı |
+| Uygulama geliştiricisi | Arda Ataseven (BP) | Uygulama ekranları ve API route |
 | AI ve ölçüm sorumlusu | Ekin Erekin (BP) | Agent Skill, benzer kayıtlar, model karşılaştırması ve AI kullanım kaydı |
 | Web sayfası sorumlusu | Oğulcan Ahmet Özgüven (BP) | GitHub Pages tanıtım sitesi ve medya bağlantıları |
 
@@ -31,7 +31,7 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Su takibi
 - Beslenme günlüğü
 - Kalori ve örnek makro hesaplayıcı
-- Gemini destekli “Yapay Zekâya Sor”
+- Groq API destekli “Yapay Zekâya Sor” (ücretsiz kullanım kotasıyla)
 - İlaçlarım: ilaç adı/saat CRUD, günlük kullanım işareti, cihaz içi kalıcılık; yerel bildirimler yalnızca iOS/Android'de
 - 60 Günde Zinde Kal: 60 farklı günlük başlangıç seviyesi planı, düşük yoğunluklu alternatifler, sayaç ve cihaz içi ilerleme takibi; sağlık uzmanı onayı bekleyen prototip
 - Hesap oluşturma/giriş, kullanıcıya özel aktivite ilerlemesi, profil ve yönetici paneli
@@ -42,16 +42,16 @@ Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sa
 ## Canlı bağlantılar
 
 - GitHub deposu: https://github.com/theardata7/takim-1-hasta-egitimi
-- Web uygulaması: 11. hafta EAS Hosting yayını bekleniyor
-- Android APK / iPhone PWA: 12.–13. hafta teslimi
-- Tanıtım sayfası ve YouTube: ilgili ekip üyelerinin yayını bekleniyor
+- Web uygulaması: EAS Hosting yayını ve herkese açık API testi bekleniyor
+- Android APK: dahili `preview` profili hazır; EAS hesabı/CLI ve kalıcı API adresi gerektiğinden build henüz başlatılmadı
+- Short 2 ve tanıtım sayfası güncellemesi: içerik/yayın sorumlusunun çalışması bekleniyor
 
 ## Kurulum ve yerel çalıştırma
 
 Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya `EXPO_PUBLIC_` değişkenine koymayın.
 
-1. PostgreSQL veritabanı hazırlayın. `uygulama/sunucu/.env.example` dosyasını `uygulama/sunucu/.env` olarak kopyalayın; `DATABASE_URL`, Google AI Studio anahtarını (`GEMINI_API_KEY`) ve ilk yönetici için `INITIAL_ADMIN_EMAIL` / en az 12 karakterli `INITIAL_ADMIN_PASSWORD` değerlerini yalnızca burada tanımlayın. Sunucu ortamı eksikse hesap uç noktaları açıkça `503` döndürür.
-2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. `EXPO_PUBLIC_API_URL` mobil, `EXPO_PUBLIC_WEB_API_URL` yerel web geliştirmesi için API sunucusu adresini gösterir; bu dosyaya Gemini/DB/ilk yönetici parolası koymayın.
+1. `uygulama/sunucu/.env.example` dosyasını `uygulama/sunucu/.env` olarak kopyalayın. Groq'un ücretsiz geliştirici planından alınan `GROQ_API_KEY` değerini, istenirse `GROQ_MODEL` değerini ve PostgreSQL kullanacaksanız `DATABASE_URL` ile ilk yönetici ayarlarını yalnızca bu sunucu dosyasında tanımlayın. API anahtarını [Groq Console](https://console.groq.com/keys) üzerinden alın; ücretli plana veya faturalandırmaya geçmeyin. Anahtar yoksa sohbet özelliği açıkça kapalı kalır.
+2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. `EXPO_PUBLIC_API_URL` mobil, `EXPO_PUBLIC_WEB_API_URL` yerel web geliştirmesi için API sunucusu adresini gösterir; bu dosyaya Groq/DB/ilk yönetici parolası koymayın.
 3. Şemayı uygulayıp ilk yönetici hesabını hazırlayın:
 
    ```powershell
@@ -77,9 +77,9 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
    npx.cmd expo start --web
    ```
 
-   Telefonda test için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. Yerel web'de de istemci Express adresine gider; `CORS_ORIGINS` içine web origin'ini ekleyin. Üretimde Express API ve PostgreSQL ayrı bir HTTPS hizmetinde barındırılmalıdır. EAS web'de aynı-origin proxy için EAS server ortamına `API_SERVER_URL` (Express adresi) ekleyin, `EXPO_PUBLIC_WEB_API_URL` değişkenini boş bırakın ve Express `CORS_ORIGINS` listesine EAS origin'ini koyun. Mobil release için `EXPO_PUBLIC_API_URL` public backend adresine ayarlanır. `GEMINI_API_KEY`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` yalnızca server-side secrets olarak yapılandırılmalıdır. Hiçbir canlı servis bu çalışma sırasında açılmadı.
+   Telefonda test için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. Yerel web'de de istemci Express adresine gider; `CORS_ORIGINS` içine web origin'ini ekleyin. Üretimde Express API ve PostgreSQL ayrı bir HTTPS hizmetinde barındırılmalıdır. EAS web'de aynı-origin proxy için EAS server ortamına `API_SERVER_URL` (Express adresi) ekleyin, `EXPO_PUBLIC_WEB_API_URL` değişkenini boş bırakın ve Express `CORS_ORIGINS` listesine EAS origin'ini koyun. Mobil release için `EXPO_PUBLIC_API_URL` public backend adresine ayarlanır. `GROQ_API_KEY`, `GROQ_MODEL`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` yalnızca server-side secrets olarak yapılandırılmalıdır. Groq ücretsiz planında da kota ve model erişimi değişebilir.
 
-   Gemini model bağlantı testi `npm.cmd run test:gemini` ile elle çalıştırılabilir. Bu komut gerçek Gemini isteği göndererek kota/ücret kullanabilir; açık onay olmadan çalıştırmayın.
+   Canlı API denemesi `cd uygulama\sunucu; npm.cmd run test:groq` ile elle yapılabilir. Bu komut gerçek bir Groq isteği gönderir ve ücretsiz kotayı kullanır; otomatik testler sağlayıcıyı mock'lar. Bu çalışmada sentetik eğitim sorusuyla bir canlı Groq denemesi başarılı oldu.
 
 Uygulama testleri ve yerel üretim web dışa aktarımı:
 
@@ -97,10 +97,12 @@ npx.cmd expo export --platform web
 - `uygulama/src/app/api/sor+api.ts`: sunucu tarafı `POST /api/sor` route'u
 - `uygulama/src/app/sor.tsx`: sohbet arayüzü
 - `uygulama/src/ai/skill.cjs`: ortak sağlık asistanı yanıt kuralları
-- `uygulama/src/ai/chat-service.cjs`: web ve mobil için ortak Gemini istek/geçmiş/hata yönetimi
+- `uygulama/src/ai/chat-service.cjs`: web ve mobil için ortak Groq istek/geçmiş/hata yönetimi
 - `uygulama/src/data/veri.json`: uygulamanın eğitim kartları
+- `uygulama/src/data/benzerler.json`: detay sayfalarındaki benzer eğitim önerileri
+- `skills/hasta-egitimi-asistani/SKILL.md`: AI yanıt kuralları
 - `uygulama/sunucu/server.js`: mobil geliştirme için yerel Express API'si
-- `GEMINI_API_KEY`: yalnızca `uygulama/sunucu/.env` veya sunucu hosting ortamında tutulur; Expo istemci `.env` dosyasına koyulmaz
+- `GROQ_API_KEY`: yalnızca `uygulama/sunucu/.env` veya sunucu hosting ortamında tutulur; Expo istemci `.env` dosyasına koyulmaz
 - `uygulama/src/ai/auth-service.cjs`: parola hash'i, oturum ve kullanıcı/yönetici iş mantığı
 - `uygulama/sunucu/migrations/001_init.sql`: PostgreSQL şeması
 
@@ -108,15 +110,16 @@ Web yayını `web.output: "server"` ile API route'u da içerecek şekilde yapıl
 
 ## AI bileşeni ve sınırlılıklar
 
-Sor route'u öncelikle `gemini-3.8-flash` modelini kullanır. Sağlayıcı geçici yoğunluk veya zaman aşımı döndürürse, uygulama bunu yanıtta belirterek `gemini-3.5-flash-lite` yedek modelini dener. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Kullanılan model adları resmî model listesinde doğrulanmıştır; bu QA turunda kota/ücret kullanabilecek gerçek bir model üretim isteği yapılmamıştır. Gemini model adları ve API kullanımı için [Google Gemini API model dokümantasyonu](https://ai.google.dev/gemini-api/docs/models) temel alınmıştır.
+Sor route'u Groq'un OpenAI uyumlu Chat Completions API'sini ve varsayılan `openai/gpt-oss-20b` modelini kullanır (`GROQ_MODEL` ile değiştirilebilir). Sağlayıcı erişim hataları, ücretsiz plan kotaları ve zaman aşımı Türkçe hata yanıtlarına dönüştürülür; otomatik yedek/ücretli sağlayıcıya geçiş yapılmaz. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Groq ücretsiz API erişimi kota/hesap koşullarına bağlıdır ve kesintisiz çalışma garantisi vermez. Model/deprecation bilgileri [Groq modeller](https://console.groq.com/docs/models), [Groq API uyumluluğu](https://console.groq.com/docs/openai) ve [Groq model geçişleri](https://console.groq.com/docs/deprecations) dokümanlarına göre seçilmiştir.
 
 11. hafta için [20 vakalık test seti taslağı](./docs/test-seti.csv) hazırlandı: 10 eğitim, 5 ilaç listesi ve 5 kenar durum vakası. Tıbbi içerik ve kabul ölçütleri ürün sahibi tarafından gözden geçirilmeden doğrulanmış sonuç sayılmamalıdır. [Short 1 senaryo taslağı](./docs/short-1-taslak.md) da çekim öncesi ekip incelemesi için eklendi. Model karşılaştırması ve kullanıcı testi henüz tamamlanmadı.
 
-29 Kasım 2026'da `gemini-3.8-flash` yoğunluk nedeniyle 503 döndürdü; `gemini-3.5-flash-lite` bağlantı testi başarılı oldu. Uygulama geçici yoğunlukta yedek modele geçişi kullanıcıya bildirir. Yerel web derlemesi API route'u başarıyla üretiyor; herkese açık uçtan uca test henüz yapılmadı. AI denemeleri [AI kullanım kaydında](./docs/ai-log.md) tutulur.
+12. hafta güncellemesinde Gemini istemcisi Groq API çağrılarıyla değiştirildi. Bir canlı sentetik soru denemesi başarılı olsa da sağlayıcı kotası ve kullanılabilirliği garanti edilmez; otomatik testler sağlayıcıyı mock'lar. AI denemeleri [AI kullanım kaydında](./docs/ai-log.md) tutulur.
 
 ## Ölçüm ve model karşılaştırması
 
 - 11. hafta: 20 vaka ve kabul ölçütü taslağı — `docs/test-seti.csv`
+- 12. hafta: SKILL, benzer kayıt önerisi ve Groq sağlayıcı değişimi; gerçek Colab benzerlik üretimi, ürün sahibi incelemesi ve canlı API doğrulaması bekliyor. [Short 2 çekim taslağı](./docs/short-2-taslak.md) hazır; yayın bekliyor.
 - 13. hafta hedefi: toplam 25 vaka, kenar durumlar ve kullanıcı testi
 - Model karşılaştırma sonuçları: henüz yok
 

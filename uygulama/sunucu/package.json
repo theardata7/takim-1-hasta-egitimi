@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "test:gemini": "node gemini-test.js",
+    "test:groq": "node groq-test.js",
     "db:migrate": "node migrate.js"
   },
   "keywords": [],
@@ -13,7 +13,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@google/genai": "^3.6.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

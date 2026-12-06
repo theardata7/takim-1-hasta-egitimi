@@ -20,8 +20,8 @@ export function GET() {
     {
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "API anahtarı yapılandırıldı; Gemini bağlantısı ilk soruda doğrulanır."
-        : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
+        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
     },
     { status: apiAnahtariYapilandirilmis ? 200 : 503 }
   );

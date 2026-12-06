@@ -1,13 +1,13 @@
-const { GoogleGenAI } = require("@google/genai");
 const { SYSTEM_INSTRUCTION } = require("./skill.cjs");
 const { isEmergency } = require("./emergency.cjs");
 const egitimVerisi = require("../data/veri.json");
 
-const MODEL = "gemini-3.8-flash";
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_LENGTH = 20;
 const HISTORY_LIMIT = 10;
+const REQUEST_TIMEOUT_MS = 30_000;
 
 function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -39,7 +39,7 @@ function normalizeRole(role) {
     role === "model" ||
     role === "model_output"
   ) {
-    return "model";
+    return "assistant";
   }
   return null;
 }
@@ -77,11 +77,7 @@ function normalizeRequest(body) {
 
     const role = normalizeRole(item.rol ?? item.role);
     const text = getMessageText(item);
-    if (
-      !role ||
-      !text.trim() ||
-      text.length > MAX_MESSAGE_LENGTH
-    ) {
+    if (!role || !text.trim() || text.length > MAX_MESSAGE_LENGTH) {
       return { error: "Sohbet geçmişindeki bir mesaj geçersiz." };
     }
 
@@ -94,90 +90,68 @@ function normalizeRequest(body) {
   };
 }
 
-function buildInteractionInput(history, message) {
-  const steps = history.map(({ role, text }) => ({
-    type: role === "user" ? "user_input" : "model_output",
-    content: [{ type: "text", text }],
-  }));
-  steps.push({
-    type: "user_input",
-    content: [{ type: "text", text: message }],
-  });
-  return steps;
-}
-
-function errorStatus(error) {
-  const status = Number(error?.status ?? error?.statusCode);
-  return Number.isInteger(status) ? status : 0;
-}
-
 function isTimeout(error) {
-  return /timed out|timeout|etimedout|aborterror/i.test(
-    String(error?.name || "") + " " + String(error?.message || "")
+  return (
+    error?.name === "AbortError" ||
+    /timed out|timeout|etimedout/i.test(String(error?.message || ""))
   );
 }
 
-function mapProviderError(error) {
-  const status = errorStatus(error);
+function mapProviderError(status, error) {
   if (isTimeout(error)) {
     return {
       status: 504,
-      hata: "Gemini yanıtı zamanında gelmedi. Biraz sonra tekrar deneyin.",
+      hata: "Groq yanıtı zamanında gelmedi. Biraz sonra tekrar deneyin.",
     };
   }
   if (status === 400) {
     return {
       status: 400,
-      hata: "İstek Gemini tarafından geçersiz bulundu. Sorunuzu kısaltıp tekrar deneyin.",
+      hata: "İstek Groq tarafından geçersiz bulundu. Sorunuzu kısaltıp tekrar deneyin.",
     };
   }
   if (status === 401) {
     return {
       status: 401,
-      hata: "Gemini API anahtarı geçersiz. Sunucu ortam ayarını kontrol edin.",
+      hata: "Groq API anahtarı geçersiz veya eksik. Sunucu ortam ayarını kontrol edin.",
     };
   }
   if (status === 403) {
     return {
       status: 403,
-      hata: "Gemini API erişim izni yok. Google AI Studio ayarlarını kontrol edin.",
+      hata: "Groq API erişim izni yok. Hesap ve model erişimini kontrol edin.",
     };
   }
   if (status === 429) {
     return {
       status: 429,
-      hata: "Gemini kullanım kotası doldu. Bir süre bekleyip tekrar deneyin.",
+      hata: "Groq ücretsiz kullanım sınırına ulaşıldı. Limit yenilenince tekrar deneyin.",
     };
   }
-  if (status === 500) {
-    return {
-      status: 500,
-      hata: "Gemini tarafında geçici bir sunucu hatası oluştu.",
-    };
-  }
-  if (status === 503 || status === 404) {
+  if (status === 404) {
     return {
       status: 503,
-      hata: "Gemini şu anda bu modeli sunamıyor. Bir süre sonra tekrar deneyin.",
+      hata: "Seçilen Groq modeli kullanılamıyor. GROQ_MODEL ayarını kontrol edin.",
+    };
+  }
+  if (status >= 500) {
+    return {
+      status: 503,
+      hata: "Groq hizmetinde geçici bir sorun var. Biraz sonra tekrar deneyin.",
     };
   }
   return {
     status: 502,
-    hata: "Gemini yanıt veremedi. Lütfen daha sonra tekrar deneyin.",
+    hata: "Groq yanıt veremedi. Lütfen daha sonra tekrar deneyin.",
   };
 }
 
-function shouldUseFallback(error) {
-  const status = errorStatus(error);
-  return isTimeout(error) || status === 404 || status === 500 || status === 503;
-}
-
 function createChatService({
-  apiKey = process.env.GEMINI_API_KEY,
-  GoogleGenAIImpl = GoogleGenAI,
+  apiKey = process.env.GROQ_API_KEY,
+  model = MODEL,
+  fetchImpl = globalThis.fetch,
 } = {}) {
-  const cleanApiKey =
-    typeof apiKey === "string" ? apiKey.trim() : "";
+  const cleanApiKey = typeof apiKey === "string" ? apiKey.trim() : "";
 
   return {
     isConfigured() {
@@ -202,101 +176,98 @@ function createChatService({
           status: 503,
           body: {
             basarili: false,
-            hata: "Gemini API anahtarı sunucu ortamında tanımlı değil.",
+            hata: "Groq API anahtarı sunucu ortamında tanımlı değil.",
           },
         };
       }
+      if (typeof fetchImpl !== "function") {
+        throw new Error("Bu Node.js ortamında fetch desteği gerekli.");
+      }
 
-      const ai = new GoogleGenAIImpl({ apiKey: cleanApiKey });
-      const input = buildInteractionInput(request.history, request.message);
       const systemInstruction =
         `${SYSTEM_INSTRUCTION}\n\n` +
         `GÜVENİLİR EĞİTİM KARTLARI (yalnızca bunları kaynak al):\n` +
         JSON.stringify(egitimVerisi);
-      const options = {
-        timeout_ms: 30_000,
-        retries: { strategy: "none" },
-      };
+      const messages = [
+        { role: "system", content: systemInstruction },
+        ...request.history.map(({ role, text }) => ({
+          role,
+          content: text,
+        })),
+        { role: "user", content: request.message },
+      ];
+      const controller = new AbortController();
+      const timeout = setTimeout(
+        () => controller.abort(),
+        REQUEST_TIMEOUT_MS
+      );
 
-      let model = MODEL;
-      let interaction;
+      let response;
       try {
-        interaction = await ai.interactions.create(
-          {
-            model,
-            input,
-            system_instruction: systemInstruction,
-            store: false,
+        response = await fetchImpl(API_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${cleanApiKey}`,
+            "Content-Type": "application/json",
           },
-          options
-        );
+          body: JSON.stringify({
+            model,
+            messages,
+            max_completion_tokens: 500,
+          }),
+          signal: controller.signal,
+        });
       } catch (error) {
-        if (!shouldUseFallback(error)) {
-          const mapped = mapProviderError(error);
-          return {
-            status: mapped.status,
-            body: { basarili: false, hata: mapped.hata },
-          };
-        }
-
-        model = FALLBACK_MODEL;
-        try {
-          interaction = await ai.interactions.create(
-            {
-              model,
-              input,
-              system_instruction: systemInstruction,
-              store: false,
-            },
-            options
-          );
-        } catch (fallbackError) {
-          const mapped = mapProviderError(fallbackError);
-          return {
-            status: mapped.status,
-            body: { basarili: false, hata: mapped.hata },
-          };
-        }
+        const mapped = mapProviderError(0, error);
+        return {
+          status: mapped.status,
+          body: { basarili: false, hata: mapped.hata },
+        };
+      } finally {
+        clearTimeout(timeout);
       }
 
-      const answer = interaction?.output_text?.trim();
-      if (!answer) {
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok) {
+        const mapped = mapProviderError(response.status);
+        return {
+          status: mapped.status,
+          body: { basarili: false, hata: mapped.hata },
+        };
+      }
+
+      const answer = data?.choices?.[0]?.message?.content;
+      if (typeof answer !== "string" || !answer.trim()) {
         return {
           status: 502,
           body: {
             basarili: false,
-            hata: "Gemini boş yanıt döndürdü. Tekrar deneyin.",
+            hata: "Groq boş veya geçersiz yanıt döndürdü. Tekrar deneyin.",
           },
         };
       }
 
       return {
         status: 200,
-        body: {
-          basarili: true,
-          cevap: answer,
-          model,
-          ...(model !== MODEL && {
-            uyari:
-              "Ana Gemini modeli geçici olarak kullanılamadığı için bu yanıt yedek modelle oluşturuldu.",
-          }),
-        },
+        body: { basarili: true, cevap: answer.trim(), model },
       };
     },
   };
 }
 
 module.exports = {
-  FALLBACK_MODEL,
+  API_URL,
   HISTORY_LIMIT,
   MAX_HISTORY_LENGTH,
   MAX_MESSAGE_LENGTH,
   MODEL,
-  buildInteractionInput,
   createChatService,
-  errorStatus,
-  isEmergency,
   mapProviderError,
   normalizeRequest,
-  shouldUseFallback,
 };

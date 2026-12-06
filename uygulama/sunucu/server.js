@@ -360,8 +360,8 @@ function createApp({
     return res.status(apiAnahtariYapilandirilmis ? 200 : 503).json({
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "API anahtarı yapılandırıldı; Gemini bağlantısı ilk soruda doğrulanır."
-        : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
+        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
     });
   });
 
@@ -441,7 +441,7 @@ if (require.main === module) {
     app.listen(port, "0.0.0.0", () => {
       console.log(`İyi Yaşam API sunucusu ${port} portunda başlatıldı.`);
       console.log(
-        `Gemini API anahtarı: ${process.env.GEMINI_API_KEY ? "yapılandırıldı" : "eksik"}`
+        `Groq API anahtarı: ${process.env.GROQ_API_KEY ? "yapılandırıldı" : "eksik"}`
       );
       console.log(`PostgreSQL: ${pool ? "bağlandı" : "yapılandırılmadı"}`);
     });

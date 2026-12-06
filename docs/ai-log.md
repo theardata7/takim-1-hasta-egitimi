@@ -107,14 +107,40 @@ Web ve mobil için Gemini tabanlı yerel prototip, yedek model akışı ve güve
 - `npm audit` Expo fingerprint/minimatch zincirinde 3 orta seviye uyarı bildirdi. `npm audit fix --dry-run` bunu güvenli uyumlu güncellemeyle çözemedi ve `--force` Expo SDK'yı 52'ye düşürmeyi önerdiğinden zorla düşürme yapılmadı.
 - Sağlık eğitim kartları, kalori formülü ve beslenme bilgileri ürün sahibi/sağlık uzmanı incelemesi bekliyor.
 
+## 12. Hafta — Skill, benzer kayıtlar ve Groq API
+
+### Yapılan çalışmalar
+
+- Kılavuzdaki yanıt kuralları `skills/hasta-egitimi-asistani/SKILL.md` dosyasına aktarıldı; runtime talimatıyla aynı kalmasını denetleyen otomatik test eklendi.
+- Gemini istemcisi, Groq'un OpenAI uyumlu Chat Completions API'sine geçirildi. Varsayılan model `openai/gpt-oss-20b`; anahtar yalnızca sunucu tarafındaki `GROQ_API_KEY` değişkeninden okunur.
+- Türkçe API hata eşlemesi, ücretsiz kota aşımı ve zaman aşımı davranışı ile sahte sağlayıcı üzerinden çok turlu sohbet testleri eklendi.
+- Soruyu dış API'ye göndermeden önce web ve mobil onayı eklendi; acil belirtilerde API'den bağımsız 112 yanıtı korundu.
+- Eğitim detayına benzer eğitim önerileri eklendi. Başlangıç JSON eşlemesi elle hazırlanmış geçici veridir; Colab'daki EmbeddingGemma 2 defteri gerçek eşlemenin üretilmesi için hazırlandı.
+- İnce ayar gerekmemesini gerekçelendiren karar tablosu taslağı oluşturuldu.
+
+### Gerçek doğrulama durumu
+
+- Otomatik testler provider çağrılarını mock'lar. Buna ek olarak, mevcut sunucu sırrı kullanılarak sentetik “El Hijyeni” sorusuyla bir canlı API denemesi yapıldı ve `openai/gpt-oss-20b` yanıt döndürdü. Anahtar değeri loglanmadı veya repoya eklenmedi.
+- Groq ücretsiz planı kota ve model erişimine tabidir; ücretsiz kullanım kesintisiz erişim garantisi değildir. Ücretli plana geçiş yapılmadı.
+- EmbeddingGemma defteri Colab'da çalıştırılmadı; model tabanlı öneri sonuçları ölçülmüş veya doğrulanmış değildir.
+- Karar tablosu teknik taslaktır; kılavuzdaki 15 dakikalık ürün sahibi değerlendirmesi ve alan onayı yapılmamıştır.
+- EAS CLI/oturumu ve production API adresi bu ortamda olmadığı için APK derlemesi başlatılmadı. Short 2 ve tanıtım sitesi yayınları içerik/web sorumlularınca yapılmalıdır.
+
+### AI desteği ve kaynaklar
+
+- **Copilot SDK (VS Code):** Groq geçişinin, testlerin, SKILL eşitlemesinin ve uygulama değişikliklerinin hazırlanmasında kodlama/açıklama desteği.
+- **Groq API:** Ücretsiz plan kapsamında, kullanıcı onayı sonrası uygulamadaki eğitim kartlarına dayalı metin yanıtı için yapılandırıldı. Bir canlı test isteği sentetik eğitim verisiyle çalıştırıldı.
+- [Groq OpenAI uyumlu API](https://console.groq.com/docs/openai), [modeller](https://console.groq.com/docs/models) ve [model geçişleri](https://console.groq.com/docs/deprecations) dokümanları.
+- [Sentence Transformers](https://www.sbert.net/) ve [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) Colab defteri için kaynak olarak kullanıldı; defter henüz çalıştırılmadı.
+
 ## Kullanılan yapay zekâ araçları ve kaynakça
 
 ### Yapay zekâ araçları
 
 - **ChatGPT (OpenAI):** 10. hafta kaydında belirtilen kod oluşturma, açıklama ve hata ayıklama desteği.
 - **GitHub Copilot SDK (VS Code):** Bu çalışma oturumunda kod ve dokümantasyon düzenleme desteği.
-- **Gemini API (Google):** Uygulamanın Sor özelliğinde kullanılan model servisi; 11. haftadaki denemelerde `gemini-3.8-flash` ve yedek `gemini-3.5-flash-lite` kullanıldı.
-- **Groq API / GPT-OSS 120B:** 10. haftada alternatif sağlayıcı ve model olarak denenip yerel soru-cevap testlerinde kullanıldı.
+- **Gemini API (Google):** 11. haftaya kadarki prototip ve denemelerde kullanıldı; 12. haftada uygulamanın aktif sağlayıcısı olmaktan çıkarıldı.
+- **Groq API:** 10. haftada alternatif olarak denendi ve 12. haftada aktif sağlayıcı olarak yapılandırıldı. Ücretsiz kota ve erişim sağlayıcı hesabına bağlıdır.
 
 Yapay zekâ araçları destek amacıyla kullanıldı. Üretilen içerik ve kodlar projeye eklenmeden önce geliştirici tarafından gözden geçirildi; sağlık içeriği ayrıca ürün sahibinin incelemesini beklemektedir.
 
@@ -125,6 +151,8 @@ Yapay zekâ araçları destek amacıyla kullanıldı. Üretilen içerik ve kodla
 3. Google AI for Developers, [Gemini API model dokümantasyonu](https://ai.google.dev/gemini-api/docs/models).
 4. Google AI for Developers, [Gemini Interactions API dokümantasyonu](https://ai.google.dev/gemini-api/docs/interactions).
 5. Groq, [GroqCloud model listesi](https://console.groq.com/docs/models).
+6. Groq, [OpenAI uyumlu API kullanımı](https://console.groq.com/docs/openai).
+7. Sentence Transformers, [EmbeddingGemma 2 model kartı](https://huggingface.co/google/embeddinggemma-2).
 
 Erişim tarihi: 29 Kasım 2026.
 ## Aktivite ve yönetim paneli dalı - 30 Kasım 2026

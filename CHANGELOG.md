@@ -71,3 +71,22 @@
 - Gemini anahtarı istemci `.env.example` dosyasından kaldırıldı; Express API anahtarı yalnızca `uygulama/sunucu/.env` konumundan okur.
 - PostgreSQL bağlantı bilgisi bu ortamda bulunmadığı için şema migrasyonu, gerçek hasta/admin girişi ve gerçek veritabanı eşitlemesi henüz çalıştırılmadı. İlk yönetici bootstrap'i sunucu ortamındaki `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` ile yapılır.
 - Son QA turunda 31/31 otomatik test, TypeScript, ESLint, Expo Doctor (20/20), Node.js sözdizimi ve web production export kontrolleri geçti. Gerçek Gemini inference ve PostgreSQL bağlantısı bu turda çalıştırılmadı.
+
+## 12. Hafta — Skill, benzer öneriler ve API sağlayıcı güncellemesi
+
+### Eklenenler ve düzeltmeler
+- Hasta eğitimi yanıt kuralları `skills/hasta-egitimi-asistani/SKILL.md` olarak eklendi ve runtime talimatıyla senkronizasyon testi yazıldı.
+- Eğitim detaylarına uygulama verisine dayalı “Benzer öneriler” bölümü eklendi. Mevcut JSON eşlemesi geçici/elle hazırlanmış başlangıç verisidir; EmbeddingGemma 2 Colab defteri gerçek benzerlik haritasını üretmeye hazırlandı ancak henüz çalıştırılmadı.
+- Sohbet göndermeden önce web ve mobilde onay penceresi gösteriliyor. Acil belirtilerde API kullanılmadan anında 112 yönlendirmesi korunuyor.
+- Gemini istemcisi Groq'un OpenAI uyumlu Chat Completions endpoint'iyle değiştirildi; model `openai/gpt-oss-20b`, anahtar `GROQ_API_KEY` ile yalnızca sunucu ortamında yapılandırılıyor.
+- Sağlayıcı hataları, kota ve zaman aşımı Türkçe yanıtlanıyor; otomatik tekrar veya ücretli modele geçiş yapılmıyor.
+- Groq canlı bağlantı smoke test komutu eklendi; otomatik testler gerçek sağlayıcıya istek göndermiyor.
+- İnce ayar gerekmemesini gerekçelendiren karar tablosu taslağı eklendi; 15 dakikalık gerçek ürün sahibi incelemesi yerine geçmez.
+- Short 2 için çekim akışı hazırlandı; video kaydı/yayını ekip sorumlusunu bekliyor.
+
+### Doğrulama ve bekleyen işler
+- 33/33 otomatik test, TypeScript, ESLint, Expo Doctor (20/20) ve production web export başarılı oldu.
+- Sentetik El Hijyeni sorusuyla bir canlı Groq smoke test başarılı oldu; model `openai/gpt-oss-20b` yanıt döndürdü. Ücretsiz planın kota/model erişimi hesaba bağlıdır; bu tek yanıt kesintisiz erişim garantisi değildir.
+- `npm audit fix` kritik `cross-spawn` uyarısını uyumlu güncellemeyle kaldırdı. Üç orta seviye `minimatch` uyarısı Expo fingerprint zincirinde kaldı; `--force` Expo SDK'yı 52'ye düşüreceğinden uygulanmadı.
+- EmbeddingGemma notebook'u Google Colab'da çalıştırılmalı; ürün sahibi karar tablosunu ve benzer önerileri gözden geçirmeli.
+- EAS CLI/oturumu ve kalıcı API adresi olmadığından ilk APK build başlatılmadı. Short 2 ve tanıtım sayfası güncellemesi ilgili ekip sorumlularını bekliyor.

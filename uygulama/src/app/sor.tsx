@@ -15,6 +15,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Constants from "expo-constants";
 import { isEmergency } from "../ai/emergency.cjs";
+import { onayIste } from "../lib/onay";
 
 type Mesaj = {
   id: string;
@@ -133,7 +134,7 @@ export default function SorEkrani() {
     });
   }, [mesajlar, yukleniyor]);
 
-  async function mesajGonder(hazirSoru?: string) {
+  function mesajGonder(hazirSoru?: string) {
     const metin = (hazirSoru ?? girdi).trim();
     const acilDurum = isEmergency(metin);
 
@@ -143,6 +144,33 @@ export default function SorEkrani() {
       (apiDurumu !== "hazir" && !acilDurum)
     ) return;
 
+    if (acilDurum) {
+      const yeniMesaj: Mesaj = {
+        id: `${++mesajIdRef.current}-k`,
+        rol: "kullanici",
+        metin,
+        saat: saatAl(),
+      };
+      const acilYanit: Mesaj = {
+        id: `${++mesajIdRef.current}-a`,
+        rol: "asistan",
+        metin: "Hemen 112'yi arayın.",
+        saat: saatAl(),
+      };
+      setMesajlar((onceki) => [...onceki, yeniMesaj, acilYanit]);
+      setGirdi("");
+      return;
+    }
+
+    onayIste(
+      "Sorunuz yanıt oluşturulması için Groq API'ye gönderilecek. Devam edilsin mi?",
+      () => {
+        void onaylanmisMesajGonder(metin);
+      }
+    );
+  }
+
+  async function onaylanmisMesajGonder(metin: string) {
     const yeniMesaj: Mesaj = {
       id: `${++mesajIdRef.current}-k`,
       rol: "kullanici",
@@ -158,22 +186,6 @@ export default function SorEkrani() {
         rol: mesaj.rol,
         metin: mesaj.metin,
       }));
-
-    if (acilDurum) {
-      const acilYanit: Mesaj = {
-        id: `${++mesajIdRef.current}-a`,
-        rol: "asistan",
-        metin: "Hemen 112'yi arayın.",
-        saat: saatAl(),
-      };
-      setMesajlar((onceki) => [
-        ...onceki,
-        yeniMesaj,
-        acilYanit,
-      ]);
-      setGirdi("");
-      return;
-    }
 
     setMesajlar((onceki) => [...onceki, yeniMesaj]);
     setGirdi("");
@@ -194,7 +206,7 @@ export default function SorEkrani() {
 
       const veri = await yanit.json().catch(() => null);
 
-      if (!yanit.ok || veri.basarili === false) {
+      if (!yanit.ok || veri?.basarili === false) {
         if ([401, 403, 429, 500, 502, 503, 504].includes(yanit.status)) {
           setApiDurumu("kapali");
         }
@@ -242,7 +254,7 @@ export default function SorEkrani() {
           `Şu anda yanıt oluşturamadım. 💙\n\n${hataMetni}\n\n${
             apiDurumu === "hazir"
               ? "Biraz sonra tekrar deneyebilirsin."
-              : "API bağlantısı kullanılamıyor. Sunucu ve Gemini ayarlarını kontrol et."
+              : "API bağlantısı kullanılamıyor. Sunucu ve Groq API anahtarını kontrol et."
           }`,
         saat: saatAl(),
       };
