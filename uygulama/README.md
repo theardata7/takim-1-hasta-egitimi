@@ -6,6 +6,7 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 
 - Hasta eğitimi ve detay sayfaları
 - Tansiyon, su ve beslenme takibi
+- 69 Türkçe adlandırılmış kayıtla Türk ve 12 dünya mutfağından besin günlüğü; kalori, protein, karbonhidrat, yağ, lif, şeker, sodyum, potasyum, kalsiyum ve demir takibi
 - Yetişkinler için yaklaşık kalori/makro hesaplayıcı
 - Groq API destekli genel sağlık sohbeti (ücretsiz plan kotasıyla)
 - Eğitim detaylarında benzer öneriler
@@ -17,6 +18,8 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 - Egzersiz adımları, mola sayacı, günlük ilerleme ve başarı rozetleri
 
 Tansiyon, ilaç, su ve beslenme günlükleri AsyncStorage'da kullanıcı hesabına göre yerel olarak ayrılır; bu kayıtlar sunucuya yüklenmez ve cihazlar arasında eşitlenmez. Aktivite ilerlemesi oturum açıldığında PostgreSQL'e eşitlenir. Yönetici uç noktaları kişisel sağlık günlüklerini okumaz. Gerçek hasta verileri geliştirme/test için kullanılmamalıdır. Sağlık içerikleri ve hesaplamalar sağlık uzmanı değerlendirmesini bekler.
+
+Beslenme kataloğu `src/data/yemek-katalogu.json` içinde Türkçe adlandırılmış, mutfak/kategori etiketli ve USDA FNDDS kaynak kimliği taşıyan seçilmiş kayıtlardır. Değerler 100 g içindir; geleneksel yemeklerde eşdeğer genel kayıt referans alınmış olabilir. İngilizce ham kaynak veritabanı uygulama deposunda tutulmaz. Besin değerleri yaklaşık eğitim amaçlıdır, tarif/marka/pişirme farkları gerçek sonucu değiştirir.
 
 ### Fiziksel aktivite prototipi
 

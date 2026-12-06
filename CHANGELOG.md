@@ -84,6 +84,15 @@
 - İnce ayar gerekmemesini gerekçelendiren karar tablosu taslağı eklendi; 15 dakikalık gerçek ürün sahibi incelemesi yerine geçmez.
 - Short 2 için çekim akışı hazırlandı; video kaydı/yayını ekip sorumlusunu bekliyor.
 
+## Beslenme günlüğü — Türkçe çok mutfaklı katalog
+
+- 5.431 İngilizce adlı kayıt içeren ham FNDDS aktarımı, çeviri denemeleri ve çeviri/dönüştürme betikleri uygulamadan kaldırıldı.
+- Yerine 69 Türkçe adlandırılmış, 12 dünya mutfağı etiketi taşıyan seçilmiş besin/yemek kaydı eklendi. Kaynak USDA FoodData Central FNDDS; kaynak FDC kimlikleri her kayıtta korunur.
+- Katalog 100 g başına kalori, protein, karbonhidrat, yağ ile lif, şeker, sodyum, potasyum, kalsiyum ve demir alanlarını içerir.
+- Beslenme ekranına mutfak filtresi, öğün türü, hızlı ekleme, porsiyon hesabı ve makro/mikro toplamları eklendi. Öğünler gün ve türe göre gruplandırılarak cihazda saklanır; eski günlük kayıtları okunmaya devam eder.
+- Geleneksel yemekler için USDA FNDDS'de tam tarif eşleşmesi olmayan yerlerde benzer genel kayıt seçilmiştir; değerlerin yaklaşık olduğu ekranda açıklanır ve sağlık önerisi olarak sunulmaz.
+- Beslenme kataloğu/doğrulama testleri eklendi; web'de Türkçe arama, 100 g porsiyon hesaplama, öğün türü, günlük makro/mikro toplamı ve onaylı silme akışı tarayıcıda sentetik kayıtla kontrol edildi.
+
 ### Doğrulama ve bekleyen işler
 - 33/33 otomatik test, TypeScript, ESLint, Expo Doctor (20/20) ve production web export başarılı oldu.
 - Sentetik El Hijyeni sorusuyla bir canlı Groq smoke test başarılı oldu; model `openai/gpt-oss-20b` yanıt döndürdü. Ücretsiz planın kota/model erişimi hesaba bağlıdır; bu tek yanıt kesintisiz erişim garantisi değildir.

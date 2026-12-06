@@ -16,37 +16,62 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  aramaTerimleriOlustur,
   yemekAdiEslesir,
 } from "../data/turkce-arama";
 import { accountStorageKey } from "../services/account-storage";
-import yemekVeritabani from "../data/yemek-veritabani.json";
+import yemekKatalogu from "../data/yemek-katalogu.json";
 
 type Yemek = {
   id: string;
   ad: string;
+  mutfak: string;
+  kategori: string;
+  etiketler: string[];
   kalori: number;
   protein: number;
   karbonhidrat: number;
   yag: number;
+  lif?: number;
+  seker?: number;
+  sodyum?: number;
+  potasyum?: number;
+  kalsiyum?: number;
+  demir?: number;
 };
 
 type Ogun = {
   id: string;
   ad: string;
+  mutfak?: string;
+  ogunTuru?: string;
   gram: number;
   kalori: number;
   protein: number;
   karbonhidrat: number;
   yag: number;
+  lif?: number;
+  seker?: number;
+  sodyum?: number;
+  potasyum?: number;
+  kalsiyum?: number;
+  demir?: number;
 };
 
-const yemekler = yemekVeritabani as Yemek[];
+const yemekler = yemekKatalogu.besinler as Yemek[];
 
 const GUNLUK_HEDEF = 2200;
 const KAYIT_ANAHTARI = "@iyi-yasam/beslenme-v1";
+const OGUN_TURLERI = ["Kahvaltı", "Öğle", "Akşam", "Ara öğün"] as const;
 
 const sayi = (deger: number) => Math.round(deger * 10) / 10;
+
+function isOptionalNutritionValue(value: unknown) {
+  return value === undefined || (
+    typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= 0
+  );
+}
 
 function bugununAnahtari() {
   const date = new Date();
@@ -67,11 +92,16 @@ function isOgun(value: unknown): value is Ogun {
     typeof record.gram === "number" &&
     record.gram > 0 &&
     record.gram <= 5000 &&
+    (record.ogunTuru === undefined ||
+      OGUN_TURLERI.includes(record.ogunTuru as (typeof OGUN_TURLERI)[number])) &&
     ["kalori", "protein", "karbonhidrat", "yag"].every(
       (key) =>
         typeof record[key] === "number" &&
         Number.isFinite(record[key]) &&
         record[key] >= 0
+    ) &&
+    ["lif", "seker", "sodyum", "potasyum", "kalsiyum", "demir"].every(
+      (key) => isOptionalNutritionValue(record[key])
     )
   );
 }
@@ -80,6 +110,8 @@ export default function BeslenmeEkrani() {
   const [arama, setArama] = useState("");
   const [seciliYemek, setSeciliYemek] = useState<Yemek | null>(null);
   const [gram, setGram] = useState("100");
+  const [ogunTuru, setOgunTuru] = useState<(typeof OGUN_TURLERI)[number]>("Öğle");
+  const [seciliMutfak, setSeciliMutfak] = useState("Tümü");
   const [ogunler, setOgunler] = useState<Ogun[]>([]);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">(
     "loading"
@@ -113,9 +145,13 @@ export default function BeslenmeEkrani() {
         if (!Array.isArray(parsed) || !parsed.every(isOgun)) {
           throw new Error("Öğün kayıtları beklenen biçimde değil.");
         }
+        const normalized = parsed.map((ogun) => ({
+          ...ogun,
+          ogunTuru: ogun.ogunTuru || "Ara öğün",
+        }));
         if (active) {
           setStorageBaseKey(key);
-          setOgunler(parsed);
+          setOgunler(normalized);
           setLoadState("ready");
         }
       } catch {
@@ -138,14 +174,20 @@ const sonuclar = useMemo(() => {
     return [];
   }
 
-  const terimler = aramaTerimleriOlustur(sorgu);
-
   return yemekler
     .filter((yemek) => {
-      return terimler.some((terim) => yemekAdiEslesir(yemek.ad, terim));
+      const mutfakUygun =
+        seciliMutfak === "Tümü" || yemek.mutfak === seciliMutfak;
+      const aranabilirMetin = [
+        yemek.ad,
+        yemek.mutfak,
+        yemek.kategori,
+        ...yemek.etiketler,
+      ].join(" ");
+      return mutfakUygun && yemekAdiEslesir(aranabilirMetin, sorgu);
     })
     .slice(0, 30);
-}, [arama, seciliYemek]);
+}, [arama, seciliYemek, seciliMutfak]);
 
   const miktar = Number(gram.replace(",", "."));
 
@@ -166,6 +208,24 @@ const sonuclar = useMemo(() => {
       protein: sayi(seciliYemek.protein * carpan),
       karbonhidrat: sayi(seciliYemek.karbonhidrat * carpan),
       yag: sayi(seciliYemek.yag * carpan),
+      lif: seciliYemek.lif === undefined
+        ? undefined
+        : sayi(seciliYemek.lif * carpan),
+      seker: seciliYemek.seker === undefined
+        ? undefined
+        : sayi(seciliYemek.seker * carpan),
+      sodyum: seciliYemek.sodyum === undefined
+        ? undefined
+        : sayi(seciliYemek.sodyum * carpan),
+      potasyum: seciliYemek.potasyum === undefined
+        ? undefined
+        : sayi(seciliYemek.potasyum * carpan),
+      kalsiyum: seciliYemek.kalsiyum === undefined
+        ? undefined
+        : sayi(seciliYemek.kalsiyum * carpan),
+      demir: seciliYemek.demir === undefined
+        ? undefined
+        : sayi(seciliYemek.demir * carpan),
     };
   }, [seciliYemek, miktar]);
 
@@ -177,8 +237,25 @@ const sonuclar = useMemo(() => {
           protein: t.protein + o.protein,
           karbonhidrat: t.karbonhidrat + o.karbonhidrat,
           yag: t.yag + o.yag,
+          lif: t.lif + (o.lif || 0),
+          seker: t.seker + (o.seker || 0),
+          sodyum: t.sodyum + (o.sodyum || 0),
+          potasyum: t.potasyum + (o.potasyum || 0),
+          kalsiyum: t.kalsiyum + (o.kalsiyum || 0),
+          demir: t.demir + (o.demir || 0),
         }),
-        { kalori: 0, protein: 0, karbonhidrat: 0, yag: 0 }
+        {
+          kalori: 0,
+          protein: 0,
+          karbonhidrat: 0,
+          yag: 0,
+          lif: 0,
+          seker: 0,
+          sodyum: 0,
+          potasyum: 0,
+          kalsiyum: 0,
+          demir: 0,
+        }
       ),
     [ogunler]
   );
@@ -203,6 +280,8 @@ const sonuclar = useMemo(() => {
       {
         id: `${Date.now()}-${Math.random()}`,
         ad: seciliYemek.ad,
+        mutfak: seciliYemek.mutfak,
+        ogunTuru,
         gram: miktar,
         ...hesap,
       },
@@ -258,6 +337,21 @@ const sonuclar = useMemo(() => {
     ]);
   }
 
+  const mutfaklar = [
+    "Tümü",
+    ...Array.from(new Set(yemekler.map((yemek) => yemek.mutfak))),
+  ];
+  const hizliSecimler = [
+    "Mercimek çorbası",
+    "Bulgur pilavı (az yağlı referans)",
+    "Derisiz tavuk göğsü (pişmiş)",
+    "Humus",
+    "Tavuklu ramen",
+    "Deniz ürünlü paella",
+  ]
+    .map((ad) => yemekler.find((yemek) => yemek.ad === ad))
+    .filter((yemek): yemek is Yemek => Boolean(yemek));
+
   const kalan = Math.max(
     0,
     GUNLUK_HEDEF - toplam.kalori
@@ -282,9 +376,10 @@ const sonuclar = useMemo(() => {
           <Text style={styles.geri}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.baslik}>🥗 Akıllı Beslenme</Text>
+        <Text style={styles.baslik}>🥗 Beslenme günlüğü</Text>
         <Text style={styles.altBaslik}>
-          Yemeğini bul, gramını yaz, gerisini bize bırak.
+          Türk mutfağından ve dünyadan yemekleri ara, porsiyonunu ekle ve
+          günlük besin değerlerini takip et.
         </Text>
 
         {feedback ? (
@@ -324,30 +419,120 @@ const sonuclar = useMemo(() => {
           </Text>
 
           <View style={styles.makrolar}>
-            <Text style={styles.makro}>
-              Protein{"\n"}{sayi(toplam.protein)} g
-            </Text>
-            <Text style={styles.makro}>
-              Karbonhidrat{"\n"}{sayi(toplam.karbonhidrat)} g
-            </Text>
-            <Text style={styles.makro}>
-              Yağ{"\n"}{sayi(toplam.yag)} g
-            </Text>
+            <View style={styles.makroKart}>
+              <Text style={styles.makroEtiket}>PROTEİN</Text>
+              <Text style={styles.makroDeger}>{sayi(toplam.protein)} g</Text>
+            </View>
+            <View style={styles.makroKart}>
+              <Text style={styles.makroEtiket}>KARBONHİDRAT</Text>
+              <Text style={styles.makroDeger}>{sayi(toplam.karbonhidrat)} g</Text>
+            </View>
+            <View style={styles.makroKart}>
+              <Text style={styles.makroEtiket}>YAĞ</Text>
+              <Text style={styles.makroDeger}>{sayi(toplam.yag)} g</Text>
+            </View>
           </View>
+          <View style={styles.mikroSatiri}>
+            <Text style={styles.mikroDeger}>Lif {sayi(toplam.lif)} g</Text>
+            <Text style={styles.mikroAyirici}>·</Text>
+            <Text style={styles.mikroDeger}>Şeker {sayi(toplam.seker)} g</Text>
+            <Text style={styles.mikroAyirici}>·</Text>
+            <Text style={styles.mikroDeger}>Sodyum {Math.round(toplam.sodyum)} mg</Text>
+          </View>
+          <Text style={styles.mikroAltSatir}>
+            Potasyum {Math.round(toplam.potasyum)} mg · Kalsiyum{" "}
+            {Math.round(toplam.kalsiyum)} mg · Demir {sayi(toplam.demir)} mg
+          </Text>
         </View>
 
-        <Text style={styles.bolum}>🔍 Ne yedin?</Text>
+        <Text style={styles.bolum}>🍽️ Öğün türü</Text>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chipRow}
+        >
+          {OGUN_TURLERI.map((tur) => (
+            <Pressable
+              key={tur}
+              accessibilityRole="button"
+              accessibilityState={{ selected: ogunTuru === tur }}
+              onPress={() => setOgunTuru(tur)}
+              style={[styles.chip, ogunTuru === tur && styles.chipSelected]}
+            >
+              <Text
+                style={[
+                  styles.chipText,
+                  ogunTuru === tur && styles.chipTextSelected,
+                ]}
+              >
+                {tur}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+
+        <Text style={styles.bolum}>🔍 Yiyecek ara</Text>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chipRow}
+        >
+          {mutfaklar.map((mutfak) => (
+            <Pressable
+              key={mutfak}
+              accessibilityRole="button"
+              accessibilityState={{ selected: seciliMutfak === mutfak }}
+              onPress={() => setSeciliMutfak(mutfak)}
+              style={[
+                styles.chip,
+                seciliMutfak === mutfak && styles.chipSelected,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.chipText,
+                  seciliMutfak === mutfak && styles.chipTextSelected,
+                ]}
+              >
+                {mutfak}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
 
         <TextInput
           style={styles.input}
-          placeholder="Örn. elma, tavuk, pirinç..."
+          placeholder="Örn. mercimek çorbası, suşi, humus..."
           placeholderTextColor="#94A3B8"
           value={arama}
+          accessibilityLabel="Yiyecek ara"
           onChangeText={(metin) => {
             setArama(metin);
             setSeciliYemek(null);
           }}
         />
+
+        {arama.trim().length < 2 && !seciliYemek && (
+          <View style={styles.hizliAlan}>
+            <Text style={styles.hizliBaslik}>Sık eklenenler</Text>
+            <View style={styles.hizliGrid}>
+              {hizliSecimler.map((yemek) => (
+                <Pressable
+                  key={yemek.id}
+                  accessibilityRole="button"
+                  onPress={() => yemekSec(yemek)}
+                  style={styles.hizliKart}
+                >
+                  <Text style={styles.hizliYemek}>{yemek.ad}</Text>
+                  <Text style={styles.hizliDetay}>
+                    {yemek.kalori} kcal / 100 g
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
 
         {!seciliYemek && arama.trim().length >= 2 && (
           <View style={styles.sonucKutusu}>
@@ -368,7 +553,10 @@ const sonuclar = useMemo(() => {
                     {yemek.ad}
                   </Text>
                   <Text style={styles.yemekKalori}>
-                    100 g · {yemek.kalori} kcal
+                    {yemek.mutfak} · 100 g · {yemek.kalori} kcal
+                  </Text>
+                  <Text style={styles.resultMacros}>
+                    P {yemek.protein} g · K {yemek.karbonhidrat} g · Y {yemek.yag} g
                   </Text>
                 </View>
                 <Text style={styles.arti}>＋</Text>
@@ -423,6 +611,24 @@ const sonuclar = useMemo(() => {
                 <Text style={styles.hesapMakro}>
                   Yağ: {hesap.yag} g
                 </Text>
+                <Text style={styles.hesapMikro}>
+                  Lif: {hesap.lif ?? "—"} g · Şeker: {hesap.seker ?? "—"} g
+                </Text>
+                <Text style={styles.hesapMikro}>
+                  Sodyum: {hesap.sodyum === undefined ? "—" : `${Math.round(hesap.sodyum)} mg`}
+                  {hesap.potasyum === undefined
+                    ? ""
+                    : ` · Potasyum: ${Math.round(hesap.potasyum)} mg`}
+                </Text>
+                <Text style={styles.hesapMikro}>
+                  Kalsiyum: {hesap.kalsiyum === undefined ? "—" : `${Math.round(hesap.kalsiyum)} mg`}
+                  {hesap.demir === undefined
+                    ? ""
+                    : ` · Demir: ${sayi(hesap.demir)} mg`}
+                </Text>
+                <Text style={styles.hesapKaynak}>
+                  {seciliYemek.mutfak} mutfağı · yaklaşık değer / 100 g
+                </Text>
               </View>
             )}
 
@@ -470,34 +676,52 @@ const sonuclar = useMemo(() => {
             </Text>
           </View>
         ) : (
-          ogunler.map((ogun) => (
-            <View key={ogun.id} style={styles.ogun}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.yemekAdi}>
-                  {ogun.ad}
-                </Text>
-                <Text style={styles.yemekKalori}>
-                  {ogun.gram} g · {ogun.kalori} kcal
-                </Text>
-              </View>
+          OGUN_TURLERI.map((tur) => {
+            const ogunGrubu = ogunler.filter(
+              (ogun) => (ogun.ogunTuru || "Ara öğün") === tur
+            );
+            if (ogunGrubu.length === 0) return null;
+            return (
+              <View key={tur} style={styles.ogunGrubu}>
+                <Text style={styles.ogunBaslik}>{tur}</Text>
+                {ogunGrubu.map((ogun) => (
+                  <View key={ogun.id} style={styles.ogun}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.yemekAdi}>{ogun.ad}</Text>
+                      <Text style={styles.yemekKalori}>
+                        {ogun.gram} g · {ogun.kalori} kcal
+                        {ogun.mutfak ? ` · ${ogun.mutfak}` : ""}
+                      </Text>
+                      <Text style={styles.resultMacros}>
+                        P {sayi(ogun.protein)} g · K {sayi(ogun.karbonhidrat)} g · Y {sayi(ogun.yag)} g
+                        {ogun.lif === undefined ? "" : ` · Lif ${sayi(ogun.lif)} g`}
+                      </Text>
+                    </View>
 
-              <Pressable
-                onPress={() => silmeOnayi(ogun.id)}
-                disabled={saving}
-              >
-                <Text style={styles.sil}>Sil</Text>
-              </Pressable>
-            </View>
-          ))
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={`${ogun.ad} kaydını sil`}
+                      onPress={() => silmeOnayi(ogun.id)}
+                      disabled={saving}
+                    >
+                      <Text style={styles.sil}>Sil</Text>
+                    </Pressable>
+                  </View>
+                ))}
+              </View>
+            );
+          })
         )}
 
         <Text style={styles.uyari}>
-          Besin değerleri USDA verilerinden alınan
-          yaklaşık değerlerdir. Tarif ve pişirme
-          yöntemine göre değişebilir. Günlük 2200 kcal
-          hedefi yalnızca örnektir ve tıbbi öneri değildir.
-          Günlük kayıtlar bu cihazda saklanır. Uygulama tanı
-          veya tedavi önermez.
+          Katalogda Türk, Akdeniz, Yunan, Levant, Kuzey Afrika, Hint, Meksika,
+          Japon, Kore, İspanyol, İtalyan ve Çin mutfaklarından kayıtlar bulunur.
+          Değerler USDA FoodData Central FNDDS referanslarından 100 g için
+          alınmıştır; ev tarifi, marka ve pişirme yöntemine göre değişebilir.
+          Bazı geleneksel yemeklerde benzer içerikli genel kayıt kullanılmıştır.
+          {` `}2200 kcal hedefi örnektir; kişisel veya tıbbi öneri değildir.
+          Günlük kayıtlar bu cihazda saklanır. Tanı veya tedavi için sağlık
+          uzmanına danışın.
         </Text>
       </ScrollView>
       </KeyboardAvoidingView>
@@ -587,13 +811,106 @@ const styles = StyleSheet.create({
   },
   makrolar: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    gap: 8,
     marginTop: 22,
   },
-  makro: {
-    color: "#475569",
+  makroKart: {
+    flex: 1,
+    minWidth: 0,
+    backgroundColor: "#F3F8F8",
+    borderRadius: 13,
+    padding: 11,
+  },
+  makroEtiket: {
+    color: "#64748B",
+    fontSize: 9,
+    fontWeight: "800",
+    letterSpacing: 0.3,
+  },
+  makroDeger: {
+    color: "#123047",
+    fontSize: 15,
+    fontWeight: "800",
+    marginTop: 5,
+  },
+  mikroSatiri: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 7,
+    marginTop: 14,
+  },
+  mikroDeger: {
+    color: "#52677B",
     fontSize: 12,
-    lineHeight: 22,
+    fontWeight: "600",
+  },
+  mikroAyirici: {
+    color: "#9AACB8",
+  },
+  mikroAltSatir: {
+    color: "#52677B",
+    fontSize: 11,
+    marginTop: 7,
+  },
+  hizliAlan: {
+    marginTop: 2,
+    marginBottom: 20,
+  },
+  hizliBaslik: {
+    color: "#52677B",
+    fontSize: 13,
+    fontWeight: "800",
+    marginBottom: 9,
+  },
+  hizliGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  hizliKart: {
+    width: "48%",
+    flexGrow: 1,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E3ECEE",
+    borderRadius: 13,
+    padding: 12,
+  },
+  hizliYemek: {
+    color: "#123047",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+  hizliDetay: {
+    color: "#087E80",
+    fontSize: 10,
+    marginTop: 5,
+  },
+  chipRow: {
+    gap: 8,
+    paddingBottom: 14,
+  },
+  chip: {
+    borderWidth: 1,
+    borderColor: "#DCE6EA",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 22,
+    paddingVertical: 9,
+    paddingHorizontal: 15,
+    marginBottom: 2,
+  },
+  chipSelected: {
+    borderColor: "#087E80",
+    backgroundColor: "#E4F6F2",
+  },
+  chipText: {
+    color: "#52677B",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  chipTextSelected: {
+    color: "#087E80",
   },
   bolum: {
     fontSize: 19,
@@ -639,6 +956,12 @@ const styles = StyleSheet.create({
     marginTop: 5,
     fontSize: 12,
   },
+  resultMacros: {
+    color: "#52677B",
+    marginTop: 5,
+    fontSize: 11,
+    lineHeight: 16,
+  },
   arti: {
     color: "#087E80",
     fontSize: 25,
@@ -680,6 +1003,18 @@ const styles = StyleSheet.create({
     color: "#475569",
     marginTop: 5,
   },
+  hesapMikro: {
+    color: "#52677B",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 5,
+  },
+  hesapKaynak: {
+    color: "#087E80",
+    fontSize: 11,
+    fontWeight: "700",
+    marginTop: 12,
+  },
   buton: {
     backgroundColor: "#087E80",
     padding: 18,
@@ -720,6 +1055,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     flexDirection: "row",
     alignItems: "center",
+  },
+  ogunGrubu: {
+    marginBottom: 16,
+  },
+  ogunBaslik: {
+    color: "#087E80",
+    fontSize: 14,
+    fontWeight: "800",
+    marginBottom: 8,
   },
   sil: {
     color: "#DC2626",
