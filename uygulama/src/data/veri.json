@@ -1,0 +1,62 @@
+[
+  {
+    "id": "k01",
+    "konu": "Hipertansiyon ve ilaç düzeni",
+    "metin": "Hipertansiyon (yüksek tansiyon) çoğu zaman belirti vermez; kişi kendini iyi hissetse de damarlara ve organlara zarar verebilir. Bu yüzden tansiyon ilaçları hekimin söylediği saatte ve düzenli kullanılır. Dikkat edilecekler: İlacı kendi kararınızla bırakmayın, azaltmayın ya da artırmayın; yan etki düşünüyorsanız hekiminize veya eczacınıza söyleyin. İlaçlarınızı her gün aynı saate bağlamak unutmayı azaltır.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Hypertension (who.int/health-topics/hypertension); T.C. Sağlık Bakanlığı, Hipertansiyon Tarama ve İzlem Kılavuzu (Erişkin), 2025"
+  },
+  {
+    "id": "k02",
+    "konu": "Evde tansiyon ölçümü",
+    "metin": "Evde ölçüm, tansiyonun günlük yaşamdaki seyrini görmeye yardım eder. Ölçümden önce en az beş dakika sessiz ve sakin dinlenin; kolunuzu düz bir yüzeyde, kalp hizasında tutun. Ölçümden önceki 30 dakika içinde kahve, sigara ve egzersizden kaçının. Her gün aynı saatlerde ölçün ve değerleri bir deftere veya forma yazın. Dikkat edilecekler: Değerleri hekiminize gösterin; tek bir ölçüme bakarak ilacınızı kendiniz değiştirmeyin. Çok yüksek değerle birlikte şiddetli baş ağrısı, göğüs ağrısı veya konuşma bozukluğu varsa 112'yi arayın.",
+    "kaynak": "American Heart Association, Monitoring Your Blood Pressure at Home (heart.org); T.C. Sağlık Bakanlığı, Hipertansiyon Tarama ve İzlem Kılavuzu (Erişkin), 2025"
+  },
+  {
+    "id": "k03",
+    "konu": "Hipertansiyonda tuz ve beslenme",
+    "metin": "Fazla tuz tansiyonu yükseltebilir. Yemeğe tuz eklemeyi azaltmak, işlenmiş gıdaları, hazır sosları ve hazır ürünleri sınırlamak ve sofradan tuzluğu kaldırmak yararlıdır. Taze ve az işlenmiş besinleri tercih edin. Dikkat edilecekler: Daha az sodyum içeren ürünleri seçin. Tuz yerine otlar ve baharatlarla lezzet verin. Kronik böbrek veya kalp hastalığınız varsa beslenme düzenini hekiminize veya diyetisyeninize danışın.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Salt reduction (who.int/news-room/fact-sheets/detail/salt-reduction); T.C. Sağlık Bakanlığı, Gıda ve İçecek Sektörü İçin Tuz Azaltma ve Protokolü Uygulama Rehberi, 2021"
+  },
+  {
+    "id": "k04",
+    "konu": "Diyabette ayak bakımı",
+    "metin": "Diyabette sinirler ve damarlar zamanla etkilenebilir; ayakta hissin azalması küçük yaraların fark edilmemesine yol açar. Her gün ayaklarınızı, parmak aralarını da kontrol ederek bakın (gerekirse aynayla veya yakınınızın yardımıyla). Ayaklarınızı her gün ılık (sıcak olmayan) suyla yıkayıp iyice kurulayın. Evde bile ayakkabı, çorap veya terlik giyin; çıplak ayakla gezmeyin. Dikkat edilecekler: Nasırları kendiniz almayın; tırnaklarınızı düz kesin ve keskin kenarları hafifçe törpüleyin. Kabarcık, yara, enfekte nasır veya batık tırnak fark ederseniz bir sonraki randevuyu beklemeden sağlık kuruluşuna başvurun.",
+    "kaynak": "CDC, Your Feet and Diabetes (cdc.gov/diabetes/diabetes-complications/diabetes-and-your-feet.html)"
+  },
+  {
+    "id": "k05",
+    "konu": "Diyabette düşük kan şekeri belirtileri",
+    "metin": "Kan şekeri çok düştüğünde titreme, terleme, üşüme, çarpıntı, açlık hissi, bulantı ve zihin bulanıklığı görülebilir. Bu belirtiler özellikle ilaç veya insülin kullananlarda, öğün atlandığında ya da alışılmadık bir efor sonrası ortaya çıkabilir. Belirti varsa ve ölçüm imkânı varsa kan şekerinizi ölçün; hekiminizin size öğrettiği şekilde hızlı etkili karbonhidrat alın ve yaklaşık 15 dakika sonra ölçümü tekrarlayın. Dikkat edilecekler: Şiddetli düşük kan şekeri acil bir durumdur; kişi bilincini kaybediyorsa veya yutamıyorsa 112'yi arayın. Sık tekrarlayan düşüklükleri hekiminize bildirin.",
+    "kaynak": "Amerikan Diyabet Derneği (ADA), Hypoglycemia symptoms and treatment (diabetes.org); NIDDK, Low Blood Glucose (Hypoglycemia) (niddk.nih.gov)"
+  },
+  {
+    "id": "k06",
+    "konu": "İlacı almayı unutursanız",
+    "metin": "İlaç dozunu unutmak sık yaşanan bir durumdur. Ne yapılacağı ilacın türüne göre değişir; bu bilgi ilacın kullanma talimatında (prospektüs) yazar. Dikkat edilecekler: Unuttuğunuz dozu telafi etmek için bir sonraki dozu kendi kendinize iki katına çıkarmayın. Ne yapacağınızdan emin değilseniz eczacınıza veya hekiminize danışın. Unutmayı azaltmak için ilacı günlük bir alışkanlığa bağlayın, hatırlatma kurun veya haftalık ilaç kutusu kullanın.",
+    "kaynak": "NHS Specialist Pharmacy Service, What should people do if they miss a dose of their medicine (sps.nhs.uk)"
+  },
+  {
+    "id": "k07",
+    "konu": "İlaçların evde saklanması",
+    "metin": "İlaçlar kutusunda ve kullanma talimatıyla birlikte saklanmalıdır. Çoğu ilaç serin, kuru ve ışıktan uzak bir yerde saklanır; banyo dolabı, duştan gelen nem ve sıcaklık nedeniyle uygun değildir. Mutfakta saklayacaksanız ocak, lavabo ve sıcak aletlerden uzak bir dolap seçin. Bazı ilaçlar buzdolabında saklanır; bunu kutusundan veya eczacıdan öğrenin. Dikkat edilecekler: Tüm ilaçları çocukların ulaşamayacağı yerde tutun. Son kullanma tarihi geçen veya rengi, kokusu değişen ilacı kullanmayın; nasıl atacağınızı eczacınıza sorun.",
+    "kaynak": "MedlinePlus (ABD Ulusal Tıp Kütüphanesi), Storing your medicines (medlineplus.gov/ency/patientinstructions/000534.htm)"
+  },
+  {
+    "id": "k08",
+    "konu": "İlaç listesi tutmak",
+    "metin": "Kullandığınız tüm ilaçların güncel bir listesi, hekim ve eczane ziyaretlerinde hata riskini azaltır. Listeye ilacın adını, ne için kullanıldığını, günde kaç kez ve hangi saatte alındığını yazın; reçetesiz ilaçları, vitaminleri ve bitkisel ürünleri de ekleyin. Dikkat edilecekler: Yeni bir hekime veya eczaneye giderken listeyi yanınızda götürün. Hekiminiz bir ilaç eklediğinde veya bıraktırdığında listeyi güncelleyin; ilacı kendi kararınızla bırakmak için listeden çıkarmayın.",
+    "kaynak": "MedlinePlus (ABD Ulusal Tıp Kütüphanesi), medlineplus.gov/ency/patientinstructions/000883.htm"
+  },
+  {
+    "id": "k09",
+    "konu": "Küçük yara bakımı",
+    "metin": "Yüzeysel bir kesik veya sıyrık için önce ellerinizi yıkayın. Kanama varsa temiz bir bezle birkaç dakika bastırın. Sonra yarayı akan temiz suyla yıkayın; sabunu yalnızca yaranın çevresinde kullanın, yaranın içine sürmeyin. Sonra temiz bir sargı veya yara bandıyla kapatın ve nemliyse ya da kirlendiyse değiştirin. Dikkat edilecekler: Yara çevresinde yayılan renk değişikliği, artan ağrı, akıntı, sıcaklık veya şişlik enfeksiyon belirtisi olabilir; sağlık kuruluşuna başvurun. Yara derin veya kirliyse ya da kiri tamamen temizleyemiyorsanız sağlık kuruluşuna gidin; son beş yılda tetanoz aşısı olmadıysanız bunu da sorun. Diyabetli kişilerin ayak yaralarında beklemeden başvurun.",
+    "kaynak": "Mayo Clinic, Cuts and scrapes: First aid (mayoclinic.org/first-aid/first-aid-cuts/basics/art-20056711)"
+  },
+  {
+    "id": "k10",
+    "konu": "Antibiyotik kullanımı",
+    "metin": "Antibiyotikler bakteri enfeksiyonlarında işe yarar; grip ve soğuk algınlığı gibi virüs enfeksiyonlarında yararı yoktur. Hekimin yazdığı antibiyotik, tam olarak söylediği şekilde kullanılır; kullanımı kendi kararınızla bırakmayın veya değiştirmeyin, ne zaman bırakacağınızı hekiminize veya eczacınıza sorun. Dikkat edilecekler: Hekim önermeden antibiyotik başlamayın; artan ilacı saklamayın ve başkasıyla paylaşmayın. Döküntü gibi bir yan etki fark ederseniz sağlık kuruluşuna veya eczacınıza danışın; nefes darlığı veya yüzde şişlik gibi şiddetli belirtilerde acile başvurun.",
+    "kaynak": "CDC, Antibiotic Do's and Don'ts (cdc.gov/antibiotic-use/about/index.html)"
+  }
+]
