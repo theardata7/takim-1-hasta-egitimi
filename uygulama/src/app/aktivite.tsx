@@ -48,6 +48,7 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
+import { ExerciseHowTo } from "../components/exercise-how-to";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
@@ -181,6 +182,7 @@ function MovementCard({
         </View>
       </View>
       <View style={styles.guidePanel}>
+        <ExerciseHowTo movement={movement} />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${movement.name} için hedef kas gruplarını incele`}
@@ -201,22 +203,6 @@ function MovementCard({
           </View>
           <Text style={styles.avatarPreviewArrow}>›</Text>
         </Pressable>
-        <View style={styles.guideSteps}>
-          <View style={styles.guideStep}>
-            <Text style={styles.guideStepNumber}>1</Text>
-            <Text style={styles.guideStepText}>Hazırlan</Text>
-          </View>
-          <Text style={styles.guideArrow}>→</Text>
-          <View style={styles.guideStep}>
-            <Text style={styles.guideStepNumber}>2</Text>
-            <Text style={styles.guideStepText}>Yavaşça uygula</Text>
-          </View>
-          <Text style={styles.guideArrow}>→</Text>
-          <View style={styles.guideStep}>
-            <Text style={styles.guideStepNumber}>3</Text>
-            <Text style={styles.guideStepText}>Kontrollü dön</Text>
-          </View>
-        </View>
       </View>
       <Text style={styles.bodyText}>{movement.form}</Text>
       <Text style={styles.alternativeText}>
@@ -1618,27 +1604,6 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontWeight: "400",
   },
-  guideSteps: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
-    flex: 1,
-  },
-  guideStep: { alignItems: "center", flex: 1 },
-  guideStepNumber: {
-    color: "#087E80",
-    fontSize: 16,
-    fontWeight: "900",
-    backgroundColor: "#DDEFE8",
-    overflow: "hidden",
-    borderRadius: 15,
-    width: 30,
-    height: 30,
-    textAlign: "center",
-    textAlignVertical: "center",
-  },
-  guideStepText: { color: "#738780", fontSize: 8, marginTop: 5, textAlign: "center" },
-  guideArrow: { color: "#9CB1AA", fontSize: 14 },
   alternativeText: {
     color: "#386D62",
     fontSize: 11,

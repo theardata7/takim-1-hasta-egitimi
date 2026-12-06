@@ -23,7 +23,7 @@ Beslenme kataloğu `src/data/yemek-katalogu.json` içinde 5.464 Türkçe adland�
 
 ### Fiziksel aktivite prototipi
 
-`/aktivite` ekranındaki 60 günlük içerik genel eğitim/prototip niteliğindedir; tıbbi rehabilitasyon, tanı, tedavi veya sağlık sonucu garantisi değildir ve sağlık uzmanı incelemesinden geçmemiştir. Egzersiz önizlemesi ön/arka kas anatomisi görselinde ilgili kas gruplarını kırmızı nabız vurgusuyla gösterir; bu eşleştirme yaklaşık ve şematiktir. Sayaç ve seçenekler düşük yoğunluklu alternatifi, dinlenmeyi ve hareketi atlamayı destekler. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında hareket durdurulmalı; acil belirtilerde 112 aranmalıdır.
+`/aktivite` ekranındaki 60 günlük içerik genel eğitim/prototip niteliğindedir; tıbbi rehabilitasyon, tanı, tedavi veya sağlık sonucu garantisi değildir ve sağlık uzmanı incelemesinden geçmemiştir. Her farklı hareket için başlangıç/hareket çizimi ve harekete özel üç adımlı yapılış rehberi bulunur. Egzersiz önizlemesi ön/arka kas anatomisi görselinde ilgili kas gruplarını kırmızı nabız vurgusuyla gösterir; bu eşleştirme yaklaşık ve şematiktir. Sayaç ve seçenekler düşük yoğunluklu alternatifi, dinlenmeyi ve hareketi atlamayı destekler. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında hareket durdurulmalı; acil belirtilerde 112 aranmalıdır.
 
 Kas görseli, OpenStax / Tomáš Kebert / umimeto.org tarafından hazırlanan [Wikimedia Commons “Muscles front and back.svg”](https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg) eserinden uyarlanmış, gri tonlamalı bir türevdir. Lisans: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Eserdeki kaynak ve değişiklik bilgisi uygulama içindeki kas analizi ekranında da gösterilir.
 

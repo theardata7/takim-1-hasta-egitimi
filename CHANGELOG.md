@@ -129,7 +129,8 @@
 - Türkçe beslenme günlüğü 5.464 kayıtla tamamlandı: 5.432 USDA kaydı, 32 tahmini kayıt ve 65 kaynak besin alanı. Otomatik çevirilerin uzman incelemesi hâlâ bekliyor.
 - 60 günlük aktivite planı, hesap/yönetim ekranları ve Groq tabanlı sağlık eğitim asistanı uygulama dalından `main`e taşındı.
 - Arda Ataseven'in bu haftaki uygulama kodu, birleştirme, test ve yerel üretim web derlemesi işleri tamamlandı.
-- Doğrulama: 39/39 test, TypeScript kontrolü, ESLint ve web export başarılı.
+- Aktivite kartlarına programdaki 20 farklı hareket için ayrı başlangıç/hareket çizimi ve özgün üç adımlı yapılış rehberi eklendi; kas analizi haritası yeniden hizalandı.
+- Doğrulama: 40/40 test, TypeScript kontrolü, ESLint ve web export başarılı.
 - Aktivite önizlemesi çocuk figüründen çıkarıldı; OpenStax / Tomáš Kebert kaynaklı CC BY-SA 4.0 kas anatomisi görseliyle ön/arka kas haritasına ve egzersize göre nabız veren kırmızı vurgulara dönüştürüldü. Kaynak ve lisans uygulama ekranında, bu dosyada ve uygulama README'sinde belirtilir.
 
 ### Bu hafta tamamlanmayan ekip işleri
@@ -141,4 +142,4 @@
 
 ### Sunum için kısa özet
 
-“Bu hafta uygulamanın ana geliştirmelerini `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite ve kullanıcı/yönetim özelliklerini bir araya getirdik. Egzersiz önizlemesini lisanslı anatomi görselinde hedef kasları kırmızı vurgulayan bir rehbere çevirdik. 39 otomatik testin yanı sıra tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ekipte bekliyor.”
+“Bu hafta uygulamanın ana geliştirmelerini `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite ve kullanıcı/yönetim özelliklerini bir araya getirdik. Egzersiz önizlemesini lisanslı anatomi görselinde hedef kasları kırmızı vurgulayan bir rehbere çevirdik ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik testin yanı sıra tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ekipte bekliyor.”

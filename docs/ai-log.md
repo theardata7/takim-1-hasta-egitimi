@@ -187,7 +187,7 @@ Erişim tarihi: 29 Kasım 2026.
 
 ### Doğrulama
 
-- `npm test`: 39/39 test başarılı.
+- `npm test`: 40/40 test başarılı.
 - `npm run typecheck` ve `npm run lint` başarılı.
 - `npx expo export --platform web` başarılı.
 - `main` GitHub'a gönderildi ve çalışma alanındaki `main` ile aynı commit'te.
@@ -201,4 +201,4 @@ Erişim tarihi: 29 Kasım 2026.
 
 ### Sunumda kullanılabilecek kısa anlatım
 
-“Bu hafta uygulamanın ana geliştirmelerini GitHub'daki `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite planını, hesap ve yönetim ekranlarını bir araya getirdik. Egzersiz rehberini çocuk figürü yerine ön ve arka anatomik görünümde hedef kasları kırmızı vurgulayan bir gösterime dönüştürdük. 39 otomatik test, tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ise ekipte bekliyor.”
+“Bu hafta uygulamanın ana geliştirmelerini GitHub'daki `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite planını, hesap ve yönetim ekranlarını bir araya getirdik. Egzersiz rehberini çocuk figürü yerine ön ve arka anatomik görünümde hedef kasları kırmızı vurgulayan bir gösterime dönüştürdük ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik test, tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ise ekipte bekliyor.”
