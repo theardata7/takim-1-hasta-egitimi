@@ -95,6 +95,12 @@ export default function AuthScreen() {
           <Text style={styles.subtitle}>
             Kişisel ilerlemeni güvenli biçimde sakla ve kaldığın yerden devam et.
           </Text>
+          {!registering && (
+            <Text style={styles.adminHint}>
+              Yönetici hesabı da bu ekrandan giriş yapar; panel erişimi
+              veritabanındaki yönetici rolüne göre açılır.
+            </Text>
+          )}
 
           <View style={styles.card}>
             <View style={styles.modeSwitch}>
@@ -265,6 +271,13 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     marginTop: 10,
     marginBottom: 26,
+  },
+  adminHint: {
+    color: "#45655D",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: -14,
+    marginBottom: 18,
   },
   card: {
     backgroundColor: "#FFFFFF",

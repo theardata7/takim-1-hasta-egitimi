@@ -42,6 +42,42 @@ test("public registration requires consent and cannot select a privileged role",
   assert.equal("role" in accepted, false);
 });
 
+test("admin user listing searches names and emails with a bounded page", async () => {
+  const queries = [];
+  const service = createAuthService({
+    pool: {
+      query: async (sql, values) => {
+        queries.push({ sql, values });
+        return /SELECT id, email/.test(sql)
+          ? {
+              rows: [
+                {
+                  id: "14",
+                  email: "ayse@example.com",
+                  full_name: "Ayşe Test",
+                  role: "patient",
+                  is_active: true,
+                  created_at: "2026-12-01T10:00:00.000Z",
+                },
+              ],
+            }
+          : { rows: [{ total: 61 }] };
+      },
+    },
+  });
+
+  const result = await service.listUsers({
+    limit: 20,
+    offset: 40,
+    search: "  Ayşe  ",
+  });
+  assert.equal(result.total, 61);
+  assert.equal(result.users[0].email, "ayse@example.com");
+  assert.deepEqual(queries[0].values, ["Ayşe", 20, 40]);
+  assert.deepEqual(queries[1].values, ["Ayşe"]);
+  assert.match(queries[0].sql, /POSITION/);
+});
+
 test("stores per-user progress and milestones in one transaction", async () => {
   const statements = [];
   const client = {

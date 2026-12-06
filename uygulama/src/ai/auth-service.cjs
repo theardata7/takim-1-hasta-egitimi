@@ -683,18 +683,35 @@ function createAuthService({ pool, passwordHasher = hashPassword } = {}) {
     return { status: 200, body: { basarili: true, gun: result.rows[0] } };
   }
 
-  async function listUsers({ limit = 50, offset = 0 } = {}) {
+  async function listUsers({ limit = 50, offset = 0, search = "" } = {}) {
     const boundedLimit = Math.min(100, Math.max(1, Number(limit) || 50));
     const boundedOffset = Math.max(0, Number(offset) || 0);
-    const result = await pool.query(
-      `SELECT id, email, full_name, role, is_active, created_at
-       FROM users ORDER BY created_at DESC LIMIT $1 OFFSET $2`,
-      [boundedLimit, boundedOffset]
-    );
-    return result.rows.map((row) => ({
-      ...publicUser(row),
-      isActive: row.is_active,
-    }));
+    const normalizedSearch =
+      typeof search === "string" ? search.trim().slice(0, 100) : "";
+    const [result, countResult] = await Promise.all([
+      pool.query(
+        `SELECT id, email, full_name, role, is_active, created_at
+         FROM users
+         WHERE $1 = '' OR POSITION(LOWER($1) IN LOWER(full_name)) > 0
+                       OR POSITION(LOWER($1) IN LOWER(email)) > 0
+         ORDER BY created_at DESC LIMIT $2 OFFSET $3`,
+        [normalizedSearch, boundedLimit, boundedOffset]
+      ),
+      pool.query(
+        `SELECT COUNT(*)::int AS total
+         FROM users
+         WHERE $1 = '' OR POSITION(LOWER($1) IN LOWER(full_name)) > 0
+                       OR POSITION(LOWER($1) IN LOWER(email)) > 0`,
+        [normalizedSearch]
+      ),
+    ]);
+    return {
+      users: result.rows.map((row) => ({
+        ...publicUser(row),
+        isActive: row.is_active,
+      })),
+      total: countResult.rows[0].total,
+    };
   }
 
   async function setUserActive(actorId, userId, isActive) {

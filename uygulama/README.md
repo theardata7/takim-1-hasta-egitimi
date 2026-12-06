@@ -6,7 +6,7 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 
 - Hasta eğitimi ve detay sayfaları
 - Tansiyon, su ve beslenme takibi
-- 69 Türkçe adlandırılmış kayıtla Türk ve 12 dünya mutfağından besin günlüğü; kalori, protein, karbonhidrat, yağ, lif, şeker, sodyum, potasyum, kalsiyum ve demir takibi
+- 5.464 Türkçe besin/yemek kaydıyla besin günlüğü: 5.432 USDA FNDDS kaydı ve 32 tahmini temel besin/Türk yemeği kaydı; makro, mikro ve 65 kaynak besin alanı
 - Yetişkinler için yaklaşık kalori/makro hesaplayıcı
 - Groq API destekli genel sağlık sohbeti (ücretsiz plan kotasıyla)
 - Eğitim detaylarında benzer öneriler
@@ -19,7 +19,7 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 
 Tansiyon, ilaç, su ve beslenme günlükleri AsyncStorage'da kullanıcı hesabına göre yerel olarak ayrılır; bu kayıtlar sunucuya yüklenmez ve cihazlar arasında eşitlenmez. Aktivite ilerlemesi oturum açıldığında PostgreSQL'e eşitlenir. Yönetici uç noktaları kişisel sağlık günlüklerini okumaz. Gerçek hasta verileri geliştirme/test için kullanılmamalıdır. Sağlık içerikleri ve hesaplamalar sağlık uzmanı değerlendirmesini bekler.
 
-Beslenme kataloğu `src/data/yemek-katalogu.json` içinde Türkçe adlandırılmış, mutfak/kategori etiketli ve USDA FNDDS kaynak kimliği taşıyan seçilmiş kayıtlardır. Değerler 100 g içindir; geleneksel yemeklerde eşdeğer genel kayıt referans alınmış olabilir. İngilizce ham kaynak veritabanı uygulama deposunda tutulmaz. Besin değerleri yaklaşık eğitim amaçlıdır, tarif/marka/pişirme farkları gerçek sonucu değiştirir.
+Beslenme kataloğu `src/data/yemek-katalogu.json` içinde 5.464 Türkçe adlandırılmış kayıt içerir. USDA FNDDS 2021–2023 kaynağındaki 5.432 kaydın ad, kategori, besin adı ve porsiyon açıklamaları otomatik çevrilmiştir; çeviriler uzman tarafından doğrulanmamıştır. Besin değeri bulunan 5.431 kayıtta 65 kaynak besin alanının 100 g değerleri saklanır. Kaynağın değer sağlamadığı tek kayıt açıkça belirtilir ve günlüğe eklenemez. 32 temel besin/geleneksel yemek tahmini makro ve mikro değerleri taşır ve ekranda tahmini olarak işaretlenir. Tarif/marka/pişirme farkları sonucu değiştirir. İngilizce ham kaynak veritabanı uygulama deposunda tutulmaz; katalog sağlık önerisi değildir.
 
 ### Fiziksel aktivite prototipi
 
@@ -43,6 +43,14 @@ Komutları depo kökünden çalıştırın.
    npm.cmd run db:migrate
    ```
 
+   İlk yönetici bilgileri `sunucu/.env` içindeki `INITIAL_ADMIN_EMAIL` ve
+   `INITIAL_ADMIN_PASSWORD` değerleridir. En az 12 karakterli, benzersiz bir
+   parola kullanın; bu bilgileri sohbete veya kaynak koduna yazmayın. İlk
+   yönetici hesabı oluşturulduktan sonra uygulamadaki **Giriş yap** ekranından
+   bu e-posta/parolayla giriş yapın; yönetici rolü sizi panele yönlendirir.
+   Hasta hesapları aynı kayıt ekranından açılır. Hesaplar PostgreSQL'de tutulur;
+   tansiyon, ilaç, su ve beslenme günlükleri bu sürümde cihazda kalır.
+
 4. API sunucusunu başlatın:
 
    ```powershell
@@ -59,6 +67,11 @@ Komutları depo kökünden çalıştırın.
    ```
 
    Telefonda `EXPO_PUBLIC_API_URL`, web geliştirmede `EXPO_PUBLIC_WEB_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın (ör. `http://192.168.1.100:3002`) ve API `.env` içindeki `CORS_ORIGINS` listesini web origin'inize göre düzenleyin. PostgreSQL veya bootstrap yöneticisi yapılandırılmamışsa hesap uç noktaları açıkça hata verir. Web'de `EXPO_PUBLIC_WEB_API_URL` boş bırakılırsa Expo Router aynı-origin API route'ları kullanılır; Expo Hosting'de bu route'ların Express'e proxy yapması için server ortamında `API_SERVER_URL` gerekir. Canlı yayın için API ve PostgreSQL'in ayrıca HTTPS ile barındırılması gerekir.
+
+Yönetim paneli hesap özetlerini, kullanıcı aramasını/sayfalamayı ve içerik
+yönetimini sunar. Sağlık takip verilerini veya kullanıcı parolalarını göstermez.
+Gerçek veritabanı bağlantısı ve ilk yönetici hesabı olmadan admin girişi
+yapılamaz; uygulama açılışta örnek/yapay admin hesabı oluşturmaz.
 
 ## Kontroller
 

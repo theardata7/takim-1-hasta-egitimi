@@ -256,22 +256,27 @@ function createApp({
     if (!user) return;
     const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
     const offset = req.query.offset === undefined ? 0 : Number(req.query.offset);
+    const search = req.query.search === undefined ? "" : req.query.search;
     if (
       !Number.isInteger(limit) ||
       limit < 1 ||
       limit > 100 ||
       !Number.isInteger(offset) ||
       offset < 0 ||
-      offset > 100_000
+      offset > 100_000 ||
+      typeof search !== "string" ||
+      search.length > 100
     ) {
       return res.status(400).json({
         basarili: false,
         hata: "Sayfalama bilgisi geçersiz.",
       });
     }
+    const result = await authService.listUsers({ limit, offset, search });
     return res.json({
       basarili: true,
-      kullanicilar: await authService.listUsers({ limit, offset }),
+      kullanicilar: result.users,
+      toplam: result.total,
     });
   });
 

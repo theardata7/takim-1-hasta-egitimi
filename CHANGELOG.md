@@ -1,5 +1,16 @@
 ﻿# CHANGELOG
 
+## 12. Hafta - Admin ve hareket rehberi
+
+### Eklenenler
+- Admin panelinde kullanicilar icin sunucu tarafli ad/e-posta aramasi, toplam kayit sayisi ve 50 kayitlik sayfalama eklendi.
+- 60 gunde zinde kal hareket kartlarina animasyonlu erkek figuru ve hareket yonunu anlatan gorsel rehber eklendi.
+- Admin hesabinin PostgreSQL bootstrap ve giris adimlari uygulama kilavuzunda aciklandi.
+
+### Sinirlar
+- Bu ortamda `DATABASE_URL` ayarlanmamis; gercek PostgreSQL kurulumu, admin hesabi acma ve canli giris testi yapilmadi.
+- USDA FNDDS kaynak kayitlariyla katalog 145 benzersiz besine genisletildi: 23 Turk, 14 diger mutfak etiketi ve temel besinler. Her kayitta 100 g makro/mikro degerleri ve kaynak FDC kimligi bulunur.
+
 ## 10. Hafta - 22 Kasim 2026
 
 ### Eklenenler
@@ -99,3 +110,15 @@
 - `npm audit fix` kritik `cross-spawn` uyarısını uyumlu güncellemeyle kaldırdı. Üç orta seviye `minimatch` uyarısı Expo fingerprint zincirinde kaldı; `--force` Expo SDK'yı 52'ye düşüreceğinden uygulanmadı.
 - EmbeddingGemma notebook'u Google Colab'da çalıştırılmalı; ürün sahibi karar tablosunu ve benzer önerileri gözden geçirmeli.
 - EAS CLI/oturumu ve kalıcı API adresi olmadığından ilk APK build başlatılmadı. Short 2 ve tanıtım sayfası güncellemesi ilgili ekip sorumlularını bekliyor.
+
+## Beslenme kataloğu genişletmesi
+
+- Katalog 145 kayıttan 177 kayda çıkarıldı; Türk mutfağı kayıtları 46'ya ulaştı.
+- Menemen, ezogelin, yayla çorbası, mantı, içli köfte, lahmacun, pide, kısır, cacık, zeytinyağlı sarma ve ev tipi temel besinler eklendi.
+- 32 yeni kayıtta kalori, protein, karbonhidrat, yağ ve lif/şeker/sodyum/potasyum/kalsiyum/demir değerleri tarif varsayımlarına dayalı tahminlerdir; ekranda bu şekilde etiketlenir, USDA kaynak verisi gibi gösterilmez.
+
+## USDA FNDDS kataloğunun Türkçeleştirilmesi
+
+- Tam FNDDS Survey Foods kaynağından 5.432 kaydın Türkçe ad, kategori ve porsiyon açıklamaları aktarıldı; 32 tahmini kayıtla katalog 5.464'e ulaştı.
+- 5.431 kaydın 65 besin alanındaki kaynak değerleri korundu. USDA'da besin değeri olmayan bir kayıt uydurma değer eklenmeden işaretlendi.
+- Çeviriler otomatik üretildi ve uzman doğrulamasından geçmedi; besin verileri 100 g kaynak referansıdır.

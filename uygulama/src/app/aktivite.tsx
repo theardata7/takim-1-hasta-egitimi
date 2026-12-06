@@ -47,6 +47,7 @@ import {
   accountStorageKey,
   migrateLegacyGuestValue,
 } from "../services/account-storage";
+import { ExerciseAvatar } from "../components/exercise-avatar";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
@@ -159,8 +160,10 @@ function Button({
 
 function MovementCard({
   movement,
+  onPreview,
 }: {
   movement: ExercisePlan;
+  onPreview: (movement: ExercisePlan) => void;
 }) {
   return (
     <View style={styles.movementCard}>
@@ -178,6 +181,26 @@ function MovementCard({
         </View>
       </View>
       <View style={styles.guidePanel}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${movement.name} için 3D animasyonu izle`}
+          onPress={() => onPreview(movement)}
+          style={({ pressed }) => [
+            styles.avatarPreviewButton,
+            pressed && styles.buttonPressed,
+          ]}
+        >
+          <View style={styles.avatarPlayIcon}>
+            <Text style={styles.avatarPlayText}>▶</Text>
+          </View>
+          <View style={styles.avatarPreviewCopy}>
+            <Text style={styles.avatarPreviewTitle}>3D hareket gösterimi</Text>
+            <Text style={styles.avatarPreviewSubtitle}>
+              Özgün karakter animasyonunu izle
+            </Text>
+          </View>
+          <Text style={styles.avatarPreviewArrow}>›</Text>
+        </Pressable>
         <View style={styles.guideSteps}>
           <View style={styles.guideStep}>
             <Text style={styles.guideStepNumber}>1</Text>
@@ -200,8 +223,9 @@ function MovementCard({
         Daha hafif seçenek: {movement.alternative}
       </Text>
       <Text style={styles.accessibilityNote}>
-        Hareket gösterimi statiktir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi
-        nefes darlığında hemen dur.
+        Animasyon hareketin genel yönünü gösterir, kişiye özel egzersiz talimatı
+        değildir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında
+        hemen dur.
       </Text>
     </View>
   );
@@ -228,6 +252,9 @@ export default function ActivityScreen() {
   const [reminderTime, setReminderTime] = useState("08:00");
   const [reminderId, setReminderId] = useState<string | null>(null);
   const [milestone, setMilestone] = useState<number | null>(null);
+  const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
+    null
+  );
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
 
   const summary = useMemo(() => getActivitySummary(progress), [progress]);
@@ -893,6 +920,7 @@ export default function ActivityScreen() {
                 <MovementCard
                   key={`warmup-${movement.name}-${index}`}
                   movement={movement}
+                  onPreview={setPreviewMovement}
                 />
               ))}
               <Text style={styles.sectionTitle}>Ana hareketler</Text>
@@ -900,6 +928,7 @@ export default function ActivityScreen() {
                 <MovementCard
                   key={`exercise-${movement.name}-${index}`}
                   movement={movement}
+                  onPreview={setPreviewMovement}
                 />
               ))}
               <Text style={styles.sectionTitle}>Soğuma</Text>
@@ -907,6 +936,7 @@ export default function ActivityScreen() {
                 <MovementCard
                   key={`cooldown-${movement.name}-${index}`}
                   movement={movement}
+                  onPreview={setPreviewMovement}
                 />
               ))}
               <View style={styles.modalButtons}>
@@ -1029,8 +1059,8 @@ export default function ActivityScreen() {
                 />
               </View>
               <Text style={styles.accessibilityNote}>
-                Azaltılmış hareket tercihi için animasyon kullanılmıyor; sayaç
-                ve statik açıklama gösteriliyor. Sayaç tahmini uygulama
+                3D hareket önizlemesi isteğe bağlıdır; sayaç ve metin
+                açıklamaları animasyondan bağımsızdır. Sayaç tahmini uygulama
                 süresidir; tekrar sayısında kendi temponda ilerle.
               </Text>
               <Text style={styles.progressText}>
@@ -1042,6 +1072,45 @@ export default function ActivityScreen() {
               <ActivityIndicator color="#087E80" />
             </View>
           )}
+        </SafeAreaView>
+      </Modal>
+
+      <Modal
+        animationType="slide"
+        visible={previewMovement !== null}
+        onRequestClose={() => setPreviewMovement(null)}
+      >
+        <SafeAreaView style={styles.avatarModalSafe}>
+          <View style={styles.avatarModalContent}>
+            <View style={styles.avatarModalHeader}>
+              <View style={styles.flex}>
+                <Text style={styles.avatarModalEyebrow}>
+                  3D HAREKET ÖNİZLEMESİ
+                </Text>
+                <Text style={styles.avatarModalTitle}>
+                  {previewMovement?.name}
+                </Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="3D hareket önizlemesini kapat"
+                onPress={() => setPreviewMovement(null)}
+                style={styles.avatarCloseButton}
+              >
+                <Text style={styles.avatarCloseText}>Kapat</Text>
+              </Pressable>
+            </View>
+            {previewMovement && (
+              <ExerciseAvatar
+                key={previewMovement.name}
+                movementName={previewMovement.name}
+              />
+            )}
+            <Text style={styles.avatarModalNote}>
+              Bu özgün 3D animasyon yalnızca hareketin genel yönünü gösterir;
+              kişiye özel egzersiz veya tıbbi talimat değildir.
+            </Text>
+          </View>
         </SafeAreaView>
       </Modal>
 
@@ -1423,6 +1492,47 @@ const styles = StyleSheet.create({
     maxWidth: 800,
     alignSelf: "center",
   },
+  avatarModalSafe: { flex: 1, backgroundColor: "#F4F8F6" },
+  avatarModalContent: {
+    flex: 1,
+    width: "100%",
+    maxWidth: 840,
+    alignSelf: "center",
+    justifyContent: "center",
+    padding: 20,
+  },
+  avatarModalHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginBottom: 18,
+  },
+  avatarModalEyebrow: {
+    color: "#0D8B83",
+    fontSize: 10,
+    fontWeight: "900",
+    letterSpacing: 1.4,
+  },
+  avatarModalTitle: {
+    color: "#203D3A",
+    fontSize: 22,
+    fontWeight: "900",
+    marginTop: 4,
+  },
+  avatarCloseButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 13,
+    borderRadius: 12,
+    backgroundColor: "#E3EFEA",
+  },
+  avatarCloseText: { color: "#31574D", fontSize: 12, fontWeight: "900" },
+  avatarModalNote: {
+    color: "#718782",
+    fontSize: 12,
+    lineHeight: 18,
+    marginTop: 14,
+    textAlign: "center",
+  },
   modalTitle: {
     color: "#203D3A",
     fontSize: 26,
@@ -1464,13 +1574,54 @@ const styles = StyleSheet.create({
     backgroundColor: "#F4F8F6",
     borderRadius: 14,
     paddingVertical: 14,
-    paddingHorizontal: 8,
+    paddingHorizontal: 12,
     marginTop: 13,
+    flexDirection: "column",
+    alignItems: "center",
+    gap: 13,
+  },
+  avatarPreviewButton: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 13,
+    borderRadius: 14,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#DCEBE5",
+  },
+  avatarPlayIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#087E80",
+  },
+  avatarPlayText: { color: "#FFFFFF", fontSize: 13, fontWeight: "900" },
+  avatarPreviewCopy: { flex: 1 },
+  avatarPreviewTitle: {
+    color: "#23433F",
+    fontSize: 12,
+    fontWeight: "900",
+  },
+  avatarPreviewSubtitle: {
+    color: "#718782",
+    fontSize: 10,
+    marginTop: 3,
+  },
+  avatarPreviewArrow: {
+    color: "#0D8B83",
+    fontSize: 25,
+    fontWeight: "400",
   },
   guideSteps: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-around",
+    flex: 1,
   },
   guideStep: { alignItems: "center", flex: 1 },
   guideStepNumber: {

@@ -27,23 +27,29 @@ type Yemek = {
   mutfak: string;
   kategori: string;
   etiketler: string[];
-  kalori: number;
-  protein: number;
-  karbonhidrat: number;
-  yag: number;
+  veriTuru?: "usda" | "tahmini" | "veri-yok";
+  kalori?: number;
+  protein?: number;
+  karbonhidrat?: number;
+  yag?: number;
   lif?: number;
   seker?: number;
   sodyum?: number;
   potasyum?: number;
   kalsiyum?: number;
   demir?: number;
+  besinDegerleri?: Record<string, number>;
+  porsiyonlar?: { gram: number; aciklama: string }[];
 };
+
+type BesinAlani = { id: number; ad: string; birim: string };
 
 type Ogun = {
   id: string;
   ad: string;
   mutfak?: string;
   ogunTuru?: string;
+  veriTuru?: "usda" | "tahmini";
   gram: number;
   kalori: number;
   protein: number;
@@ -57,7 +63,19 @@ type Ogun = {
   demir?: number;
 };
 
+function hasRequiredMacros(
+  food: Yemek | null
+): food is Yemek & Required<Pick<Yemek, "kalori" | "protein" | "karbonhidrat" | "yag">> {
+  return Boolean(
+    food &&
+      [food.kalori, food.protein, food.karbonhidrat, food.yag].every(
+        (value) => typeof value === "number" && Number.isFinite(value)
+      )
+  );
+}
+
 const yemekler = yemekKatalogu.besinler as Yemek[];
+const usdaBesinAlanlari = yemekKatalogu.bilgi.usdaBesinAlanlari as BesinAlani[];
 
 const GUNLUK_HEDEF = 2200;
 const KAYIT_ANAHTARI = "@iyi-yasam/beslenme-v1";
@@ -109,6 +127,7 @@ function isOgun(value: unknown): value is Ogun {
 export default function BeslenmeEkrani() {
   const [arama, setArama] = useState("");
   const [seciliYemek, setSeciliYemek] = useState<Yemek | null>(null);
+  const [besinDetaylariAcik, setBesinDetaylariAcik] = useState(false);
   const [gram, setGram] = useState("100");
   const [ogunTuru, setOgunTuru] = useState<(typeof OGUN_TURLERI)[number]>("Öğle");
   const [seciliMutfak, setSeciliMutfak] = useState("Tümü");
@@ -193,7 +212,7 @@ const sonuclar = useMemo(() => {
 
   const hesap = useMemo(() => {
     if (
-      !seciliYemek ||
+      !hasRequiredMacros(seciliYemek) ||
       !Number.isFinite(miktar) ||
       miktar <= 0 ||
       miktar > 5000
@@ -262,6 +281,7 @@ const sonuclar = useMemo(() => {
 
   function yemekSec(yemek: Yemek) {
     setSeciliYemek(yemek);
+    setBesinDetaylariAcik(false);
     setArama(yemek.ad);
     setGram("100");
     Keyboard.dismiss();
@@ -269,18 +289,22 @@ const sonuclar = useMemo(() => {
 
   function temizle() {
     setSeciliYemek(null);
+    setBesinDetaylariAcik(false);
     setArama("");
     setGram("100");
   }
 
   async function ogunEkle() {
     if (!seciliYemek || !hesap || saving || loadState !== "ready") return;
+    const veriTuru: NonNullable<Ogun["veriTuru"]> =
+      seciliYemek.veriTuru === "tahmini" ? "tahmini" : "usda";
     const yeniOgunler = [
       ...ogunler,
       {
         id: `${Date.now()}-${Math.random()}`,
         ad: seciliYemek.ad,
         mutfak: seciliYemek.mutfak,
+        veriTuru,
         ogunTuru,
         gram: miktar,
         ...hesap,
@@ -553,10 +577,17 @@ const sonuclar = useMemo(() => {
                     {yemek.ad}
                   </Text>
                   <Text style={styles.yemekKalori}>
-                    {yemek.mutfak} · 100 g · {yemek.kalori} kcal
+                    {yemek.mutfak === "Genel besinler"
+                      ? yemek.kategori
+                      : `${yemek.mutfak} · ${yemek.kategori}`}{" "}
+                    · 100 g ·{" "}
+                    {yemek.kalori === undefined
+                      ? "besin değeri yok"
+                      : `${yemek.kalori} kcal`}
+                    {yemek.veriTuru === "tahmini" ? " · tahmini" : ""}
                   </Text>
                   <Text style={styles.resultMacros}>
-                    P {yemek.protein} g · K {yemek.karbonhidrat} g · Y {yemek.yag} g
+                    P {yemek.protein ?? "—"} g · K {yemek.karbonhidrat ?? "—"} g · Y {yemek.yag ?? "—"} g
                   </Text>
                 </View>
                 <Text style={styles.arti}>＋</Text>
@@ -627,9 +658,77 @@ const sonuclar = useMemo(() => {
                     : ` · Demir: ${sayi(hesap.demir)} mg`}
                 </Text>
                 <Text style={styles.hesapKaynak}>
-                  {seciliYemek.mutfak} mutfağı · yaklaşık değer / 100 g
+                  {seciliYemek.veriTuru === "tahmini"
+                    ? "tarif varsayımına dayalı tahmini değer / 100 g"
+                    : "USDA FNDDS kaynak değeri / 100 g"}
                 </Text>
+                {seciliYemek.besinDegerleri &&
+                  Object.keys(seciliYemek.besinDegerleri).length > 0 && (
+                    <>
+                      <Pressable
+                        accessibilityRole="button"
+                        accessibilityState={{ expanded: besinDetaylariAcik }}
+                        onPress={() =>
+                          setBesinDetaylariAcik((isOpen) => !isOpen)
+                        }
+                        style={styles.nutrientToggle}
+                      >
+                        <Text style={styles.nutrientToggleText}>
+                          {besinDetaylariAcik
+                            ? "Tüm besin değerlerini gizle"
+                            : `65 USDA besin değerini göster (${miktar} g)`}
+                        </Text>
+                      </Pressable>
+                      {besinDetaylariAcik && (
+                        <View style={styles.nutrientDetails}>
+                          {usdaBesinAlanlari.map((field) => {
+                            const value =
+                              seciliYemek.besinDegerleri?.[String(field.id)];
+                            if (value === undefined) return null;
+                            const adjustedValue = Number(
+                              ((value * miktar) / 100).toFixed(3)
+                            ).toLocaleString("tr-TR");
+                            return (
+                              <View key={field.id} style={styles.nutrientRow}>
+                                <Text style={styles.nutrientName}>
+                                  {field.ad}
+                                </Text>
+                                <Text style={styles.nutrientValue}>
+                                  {adjustedValue} {field.birim}
+                                </Text>
+                              </View>
+                            );
+                          })}
+                          {(seciliYemek.porsiyonlar || []).filter(
+                            (portion) => portion.gram > 0
+                          ).length > 0 && (
+                            <View style={styles.servingDetails}>
+                              <Text style={styles.nutrientSectionTitle}>
+                                USDA porsiyon karşılıkları
+                              </Text>
+                              {seciliYemek.porsiyonlar
+                                ?.filter((portion) => portion.gram > 0)
+                                .map((portion, index) => (
+                                  <Text
+                                    key={`${portion.gram}-${index}`}
+                                    style={styles.nutrientServing}
+                                  >
+                                    {portion.aciklama} · {portion.gram} g
+                                  </Text>
+                                ))}
+                            </View>
+                          )}
+                        </View>
+                      )}
+                    </>
+                  )}
               </View>
+            )}
+            {seciliYemek.veriTuru === "veri-yok" && (
+              <Text style={styles.noNutritionNotice}>
+                USDA kaynağında bu kayıt için besin değerleri yok. Tahmin
+                eklenmediği için günlüğe kaydedilemiyor.
+              </Text>
             )}
 
             <Pressable
@@ -691,6 +790,7 @@ const sonuclar = useMemo(() => {
                       <Text style={styles.yemekKalori}>
                         {ogun.gram} g · {ogun.kalori} kcal
                         {ogun.mutfak ? ` · ${ogun.mutfak}` : ""}
+                        {ogun.veriTuru === "tahmini" ? " · tahmini" : ""}
                       </Text>
                       <Text style={styles.resultMacros}>
                         P {sayi(ogun.protein)} g · K {sayi(ogun.karbonhidrat)} g · Y {sayi(ogun.yag)} g
@@ -714,11 +814,15 @@ const sonuclar = useMemo(() => {
         )}
 
         <Text style={styles.uyari}>
-          Katalogda Türk, Akdeniz, Yunan, Levant, Kuzey Afrika, Hint, Meksika,
-          Japon, Kore, İspanyol, İtalyan ve Çin mutfaklarından kayıtlar bulunur.
-          Değerler USDA FoodData Central FNDDS referanslarından 100 g için
-          alınmıştır; ev tarifi, marka ve pişirme yöntemine göre değişebilir.
-          Bazı geleneksel yemeklerde benzer içerikli genel kayıt kullanılmıştır.
+          Katalogda Türk yemekleri, temel besinler ve dünya mutfaklarından
+          kayıtlar bulunur. USDA adları, kategorileri ve porsiyon açıklamaları
+          otomatik çevrilmiştir; çeviride hata olabilir. FNDDS besin değerleri
+          kaynak verisidir;
+          &quot;tahmini&quot; işaretli yemeklerin makro ve mikro değerleri genel tarif
+          varsayımlarıyla yaklaşık hesaplanmıştır, doğrulanmış ölçüm değildir.
+          Kaynağın 65 besin alanı seçilen yemeğin ayrıntılarında bulunur. Tüm
+          değerler 100 g içindir; tarif, marka ve pişirme yöntemine göre
+          değişebilir.
           {` `}2200 kcal hedefi örnektir; kişisel veya tıbbi öneri değildir.
           Günlük kayıtlar bu cihazda saklanır. Tanı veya tedavi için sağlık
           uzmanına danışın.
@@ -1014,6 +1118,65 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
+  },
+  nutrientToggle: {
+    marginTop: 14,
+    paddingVertical: 11,
+    borderTopWidth: 1,
+    borderTopColor: "#D8E9E4",
+  },
+  nutrientToggleText: {
+    color: "#087E80",
+    fontSize: 12,
+    fontWeight: "900",
+  },
+  nutrientDetails: {
+    paddingTop: 7,
+  },
+  nutrientRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 12,
+    paddingVertical: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E0EEEA",
+  },
+  nutrientName: {
+    flex: 1,
+    color: "#52677B",
+    fontSize: 11,
+  },
+  nutrientValue: {
+    color: "#23433F",
+    fontSize: 11,
+    fontWeight: "800",
+    textAlign: "right",
+  },
+  servingDetails: {
+    marginTop: 12,
+    paddingTop: 11,
+    borderTopWidth: 1,
+    borderTopColor: "#D8E9E4",
+  },
+  nutrientSectionTitle: {
+    color: "#23433F",
+    fontSize: 12,
+    fontWeight: "900",
+    marginBottom: 5,
+  },
+  nutrientServing: {
+    color: "#52677B",
+    fontSize: 11,
+    lineHeight: 17,
+  },
+  noNutritionNotice: {
+    color: "#7A4B18",
+    backgroundColor: "#FFF7E8",
+    borderRadius: 12,
+    padding: 12,
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 14,
   },
   buton: {
     backgroundColor: "#087E80",

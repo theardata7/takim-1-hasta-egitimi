@@ -58,7 +58,7 @@ function fakeAuthService() {
       return { status: 200, body: { basarili: true } };
     },
     getAdminSummary: async () => ({ totalPatients: 1 }),
-    listUsers: async () => [],
+    listUsers: async () => ({ users: [], total: 0 }),
     setUserActive: async () => ({ status: 200, body: { basarili: true } }),
     getAdminContent: async () => ({
       articles: [],
@@ -158,6 +158,39 @@ test("requires an authenticated patient and blocks patient access to admin APIs"
       assert.equal(denied.status, 403);
     }
   );
+});
+
+test("admin user search is paginated and rejects oversized search text", async () => {
+  const authService = fakeAuthService();
+  let receivedOptions;
+  authService.listUsers = async (options) => {
+    receivedOptions = options;
+    return { users: [], total: 123 };
+  };
+
+  await withServer(createApp({ authService }), async (url) => {
+    const response = await fetch(
+      `${url}/api/admin/users?limit=20&offset=40&search=ayse`,
+      { headers: { Authorization: `Bearer ${"a".repeat(43)}` } }
+    );
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      basarili: true,
+      kullanicilar: [],
+      toplam: 123,
+    });
+    assert.deepEqual(receivedOptions, {
+      limit: 20,
+      offset: 40,
+      search: "ayse",
+    });
+
+    const invalid = await fetch(
+      `${url}/api/admin/users?search=${"a".repeat(101)}`,
+      { headers: { Authorization: `Bearer ${"a".repeat(43)}` } }
+    );
+    assert.equal(invalid.status, 400);
+  });
 });
 
 test("persists only validated activity data under the authenticated user", async () => {

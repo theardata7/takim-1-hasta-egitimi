@@ -6,6 +6,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
   useWindowDimensions,
 } from "react-native";
@@ -21,12 +22,17 @@ import {
 } from "../services/auth-client";
 
 type Summary = Awaited<ReturnType<typeof fetchAdminSummary>>;
+const USER_PAGE_SIZE = 50;
 
 export default function AdminScreen() {
   const { width } = useWindowDimensions();
   const desktop = width >= 850;
   const [summary, setSummary] = useState<Summary | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
+  const [userTotal, setUserTotal] = useState(0);
+  const [userOffset, setUserOffset] = useState(0);
+  const [searchText, setSearchText] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
@@ -44,12 +50,13 @@ export default function AdminScreen() {
         router.replace("/");
         return;
       }
-      const [nextSummary, nextUsers] = await Promise.all([
+      const [nextSummary, userPage] = await Promise.all([
         fetchAdminSummary(),
-        fetchAdminUsers(),
+        fetchAdminUsers(USER_PAGE_SIZE, userOffset, appliedSearch),
       ]);
       setSummary(nextSummary);
-      setUsers(nextUsers);
+      setUsers(userPage.users);
+      setUserTotal(userPage.total);
     } catch (requestError) {
       setError(
         requestError instanceof AuthApiError
@@ -62,7 +69,7 @@ export default function AdminScreen() {
       setLoading(false);
       setRefreshing(false);
     }
-  }, []);
+  }, [appliedSearch, userOffset]);
 
   useFocusEffect(
     useCallback(() => {
@@ -192,14 +199,47 @@ export default function AdminScreen() {
                 <Text style={styles.sectionEyebrow}>HESAP YÖNETİMİ</Text>
                 <Text style={styles.sectionTitle}>Kullanıcılar</Text>
               </View>
-              <Text style={styles.countText}>{users.length} kayıt</Text>
+              <Text style={styles.countText}>{userTotal} kayıt</Text>
+            </View>
+
+            <View style={styles.searchRow}>
+              <TextInput
+                accessibilityLabel="Kullanıcı adı veya e-posta ara"
+                autoCapitalize="none"
+                onChangeText={setSearchText}
+                onSubmitEditing={() => {
+                  setUserOffset(0);
+                  setAppliedSearch(searchText.trim());
+                }}
+                placeholder="Ad veya e-posta ile ara"
+                placeholderTextColor="#87958F"
+                returnKeyType="search"
+                style={styles.searchInput}
+                value={searchText}
+              />
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  setUserOffset(0);
+                  setAppliedSearch(searchText.trim());
+                }}
+                style={styles.searchButton}
+              >
+                <Text style={styles.searchButtonText}>Ara</Text>
+              </Pressable>
             </View>
 
             {users.length === 0 ? (
               <View style={styles.empty}>
-                <Text style={styles.emptyTitle}>Henüz kullanıcı yok</Text>
+                <Text style={styles.emptyTitle}>
+                  {appliedSearch
+                    ? "Eşleşen kullanıcı bulunamadı"
+                    : "Henüz kullanıcı yok"}
+                </Text>
                 <Text style={styles.muted}>
-                  Yeni kayıt olan kullanıcılar burada listelenir.
+                  {appliedSearch
+                    ? "Farklı bir ad veya e-posta deneyin."
+                    : "Yeni kayıt olan kullanıcılar burada listelenir."}
                 </Text>
               </View>
             ) : (
@@ -250,6 +290,42 @@ export default function AdminScreen() {
                     )}
                   </View>
                 ))}
+              </View>
+            )}
+            {userTotal > USER_PAGE_SIZE && (
+              <View style={styles.pagination}>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={userOffset === 0}
+                  onPress={() =>
+                    setUserOffset((offset) =>
+                      Math.max(0, offset - USER_PAGE_SIZE)
+                    )
+                  }
+                  style={[
+                    styles.pageButton,
+                    userOffset === 0 && styles.pageButtonDisabled,
+                  ]}
+                >
+                  <Text style={styles.pageButtonText}>Önceki</Text>
+                </Pressable>
+                <Text style={styles.pageText}>
+                  {userOffset + 1}–{Math.min(userOffset + users.length, userTotal)} / {userTotal}
+                </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  disabled={userOffset + USER_PAGE_SIZE >= userTotal}
+                  onPress={() =>
+                    setUserOffset((offset) => offset + USER_PAGE_SIZE)
+                  }
+                  style={[
+                    styles.pageButton,
+                    userOffset + USER_PAGE_SIZE >= userTotal &&
+                      styles.pageButtonDisabled,
+                  ]}
+                >
+                  <Text style={styles.pageButtonText}>Sonraki</Text>
+                </Pressable>
               </View>
             )}
             <Text style={styles.privacyFootnote}>
@@ -304,7 +380,46 @@ const styles = StyleSheet.create({
   sectionEyebrow: { color: "#1D765F", letterSpacing: 1.2, fontSize: 9, fontWeight: "900" },
   sectionTitle: { color: "#193B33", fontSize: 20, fontWeight: "900", marginTop: 5 },
   countText: { color: "#778781", fontSize: 12, paddingBottom: 3 },
-  userList: { backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E6EEEB", borderRadius: 18, overflow: "hidden" },
+  searchRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
+  searchInput: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#DDE8E4",
+    backgroundColor: "#FFFFFF",
+    color: "#193B33",
+    paddingHorizontal: 13,
+    fontSize: 14,
+  },
+  searchButton: {
+    minWidth: 64,
+    minHeight: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 12,
+    backgroundColor: "#1D765F",
+    paddingHorizontal: 16,
+  },
+  searchButtonText: { color: "#FFFFFF", fontSize: 13, fontWeight: "800" },
+  pagination: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    marginTop: 12,
+  },
+  pageButton: {
+    minHeight: 38,
+    justifyContent: "center",
+    borderRadius: 10,
+    backgroundColor: "#E7F5EF",
+    paddingHorizontal: 13,
+  },
+  pageButtonDisabled: { opacity: 0.45 },
+  pageButtonText: { color: "#1D765F", fontSize: 11, fontWeight: "800" },
+  pageText: { color: "#778781", fontSize: 11, fontWeight: "700" },
+  userList:  { backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E6EEEB", borderRadius: 18, overflow: "hidden" },
   userRow: { minHeight: 82, flexDirection: "row", alignItems: "center", paddingHorizontal: 13, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#EFF3F1", gap: 11 },
   avatar: { width: 40, height: 40, borderRadius: 14, backgroundColor: "#E5F5EF", alignItems: "center", justifyContent: "center" },
   avatarText: { color: "#1D765F", fontSize: 16, fontWeight: "900" },

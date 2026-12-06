@@ -276,13 +276,22 @@ export async function fetchAdminSummary() {
   return body.ozet;
 }
 
-export async function fetchAdminUsers(limit = 50, offset = 0) {
-  const body = await request<{ kullanicilar: AdminUser[] }>(
-    `/api/admin/users?limit=${limit}&offset=${offset}`,
+export async function fetchAdminUsers(
+  limit = 50,
+  offset = 0,
+  search = ""
+) {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    offset: String(offset),
+    search,
+  });
+  const body = await request<{ kullanicilar: AdminUser[]; toplam: number }>(
+    `/api/admin/users?${params.toString()}`,
     {},
     true
   );
-  return body.kullanicilar;
+  return { users: body.kullanicilar, total: body.toplam };
 }
 
 export type AdminUser = AuthUser & { isActive: boolean };
