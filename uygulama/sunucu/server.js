@@ -1,9 +1,13 @@
+const path = require("node:path");
 require("dotenv").config({
-  path: require("path").join(__dirname, ".env"),
+  path: path.resolve(__dirname, "..", "..", ".env.local"),
+});
+require("dotenv").config({
+  path: path.join(__dirname, ".env"),
 });
 
 const express = require("express");
-const { createChatService } = require("../src/ai/chat-service.cjs");
+const { createGeminiChatService } = require("../src/ai/gemini-chat-service.cjs");
 const { createFixedWindowLimiter } = require("../src/ai/rate-limit.cjs");
 const { getBearerToken } = require("../src/ai/auth-service.cjs");
 
@@ -24,7 +28,7 @@ function allowedOriginsFromEnvironment() {
 }
 
 function createApp({
-  chatService = createChatService(),
+  chatService = createGeminiChatService(),
   rateLimit = createFixedWindowLimiter(),
   authRateLimit = createFixedWindowLimiter({ limit: 8 }),
   authService = null,
@@ -365,8 +369,8 @@ function createApp({
     return res.status(apiAnahtariYapilandirilmis ? 200 : 503).json({
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
-        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
+        ? "Gemini API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
     });
   });
 
@@ -446,7 +450,7 @@ if (require.main === module) {
     app.listen(port, "0.0.0.0", () => {
       console.log(`İyi Yaşam API sunucusu ${port} portunda başlatıldı.`);
       console.log(
-        `Groq API anahtarı: ${process.env.GROQ_API_KEY ? "yapılandırıldı" : "eksik"}`
+        `Gemini API anahtarı: ${process.env.GEMINI_API_KEY ? "yapılandırıldı" : "eksik"}`
       );
       console.log(`PostgreSQL: ${pool ? "bağlandı" : "yapılandırılmadı"}`);
     });

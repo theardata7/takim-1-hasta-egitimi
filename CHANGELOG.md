@@ -8,7 +8,7 @@
 - Admin hesabinin PostgreSQL bootstrap ve giris adimlari uygulama kilavuzunda aciklandi.
 
 ### Sinirlar
-- Bu ortamda `DATABASE_URL` ayarlanmamis; gercek PostgreSQL kurulumu, admin hesabi acma ve canli giris testi yapilmadi.
+- Neon PostgreSQL kurulumu ve migration sonraki teknik kurulumda tamamlanip bağlantı ve uygulama testleriyle doğrulandı; bu denetimde veritabanına yazma yapılmadı.
 - USDA FNDDS kaynak kayitlariyla katalog 145 benzersiz besine genisletildi: 23 Turk, 14 diger mutfak etiketi ve temel besinler. Her kayitta 100 g makro/mikro degerleri ve kaynak FDC kimligi bulunur.
 
 ## 10. Hafta - 22 Kasim 2026
@@ -138,8 +138,33 @@
 - Ürün sahibi/sağlık uzmanı: eğitim kartları, besin değerleri ve yaklaşık kas grubu eşleştirmelerini gözden geçirip onaylamak; kullanıcı testlerini yapmak.
 - AI ve ölçüm sorumlusu: EmbeddingGemma defterini çalıştırmak ve öneri sonuçlarını ölçmek.
 - İçerik ve yayın sorumlusu: Short 2 çekimi/yayını ve tanıtım içeriği.
-- Teknik lider: PostgreSQL bağlantısı, herkese açık web/API yayını, gerçek cihaz doğrulaması ve EAS APK derlemesi.
+- Kullanıcı production APK'yı telefona kurduğunu ve hatasız çalıştığını bildirdi; ekipten bağımsız fiziksel cihaz/bildirim doğrulaması hâlâ ayrıca yapılmadı.
+
+### Teknik teslim denetimi (6 Aralık 2026)
+
+- EAS Hosting production ana sayfası ve yalnızca yapılandırma durumu döndüren `GET /api/sor` HTTP 200 verdi. Gemini POST/inference isteği gönderilmedi.
+- EAS `production` Android APK derlemesi mevcut ve başarılıydı; yeni build başlatmadan APK Git dışındaki kalıcı yedeğe kopyalandı ve SHA-256 yan dosyasıyla doğrulandı. Kullanıcı daha sonra APK'yı telefonuna kurup hatasız çalıştığını bildirdi; bu kullanıcı doğrulamasıdır.
+- `uygulama` içinde `npm.cmd test` 57/57, typecheck, lint ve production web export başarılı oldu.
+- GitHub'da açık issue yok; PR #1, #2 ve #3 kapalı/merge edilmiş. PR #3 kök `veri.json` dosyasını silmişti; dosya mevcut `main` dalında geri yüklenmiş.
+- EmbeddingGemma 2 defteri henüz çalıştırılmamış; mevcut benzer öneriler elde ölçülmüş embedding sonuçları değildir. Claude.ai Skill denemesi ve Skill öncesi/sonrası aynı soruya ait gerçek yanıt/ekran görüntüsü kanıtı bulunmadı. Bu kanıtlar üretilmiş gibi gösterilmedi.
+- 13. hafta görevlerine başlanmadı. APK telefona kurma ve kullanıcı testi yapılmadı.
 
 ### Sunum için kısa özet
 
-“Bu hafta uygulamanın ana geliştirmelerini `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite ve kullanıcı/yönetim özelliklerini bir araya getirdik. Egzersiz önizlemesini lisanslı anatomi görselinde hedef kasları kırmızı vurgulayan bir rehbere çevirdik ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik testin yanı sıra tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ekipte bekliyor.”
+“Bu hafta uygulamanın ana geliştirmelerini `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite ve kullanıcı/yönetim özelliklerini bir araya getirdik. Egzersiz önizlemesini lisanslı anatomi görselinde hedef kasları kırmızı vurgulayan bir rehbere çevirdik ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik testin yanı sıra tür kontrolü, lint ve web derlemesi geçti. Kullanıcı APK'yı telefonuna kurup hatasız çalıştığını bildirdi; sağlık uzmanı incelemesi ve bağımsız cihaz doğrulaması bekliyor.”
+
+### Ek teknik hazırlık
+
+- EmbeddingGemma 2 için gerçek uygulama eğitim kartlarını kullanan ücretsiz Colab defteri ve veri girdisi hazırlandı. Kullanıcı daha sonra Colab T4 GPU'da çalıştırdığını bildirdi; sonuç ve kanıt durumu aşağıda kaydedildi.
+- Claude.ai Skill öncesi/sonrası karşılaştırması için aynı beş sentetik vaka ve boş kanıt/puan tablosu hazırlandı. Gerçek Claude yanıtı veya ölçümü yoktur.
+- Kullanıcı Android APK'yı telefonuna kurduğunu ve hatasız çalıştığını bildirdi. Bu bilgi kullanıcı doğrulamasıdır; bağımsız cihaz testi olarak sunulmamaktadır.
+
+### EmbeddingGemma Colab sonucu (7 Aralık 2026)
+
+- Kullanıcı, defteri Google Colab T4 GPU'da çalıştırdığını; üç gerçek eğitim kartından embedding ve kosinüs benzerliği hesaplayıp JSON çıktısı aldığını bildirdi.
+- Kullanıcının verdiği JSON geçerli bulundu; üç eğitim kartının ID'leri mevcut uygulama kartlarıyla aynı, öneriler kendini veya bilinmeyen ID'leri içermiyor.
+- Gönderilen sonuç `uygulama/src/data/benzerler.json` ile içerik olarak tamamen aynı. Bu nedenle uygulama JSON'u değiştirilmedi ve yedek alınması/geri yüklenmesi gereken bir içerik değişikliği oluşmadı.
+- Çıktı [ayrı sonuç dosyası](./notebooks/embeddinggemma-colab-sonuc-2026-12-07.json) ve [ürün sahibi inceleme kaydı](./docs/embeddinggemma-colab-sonucu.md) olarak saklandı.
+- Sağlanan çalıştırılmış notebook (`docs/kanitlar/embeddinggemma.ipynb`) beş yürütülmüş kod hücresi içeriyor; model hücresi `google/embeddinggemma-2` ve `cuda` aygıtını, sonuç hücresi üç kartın cosine skorlarını ve JSON haritasını veriyor. Ekran görüntüsü (`docs/kanitlar/embeddinggemma-sonuc.png`) aynı sonuçları gösteriyor.
+- Kullanıcı T4 GPU kullandığını bildirdi; notebook cihazın CUDA olduğunu doğruluyor fakat GPU ürün adını yazdırmıyor, bu nedenle T4 modeli kullanıcı bildirimi olarak tutuluyor.
+- Şevval Utku'nun öneri eşleşmelerini onaylaması bekleniyor. Yeni çıktı mevcut eşlemeyle aynı olduğundan teknik entegrasyon değişikliği yoktur.

@@ -37,7 +37,7 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Su takibi
 - Beslenme günlüğü
 - Kalori ve örnek makro hesaplayıcı
-- Groq API destekli “Yapay Zekâya Sor” (ücretsiz kullanım kotasıyla)
+- Sunucu tarafı Gemini API destekli “Yapay Zekâya Sor” (ücretsiz kullanım kotasıyla)
 - İlaçlarım: ilaç adı/saat CRUD, günlük kullanım işareti, cihaz içi kalıcılık; yerel bildirimler yalnızca iOS/Android'de
 - 60 Günde Zinde Kal: 60 farklı günlük başlangıç seviyesi planı, düşük yoğunluklu alternatifler, sayaç ve cihaz içi ilerleme takibi; sağlık uzmanı onayı bekleyen prototip
 - Hesap oluşturma/giriş, kullanıcıya özel aktivite ilerlemesi, profil ve yönetici paneli
@@ -48,16 +48,16 @@ Eğitim ekranında üç genel kart, sohbet asistanının bağlamında ise ayrıc
 ## Canlı bağlantılar
 
 - GitHub deposu: https://github.com/theardata7/takim-1-hasta-egitimi
-- Web uygulaması: EAS Hosting yayını ve herkese açık API testi bekleniyor
-- Android APK: dahili `preview` profili hazır; EAS hesabı/CLI ve kalıcı API adresi gerektiğinden build henüz başlatılmadı
+- Web uygulaması: [EAS Hosting production](https://theardatas-team-uygulama--iyi-yasam.expo.app); 6 Aralık 2026 tarihli denetimde ana sayfa ve yalnızca yapılandırma kontrolü yapan `GET /api/sor` HTTP 200 döndürdü. Bu GET kontrolü model yanıtı üretmez.
+- Android APK: EAS `production` profiliyle derleme tamamlandı ve Git dışında kalıcı yedek alındı. Kullanıcı Android APK'yı telefonuna kurup uygulamanın hatasız çalıştığını doğruladığını bildirdi; bu kullanıcı doğrulamasıdır, bağımsız cihaz testi değildir.
 - Short 2 ve tanıtım sayfası güncellemesi: içerik/yayın sorumlusunun çalışması bekleniyor
 
 ## Kurulum ve yerel çalıştırma
 
 Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya `EXPO_PUBLIC_` değişkenine koymayın.
 
-1. `uygulama/sunucu/.env.example` dosyasını `uygulama/sunucu/.env` olarak kopyalayın. Groq'un ücretsiz geliştirici planından alınan `GROQ_API_KEY` değerini, istenirse `GROQ_MODEL` değerini ve PostgreSQL kullanacaksanız `DATABASE_URL` ile ilk yönetici ayarlarını yalnızca bu sunucu dosyasında tanımlayın. API anahtarını [Groq Console](https://console.groq.com/keys) üzerinden alın; ücretli plana veya faturalandırmaya geçmeyin. Anahtar yoksa sohbet özelliği açıkça kapalı kalır.
-2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. `EXPO_PUBLIC_API_URL` mobil, `EXPO_PUBLIC_WEB_API_URL` yerel web geliştirmesi için API sunucusu adresini gösterir; bu dosyaya Groq/DB/ilk yönetici parolası koymayın.
+1. `uygulama/sunucu/.env.example` dosyasını `uygulama/sunucu/.env` olarak kopyalayın. Gemini ücretsiz katmanından alınan `GEMINI_API_KEY` ile isteğe bağlı `GEMINI_MODEL` değerini ve yerel API/ilk yönetici ayarlarını yalnızca sunucu ortamında tanımlayın. API anahtarını [Google AI Studio](https://aistudio.google.com/apikey) üzerinden alın; ücretli plana veya faturalandırmaya geçmeyin. Anahtar yoksa sohbet özelliği açıkça kapalı kalır.
+2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. `EXPO_PUBLIC_API_URL` mobil, `EXPO_PUBLIC_WEB_API_URL` yerel web geliştirmesi içindir; bu dosyaya Gemini/DB/ilk yönetici parolası koymayın.
 3. Şemayı uygulayıp ilk yönetici hesabını hazırlayın:
 
    ```powershell
@@ -83,9 +83,9 @@ Gereksinimler: Node.js ve npm. API anahtarını hiçbir zaman kaynak koduna veya
    npx.cmd expo start --web
    ```
 
-   Telefonda test için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. Yerel web'de de istemci Express adresine gider; `CORS_ORIGINS` içine web origin'ini ekleyin. Üretimde Express API ve PostgreSQL ayrı bir HTTPS hizmetinde barındırılmalıdır. EAS web'de aynı-origin proxy için EAS server ortamına `API_SERVER_URL` (Express adresi) ekleyin, `EXPO_PUBLIC_WEB_API_URL` değişkenini boş bırakın ve Express `CORS_ORIGINS` listesine EAS origin'ini koyun. Mobil release için `EXPO_PUBLIC_API_URL` public backend adresine ayarlanır. `GROQ_API_KEY`, `GROQ_MODEL`, `DATABASE_URL`, `DATABASE_SSL`, `INITIAL_ADMIN_EMAIL` ve `INITIAL_ADMIN_PASSWORD` yalnızca server-side secrets olarak yapılandırılmalıdır. Groq ücretsiz planında da kota ve model erişimi değişebilir.
+   Yerel API için `EXPO_PUBLIC_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın ve iki cihazı aynı Wi-Fi ağına bağlayın. EAS Hosting'de Expo Router API route'ları PostgreSQL'e doğrudan bağlanır; ayrı `API_SERVER_URL` proxy'si gerekmez. `GEMINI_API_KEY`, `GEMINI_MODEL`, `DATABASE_URL` ve yönetici bootstrap değişkenlerini yalnızca sunucu tarafı ortamında tutun. Gemini kotası ve kullanılabilirliği ücretsiz katmanda garanti edilmez.
 
-   Canlı API denemesi `cd uygulama\sunucu; npm.cmd run test:groq` ile elle yapılabilir. Bu komut gerçek bir Groq isteği gönderir ve ücretsiz kotayı kullanır; otomatik testler sağlayıcıyı mock'lar. Bu çalışmada sentetik eğitim sorusuyla bir canlı Groq denemesi başarılı oldu.
+   Otomatik testler sağlayıcıyı mock'lar. Kota yenilenene kadar canlı Gemini isteği göndermeyin. UTF-8 test betiği ve kota sonrası kontrollü test talimatları [karar tablosundadır](./docs/karar-tablosu.md).
 
 Uygulama testleri ve yerel üretim web dışa aktarımı:
 
@@ -103,33 +103,35 @@ npx.cmd expo export --platform web
 - `uygulama/src/app/api/sor+api.ts`: sunucu tarafı `POST /api/sor` route'u
 - `uygulama/src/app/sor.tsx`: sohbet arayüzü
 - `uygulama/src/ai/skill.cjs`: ortak sağlık asistanı yanıt kuralları
-- `uygulama/src/ai/chat-service.cjs`: web ve mobil için ortak Groq istek/geçmiş/hata yönetimi
+- `uygulama/src/ai/gemini-chat-service.cjs`: Gemini istek/geçmiş/hata yönetimi
 - `uygulama/src/data/veri.json`: uygulamanın eğitim kartları
 - `uygulama/src/data/benzerler.json`: detay sayfalarındaki benzer eğitim önerileri
 - `skills/hasta-egitimi-asistani/SKILL.md`: AI yanıt kuralları
 - `uygulama/sunucu/server.js`: mobil geliştirme için yerel Express API'si
-- `GROQ_API_KEY`: yalnızca `uygulama/sunucu/.env` veya sunucu hosting ortamında tutulur; Expo istemci `.env` dosyasına koyulmaz
+- `GEMINI_API_KEY`: yalnızca sunucu ortamında tutulur; Expo istemci bundle'ına konulmaz
 - `uygulama/src/ai/auth-service.cjs`: parola hash'i, oturum ve kullanıcı/yönetici iş mantığı
 - `uygulama/sunucu/migrations/001_init.sql`: PostgreSQL şeması
 
-Web yayını `web.output: "server"` ile API route'u da içerecek şekilde yapılandırılmıştır; yerel web export'u `/api/sor` route'unu üretecek şekilde doğrulanmıştır. EAS Hosting yayını ve production anahtarının eklenmesi henüz tamamlanmamıştır; bu işlem teknik liderin Expo hesabıyla yapılmalıdır. APK için `eas.json` içinde dahili `preview` APK profili bulunur; gerçek build için Expo projesi/hesabı, Android uygulama kimliği ve imzalama ayarları gerekir.
+Web yayını `web.output: "server"` ile API route'larını içerir. Production ana sayfası ve Gemini anahtarının yapılandırma durumu GET ile kontrol edilmiştir; bu kontrol inference çalıştırmaz. EAS production APK derlemesi tamamlandı ve belirtilen yerel klasöre kalıcı yedek alındı. Bu yedek Git'e eklenmemiştir. APK'nın telefonda hatasız çalıştığı kullanıcı tarafından bildirilmiştir; dağıtım linki sonraki teknik teslim adımlarındandır.
 
 ## AI bileşeni ve sınırlılıklar
 
-Sor route'u Groq'un OpenAI uyumlu Chat Completions API'sini ve varsayılan `openai/gpt-oss-20b` modelini kullanır (`GROQ_MODEL` ile değiştirilebilir). Sağlayıcı erişim hataları, ücretsiz plan kotaları ve zaman aşımı Türkçe hata yanıtlarına dönüştürülür; otomatik yedek/ücretli sağlayıcıya geçiş yapılmaz. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Groq ücretsiz API erişimi kota/hesap koşullarına bağlıdır ve kesintisiz çalışma garantisi vermez. Model/deprecation bilgileri [Groq modeller](https://console.groq.com/docs/models), [Groq API uyumluluğu](https://console.groq.com/docs/openai) ve [Groq model geçişleri](https://console.groq.com/docs/deprecations) dokümanlarına göre seçilmiştir.
+Sor route'u Gemini REST API'sini kullanır. Sağlayıcı erişim hataları, ücretsiz plan kotaları ve zaman aşımı Türkçe hata yanıtlarına dönüştürülür; otomatik ücretli sağlayıcıya geçiş yapılmaz. Yanıt, eğitim kartları ve sistem talimatıyla sınırlandırılır. Gemini ücretsiz API erişimi kota/hesap koşullarına bağlıdır ve kesintisiz erişim garantisi vermez. Gerçek hasta veya kişisel sağlık verisi API'ye gönderilmemelidir.
 
 Beslenme günlüğü, 5.432 USDA FNDDS kaydı ve 32 tahmini temel besin/Türk yemeği kaydı olmak üzere 5.464 Türkçe adlandırılmış kayıt içerir. USDA açıklamaları, kategorileri, besin adları ve porsiyonları otomatik çevrilmiştir; uzman tarafından doğrulanmamıştır. 5.431 USDA kaydında 65 besin alanının kaynağa ait değerleri saklanır; kaynakta besin değeri olmayan tek kayıt açıkça işaretlenip günlüğe eklenemez. 32 tahmini kayıt doğrulanmış ölçüm olarak sunulmaz. Değerler 100 g içindir; tarif farkları sonucu değiştirir. Günlük kayıtlar cihazda saklanır ve sağlık uzmanı önerisi değildir.
 
-11. hafta için [20 vakalık test seti taslağı](./docs/test-seti.csv) hazırlandı: 10 eğitim, 5 ilaç listesi ve 5 kenar durum vakası. Tıbbi içerik ve kabul ölçütleri ürün sahibi tarafından gözden geçirilmeden doğrulanmış sonuç sayılmamalıdır. [Short 1 senaryo taslağı](./docs/short-1-taslak.md) da çekim öncesi ekip incelemesi için eklendi. Model karşılaştırması ve kullanıcı testi henüz tamamlanmadı.
+İlk 20 vaka 11. hafta teslimi olarak yazıldı; test seti sonradan 40 senaryoya genişletildi. Tıbbi içerik ve kabul ölçütleri ürün sahibi tarafından gözden geçirilmeden doğrulanmış sonuç sayılmamalıdır. Model karşılaştırması ve Skill öncesi/sonrası ölçümü tamamlanmadı.
 
-12. hafta güncellemesinde Gemini istemcisi Groq API çağrılarıyla değiştirildi. Bir canlı sentetik soru denemesi başarılı olsa da sağlayıcı kotası ve kullanılabilirliği garanti edilmez; otomatik testler sağlayıcıyı mock'lar. AI denemeleri [AI kullanım kaydında](./docs/ai-log.md) tutulur.
+12. haftadaki ilk entegrasyon Groq'a geçirilmişti; mevcut çalışma ağacında kullanıcı talebiyle Gemini servis rotası yeniden etkinleştirilmiştir. 6 Aralık denetiminde kota nedeniyle canlı inference testi yapılmadı. Sağlayıcı testlerinin ve çalışma ağacı değişikliklerinin GitHub `main` dalına alındığı varsayılmamalıdır; PR durumu ve kanıtlar [AI kullanım kaydında](./docs/ai-log.md) açıklanır.
+
+Çalıştırılmış Colab notebook'u `google/embeddinggemma-2` ve `cuda` aygıtını kaydediyor; kullanıcı GPU'nun T4 olduğunu bildirdi (notebook GPU ürün adını göstermiyor). Çalıştırılmış notebook ve ekran görüntüsü, Şevval'e sunulacak eşleşmelerle [Colab sonuç kaydında](./docs/embeddinggemma-colab-sonucu.md) bulunuyor. JSON mevcut uygulama eşlemesiyle aynı; uygulama dosyası değiştirilmedi. [Temiz kaynak defter](./notebooks/embeddinggemma.ipynb). Claude Skill karşılaştırma yönergesi hazırdır; gerçek yanıtlar/puanlar henüz yoktur: [Claude test rehberi](./docs/claude-skill-karsilastirma.md).
 
 Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanım ve haftalık çalışma kaydında](./docs/ai-log.md) yer alır.
 
 ## Ölçüm ve model karşılaştırması
 
 - 11. hafta: 20 vaka ve kabul ölçütü taslağı — `docs/test-seti.csv`
-- 12. hafta: SKILL, benzer kayıt önerisi ve Groq sağlayıcı değişimi; gerçek Colab benzerlik üretimi, ürün sahibi incelemesi ve canlı API doğrulaması bekliyor. [Short 2 çekim taslağı](./docs/short-2-taslak.md) hazır; yayın bekliyor.
+- 12. hafta: SKILL ve benzer kayıt önerisi hazırlandı. Çalıştırılmış notebook ve ekran görüntüsü sıralama/skorları içeriyor; T4 GPU türü kullanıcı bildirimi olarak kaydedildi. Sonuç uygulamadaki haritayla aynı. Ürün sahibi incelemesi bekliyor. [Sonuç ve Şevval incelemesi](./docs/embeddinggemma-colab-sonucu.md). [Short 2 çekim taslağı](./docs/short-2-taslak.md) hazır; yayın bekliyor.
 - 13. hafta hedefi: toplam 25 vaka, kenar durumlar ve kullanıcı testi
 - Model karşılaştırma sonuçları: henüz yok
 
@@ -139,10 +141,10 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 - Acil belirtilerde uygulama yerine 112 aranmalıdır.
 - Yalnızca sentetik test verileri kullanılmalıdır; gerçek hasta bilgisi girilmemelidir.
 - İlaç kayıtları web'de kullanılabilir; web tarayıcısı yerel hatırlatma bildirimi desteklemez. iOS/Android bildirimleri fiziksel cihazda doğrulanmalıdır.
-- Herkese açık web yayını, gerçek iOS/Android derlemesi ve kurulum/PWA doğrulaması tamamlanmamıştır.
+- Production web ve Android APK derlemesi doğrulandı. Kullanıcı, APK'nın telefona kurulduğunu ve hatasız çalıştığını bildirdi; fiziksel cihaz doğrulaması burada bağımsız olarak yapılmadı.
 - API rate limit'i bellek içi sabit pencerelidir; çoklu sunucu/worker arasında ortak kota sağlamaz.
 - Tansiyon, ilaç, su ve beslenme günlükleri cihazda kullanıcı hesabına göre ayrılır ancak sunucular arasında eşitlenmez; aktivite ilerlemesi hesapla PostgreSQL'e eşitlenir. Yönetici uç noktaları sağlık takip kayıtlarını açığa çıkarmaz.
-- PostgreSQL bağlantısı bu geliştirme oturumunda yapılandırılmadığı için migration, gerçek hesap oluşturma/giriş ve cihazlar arası DB testi çalıştırılmamıştır.
+- Neon PostgreSQL bağlantısı ve migration önceki teknik kurulumda doğrulandı. Bu denetim turunda veritabanına yazma veya canlı hesap işlemi yapılmadı.
 - Ücretsiz kullanım kotası ve model kullanılabilirliği sağlayıcıya bağlıdır; kota veya geçici yoğunluk durumunda servis yanıt vermeyebilir.
 
 ## Katkı ve proje notları

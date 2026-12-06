@@ -254,7 +254,7 @@ export default function SorEkrani() {
           `Şu anda yanıt oluşturamadım. 💙\n\n${hataMetni}\n\n${
             apiDurumu === "hazir"
               ? "Biraz sonra tekrar deneyebilirsin."
-              : "API bağlantısı kullanılamıyor. Sunucu ve Groq API anahtarını kontrol et."
+              : "API bağlantısı kullanılamıyor. Sunucu ve Gemini API anahtarını kontrol et."
           }`,
         saat: saatAl(),
       };
@@ -453,7 +453,9 @@ export default function SorEkrani() {
         <View style={styles.altAlan}>
           <Text style={styles.uyari}>
             Bu uygulama tanı veya tedavi önermez.
-            Acil durumlarda 112&apos;yi arayın.
+            {" "}Gemini ücretsiz katmanında gönderiler hizmet iyileştirmesinde
+            kullanılabilir; kişisel veya gerçek sağlık bilgisi paylaşmayın.
+            {" "}Acil durumlarda 112&apos;yi arayın.
           </Text>
 
           <View style={styles.girdiSatiri}>

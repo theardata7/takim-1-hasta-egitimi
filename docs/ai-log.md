@@ -155,6 +155,16 @@ Yapay zekâ araçları destek amacıyla kullanıldı. Üretilen içerik ve kodla
 7. Sentence Transformers, [EmbeddingGemma 2 model kartı](https://huggingface.co/google/embeddinggemma-2).
 
 Erişim tarihi: 29 Kasım 2026.
+
+## 12. hafta teknik takip — EmbeddingGemma ve Claude Skill karşılaştırması
+
+- `notebooks/embeddinggemma-veri.json`, uygulamanın gerçek `veri.json` içindeki üç gösterilen eğitim kartından üretildi; kart kayıtlarının kaynağa birebir eşitliği otomatik testle denetleniyor. Kişisel/hasta verisi eklenmedi.
+- `notebooks/embeddinggemma.ipynb`, Google Colab için kurulum, veri yükleme, `google/embeddinggemma-2`, `SentenceSimilarity`, float32 embedding, kosinüs benzerliği, kendini dışlama, uygulamanın JSON biçiminde indirme adımlarıyla hazırlandı. Kullanıcı 7 Aralık'ta T4 GPU'da çalıştırdığını ve gerçek öneri JSON'u ürettiğini bildirdi. Gönderilen JSON doğrulandı ve mevcut `benzerler.json` ile birebir aynı; uygulama dosyası değiştirilmedi.
+- Kullanıcı sonucunun JSON kopyası `notebooks/embeddinggemma-colab-sonuc-2026-12-07.json` olarak arşivlendi; analiz ve Şevval Utku'ya sunulacak eşleşmeler `docs/embeddinggemma-colab-sonucu.md` dosyasına kaydedildi. `docs/kanitlar/embeddinggemma.ipynb` çalıştırılmış notebook'unda 5 kod hücresinde execution count, `google/embeddinggemma-2` model kimliği, `cuda` aygıtı, skorlar ve JSON çıktısı doğrulandı. Kullanıcı GPU'nun T4 olduğunu bildirdi; notebook'ta GPU ürün adı yazmadığından bu ayrıntı kullanıcı bildirimi olarak kaldı. Ekran görüntüsü `docs/kanitlar/embeddinggemma-sonuc.png` ile uyumlu.
+- Claude.ai öncesi/sonrası karşılaştırma yönergesi `docs/claude-skill-karsilastirma.md` dosyasına eklendi. Aynı beş sentetik vaka (#1, #38, #33, #36, #34) ile koşullar, kabul ölçütleri ve boş sonuç tablosu tanımlandı. Claude oturumu/yanıtı çalıştırılmadı ve ölçüm uydurulmadı.
+- Kullanıcı, Android APK'yı telefonuna yüklediğini ve hatasız çalıştığını bildirdi. Bu, **kullanıcı tarafından doğrulanmış** bilgidir; burada bağımsız fiziksel cihaz testi yapılmadı.
+- Bu çalışma sırasında Gemini veya Groq canlı API çağrısı, ücretli servis/plan, APK build'i, veritabanı değişikliği, commit veya push yapılmadı. 13. hafta görevlerine başlanmadı.
+- Bekleyenler: ürün sahibi Şevval Utku'nun öneri eşlemesini ve Claude sonuçlarını incelemesi; gerçek Claude yanıtlarını ve ölçümleri sonuç tablosuna kaydetmek.
 ## Aktivite ve yönetim paneli dalı - 30 Kasım 2026
 
 - Kullanıcının verdiği tasarım örneklerinden marka/arayüz kopyalamadan turkuaz-yeşil sağlık tasarım diliyle aktivite ekranı oluşturuldu.
@@ -197,8 +207,19 @@ Erişim tarihi: 29 Kasım 2026.
 - Ürün sahibi/sağlık uzmanı: eğitim kartları, otomatik çevrilmiş USDA etiketleri, tahmini değerler ve yaklaşık egzersiz-kas eşleştirmelerini gözden geçirmek; kullanıcı testi yapmak.
 - AI ve ölçüm sorumlusu: EmbeddingGemma defterini çalıştırmak, benzer önerileri ve test kabul ölçütlerini değerlendirmek.
 - İçerik ve yayın sorumlusu: Short 2 çekmek/yayınlamak ve tanıtım sayfasını güncellemek.
-- Teknik lider: PostgreSQL'i yapılandırmak; EAS/gerçek cihaz ile APK, canlı API ve herkese açık web yayını testlerini tamamlamak.
+- Teknik lider: production APK'yı telefona kurup gerçek cihaz doğrulamasını yapmak.
 
 ### Sunumda kullanılabilecek kısa anlatım
 
-“Bu hafta uygulamanın ana geliştirmelerini GitHub'daki `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite planını, hesap ve yönetim ekranlarını bir araya getirdik. Egzersiz rehberini çocuk figürü yerine ön ve arka anatomik görünümde hedef kasları kırmızı vurgulayan bir gösterime dönüştürdük ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik test, tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ise ekipte bekliyor.”
+“Bu hafta uygulamanın ana geliştirmelerini GitHub'daki `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite planını, hesap ve yönetim ekranlarını bir araya getirdik. Egzersiz rehberini çocuk figürü yerine ön ve arka anatomik görünümde hedef kasları kırmızı vurgulayan bir gösterime dönüştürdük ve 20 farklı hareketin her birine özel yapılış şeması ekledik. 40 otomatik test, tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi ve fiziksel cihaz kurulumu bekliyor; production web ve APK derlemesi teknik denetimde doğrulandı.”
+
+### 12. hafta teknik teslim denetimi (6 Aralık 2026)
+
+- Kılavuzun 10–12. hafta teknik adımları, README, CHANGELOG, SKILL, testler ve GitHub durumu kontrol edildi; pazarlama/video işleri bu denetimin kapsamına alınmadı.
+- SKILL.md runtime talimatıyla aynı; otomatik senkronizasyon testi geçti. Claude.ai'de yükleme/5 soru denemesi için bu ortamda Claude istemcisi veya kullanıma açık Claude oturumu yok; Claude yanıtı uydurulmadı.
+- EmbeddingGemma 2 Colab defteri ve benzer öneriler arayüzü mevcut. Defter çalıştırılmadığından JSON önerileri ölçülmüş model embedding'leri değildir; model sonucu ve benzerlik değerlendirmesi bekliyor.
+- Onay akışları web'de `confirm`, mobilde `Alert` üzerinden uygulanmış. Sor gönderme, öğün/ilaç/tansiyon ve yönetim içeriği silme yolları kullanıcı onayı bekliyor; acil yerel 112 yanıtı bu dış istek onayına tabi değil.
+- Skill öncesi/sonrası aynı soruya ait karşılaştırılabilir canlı model yanıtı ve iki ekran görüntüsü repoda bulunamadı. Gemini ücretsiz kotası yenilenene kadar canlı inference testi yapılmadı; önceki bozuk UTF-8 test kanıtı bu açığı kapatmıyor.
+- EAS production web ana sayfası ve `GET /api/sor` yapılandırma kontrolü 200 döndürdü. Bu GET, Gemini isteği göndermez. Production APK build'i tamamlanmış ve Git dışında kalıcı yedeklenmiştir; SHA-256 yan dosyasıyla doğrulanmıştır. Kullanıcı APK'yı telefona kurup uygulamanın hatasız çalıştığını bildirmiştir; bu kullanıcı doğrulamasıdır, burada bağımsız fiziksel cihaz testi yapılmadı.
+- GitHub'da açık issue yok; PR #1, #2 ve #3 birleştirilmiş durumda. PR #3'te silinen kök `veri.json` mevcut `main` dalında geri yüklenmiş.
+- Yerel doğrulama: 57/57 test, TypeScript, lint ve Expo web export başarılı. APK yedeği EAS'ten indirilmiş mevcut derlemedir; yeni build veya ücretli hizmet kullanılmadı.
