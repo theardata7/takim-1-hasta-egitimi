@@ -15,9 +15,15 @@ Klinik ve eczaneler için tasarlanan, sağlık eğitimini ve günlük takip ara�
 
 ## Problem ve hedef kullanıcı
 
-Kronik hastalığı olan yetişkinler ve yakınları sağlık eğitimini sade biçimde bulmak, günlük ölçümlerini takip etmek ve temel sağlık sorularını anlamak isteyebilir. Küçük klinik ve eczaneler de tekrarlayan hasta eğitimini destekleyecek anlaşılır materyallerden yararlanabilir.
+Kronik hastalığı olan yetişkinler ve yakınları sağlık eğitimini sade biçimde bulmak, günlük ölçümlerini takip etmek ve temel sağlık sorularını anlamak isteyebilir. İlaç kullanımı ve günlük bakım bilgisi kısa muayene veya eczane görüşmelerinde dağınık kalabilir; evde yanıt arayan kişiler de güvenilirliği belirsiz kaynaklarla karşılaşabilir. Küçük klinik ve eczaneler tekrarlayan hasta eğitimini destekleyecek anlaşılır materyallerden yararlanabilir. Test verileri sentetiktir; uygulama tanı, tedavi veya ilaç dozu önermez.
 
 Uygulama; eğitim kartları, tansiyon, su ve beslenme takibi ile genel sağlık soruları için araçlar sunar. İlaçlarım ekranı, kullanıcının kendi belirlediği ilaç adını ve saatlerini cihazda saklar; iOS/Android'de yerel hatırlatmalar kurabilir. Web'de bildirim desteği yoktur. Aktivite ve egzersiz içerikleri eğitim/prototip niteliğindedir; sağlık uzmanı değerlendirmesi yerine geçmez.
+
+## Kullanıcı görevleri
+
+1. Hipertansiyon eğitim kartını bulun.
+2. Bir ilaç için sabah 9 hatırlatması ekleyin.
+3. Sor ekranında bir sağlık eğitimi sorusu sorun.
 
 ## Benimseme
 
@@ -37,7 +43,7 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Hesap oluşturma/giriş, kullanıcıya özel aktivite ilerlemesi, profil ve yönetici paneli
 - Yönetici paneli: kullanıcı hesap durumu, anonim özetler, eğitim içerikleri, duyurular ve günlük program metinleri
 
-Eğitim verisi şu an üç kart içeriyor. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
+Eğitim ekranında üç genel kart, sohbet asistanının bağlamında ise ayrıca `uygulama/src/data/veri.json` içindeki 10 kaynaklı sağlık kartı bulunur. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
 
 ## Canlı bağlantılar
 

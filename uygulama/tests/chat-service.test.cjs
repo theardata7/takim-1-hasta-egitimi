@@ -70,6 +70,8 @@ test("sends multi-turn history to Groq with the system prompt separated", async 
     ]
   );
   assert.match(captured.body.messages[0].content, /GÜVENİLİR EĞİTİM KARTLARI/);
+  assert.match(captured.body.messages[0].content, /kaynakliKartlar/);
+  assert.match(captured.body.messages[0].content, /Hipertansiyon ve ilaç düzeni/);
   assert.equal(captured.body.messages[0].content.includes("İlk adım neydi?"), false);
   assert.equal(captured.body.model, MODEL);
   assert.equal(result.body.cevap, "Önceki konuyu dikkate alan yanıt.");
