@@ -1,10 +1,10 @@
 ﻿# CHANGELOG
 
-## 12. Hafta - Admin ve hareket rehberi
+## 12. Hafta - Yönetim paneli ve hareket rehberi
 
 ### Eklenenler
 - Admin panelinde kullanicilar icin sunucu tarafli ad/e-posta aramasi, toplam kayit sayisi ve 50 kayitlik sayfalama eklendi.
-- 60 gunde zinde kal hareket kartlarina animasyonlu erkek figuru ve hareket yonunu anlatan gorsel rehber eklendi.
+- 60 gunde zinde kal hareket kartlarina anatomik kas haritasi ve egzersize gore kirmizi vurgular eklendi; onceki cizgi karakter kaldirildi.
 - Admin hesabinin PostgreSQL bootstrap ve giris adimlari uygulama kilavuzunda aciklandi.
 
 ### Sinirlar
@@ -122,3 +122,23 @@
 - Tam FNDDS Survey Foods kaynağından 5.432 kaydın Türkçe ad, kategori ve porsiyon açıklamaları aktarıldı; 32 tahmini kayıtla katalog 5.464'e ulaştı.
 - 5.431 kaydın 65 besin alanındaki kaynak değerleri korundu. USDA'da besin değeri olmayan bir kayıt uydurma değer eklenmeden işaretlendi.
 - Çeviriler otomatik üretildi ve uzman doğrulamasından geçmedi; besin verileri 100 g kaynak referansıdır.
+
+## 12. Hafta — Birleştirme ve teslim durumu (6 Aralık 2026)
+
+- `main` dalına uygulama özellikleri birleştirildi ve silinmiş kök `veri.json` geri yüklendi. Eğitim verileri ve test listeleri birleştirildi.
+- Türkçe beslenme günlüğü 5.464 kayıtla tamamlandı: 5.432 USDA kaydı, 32 tahmini kayıt ve 65 kaynak besin alanı. Otomatik çevirilerin uzman incelemesi hâlâ bekliyor.
+- 60 günlük aktivite planı, hesap/yönetim ekranları ve Groq tabanlı sağlık eğitim asistanı uygulama dalından `main`e taşındı.
+- Arda Ataseven'in bu haftaki uygulama kodu, birleştirme, test ve yerel üretim web derlemesi işleri tamamlandı.
+- Doğrulama: 39/39 test, TypeScript kontrolü, ESLint ve web export başarılı.
+- Aktivite önizlemesi çocuk figüründen çıkarıldı; OpenStax / Tomáš Kebert kaynaklı CC BY-SA 4.0 kas anatomisi görseliyle ön/arka kas haritasına ve egzersize göre nabız veren kırmızı vurgulara dönüştürüldü. Kaynak ve lisans uygulama ekranında, bu dosyada ve uygulama README'sinde belirtilir.
+
+### Bu hafta tamamlanmayan ekip işleri
+
+- Ürün sahibi/sağlık uzmanı: eğitim kartları, besin değerleri ve yaklaşık kas grubu eşleştirmelerini gözden geçirip onaylamak; kullanıcı testlerini yapmak.
+- AI ve ölçüm sorumlusu: EmbeddingGemma defterini çalıştırmak ve öneri sonuçlarını ölçmek.
+- İçerik ve yayın sorumlusu: Short 2 çekimi/yayını ve tanıtım içeriği.
+- Teknik lider: PostgreSQL bağlantısı, herkese açık web/API yayını, gerçek cihaz doğrulaması ve EAS APK derlemesi.
+
+### Sunum için kısa özet
+
+“Bu hafta uygulamanın ana geliştirmelerini `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite ve kullanıcı/yönetim özelliklerini bir araya getirdik. Egzersiz önizlemesini lisanslı anatomi görselinde hedef kasları kırmızı vurgulayan bir rehbere çevirdik. 39 otomatik testin yanı sıra tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ekipte bekliyor.”

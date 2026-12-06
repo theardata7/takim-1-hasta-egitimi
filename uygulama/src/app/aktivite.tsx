@@ -183,7 +183,7 @@ function MovementCard({
       <View style={styles.guidePanel}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${movement.name} için 3D animasyonu izle`}
+          accessibilityLabel={`${movement.name} için hedef kas gruplarını incele`}
           onPress={() => onPreview(movement)}
           style={({ pressed }) => [
             styles.avatarPreviewButton,
@@ -194,9 +194,9 @@ function MovementCard({
             <Text style={styles.avatarPlayText}>▶</Text>
           </View>
           <View style={styles.avatarPreviewCopy}>
-            <Text style={styles.avatarPreviewTitle}>3D hareket gösterimi</Text>
+            <Text style={styles.avatarPreviewTitle}>Kas grupları analizi</Text>
             <Text style={styles.avatarPreviewSubtitle}>
-              Özgün karakter animasyonunu izle
+              Ön ve arka görünüşte hedef bölgeleri incele
             </Text>
           </View>
           <Text style={styles.avatarPreviewArrow}>›</Text>
@@ -223,7 +223,7 @@ function MovementCard({
         Daha hafif seçenek: {movement.alternative}
       </Text>
       <Text style={styles.accessibilityNote}>
-        Animasyon hareketin genel yönünü gösterir, kişiye özel egzersiz talimatı
+        Kas vurgusu yaklaşık anatomik gösterimdir; kişiye özel egzersiz talimatı
         değildir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında
         hemen dur.
       </Text>
@@ -1059,8 +1059,8 @@ export default function ActivityScreen() {
                 />
               </View>
               <Text style={styles.accessibilityNote}>
-                3D hareket önizlemesi isteğe bağlıdır; sayaç ve metin
-                açıklamaları animasyondan bağımsızdır. Sayaç tahmini uygulama
+                Kas grubu analizi isteğe bağlıdır; sayaç ve metin
+                açıklamaları görselden bağımsızdır. Sayaç tahmini uygulama
                 süresidir; tekrar sayısında kendi temponda ilerle.
               </Text>
               <Text style={styles.progressText}>
@@ -1085,7 +1085,7 @@ export default function ActivityScreen() {
             <View style={styles.avatarModalHeader}>
               <View style={styles.flex}>
                 <Text style={styles.avatarModalEyebrow}>
-                  3D HAREKET ÖNİZLEMESİ
+                  KAS GRUBU ANALİZİ
                 </Text>
                 <Text style={styles.avatarModalTitle}>
                   {previewMovement?.name}
@@ -1093,7 +1093,7 @@ export default function ActivityScreen() {
               </View>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel="3D hareket önizlemesini kapat"
+                accessibilityLabel="Kas grubu analizini kapat"
                 onPress={() => setPreviewMovement(null)}
                 style={styles.avatarCloseButton}
               >
@@ -1107,8 +1107,9 @@ export default function ActivityScreen() {
               />
             )}
             <Text style={styles.avatarModalNote}>
-              Bu özgün 3D animasyon yalnızca hareketin genel yönünü gösterir;
-              kişiye özel egzersiz veya tıbbi talimat değildir.
+              Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
+              şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
+              egzersiz talimatı değildir.
             </Text>
           </View>
         </SafeAreaView>

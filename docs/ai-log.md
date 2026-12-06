@@ -174,3 +174,31 @@ Erişim tarihi: 29 Kasım 2026.
 - Gemini model adları Google'ın resmî model listesinde kontrol edildi. Bu turda gerçek inference isteği yapılmadı; canlı sağlayıcı erişimi, kota ve fallback yanıtı yeniden doğrulanmadı.
 - PostgreSQL sunucusu/erişilebilir bağlantı olmadığı için migration, gerçek hesap oluşturma/giriş ve DB eşitleme çalıştırılmadı. Uygulama `.env` dosyasındaki Gemini anahtarı kaldırıldı; istemci `.env.example` anahtar içermez.
 - API anahtarı Expo istemci `.env.example` dosyasından çıkarıldı; sunucu `.env` dosyası ayrıca kullanılmalıdır.
+
+## 12. Hafta — Uygulama tamamlanma ve teslim kaydı (6 Aralık 2026)
+
+### Arda Ataseven — uygulama geliştirme durumu
+
+- Uygulama özellikleri, silinen kök eğitim verisi ve ekip belgeleri `main` dalında birleştirildi; eğitim kartları ile iki test kümesi veri kaybı olmadan korundu.
+- USDA FNDDS verisinin Türkçe beslenme kataloğu, porsiyon ve 65 kaynak besin alanını koruyacak şekilde 5.464 kayda çıkarıldı. 32 tahmini kayıt kaynaklı veriden ayrı etiketlendi.
+- 60 günlük aktivite planı, hesap ve yönetim ekranları, kullanıcıya özel ilerleme ve Groq tabanlı soru-cevap özellikleri ana uygulamaya alındı.
+- Çocuk figürlü egzersiz önizlemesi kaldırıldı. Ön/arka anatomik kas görselinde hareket adına göre hedeflenen kaslar kırmızı vurguyla yanıp söner; kas adları ve lisans bilgisi ekranda gösterilir.
+- Bu haftaki uygulama kodu, birleştirme, otomatik doğrulama ve yerel web derlemesi işleri tamamlandı.
+
+### Doğrulama
+
+- `npm test`: 39/39 test başarılı.
+- `npm run typecheck` ve `npm run lint` başarılı.
+- `npx expo export --platform web` başarılı.
+- `main` GitHub'a gönderildi ve çalışma alanındaki `main` ile aynı commit'te.
+
+### Ekipte bekleyen işler
+
+- Ürün sahibi/sağlık uzmanı: eğitim kartları, otomatik çevrilmiş USDA etiketleri, tahmini değerler ve yaklaşık egzersiz-kas eşleştirmelerini gözden geçirmek; kullanıcı testi yapmak.
+- AI ve ölçüm sorumlusu: EmbeddingGemma defterini çalıştırmak, benzer önerileri ve test kabul ölçütlerini değerlendirmek.
+- İçerik ve yayın sorumlusu: Short 2 çekmek/yayınlamak ve tanıtım sayfasını güncellemek.
+- Teknik lider: PostgreSQL'i yapılandırmak; EAS/gerçek cihaz ile APK, canlı API ve herkese açık web yayını testlerini tamamlamak.
+
+### Sunumda kullanılabilecek kısa anlatım
+
+“Bu hafta uygulamanın ana geliştirmelerini GitHub'daki `main` dalında birleştirdik ve eksilen eğitim verisini geri getirdik. Beslenme günlüğünü Türkçe USDA kataloğuyla genişlettik, 60 günlük aktivite planını, hesap ve yönetim ekranlarını bir araya getirdik. Egzersiz rehberini çocuk figürü yerine ön ve arka anatomik görünümde hedef kasları kırmızı vurgulayan bir gösterime dönüştürdük. 39 otomatik test, tür kontrolü, lint ve web derlemesi geçti. Sağlık uzmanı incelemesi, gerçek kullanıcı/cihaz testleri ve canlı yayın ise ekipte bekliyor.”

@@ -1,399 +1,243 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { GLView, type ExpoWebGLRenderingContext } from "expo-gl";
-import * as THREE from "three";
-import { Platform, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import Svg, { Image, Path } from "react-native-svg";
+import {
+  getExerciseMuscles,
+  type MuscleId,
+} from "../data/exercise-muscles.cjs";
 
-type MovementKind = "walk" | "sit" | "wall" | "arms" | "legs" | "heels" | "breath";
+type MuscleRegion = {
+  id: MuscleId;
+  name: string;
+  paths: string[];
+};
 
-function getMovementKind(name: string): MovementKind {
-  const movement = name.toLocaleLowerCase("tr-TR");
-  if (/yürü|adımla|yana adım|ağırlık aktarma/.test(movement)) return "walk";
-  if (/otur-kalk|sandalye/.test(movement)) return "sit";
-  if (/duvar|plank|itiş/.test(movement)) return "wall";
-  if (/topuk|baldır/.test(movement)) return "heels";
-  if (/diz|bacak|ayak bileği/.test(movement)) return "legs";
-  if (/omuz|kol|göğüs/.test(movement)) return "arms";
-  return "breath";
-}
+const AnimatedPath = Animated.createAnimatedComponent(Path);
 
-function makeMaterial(color: number, roughness = 0.78) {
-  return new THREE.MeshStandardMaterial({ color, roughness });
-}
+const MUSCLE_REGIONS: MuscleRegion[] = [
+  {
+    id: "shoulders",
+    name: "Omuz (deltoid)",
+    paths: [
+      "M296 111 C265 104 233 126 222 162 L241 194 Q275 183 306 150 Z",
+      "M264 111 C295 104 327 126 338 162 L319 194 Q285 183 254 150 Z",
+    ],
+  },
+  {
+    id: "chest",
+    name: "Göğüs (pektoral)",
+    paths: [
+      "M238 145 C252 133 272 135 284 153 L282 207 Q260 216 242 197 Z",
+      "M286 153 C298 135 318 133 332 145 L328 197 Q310 216 288 207 Z",
+    ],
+  },
+  {
+    id: "biceps",
+    name: "Ön kol (biseps)",
+    paths: [
+      "M229 195 Q251 185 266 204 L256 267 Q244 284 224 264 L215 226 Z",
+      "M321 195 Q299 185 284 204 L294 267 Q306 284 326 264 L335 226 Z",
+    ],
+  },
+  {
+    id: "forearms",
+    name: "Ön kol kasları",
+    paths: [
+      "M211 281 Q232 270 246 288 L224 358 Q212 373 194 357 L192 326 Z",
+      "M349 281 Q328 270 314 288 L336 358 Q348 373 366 357 L368 326 Z",
+    ],
+  },
+  {
+    id: "core",
+    name: "Karın ve gövde stabilizatörleri",
+    paths: [
+      "M260 216 Q274 211 286 216 L285 278 Q273 284 260 278 Z",
+      "M290 216 Q303 211 317 216 L317 278 Q304 284 291 278 Z",
+      "M260 287 Q274 283 285 287 L284 335 Q273 339 260 335 Z",
+      "M291 287 Q304 283 317 287 L317 335 Q304 339 292 335 Z",
+    ],
+  },
+  {
+    id: "quadriceps",
+    name: "Ön uyluk (kuadriseps)",
+    paths: [
+      "M236 367 Q251 352 274 362 L272 455 Q266 485 250 492 L235 460 Z",
+      "M286 362 Q309 352 324 367 L325 460 L310 492 Q294 485 288 455 Z",
+    ],
+  },
+  {
+    id: "shins",
+    name: "Ön bacak (tibialis)",
+    paths: [
+      "M242 531 Q255 524 267 539 L263 620 Q260 643 248 636 L239 596 Z",
+      "M293 539 Q305 524 318 531 L321 596 L312 636 Q300 643 297 620 Z",
+    ],
+  },
+  {
+    id: "trapezius",
+    name: "Üst sırt (trapez)",
+    paths: [
+      "M700 118 Q758 95 817 118 L835 173 Q797 204 759 217 Q721 202 682 173 Z",
+    ],
+  },
+  {
+    id: "rearShoulders",
+    name: "Arka omuz",
+    paths: [
+      "M681 117 Q650 109 637 145 L656 181 Q684 170 699 148 Z",
+      "M837 117 Q868 109 881 145 L862 181 Q834 170 819 148 Z",
+    ],
+  },
+  {
+    id: "triceps",
+    name: "Arka kol (triseps)",
+    paths: [
+      "M646 185 Q670 176 684 197 L672 264 Q660 282 641 263 L633 222 Z",
+      "M872 185 Q848 176 834 197 L846 264 Q858 282 877 263 L885 222 Z",
+    ],
+  },
+  {
+    id: "lats",
+    name: "Geniş sırt kasları",
+    paths: [
+      "M702 183 Q729 199 754 213 L748 302 Q727 321 700 301 L684 242 Z",
+      "M816 183 Q789 199 764 213 L770 302 Q791 321 818 301 L834 242 Z",
+    ],
+  },
+  {
+    id: "backCore",
+    name: "Bel ve gövde stabilizatörleri",
+    paths: [
+      "M750 211 Q759 204 757 235 L751 323 L735 344 L733 255 Z",
+      "M768 211 Q759 204 761 235 L767 323 L783 344 L785 255 Z",
+    ],
+  },
+  {
+    id: "glutes",
+    name: "Kalça (gluteal kaslar)",
+    paths: [
+      "M700 326 Q726 309 755 326 L756 375 Q732 394 704 376 Z",
+      "M818 326 Q792 309 763 326 L762 375 Q786 394 814 376 Z",
+    ],
+  },
+  {
+    id: "hamstrings",
+    name: "Arka uyluk (hamstring)",
+    paths: [
+      "M705 388 Q730 374 753 389 L748 469 Q738 496 714 491 L700 449 Z",
+      "M813 389 Q788 374 765 388 L770 469 Q780 496 804 491 L818 449 Z",
+    ],
+  },
+  {
+    id: "calves",
+    name: "Baldır (gastroknemius ve soleus)",
+    paths: [
+      "M707 528 Q730 510 750 532 L744 611 Q735 640 715 632 L700 588 Z",
+      "M811 532 Q790 510 770 528 L777 588 L792 632 Q812 640 817 611 Z",
+    ],
+  },
+];
 
-function makeCapsule(
-  radius: number,
-  length: number,
-  material: THREE.Material
-) {
-  return new THREE.Mesh(
-    new THREE.CapsuleGeometry(radius, length, 8, 20),
-    material
-  );
-}
-
-function makeJoint(radius: number, material: THREE.Material) {
-  return new THREE.Mesh(new THREE.SphereGeometry(radius, 20, 16), material);
-}
-
-function createAvatar(scene: THREE.Scene) {
-  const skin = makeMaterial(0xc7835f);
-  const skinLight = makeMaterial(0xd79772);
-  const shirt = makeMaterial(0x087e72);
-  const shirtLight = makeMaterial(0x12a08a);
-  const shorts = makeMaterial(0x243b53);
-  const shoes = makeMaterial(0xf4f7f5);
-  const hair = makeMaterial(0x26343a);
-  const eyes = new THREE.MeshBasicMaterial({ color: 0x26343a });
-  const avatar = new THREE.Group();
-  scene.add(avatar);
-
-  const chest = new THREE.Group();
-  avatar.add(chest);
-  chest.position.y = 0.98;
-
-  const torso = makeCapsule(0.225, 0.39, shirt);
-  torso.position.set(0, 0.39, 0);
-  torso.scale.set(1.05, 1, 0.82);
-  chest.add(torso);
-
-  const shoulderShape = makeJoint(0.21, shirt);
-  shoulderShape.position.set(0, 0.68, 0);
-  shoulderShape.scale.set(1.45, 0.74, 0.78);
-  chest.add(shoulderShape);
-
-  const collar = makeCapsule(0.07, 0.08, shirtLight);
-  collar.position.set(0, 0.67, 0.035);
-  chest.add(collar);
-
-  const neck = makeCapsule(0.07, 0.1, skin);
-  neck.position.set(0, 0.77, 0);
-  chest.add(neck);
-
-  const head = new THREE.Group();
-  head.position.set(0, 0.99, 0);
-  chest.add(head);
-  const face = makeJoint(0.145, skinLight);
-  face.scale.set(0.95, 1.08, 0.92);
-  head.add(face);
-
-  const hairCap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.15, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.53),
-    hair
-  );
-  hairCap.position.set(0, 0.035, -0.005);
-  head.add(hairCap);
-
-  for (const side of [-1, 1]) {
-    const ear = makeJoint(0.035, skin);
-    ear.position.set(side * 0.14, -0.005, 0);
-    head.add(ear);
-    const eye = makeJoint(0.012, eyes);
-    eye.position.set(side * 0.047, 0.018, 0.132);
-    head.add(eye);
-  }
-
-  const nose = makeJoint(0.018, skin);
-  nose.position.set(0, -0.018, 0.14);
-  head.add(nose);
-
-  const pelvis = makeCapsule(0.18, 0.13, shorts);
-  pelvis.position.set(0, 0.075, 0);
-  chest.add(pelvis);
-
-  function createArm(side: number) {
-    const upperArm = new THREE.Group();
-    upperArm.position.set(side * 0.25, 0.66, 0);
-    chest.add(upperArm);
-
-    const upper = makeCapsule(0.057, 0.24, shirt);
-    upper.position.y = -0.16;
-    upperArm.add(upper);
-    const elbow = makeJoint(0.052, skin);
-    elbow.position.y = -0.32;
-    upperArm.add(elbow);
-
-    const forearm = new THREE.Group();
-    forearm.position.y = -0.32;
-    upperArm.add(forearm);
-    const lower = makeCapsule(0.047, 0.22, skinLight);
-    lower.position.y = -0.15;
-    forearm.add(lower);
-    const hand = makeJoint(0.052, skinLight);
-    hand.position.set(0, -0.3, 0.005);
-    forearm.add(hand);
-    return { upperArm, forearm };
-  }
-
-  const leftArm = createArm(-1);
-  const rightArm = createArm(1);
-
-  function createLeg(side: number) {
-    const thigh = new THREE.Group();
-    thigh.position.set(side * 0.095, 0.98, 0);
-    avatar.add(thigh);
-    const upper = makeCapsule(0.075, 0.3, shorts);
-    upper.position.y = -0.19;
-    thigh.add(upper);
-    const knee = makeJoint(0.069, shorts);
-    knee.position.y = -0.37;
-    thigh.add(knee);
-
-    const shin = new THREE.Group();
-    shin.position.y = -0.37;
-    thigh.add(shin);
-    const lower = makeCapsule(0.057, 0.34, shorts);
-    lower.position.y = -0.2;
-    shin.add(lower);
-    const ankle = makeJoint(0.052, skin);
-    ankle.position.y = -0.39;
-    shin.add(ankle);
-    const foot = makeCapsule(0.065, 0.15, shoes);
-    foot.rotation.z = Math.PI / 2;
-    foot.position.set(0, -0.43, 0.055);
-    shin.add(foot);
-    return { thigh, shin, foot };
-  }
-
-  const leftLeg = createLeg(-1);
-  const rightLeg = createLeg(1);
-
-  const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(0.42, 40),
-    new THREE.MeshBasicMaterial({
-      color: 0x69847a,
-      transparent: true,
-      opacity: 0.16,
-      depthWrite: false,
-    })
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.006;
-  shadow.scale.set(1.2, 0.55, 1);
-  scene.add(shadow);
-
-  return {
-    avatar,
-    chest,
-    head,
-    leftArm,
-    rightArm,
-    leftLeg,
-    rightLeg,
-  };
-}
-
-function disposeScene(scene: THREE.Scene) {
-  const geometries = new Set<THREE.BufferGeometry>();
-  const materials = new Set<THREE.Material>();
-  scene.traverse((object) => {
-    if (object instanceof THREE.Mesh) {
-      geometries.add(object.geometry);
-      if (Array.isArray(object.material)) {
-        object.material.forEach((material) => materials.add(material));
-      } else {
-        materials.add(object.material);
-      }
-    }
-  });
-  geometries.forEach((geometry) => geometry.dispose());
-  materials.forEach((material) => material.dispose());
-}
+const MUSCLE_ART = require("../../assets/images/muscles-front-back-neutral.png");
 
 export function ExerciseAvatar({ movementName }: { movementName: string }) {
-  const movementKind = getMovementKind(movementName);
-  const stopRenderer = useRef<(() => void) | null>(null);
-  const [unavailable, setUnavailable] = useState(false);
+  const { muscles, focus } = getExerciseMuscles(movementName);
+  const activeMuscles = new Set(muscles);
+  const [pulse] = useState(() => new Animated.Value(0.9));
 
-  useEffect(
-    () => () => {
-      stopRenderer.current?.();
-      stopRenderer.current = null;
-    },
-    []
-  );
+  useEffect(() => {
+    const animation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, {
+          toValue: 0.28,
+          duration: 850,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: false,
+        }),
+        Animated.timing(pulse, {
+          toValue: 0.96,
+          duration: 850,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: false,
+        }),
+      ])
+    );
+    animation.start();
+    return () => animation.stop();
+  }, [pulse]);
 
-  const onContextCreate = useCallback(
-    (gl: ExpoWebGLRenderingContext) => {
-      stopRenderer.current?.();
-      setUnavailable(false);
-
-      try {
-        const width = gl.drawingBufferWidth;
-        const height = gl.drawingBufferHeight;
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xeaf3ee);
-        scene.fog = new THREE.Fog(0xeaf3ee, 4.6, 9);
-
-        const camera = new THREE.PerspectiveCamera(31, width / height, 0.1, 30);
-        camera.position.set(0, 1.23, 5.2);
-        camera.lookAt(0, 1.04, 0);
-
-        const canvas = {
-          width,
-          height,
-          style: {},
-          clientHeight: height,
-          addEventListener: () => undefined,
-          removeEventListener: () => undefined,
-        } as unknown as HTMLCanvasElement;
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          context: gl,
-          antialias: true,
-          alpha: false,
-        });
-        renderer.setPixelRatio(
-          Platform.OS === "web" && typeof window !== "undefined"
-            ? Math.min(window.devicePixelRatio || 1, 2)
-            : 1
-        );
-        renderer.setSize(width, height);
-        renderer.setClearColor(0xeaf3ee, 1);
-
-        const floor = new THREE.Mesh(
-          new THREE.PlaneGeometry(20, 20),
-          new THREE.MeshStandardMaterial({ color: 0xeaf3ee, roughness: 1 })
-        );
-        floor.rotation.x = -Math.PI / 2;
-        floor.position.y = -0.008;
-        scene.add(floor);
-
-        scene.add(new THREE.HemisphereLight(0xf8fffb, 0x8ca99a, 2.2));
-        const keyLight = new THREE.DirectionalLight(0xfff1de, 2.4);
-        keyLight.position.set(-2.8, 4.2, 3.2);
-        scene.add(keyLight);
-        const fillLight = new THREE.DirectionalLight(0x8fd8c5, 1.2);
-        fillLight.position.set(2.4, 2.6, -2.2);
-        scene.add(fillLight);
-
-        const avatar = createAvatar(scene);
-        let active = true;
-        let frame = 0;
-        const render = (time: number) => {
-          if (!active) return;
-          const wave = Math.sin(time * 0.0028);
-          const lift = (Math.sin(time * 0.0028 - Math.PI / 2) + 1) / 2;
-          const counterWave = -wave;
-
-          avatar.avatar.position.y = 0;
-          avatar.avatar.rotation.z = 0;
-          avatar.chest.position.y = 0.98;
-          avatar.chest.rotation.x = 0;
-          avatar.chest.scale.y = 1;
-          avatar.head.rotation.z = 0;
-          avatar.leftArm.upperArm.rotation.set(0, 0, 0);
-          avatar.rightArm.upperArm.rotation.set(0, 0, 0);
-          avatar.leftArm.forearm.rotation.set(0, 0, 0);
-          avatar.rightArm.forearm.rotation.set(0, 0, 0);
-          avatar.leftLeg.thigh.rotation.set(0, 0, 0);
-          avatar.rightLeg.thigh.rotation.set(0, 0, 0);
-          avatar.leftLeg.shin.rotation.set(0, 0, 0);
-          avatar.rightLeg.shin.rotation.set(0, 0, 0);
-          avatar.leftLeg.foot.rotation.z = Math.PI / 2;
-          avatar.rightLeg.foot.rotation.z = Math.PI / 2;
-
-          if (movementKind === "walk") {
-            avatar.avatar.position.y = 0.025 + Math.abs(wave) * 0.035;
-            avatar.leftArm.upperArm.rotation.z = wave * 0.28;
-            avatar.rightArm.upperArm.rotation.z = counterWave * 0.28;
-            avatar.leftArm.forearm.rotation.z = -0.12 + Math.max(0, wave) * 0.18;
-            avatar.rightArm.forearm.rotation.z = -0.12 + Math.max(0, counterWave) * 0.18;
-            avatar.leftLeg.thigh.rotation.z = wave * 0.23;
-            avatar.rightLeg.thigh.rotation.z = counterWave * 0.23;
-            avatar.leftLeg.shin.rotation.z = Math.max(0, counterWave) * 0.32;
-            avatar.rightLeg.shin.rotation.z = Math.max(0, wave) * 0.32;
-          } else if (movementKind === "sit") {
-            avatar.avatar.position.y = -lift * 0.13;
-            avatar.chest.rotation.x = lift * 0.08;
-            avatar.leftArm.upperArm.rotation.z = -lift * 0.45;
-            avatar.rightArm.upperArm.rotation.z = lift * 0.45;
-            avatar.leftLeg.thigh.rotation.z = lift * 0.32;
-            avatar.rightLeg.thigh.rotation.z = -lift * 0.32;
-            avatar.leftLeg.shin.rotation.z = -lift * 0.42;
-            avatar.rightLeg.shin.rotation.z = lift * 0.42;
-          } else if (movementKind === "wall") {
-            avatar.chest.rotation.x = -0.1 - lift * 0.08;
-            avatar.leftArm.upperArm.rotation.x = -0.55 - lift * 0.22;
-            avatar.rightArm.upperArm.rotation.x = -0.55 - lift * 0.22;
-            avatar.leftArm.forearm.rotation.x = 0.5 + lift * 0.18;
-            avatar.rightArm.forearm.rotation.x = 0.5 + lift * 0.18;
-          } else if (movementKind === "arms") {
-            const reach = 0.12 + lift * 0.48;
-            avatar.leftArm.upperArm.rotation.z = -reach;
-            avatar.rightArm.upperArm.rotation.z = reach;
-            avatar.leftArm.forearm.rotation.z = 0.12 + lift * 0.12;
-            avatar.rightArm.forearm.rotation.z = -0.12 - lift * 0.12;
-            avatar.head.rotation.z = wave * 0.025;
-          } else if (movementKind === "legs") {
-            avatar.leftLeg.thigh.rotation.x = -wave * 0.28;
-            avatar.rightLeg.thigh.rotation.x = counterWave * 0.28;
-            avatar.leftLeg.shin.rotation.z = Math.max(0, wave) * 0.38;
-            avatar.rightLeg.shin.rotation.z = Math.max(0, counterWave) * 0.38;
-            avatar.leftArm.upperArm.rotation.z = -wave * 0.08;
-            avatar.rightArm.upperArm.rotation.z = wave * 0.08;
-          } else if (movementKind === "heels") {
-            avatar.avatar.position.y = lift * 0.11;
-            avatar.leftLeg.foot.rotation.z = Math.PI / 2 + lift * 0.13;
-            avatar.rightLeg.foot.rotation.z = Math.PI / 2 + lift * 0.13;
-            avatar.leftArm.upperArm.rotation.z = -0.08;
-            avatar.rightArm.upperArm.rotation.z = 0.08;
-          } else {
-            avatar.chest.scale.y = 1 + lift * 0.025;
-            avatar.leftArm.upperArm.rotation.z = wave * 0.08;
-            avatar.rightArm.upperArm.rotation.z = -wave * 0.08;
-          }
-
-          renderer.render(scene, camera);
-          gl.endFrameEXP();
-          frame = requestAnimationFrame(render);
-        };
-        frame = requestAnimationFrame(render);
-        stopRenderer.current = () => {
-          active = false;
-          cancelAnimationFrame(frame);
-          renderer.dispose();
-          disposeScene(scene);
-        };
-      } catch (error) {
-        console.error("3D hareket önizlemesi başlatılamadı.", error);
-        setUnavailable(true);
-      }
-    },
-    [movementKind]
-  );
+  const muscleNames = MUSCLE_REGIONS.filter((region) =>
+    activeMuscles.has(region.id)
+  ).map((region) => region.name);
 
   return (
     <View
       accessible
-      accessibilityLabel={`${movementName} hareketi için özgün 3D animasyon`}
+      accessibilityLabel={`${movementName}. Etkilenen kas grupları: ${muscleNames.join(", ")}`}
       style={styles.stage}
     >
-      <View pointerEvents="none" style={styles.topBadge}>
-        <View style={styles.liveDot} />
-        <Text style={styles.badgeText}>3D HAREKET REHBERİ</Text>
-      </View>
-      {unavailable ? (
-        <View style={styles.unavailable}>
-          <Text style={styles.unavailableTitle}>3D önizleme açılamadı</Text>
-          <Text style={styles.unavailableText}>
-            Bu cihazın grafik desteğini kontrol edip tekrar deneyin.
-          </Text>
+      <View style={styles.heading}>
+        <View>
+          <Text style={styles.eyebrow}>KAS GRUBU ANALİZİ</Text>
+          <Text style={styles.focus}>{focus}</Text>
         </View>
-      ) : (
-        <GLView
-          accessibilityElementsHidden
-          importantForAccessibility="no"
-          onContextCreate={onContextCreate}
-          msaaSamples={Platform.OS === "ios" ? 4 : undefined}
-          style={styles.canvas}
-        />
-      )}
-      <View pointerEvents="none" style={styles.bottomBadge}>
-        <Text numberOfLines={1} style={styles.movementLabel}>
-          {movementName}
-        </Text>
-        <Text style={styles.caption}>GENEL HAREKET GÖSTERİMİ</Text>
+        <View style={styles.status}>
+          <View style={styles.pulseDot} />
+          <Text style={styles.statusText}>AKTİF BÖLGELER</Text>
+        </View>
       </View>
+      <View style={styles.diagram}>
+        <Svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 960 837"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <Image
+            href={MUSCLE_ART}
+            x="0"
+            y="0"
+            width="960"
+            height="837"
+            preserveAspectRatio="xMidYMid meet"
+          />
+          {MUSCLE_REGIONS.filter((region) => activeMuscles.has(region.id)).flatMap(
+            (region) =>
+              region.paths.map((path, index) => (
+                <AnimatedPath
+                  key={`${region.id}-${index}`}
+                  d={path}
+                  fill="#E32736"
+                  fillOpacity={pulse}
+                  stroke="#B01624"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+              ))
+          )}
+        </Svg>
+      </View>
+      <View style={styles.legend}>
+        {muscleNames.map((name) => (
+          <View key={name} style={styles.muscleChip}>
+            <View style={styles.muscleDot} />
+            <Text style={styles.muscleName}>{name}</Text>
+          </View>
+        ))}
+      </View>
+      <Text style={styles.disclaimer}>
+        Şematik eğitim gösterimidir; aktif bölgeler yaklaşık hedef kas gruplarını
+        belirtir.
+      </Text>
+      <Text style={styles.attribution}>
+        Anatomi görseli: OpenStax / Tomáš Kebert, CC BY-SA 4.0
+      </Text>
     </View>
   );
 }
@@ -401,80 +245,99 @@ export function ExerciseAvatar({ movementName }: { movementName: string }) {
 const styles = StyleSheet.create({
   stage: {
     width: "100%",
-    height: 270,
-    position: "relative",
-    overflow: "hidden",
-    borderRadius: 18,
-    backgroundColor: "#EAF3EE",
+    borderRadius: 22,
+    paddingHorizontal: 18,
+    paddingTop: 18,
+    paddingBottom: 15,
+    backgroundColor: "#F5F6F7",
     borderWidth: 1,
-    borderColor: "#D7E6DE",
+    borderColor: "#E0E4E7",
   },
-  canvas: {
-    ...StyleSheet.absoluteFill,
-  },
-  topBadge: {
-    position: "absolute",
-    zIndex: 2,
-    top: 13,
-    left: 14,
+  heading: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    borderRadius: 16,
-    backgroundColor: "rgba(255,255,255,0.8)",
+    justifyContent: "space-between",
+    gap: 8,
   },
-  liveDot: {
+  eyebrow: {
+    color: "#7A8791",
+    fontSize: 9,
+    fontWeight: "900",
+    letterSpacing: 1.2,
+  },
+  focus: {
+    color: "#202D37",
+    fontSize: 15,
+    fontWeight: "800",
+    marginTop: 4,
+  },
+  status: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    borderRadius: 20,
+    backgroundColor: "#FDEBED",
+    paddingVertical: 7,
+    paddingHorizontal: 9,
+  },
+  pulseDot: {
     width: 7,
     height: 7,
     borderRadius: 4,
-    backgroundColor: "#12A08A",
+    backgroundColor: "#D93643",
   },
-  badgeText: {
-    color: "#31574D",
-    fontSize: 9,
-    fontWeight: "900",
-    letterSpacing: 0.8,
-  },
-  bottomBadge: {
-    position: "absolute",
-    zIndex: 2,
-    left: 14,
-    right: 14,
-    bottom: 12,
-    alignItems: "center",
-  },
-  movementLabel: {
-    color: "#23433F",
-    fontSize: 12,
-    fontWeight: "900",
-    textAlign: "center",
-  },
-  caption: {
-    color: "#71877E",
+  statusText: {
+    color: "#B22A34",
     fontSize: 8,
-    fontWeight: "800",
-    letterSpacing: 0.9,
-    marginTop: 3,
-  },
-  unavailable: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 24,
-  },
-  unavailableTitle: {
-    color: "#23433F",
-    fontSize: 15,
     fontWeight: "900",
-    textAlign: "center",
+    letterSpacing: 0.5,
   },
-  unavailableText: {
-    color: "#657A71",
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: 5,
+  diagram: {
+    height: 300,
+    width: "100%",
+    marginTop: 4,
+  },
+  legend: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 7,
+    justifyContent: "center",
+    marginTop: 4,
+  },
+  muscleChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    borderRadius: 14,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E6E9EB",
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+  },
+  muscleDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: "#D93643",
+  },
+  muscleName: {
+    color: "#36434D",
+    fontSize: 10,
+    fontWeight: "700",
+  },
+  disclaimer: {
+    color: "#7A8791",
+    fontSize: 10,
+    lineHeight: 15,
     textAlign: "center",
+    marginTop: 11,
+  },
+  attribution: {
+    color: "#8A949C",
+    fontSize: 8,
+    lineHeight: 12,
+    textAlign: "center",
+    marginTop: 5,
   },
 });

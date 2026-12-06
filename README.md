@@ -124,6 +124,8 @@ Beslenme günlüğü, 5.432 USDA FNDDS kaydı ve 32 tahmini temel besin/Türk ye
 
 12. hafta güncellemesinde Gemini istemcisi Groq API çağrılarıyla değiştirildi. Bir canlı sentetik soru denemesi başarılı olsa da sağlayıcı kotası ve kullanılabilirliği garanti edilmez; otomatik testler sağlayıcıyı mock'lar. AI denemeleri [AI kullanım kaydında](./docs/ai-log.md) tutulur.
 
+Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanım ve haftalık çalışma kaydında](./docs/ai-log.md) yer alır.
+
 ## Ölçüm ve model karşılaştırması
 
 - 11. hafta: 20 vaka ve kabul ölçütü taslağı — `docs/test-seti.csv`
