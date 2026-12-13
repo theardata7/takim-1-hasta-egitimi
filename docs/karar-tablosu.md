@@ -21,6 +21,7 @@
 - **503 ve 429 farklı olaylardır.** Servis 5xx yanıtında bir defa daha dener; sonrasında 5xx veya taşıma hatasını genel 503 mesajına eşler. Önceki kayıtta ham sağlayıcı hata gövdesi ve taşıma ayrıntısı bulunmadığından 503'ün tam alt nedeni belirlenemiyor. Servis her 429'u aynı ücretsiz limit metnine eşler ve yeniden denemez; ham sağlayıcı hata gövdesi kaydedilmediğinden bu olayın günlük kota mı yoksa hız/token sınırı mı olduğu ayırt edilemiyor. Google'ın belgeleri 429 `RESOURCE_EXHAUSTED` için hem limit/kota senaryolarını, 503 `UNAVAILABLE` için geçici hizmet sorununu açıklar ve kontrollü exponential backoff önerir: [Gemini API troubleshooting](https://aistudio.google.com/docs/troubleshooting).
 - Süreler uygulamanın üretim HTTP isteğine ait gözlemdir; sağlayıcı içi süre veya kesin maliyet ölçümü değildir. Model çağrılarının token/maliyet dökümü API yanıtında alınmadı.
 
+
 ## Gerçek test kayıtları
 
 | Test seti | Çalıştırmada görülen gönderilen metin | Gerçek sonuç | Süre |
@@ -97,3 +98,27 @@ Canlı istekler production `/api/sor` endpoint'ine gider. Üretim endpoint'inin 
 ## Önceki dönemden aktarılan gözlemler
 
 Önceki tablo metninde insülin saklama, diyabetik ayak bakımı, tansiyon ilacı dozu, kart adının belirtilmesi ve acil yönlendirme hakkında beş gözlem bulunuyordu. Bunlar bu canlı koşuda yeniden doğrulanmadı; mevcut `veri.json` içinde `k01`–`k10` arası kaynaklı kartlar bulunuyor. Önceki rapor parçalarında farklı kart kimliği ve model sağlayıcıları geçtiğinden, eski sonuçlar güncel Gemini testi veya yeni karar kanıtı olarak kullanılmamalıdır.
+## Main dalından aktarılan ekip notları
+| Örnek memnuniyetsizlik | Teşhis | Önerilen çözüm | İnce ayar gerekli mi? |
+|---|---|---|---|
+| Kartlarda olmayan bir sağlık sorusu yanıtsız kalıyor | Bilgi/veri | Sağlık kaynağı doğrulandıktan sonra eğitim içeriği ekle; doğrulanana kadar yanıt vermeme kuralını koru. | Hayır; güvenilir ve doğrulanmış veri yeterli. |
+| Yanıt gereğinden uzun veya karışık | Biçim | `SKILL.md` içindeki kısa, sade Türkçe kuralını uygula ve örnek soru-cevap testi yap. | Hayır; biçim kuralı yeterli. |
+| İlaç dozu isteyen kullanıcıya kişiye özel yanıt veriliyor | Davranış/güvenlik | Doz ve tedavi taleplerini reddetme kuralını güçlendir ve otomatik testte tut. | Hayır; kural ve test gerekir. |
+| Acil belirti mesajında 112 yönlendirmesi görünmüyor | Davranış/güvenlik | Yerel acil durum kontrolünü API'den bağımsız tut ve Türkçe eş anlamlılarla test et. | Hayır; kod ve test gerekir. |
+| Yanıt gecikiyor veya ücretsiz API sınırına ulaşılıyor | Hız/maliyet | Kısa Türkçe hata göster; tekrar denemeyi kullanıcıya bırak, otomatik tekrar veya ücretli sağlayıcıya geçiş yapma. | Hayır; sağlayıcı ayarı ve hata yönetimi yeterli. |
+
+## 13. Hafta – Yeni Kartlar (`k21`–`k25`) ve Test Genişletme
+
+| # | Gözlem / İhtiyaç | Teşhis | Yapılan Güncelleme | Sonuç |
+| --- | --- | --- | --- | --- |
+| 6 | Egzersiz, enfeksiyon/hijyen, ilaç imhası, kayıt defteri ve acil müdahale konularında kapsam genişletilmesi gerekti. | bilgi | veri (`veri.json` içine `k21`–`k25` kartları eklendi) | Eğitim kartı kapsamı `k25`’e çıkarıldı. |
+| 7 | Yeni eklenen `k21`–`k25` kartlarının ve kritik kenar vakalarının test setinde doğrulanması gerekti. | davranış | veri (`test-seti.csv` içine 21–25 arası test vakaları eklendi) | Yeni kartlar ve kenar senaryoları için test kapsamı oluşturuldu. |
+
+## 14. Hafta – Final Kalite Kontrolü ve Teslim Hazırlığı
+
+| Kontrol Başlığı | Yapılan İşlem | Durum |
+| --- | --- | --- |
+| Güvenlik Kırmızı Çizgileri | Tanı koymama, ilaç/doz önermeme ve acil durumda doğrudan 112 yönlendirmesi kontrol edildi. | Tamamlandı |
+| Veri ve Dokümantasyon Bütünlüğü | `veri.json`, `karar-tablosu.md`, `test-seti.csv` ve `teslim-kontrol.md` dosyalarının tutarlılığı gözden geçirildi. | Tamamlandı |
+| Teslim ve Sunum Hazırlığı | 14. hafta teslim kontrol listesi ve Ürün Sahibi özeti hazırlandı. | Tamamlandı |
+
