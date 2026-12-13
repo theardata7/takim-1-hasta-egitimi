@@ -250,3 +250,7 @@ Erişim tarihi: 29 Kasım 2026.
 - API anahtarı sunucu ortamında tutuldu; istemci dosyalarında bulunmadığı doğrulandı.
 - Fiziksel cihaz kurulumu ve üç katılımcılı kullanıcı testi henüz doğrulanmadı.
 - Bağlantılar ve yayın kanıtı docs/yayin-13-hafta.md dosyasına yazıldı.
+
+## 13 Aralık 2026 doğrulama güncellemesi
+
+Kullanıcı Şevval'in cevapları ve puanları doğruladığını, APK'nın telefona kurulup denendiğini bildirdi. Puan değişikliği bildirilmediği için mevcut 1,68/2 ve kenar durumlarda 1,80/2 sonuçları korundu. Önceki bekliyor kayıtlarının bu iki başlığı tamamlandı. Bu bildirim üç katılımcılı kullanıcı testini kapsamıyor. Cihaz modeli ve ayrıntılı test adımları belirtilmedi.

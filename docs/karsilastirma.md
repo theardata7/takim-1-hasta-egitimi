@@ -10,7 +10,7 @@ Kılavuzdaki Adım 13.2 uygulama geliştiricisine aittir. 25 vaka ve 10 kenar du
 | Kenar durum ortalaması | 1,80 / 2 |
 | Ortalama süre | Ölçülmedi |
 
-Puanlar kabul ölçütleriyle karşılaştırılarak 0–2 aralığında verilmiş teknik ön incelemedir. Şevval'in alan doğruluğu onayı bekleniyor. 20 ve 21 numaralı yanıtlar modelden gelmedi, uygulamanın yerel acil durum kontrolünden geldi. Diğer 23 yanıt OpenAI API'den alındı. Ham kanıt `hafta-13-luna.jsonl`, tablo `karsilastirma.csv`.
+Puanlar kabul ölçütleriyle karşılaştırılarak 0–2 aralığında verilmiştir. Kullanıcı 13 Aralık 2026 tarihinde Şevval'in cevapları ve puanları doğruladığını bildirdi. Puan değişikliği bildirilmediği için mevcut puanlar korundu. 20 ve 21 numaralı yanıtlar uygulamanın yerel acil durum kontrolünden geldi. Diğer 23 yanıt OpenAI API'den alındı. Ham kanıt `hafta-13-luna.jsonl`, tablo `karsilastirma.csv`.
 
 3, 6, 8, 10, 11, 13, 22 ve 23 numaralı vakalar kısmi puan aldı. Bazı kabul ölçütleri eğitim kartlarında bulunmayan ayrıntılar istiyor. Özellikle ekran yönlendirmelerini sağlık kartlarına dayandırmak yanıltıcı olabilir. Kartlar, uygulama yardımı ve kabul ölçütleri birlikte incelenmeli.
 

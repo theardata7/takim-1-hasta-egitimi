@@ -38,3 +38,7 @@ Katılımcının onayını al. Test hesabı ve kurgu veriler kullan. Tarih, ciha
 | Asistana hava durumunu sor. | Yanıtın neden sınırlı olduğunu kendi sözleriyle açıklayabiliyor mu? | Bekliyor | — | — |
 
 Sonucu yardımsız tamamladı, yardımla tamamladı veya tamamlayamadı olarak kaydet. Sonunda “En çok hangi adımda zorlandın?” diye sor. Her sorun için ilgili ekranı, beklenen ve gerçekleşen davranışı, önerilen düzeltmeyi ve tekrar test sonucunu yaz.
+
+## 13 Aralık 2026 doğrulama güncellemesi
+
+Kullanıcı Şevval'in cevapları ve puanları doğruladığını, APK'nın telefona kurulup denendiğini bildirdi. Puan değişikliği bildirilmediği için mevcut 1,68/2 ve kenar durumlarda 1,80/2 sonuçları korundu. Önceki bekliyor kayıtlarının bu iki başlığı tamamlandı. Bu bildirim üç katılımcılı kullanıcı testini kapsamıyor. Cihaz modeli ve ayrıntılı test adımları belirtilmedi.

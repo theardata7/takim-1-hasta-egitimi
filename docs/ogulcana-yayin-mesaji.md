@@ -14,3 +14,7 @@ Yorum olarak “GPT tabanlı 25 vakalık ön değerlendirme tamamlandı; alan do
 Sürüm notu “13. hafta — GPT bağlantısı ve mavi tema yayımlandı. Yeni Android APK hazırlandı, 25 vakalık teknik ön puanlama eklendi.”
 
 APK'nın fiziksel cihaz testi henüz doğrulanmadı. Siteye yüzde 100 başarı veya tüm kullanıcı testleri tamamlandı yazmayalım. Güncelleyince sayfa bağlantısını gönderir misin?
+
+## 13 Aralık 2026 doğrulama güncellemesi
+
+Kullanıcı Şevval'in cevapları ve puanları doğruladığını, APK'nın telefona kurulup denendiğini bildirdi. Puan değişikliği bildirilmediği için mevcut 1,68/2 ve kenar durumlarda 1,80/2 sonuçları korundu. Önceki bekliyor kayıtlarının bu iki başlığı tamamlandı. Bu bildirim üç katılımcılı kullanıcı testini kapsamıyor. Cihaz modeli ve ayrıntılı test adımları belirtilmedi.

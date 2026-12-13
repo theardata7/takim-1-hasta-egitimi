@@ -10,4 +10,4 @@
 - [Yeni APK derlemesi](https://expo.dev/accounts/theardatas-team/projects/uygulama/builds/1161dec0-a304-4eee-9277-76e9eadc9333) FINISHED durumuyla tamamlandı. [APK indir](https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk).
 - Web istemcisinin 39 dosyası gerçek OpenAI anahtarının bulunmadığı doğrulanarak kontrol edildi.
 
-Fiziksel telefona kurulum doğrulanmadı. Üç katılımcılı kullanıcı testi yapılmadığı için kullanıcı testinden iki düzeltme tamamlandı olarak raporlanamaz. Bu işleri temsil eden sahte kanıt üretilmedi.
+Kullanıcı 13 Aralık 2026 tarihinde APK'nın telefona kurulup denendiğini bildirdi. Cihaz modeli ve denenen işlevlerin ayrıntıları belirtilmedi. Üç katılımcılı kullanıcı testi ve bu testten iki düzeltme henüz tamamlandı olarak bildirilmedi.
