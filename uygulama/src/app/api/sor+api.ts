@@ -20,8 +20,8 @@ export function GET() {
     {
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
-        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
+        ? "OpenAI API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "OpenAI API anahtarı sunucu ortamında tanımlı değil.",
     },
     { status: apiAnahtariYapilandirilmis ? 200 : 503 }
   );

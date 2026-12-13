@@ -1,5 +1,9 @@
+const path = require("node:path");
 require("dotenv").config({
-  path: require("path").join(__dirname, ".env"),
+  path: path.resolve(__dirname, "..", "..", ".env.local"),
+});
+require("dotenv").config({
+  path: path.join(__dirname, ".env"),
 });
 
 const express = require("express");
@@ -365,8 +369,8 @@ function createApp({
     return res.status(apiAnahtariYapilandirilmis ? 200 : 503).json({
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "Groq API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
-        : "Groq API anahtarı sunucu ortamında tanımlı değil.",
+        ? "OpenAI API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "OpenAI API anahtarı sunucu ortamında tanımlı değil.",
     });
   });
 
@@ -446,7 +450,7 @@ if (require.main === module) {
     app.listen(port, "0.0.0.0", () => {
       console.log(`İyi Yaşam API sunucusu ${port} portunda başlatıldı.`);
       console.log(
-        `Groq API anahtarı: ${process.env.GROQ_API_KEY ? "yapılandırıldı" : "eksik"}`
+        `OpenAI API anahtarı: ${process.env.OPENAI_API_KEY ? "yapılandırıldı" : "eksik"}`
       );
       console.log(`PostgreSQL: ${pool ? "bağlandı" : "yapılandırılmadı"}`);
     });

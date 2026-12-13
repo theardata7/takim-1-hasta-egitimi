@@ -270,7 +270,7 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F5F8F7" },
+  safe: { flex: 1, backgroundColor: "#F3F6FC" },
   flex: { flex: 1 },
   content: {
     width: "100%",

@@ -2,8 +2,8 @@ const { SYSTEM_INSTRUCTION } = require("./skill.cjs");
 const { isEmergency } = require("./emergency.cjs");
 const egitimVerisi = require("../data/veri.json");
 
-const API_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
+const API_URL = "https://api.openai.com/v1/chat/completions";
+const MODEL = process.env.OPENAI_MODEL || "gpt-6-luna";
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_LENGTH = 20;
 const HISTORY_LIMIT = 10;
@@ -101,53 +101,53 @@ function mapProviderError(status, error) {
   if (isTimeout(error)) {
     return {
       status: 504,
-      hata: "Groq yanıtı zamanında gelmedi. Biraz sonra tekrar deneyin.",
+      hata: "OpenAI yanıtı zamanında gelmedi. Biraz sonra tekrar deneyin.",
     };
   }
   if (status === 400) {
     return {
       status: 400,
-      hata: "İstek Groq tarafından geçersiz bulundu. Sorunuzu kısaltıp tekrar deneyin.",
+      hata: "İstek OpenAI tarafından geçersiz bulundu. Sorunuzu kısaltıp tekrar deneyin.",
     };
   }
   if (status === 401) {
     return {
       status: 401,
-      hata: "Groq API anahtarı geçersiz veya eksik. Sunucu ortam ayarını kontrol edin.",
+      hata: "OpenAI API anahtarı geçersiz veya eksik. Sunucu ortam ayarını kontrol edin.",
     };
   }
   if (status === 403) {
     return {
       status: 403,
-      hata: "Groq API erişim izni yok. Hesap ve model erişimini kontrol edin.",
+      hata: "OpenAI API erişim izni yok. Hesap ve model erişimini kontrol edin.",
     };
   }
   if (status === 429) {
     return {
       status: 429,
-      hata: "Groq ücretsiz kullanım sınırına ulaşıldı. Limit yenilenince tekrar deneyin.",
+      hata: "OpenAI istek sınırına ulaşıldı veya API kotası tükendi.",
     };
   }
   if (status === 404) {
     return {
       status: 503,
-      hata: "Seçilen Groq modeli kullanılamıyor. GROQ_MODEL ayarını kontrol edin.",
+      hata: "Seçilen OpenAI modeli kullanılamıyor. OPENAI_MODEL ayarını kontrol edin.",
     };
   }
   if (status >= 500) {
     return {
       status: 503,
-      hata: "Groq hizmetinde geçici bir sorun var. Biraz sonra tekrar deneyin.",
+      hata: "OpenAI hizmetinde geçici bir sorun var. Biraz sonra tekrar deneyin.",
     };
   }
   return {
     status: 502,
-    hata: "Groq yanıt veremedi. Lütfen daha sonra tekrar deneyin.",
+    hata: "OpenAI yanıt veremedi. Lütfen daha sonra tekrar deneyin.",
   };
 }
 
 function createChatService({
-  apiKey = process.env.GROQ_API_KEY,
+  apiKey = process.env.OPENAI_API_KEY,
   model = MODEL,
   fetchImpl = globalThis.fetch,
 } = {}) {
@@ -176,7 +176,7 @@ function createChatService({
           status: 503,
           body: {
             basarili: false,
-            hata: "Groq API anahtarı sunucu ortamında tanımlı değil.",
+            hata: "OpenAI API anahtarı sunucu ortamında tanımlı değil.",
           },
         };
       }
@@ -214,6 +214,8 @@ function createChatService({
             model,
             messages,
             max_completion_tokens: 500,
+            reasoning_effort: 'none',
+            store: false,
           }),
           signal: controller.signal,
         });
@@ -248,7 +250,7 @@ function createChatService({
           status: 502,
           body: {
             basarili: false,
-            hata: "Groq boş veya geçersiz yanıt döndürdü. Tekrar deneyin.",
+            hata: "OpenAI boş veya geçersiz yanıt döndürdü. Tekrar deneyin.",
           },
         };
       }

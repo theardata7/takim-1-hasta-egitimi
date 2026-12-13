@@ -8,7 +8,7 @@ async function main() {
   const service = createChatService();
   if (!service.isConfigured()) {
     throw new Error(
-      "GROQ_API_KEY eksik. Önce sunucu/.env dosyasına ücretsiz Groq anahtarını ekleyin."
+      "OPENAI_API_KEY eksik. Önce sunucu/.env dosyasına OpenAI anahtarını ekleyin."
     );
   }
 
@@ -16,7 +16,7 @@ async function main() {
     mesaj: "Uygulamadaki El Hijyeni kartına göre el yıkarken ne kadar süre ovalamalıyım?",
   });
   if (result.status !== 200 || !result.body.basarili) {
-    throw new Error(result.body.hata || `Groq isteği başarısız: ${result.status}`);
+    throw new Error(result.body.hata || `OpenAI isteği başarısız: ${result.status}`);
   }
 
   console.log(`Model: ${result.body.model}`);

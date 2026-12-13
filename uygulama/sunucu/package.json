@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "test:groq": "node groq-test.js",
+    "test:openai": "node openai-test.js",
     "db:migrate": "node migrate.js"
   },
   "keywords": [],

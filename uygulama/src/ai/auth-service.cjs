@@ -831,11 +831,19 @@ function createAuthService({ pool, passwordHasher = hashPassword } = {}) {
 }
 
 function getBearerToken(request) {
-  const authorization = request.get("Authorization");
+  const authorization =
+    typeof request.get === "function"
+      ? request.get("Authorization")
+      : request.headers?.get?.("authorization") ||
+        request.headers?.authorization;
   if (authorization?.startsWith("Bearer ")) {
     return authorization.slice("Bearer ".length).trim();
   }
-  const cookie = request.headers.cookie
+  const cookieHeader =
+    typeof request.headers?.get === "function"
+      ? request.headers.get("cookie")
+      : request.headers?.cookie;
+  const cookie = cookieHeader
     ?.split(";")
     .map((part) => part.trim())
     .find((part) => part.startsWith("iyi_yasam_session="));
