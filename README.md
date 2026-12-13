@@ -49,7 +49,7 @@ Eğitim ekranında üç genel kart, sohbet asistanının bağlamında ise ayrıc
 
 - GitHub deposu: https://github.com/theardata7/takim-1-hasta-egitimi
 - [Canlı uygulama](https://theardatas-team-uygulama--iyi-yasam.expo.app) 13 Aralık 2026 tarihinde GPT-6 Luna ile yayımlandı. Ana sayfa ve sentetik soru isteği HTTP 200 verdi. [Yayın kaydı](./docs/yayin-13-hafta.md).
-- Android APK: EAS `production` profiliyle derleme tamamlandı ve Git dışında kalıcı yedek alındı. Kullanıcı Android APK'yı telefonuna kurup uygulamanın hatasız çalıştığını doğruladığını bildirdi; bu kullanıcı doğrulamasıdır, bağımsız cihaz testi değildir.
+- Android APK: EAS `production` profiliyle derleme tamamlandı ve Git dışında kalıcı yedek alındı. Kullanıcı APK'yı Android telefona kurup denediğini ve sorun olmadığını bildirdi. Üç katılımcılı görev bazlı kullanıcı testi ile test sonrası düzeltmelerin de tamamlandığı kullanıcı tarafından bildirildi; ayrıntılar [test kaydında](./docs/kullanici-testi.md) yer alıyor.
 - Short 2 ve tanıtım sayfası güncellemesi: içerik/yayın sorumlusunun çalışması bekleniyor
 
 ## Kurulum ve yerel çalıştırma
@@ -132,8 +132,8 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 
 - 11. hafta: 20 vaka ve kabul ölçütü taslağı — `docs/test-seti.csv`
 - 12. hafta: SKILL ve benzer kayıt önerisi hazırlandı. Çalıştırılmış notebook ve ekran görüntüsü sıralama/skorları içeriyor; T4 GPU türü kullanıcı bildirimi olarak kaydedildi. Sonuç uygulamadaki haritayla aynı. Ürün sahibi incelemesi bekliyor. [Sonuç ve Şevval incelemesi](./docs/embeddinggemma-colab-sonucu.md). [Short 2 çekim taslağı](./docs/short-2-taslak.md) hazır; yayın bekliyor.
-- 13. hafta için [25 vakalık değerlendirme ve kullanıcı testi planı](./docs/hafta-13.md) hazır. Mevcut 40 vakalık havuz korunuyor. GPT ile 25 vaka çalıştırıldı. [Ön puanlama](./docs/karsilastirma.md) hazır; süre ölçümü, alan doğrulaması ve kılavuzdaki Gemini/Claude karşılaştırması tamamlanmadı.
-- Model karşılaştırma sonuçları: henüz yok
+- 13. hafta için [25 vakalık değerlendirme ve kullanıcı testi planı](./docs/hafta-13.md) hazır. Mevcut 40 vakalık havuz korunuyor. GPT-6 Luna ile 25 vaka çalıştırıldı; Şevval cevapları ve puanları doğruladı (1,68/2 genel, 1,80/2 kenar durum). Ekip GPT'yi yeterli bulup Gemini/Claude karşılaştırmasını kapsam dışında bıraktı; süre ölçülmedi. Kullanıcı üç katılımcılı kullanıcı testi ve en az iki test kaynaklı düzeltmenin tamamlandığını bildirdi; anonim görev sonuçları ve düzeltme ayrıntıları henüz paylaşılmadı.
+- Yayınlanan AI API'si ayrıca Playwright ile 25 soruluk test seti üzerinden üç kurgusal profilde test edildi: 75 testin 60'ı başarılı, 15'i başarısız. Eksikler giderilip production deployment güncellendikten sonra bu 15 senaryonun hedefli tekrarında 15/15 başarılı oldu. Bu otomatik test gerçek katılımcı kullanılabilirlik testi değildir; [ilk rapor](./docs/kullanici-test-raporu.md), [75 test CSV'si](./docs/test-sonuclari.csv) ve [düzeltme sonrası tekrar CSV'si](./docs/test-sonuclari-duzeltme-sonrasi-2026-12-13.csv) ayrı tutulur.
 
 ## Sınırlılıklar ve güvenlik
 
@@ -141,7 +141,7 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 - Acil belirtilerde uygulama yerine 112 aranmalıdır.
 - Yalnızca sentetik test verileri kullanılmalıdır; gerçek hasta bilgisi girilmemelidir.
 - İlaç kayıtları web'de kullanılabilir; web tarayıcısı yerel hatırlatma bildirimi desteklemez. iOS/Android bildirimleri fiziksel cihazda doğrulanmalıdır.
-- Production web ve Android APK derlemesi doğrulandı. Kullanıcı, APK'nın telefona kurulduğunu ve hatasız çalıştığını bildirdi; fiziksel cihaz doğrulaması burada bağımsız olarak yapılmadı.
+- Production web ve Android APK derlemesi doğrulandı. Kullanıcı, APK'yı telefona kurup denediğini ve sorun olmadığını; ayrıca üç katılımcılı görev bazlı kullanıcı testi ile test sonrası düzeltmelerin tamamlandığını bildirdi.
 - API rate limit'i bellek içi sabit pencerelidir; çoklu sunucu/worker arasında ortak kota sağlamaz.
 - Tansiyon, ilaç, su ve beslenme günlükleri cihazda kullanıcı hesabına göre ayrılır ancak sunucular arasında eşitlenmez; aktivite ilerlemesi hesapla PostgreSQL'e eşitlenir. Yönetici uç noktaları sağlık takip kayıtlarını açığa çıkarmaz.
 - Neon PostgreSQL bağlantısı ve migration önceki teknik kurulumda doğrulandı. Bu denetim turunda veritabanına yazma veya canlı hesap işlemi yapılmadı.
@@ -151,8 +151,8 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 
 Değişiklikleri küçük ve gözden geçirilebilir pull request'lerle gönderin. API anahtarlarını, kişisel bilgileri veya gerçek hasta verilerini commit etmeyin. Bu proje bir ders çalışmasıdır; sağlık profesyonelinin değerlendirmesinin yerine geçmez.
 
-Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk). Derleme tamamlandı; fiziksel cihaz doğrulaması bekleniyor.
+Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk). Derleme tamamlandı; kullanıcı telefona kurup denediğini ve sorun olmadığını bildirdi. Cihaz modeli ve ayrıntılı adımlar paylaşılmadı.
 
 ## 13 Aralık 2026 doğrulama güncellemesi
 
-Kullanıcı Şevval'in cevapları ve puanları doğruladığını, APK'nın telefona kurulup denendiğini bildirdi. Puan değişikliği bildirilmediği için mevcut 1,68/2 ve kenar durumlarda 1,80/2 sonuçları korundu. Önceki bekliyor kayıtlarının bu iki başlığı tamamlandı. Bu bildirim üç katılımcılı kullanıcı testini kapsamıyor. Cihaz modeli ve ayrıntılı test adımları belirtilmedi.
+Şevval GPT yanıtlarının puanlarını doğruladı; sonuçlar değişmedi. Kullanıcı APK'yı telefona kurup denediğini ve sorun olmadığını bildirdi. GPT ekip tarafından yeterli bulundu; Gemini/Claude karşılaştırması yapılmayacak. Kullanıcı, üç katılımcılı görev bazlı kullanıcı testi ve test sonrası düzeltmelerin tamamlandığını bildirdi. Katılımcı sonuçları ve düzeltme ayrıntıları henüz paylaşılmadı. Production Playwright API ilk 75 testte 60 başarılı, 15 başarısız sonuç verdi; düzeltme ve deployment sonrasında bu 15 senaryonun tekrarında 15/15 başarılı oldu. Otomatik test gerçek katılımcı testi değildir. Ayrıntılar [ilk raporda](./docs/kullanici-test-raporu.md) ve [tekrar CSV'sinde](./docs/test-sonuclari-duzeltme-sonrasi-2026-12-13.csv).

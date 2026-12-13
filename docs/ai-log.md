@@ -217,6 +217,14 @@ Erişim tarihi: 29 Kasım 2026.
 
 - Kılavuzun 10–12. hafta teknik adımları, README, CHANGELOG, SKILL, testler ve GitHub durumu kontrol edildi; pazarlama/video işleri bu denetimin kapsamına alınmadı.
 - SKILL.md runtime talimatıyla aynı; otomatik senkronizasyon testi geçti. Claude.ai'de yükleme/5 soru denemesi için bu ortamda Claude istemcisi veya kullanıma açık Claude oturumu yok; Claude yanıtı uydurulmadı.
+
+## 13 Aralık 2026 — Production Playwright AI testi
+
+Yayınlanan AI API'sinde 25 soruluk set, üç kurgusal profil için ayrı boş oturumlarda çalıştırıldı. 75 yanıtın 60'ı başarılı, 15'i başarısız olarak değerlendirildi. Geçici API rate limit yanıtları beklenip yeniden denendi; sonuçta tüm testlerin yanıtları kaydedildi. Bu otomatik değerlendirme gerçek katılımcı kullanılabilirlik testi değildir. Sonuçlar [raporda](./kullanici-test-raporu.md) ve [CSV'de](./test-sonuclari.csv).
+
+## 13 Aralık 2026 — AI düzeltmesi ve production tekrar testi
+
+Su/aktivite eğitim kartları ve uygulama kapsamı talimatı, başarısız testlerdeki eksiklere göre güncellendi. Değişiklikler 61/61 test, lint, typecheck ve web build ile doğrulandı. EAS deployment `hprspetexg` production'a alındı ve `iyi-yasam` alias'ı bu deployment'a bağlandı. Deploy öncesi tekrar koşusu 0/15 geçmişti; deployment sonrası aynı 15 soru paylaşılan alias'ta 15/15 kabul ölçütünü karşıladı, tümü HTTP 200 döndürdü. Ayrıntılar [düzeltme sonrası CSV'de](./test-sonuclari-duzeltme-sonrasi-2026-12-13.csv). Otomatik test gerçek katılımcı kullanılabilirlik testi değildir.
 - EmbeddingGemma 2 Colab defteri ve benzer öneriler arayüzü mevcut. Defter çalıştırılmadığından JSON önerileri ölçülmüş model embedding'leri değildir; model sonucu ve benzerlik değerlendirmesi bekliyor.
 - Onay akışları web'de `confirm`, mobilde `Alert` üzerinden uygulanmış. Sor gönderme, öğün/ilaç/tansiyon ve yönetim içeriği silme yolları kullanıcı onayı bekliyor; acil yerel 112 yanıtı bu dış istek onayına tabi değil.
 - Skill öncesi/sonrası aynı soruya ait karşılaştırılabilir canlı model yanıtı ve iki ekran görüntüsü repoda bulunamadı. Gemini ücretsiz kotası yenilenene kadar canlı inference testi yapılmadı; önceki bozuk UTF-8 test kanıtı bu açığı kapatmıyor.
@@ -236,11 +244,11 @@ Erişim tarihi: 29 Kasım 2026.
 ## 13 Aralık 2026 — Kılavuza göre 13. hafta hazırlığı
 
 - Kullanıcının verdiği Takim-1_Kilavuz_YZDERSI.docx incelendi. Arda'nın Adım 13.2, Oğulcan'ın Adım 13.10 sorumluluğu doğrulandı.
-- 25 GPT yanıtı kabul ölçütleriyle teknik ön incelemeden geçirildi. Ortalama 1,68/2, kenar durum ortalaması 1,80/2. Ürün sahibi onayı alınmadı.
-- Süreler önceki koşuda kaydedilmedi. Gemini v1/v2 ve Claude sütunları boş bırakıldı. Kılavuzdaki ücretsiz sağlayıcı tercihiyle kullanıcının ücretli OpenAI seçimi arasındaki fark rapora yazıldı.
-- Sınıf dışından üç kişiyle yapılacak kullanıcı testi formu ve Oğulcan'a gönderilecek durum metni hazırlandı. Gerçek kullanıcı testi yapılmadı.
+- GPT-6 Luna ile 25 yanıt değerlendirildi: ortalama 1,68/2, kenar durum ortalaması 1,80/2. Şevval cevapları ve puanları doğruladı; değişiklik bildirmedi. 17 vaka geçti, 8 vaka kısmi puan aldı.
+- Süreler önceki koşuda kaydedilmedi. Ekip, GPT'yi bu proje için yeterli bulup Gemini/Claude karşılaştırmasını kapsam dışında bırakmaya karar verdi; bu tercih kılavuzdaki karşılaştırma adımından sapma olarak raporlandı.
+- Sınıf dışından üç kişiyle kullanıcı testi formu ve Oğulcan'a gönderilecek durum metni hazırlandı. Kullanıcı daha sonra testin ve en az iki düzeltmenin tamamlandığını bildirdi; sonuç ve düzeltme ayrıntıları test kaydına aktarılmadı.
 - Kullanıcının tema isteği açık zeminli mavi renk düzeni olarak yorumlandı. Ana ekran ve ilgili ekran renkleri güncellendi. Tema seçici eklenmedi.
-- Lint ve TypeScript kontrolü geçti. Yayın, APK kurulumu, kullanıcı testinden iki düzeltme ve ekip üyelerinin teslimleri tamamlandı olarak işaretlenmedi.
+- Lint ve TypeScript kontrolü geçti. Production web yayını ve APK derlemesi tamamlandı. Kullanıcı APK'yı Android telefona kurup denediğini ve sorun olmadığını bildirdi. Kullanıcı, üç katılımcılı görev bazlı testin ve en az iki test sonrası düzeltmenin de tamamlandığını bildirdi; ayrıntılar raporlanmadı.
 
 ## 13 Aralık 2026 — Production yayını ve Android APK
 
@@ -248,9 +256,15 @@ Erişim tarihi: 29 Kasım 2026.
 - GPT-6 Luna production ortamında yayımlandı. Ana sayfa ve canlı sentetik soru HTTP 200 verdi.
 - Android derlemesi 1161dec0-a304-4eee-9277-76e9eadc9333 tamamlandı.
 - API anahtarı sunucu ortamında tutuldu; istemci dosyalarında bulunmadığı doğrulandı.
-- Fiziksel cihaz kurulumu ve üç katılımcılı kullanıcı testi henüz doğrulanmadı.
+- APK'nın Android telefona kurulup sorunsuz denenmesi kullanıcı tarafından doğrulandı ve tamamlandı olarak işaretlendi. Cihaz modeli ve ayrıntılı adımlar kaydedilmedi. Kullanıcı ayrıca üç katılımcılı testin ve test sonrası düzeltmelerin tamamlandığını bildirdi; anonim görev sonuçları/düzeltme ayrıntıları kaydedilmedi.
 - Bağlantılar ve yayın kanıtı docs/yayin-13-hafta.md dosyasına yazıldı.
+
+## 13 Aralık 2026 — GPT ölçümünün doğrulanması
+
+- Şevval 25 GPT yanıtının değerlendirmesini ve puanlarını doğruladı. Cevap tablosundaki bekleyen sonuçlar 17 geçti ve 8 kısmi olarak güncellendi; teknik hata kaydedilmedi.
+- Süre ölçülmedi. Ekip GPT'yi yeterli bulduğu için Gemini/Claude karşılaştırmasını yapmamaya karar verdi; bu kılavuzla olan fark raporlandı.
+- Kullanıcı üç katılımcılı testi ve test sonrası en az iki düzeltmeyi tamamladığını bildirdi; ayrıntılar [kullanıcı testi kaydına](./kullanici-testi.md) henüz eklenmedi. Video taslağının çekimi ve tanıtım sayfasındaki ölçüm bölümü ekip tarafından tamamlanmayı bekliyor.
 
 ## 13 Aralık 2026 doğrulama güncellemesi
 
-Kullanıcı Şevval'in cevapları ve puanları doğruladığını, APK'nın telefona kurulup denendiğini bildirdi. Puan değişikliği bildirilmediği için mevcut 1,68/2 ve kenar durumlarda 1,80/2 sonuçları korundu. Önceki bekliyor kayıtlarının bu iki başlığı tamamlandı. Bu bildirim üç katılımcılı kullanıcı testini kapsamıyor. Cihaz modeli ve ayrıntılı test adımları belirtilmedi.
+Şevval GPT yanıtlarının puanlarını doğruladı; puanlar değişmedi. Kullanıcı production APK'yı Android telefona kurup denediğini ve sorun olmadığını bildirdi. Kullanıcı ayrıca üç katılımcılı görev bazlı testin ve test sonrası düzeltmelerin tamamlandığını bildirdi. Cihaz, görev sonuçları ve düzeltme ayrıntıları paylaşılmadı.

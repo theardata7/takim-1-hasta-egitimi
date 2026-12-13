@@ -43,6 +43,8 @@ test("sends Gemini REST request with system instructions and normalized history"
   assert.equal(captured.url, `${API_BASE_URL}${DEFAULT_MODEL}:generateContent`);
   assert.equal(captured.options.headers["x-goog-api-key"], "test-key");
   assert.match(captured.body.systemInstruction.parts[0].text, /GÜVENİLİR EĞİTİM KARTLARI/);
+  assert.match(captured.body.systemInstruction.parts[0].text, /UYGULAMA ÖZELLİKLERİ/);
+  assert.match(captured.body.systemInstruction.parts[0].text, /isteğe bağlı hatırlatma saatleri/);
   assert.deepEqual(captured.body.generationConfig, {
     maxOutputTokens: 500,
     thinkingConfig: { thinkingLevel: "low" },

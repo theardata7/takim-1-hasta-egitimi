@@ -17,6 +17,18 @@ test("the project SKILL.md stays synchronized with the runtime instruction", () 
   assert.equal(body, SYSTEM_INSTRUCTION.trim());
 });
 
+test("education cards include the evaluated hydration and activity safeguards", () => {
+  const cards = require("../src/data/veri.json").egitimler;
+  const hydration = cards.find(({ id }) => id === "saglikli-beslenme");
+  const activity = cards.find(({ id }) => id === "fiziksel-aktivite");
+  const hydrationText = hydration.maddeler.join(" ");
+  const activityText = activity.maddeler.join(" ");
+
+  assert.match(hydrationText, /sıvı kısıtlaması.*yönlendirmeyi izleyin/);
+  assert.match(activityText, /uzun oturma dönemlerinde.*kısa hareket molaları/);
+  assert.match(activityText, /zamanla artırın.*vücudunuzun sinyallerini/);
+});
+
 test("similar education recommendations reference existing, distinct records", () => {
   const data = require("../src/data/veri.json").egitimler;
   const similar = require("../src/data/benzerler.json");

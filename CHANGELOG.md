@@ -163,7 +163,7 @@
 
 - EmbeddingGemma 2 için gerçek uygulama eğitim kartlarını kullanan ücretsiz Colab defteri ve veri girdisi hazırlandı. Kullanıcı daha sonra Colab T4 GPU'da çalıştırdığını bildirdi; sonuç ve kanıt durumu aşağıda kaydedildi.
 - Claude.ai Skill öncesi/sonrası karşılaştırması için aynı beş sentetik vaka ve boş kanıt/puan tablosu hazırlandı. Gerçek Claude yanıtı veya ölçümü yoktur.
-- Kullanıcı Android APK'yı telefonuna kurduğunu ve hatasız çalıştığını bildirdi. Bu bilgi kullanıcı doğrulamasıdır; bağımsız cihaz testi olarak sunulmamaktadır.
+- Kullanıcı Android APK'yı telefonuna kurduğunu ve hatasız çalıştığını bildirdi. Bu, kullanıcı tarafından yapılan kurulum/çalışma kontrolüdür.
 
 ### EmbeddingGemma Colab sonucu (7 Aralık 2026)
 
@@ -190,5 +190,25 @@
 - GPT-6 Luna production ortamında yayımlandı. Ana sayfa ve canlı sentetik soru HTTP 200 verdi.
 - Android derlemesi 1161dec0-a304-4eee-9277-76e9eadc9333 tamamlandı.
 - API anahtarı sunucu ortamında tutuldu; istemci dosyalarında bulunmadığı doğrulandı.
-- Fiziksel cihaz kurulumu ve üç katılımcılı kullanıcı testi henüz doğrulanmadı.
+- Kullanıcı APK'yı Android telefona kurup denediğini ve sorun olmadığını bildirdi; üç katılımcılı görev bazlı kullanıcı testi ile test sonrası düzeltmelerin de tamamlandığını bildirdi. Ayrıntılar test kaydına henüz eklenmedi.
 - Bağlantılar ve yayın kanıtı docs/yayin-13-hafta.md dosyasına yazıldı.
+
+### Sonraki doğrulama
+
+- Şevval 25 GPT yanıtının puanlarını doğruladı: ortalama 1,68/2, kenar durum ortalaması 1,80/2; 17 vaka geçti, 8 vaka kısmi puan aldı.
+- Ekip GPT'yi yeterli bulup Gemini/Claude karşılaştırmasını kapsam dışında bıraktı; bu tercih kılavuzdan sapma olarak kaydedildi. Süre ölçümü yapılmadı.
+- Tanıtım sayfasındaki ölçüm sonucu ve video taslağının çekimi bekliyor. Kullanıcı, üç katılımcılı testin ve en az iki düzeltmenin tamamlandığını bildirdi; ayrıntılar dokümantasyona eklenmeli.
+
+## 13 Aralık 2026 — Production Playwright AI testi
+
+- Yayınlanan AI API'si, test setindeki 25 soruyla üç ayrı boş oturumda (toplam 75 istek) denendi.
+- 60 yanıt kabul ölçütlerini karşıladı, 15'i karşılamadı; bu otomatik değerlendirmedir, gerçek katılımcı testi değildir.
+- İstek sınırına bağlı geçici 429 yanıtlarından sonra istekler bekletilip yeniden denendi; sonuçta 75 yanıtın tamamı kaydedildi.
+- Ayrıntılar: [otomatik test raporu](./docs/kullanici-test-raporu.md) ve [CSV sonuçları](./docs/test-sonuclari.csv).
+
+## 13 Aralık 2026 — AI düzeltmesi ve canlı tekrar testi
+
+- Su/aktivite eğitim kartları ve AI uygulama-kapsam talimatı, başarısız senaryolardaki eksikleri giderecek şekilde güncellendi.
+- EAS deployment `hprspetexg` production'a alındı; `iyi-yasam` alias'ı güncel deployment'a bağlandı.
+- Önceden başarısız 15 senaryo güncel canlı sürümde tekrarlandı: 15/15 kabul ölçütünü karşıladı, tümü HTTP 200 döndürdü.
+- Ayrıntılar: [düzeltme sonrası tekrar test CSV'si](./docs/test-sonuclari-duzeltme-sonrasi-2026-12-13.csv). Ürün sahibi/sağlık uzmanı incelemesi önerilir.
