@@ -183,3 +183,12 @@
 - Sınıf dışından üç kişiyle yapılacak kullanıcı testi formu ve Oğulcan'a gönderilecek durum metni hazırlandı. Gerçek kullanıcı testi yapılmadı.
 - Kullanıcının tema isteği açık zeminli mavi renk düzeni olarak yorumlandı. Ana ekran ve ilgili ekran renkleri güncellendi. Tema seçici eklenmedi.
 - Lint ve TypeScript kontrolü geçti. Yayın, APK kurulumu, kullanıcı testinden iki düzeltme ve ekip üyelerinin teslimleri tamamlandı olarak işaretlenmedi.
+
+## 13 Aralık 2026 — Production yayını ve Android APK
+
+- PR #4 main dalına birleştirildi. Ekip değişiklikleri korundu.
+- GPT-6 Luna production ortamında yayımlandı. Ana sayfa ve canlı sentetik soru HTTP 200 verdi.
+- Android derlemesi 1161dec0-a304-4eee-9277-76e9eadc9333 tamamlandı.
+- API anahtarı sunucu ortamında tutuldu; istemci dosyalarında bulunmadığı doğrulandı.
+- Fiziksel cihaz kurulumu ve üç katılımcılı kullanıcı testi henüz doğrulanmadı.
+- Bağlantılar ve yayın kanıtı docs/yayin-13-hafta.md dosyasına yazıldı.

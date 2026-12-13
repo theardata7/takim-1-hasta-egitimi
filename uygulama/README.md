@@ -101,7 +101,7 @@ Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketm
 - Expo Hosting API route'ları Cloudflare Workers üzerinde çalışır. Neon `Pool` her API isteğinde oluşturulup istek bitince kapatılır; bu, Worker WebSocket bağlantılarının istek ömrünü aşmamasını sağlar. `DATABASE_URL` ve `OPENAI_API_KEY` yalnızca sunucu tarafında kullanılır. `node sunucu/migrate.js` önce kök `.env.local`, sonra `sunucu/.env` dosyasını yükler; önceden tanımlı process değişkenleri ve ilk dosyadaki değerler önceliklidir. Migration `DATABASE_URL_UNPOOLED` kullanır ve TLS doğrulamasını `verify-full` olarak zorunlu tutar.
 - EAS Hosting ve OpenAI kullanımında kota/limitler hesaba bağlıdır; sıfır kesinti veya sürekli ücretsiz kullanılabilirlik garantisi yoktur.
 - `eas.json` içindeki `production` profili `com.theardata7.iyiyasam` kimliğiyle dahili APK üretir. Expo projesi/hesap yetkisi, production ortam değişkenleri ve EAS imzalama ayarları gereklidir.
-- EAS projesi `theardatas-team` hesabına bağlıdır. Üretim sitesi [iyi-yasam alias'ında](https://theardatas-team-uygulama--iyi-yasam.expo.app) yayındadır. Bu OpenAI sağlayıcı değişikliği henüz production'a deploy edilmedi; yayımdan önce EAS production ortamına `OPENAI_API_KEY` sensitive değişkeni eklenip sunucu tarafında doğrulanmalıdır.
+- EAS projesi `theardatas-team` hesabına bağlıdır. Üretim sitesi [iyi-yasam alias'ında](https://theardatas-team-uygulama--iyi-yasam.expo.app) yayındadır. OpenAI yayını 13 Aralık 2026 tarihinde tamamlandı; canlı soru GPT-6 Luna yanıtı verdi.
 - YouTube Short 2 ve tanıtım sayfası yayınları içerik/web sorumlularının hesap ve incelemesini bekliyor.
 - iPhone/PWA, fiziksel cihaz bildirimleri ve herkese açık API testleri henüz tamamlanmamıştır.
 

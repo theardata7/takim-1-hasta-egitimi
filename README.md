@@ -48,7 +48,7 @@ Eğitim ekranında üç genel kart, sohbet asistanının bağlamında ise ayrıc
 ## Canlı bağlantılar
 
 - GitHub deposu: https://github.com/theardata7/takim-1-hasta-egitimi
-- Web uygulaması: [EAS Hosting production](https://theardatas-team-uygulama--iyi-yasam.expo.app); 8 Aralık 2026 denetiminde yapılandırma kontrolü `GET /api/sor` HTTP 200 döndürdü. Bu GET yalnızca Gemini anahtarının bulunduğunu bildirir, model yanıtı üretmez. Bu özellik dalındaki OpenAI değişikliği henüz production'a deploy edilmedi.
+- [Canlı uygulama](https://theardatas-team-uygulama--iyi-yasam.expo.app) 13 Aralık 2026 tarihinde GPT-6 Luna ile yayımlandı. Ana sayfa ve sentetik soru isteği HTTP 200 verdi. [Yayın kaydı](./docs/yayin-13-hafta.md).
 - Android APK: EAS `production` profiliyle derleme tamamlandı ve Git dışında kalıcı yedek alındı. Kullanıcı Android APK'yı telefonuna kurup uygulamanın hatasız çalıştığını doğruladığını bildirdi; bu kullanıcı doğrulamasıdır, bağımsız cihaz testi değildir.
 - Short 2 ve tanıtım sayfası güncellemesi: içerik/yayın sorumlusunun çalışması bekleniyor
 
@@ -112,7 +112,7 @@ npx.cmd expo export --platform web
 - `uygulama/src/ai/auth-service.cjs`: parola hash'i, oturum ve kullanıcı/yönetici iş mantığı
 - `uygulama/sunucu/migrations/001_init.sql`: PostgreSQL şeması
 
-Web yayını `web.output: "server"` ile API route'larını içerir. Production ana sayfası ve eski Gemini dağıtımının anahtar yapılandırma durumu GET ile kontrol edildi; bu GET inference çalıştırmaz. Bu özellik dalındaki OpenAI değişikliği henüz production'a deploy edilmedi. EAS production `OPENAI_API_KEY` ayarı ve canlı doğrulama bekliyor. EAS production APK derlemesi tamamlandı ve belirtilen yerel klasöre kalıcı yedek alındı; bu yedek Git'e eklenmemiştir.
+Web yayını Expo API route içerir. OpenAI production ayarı ve canlı yanıt doğrulandı. Yeni APK derlemesi ve fiziksel kurulum durumu [yayın kaydında](./docs/yayin-13-hafta.md) takip edilir.
 
 ## AI bileşeni ve sınırlılıklar
 
@@ -150,3 +150,5 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 ## Katkı ve proje notları
 
 Değişiklikleri küçük ve gözden geçirilebilir pull request'lerle gönderin. API anahtarlarını, kişisel bilgileri veya gerçek hasta verilerini commit etmeyin. Bu proje bir ders çalışmasıdır; sağlık profesyonelinin değerlendirmesinin yerine geçmez.
+
+Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk). Derleme tamamlandı; fiziksel cihaz doğrulaması bekleniyor.
