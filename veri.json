@@ -58,5 +58,98 @@
     "konu": "Antibiyotik kullanımı",
     "metin": "Antibiyotikler bakteri enfeksiyonlarında işe yarar; grip ve soğuk algınlığı gibi virüs enfeksiyonlarında yararı yoktur. Hekimin yazdığı antibiyotik, söylediği süre boyunca düzenli kullanılır; kendini iyi hissedince bırakmak enfeksiyonun geri dönmesine ve dirençli bakterilerin gelişmesine yol açabilir. Dikkat edilecekler: Hekim önermeden antibiyotik başlamayın; artan ilacı saklamayın ve başkasıyla paylaşmayın. Döküntü, nefes darlığı veya yüzde şişlik gibi alerji belirtisi olursa ilacı kullanmayı bırakıp acilen sağlık kuruluşuna başvurun.",
     "kaynak": "Dünya Sağlık Örgütü (WHO), Antimicrobial resistance fact sheet; T.C. Sağlık Bakanlığı, Akılcı İlaç Kullanımı materyalleri"
+  },
+    {
+    "id": "k11",
+    "konu": "İnsülin saklama koşulları",
+    "metin": "Açılmamış yedek insülin kalemleri veya flakonları buzdolabında (2-8 °C arasında) saklanmalı, kesinlikle dondurulmamalıdır. Kullanımda olan insülinler genellikle oda sıcaklığında (25 °C altında) ve doğrudan güneş ışığından uzakta tutulabilir; saklama süresi ürüne göre değiştiği için kullanma talimatına ve eczacı önerisine uyulmalıdır. Dikkat edilecekler: Rengi değişmiş, bulanıklaşmış veya içinde parçacık görülen insülinleri kullanmayın; donmuş insülini çözdürüp uygulamayın.",
+    "kaynak": "Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD), Diabetes Mellitus Tanı, Tedavi ve İzlem Kılavuzu; T.C. Sağlık Bakanlığı, Akılcı İlaç Kullanımı materyalleri"
+  },
+  {
+    "id": "k12",
+    "konu": "Diyabette yüksek kan şekeri belirtileri",
+    "metin": "Kan şekeri yükseldiğinde aşırı susama, sık idrara çıkma, ağız kuruluğu, halsizlik ve bulanık görme ortaya çıkabilir. Enfeksiyonlar, stres, öğün düzenindeki sapmalar veya ilaçların aksatılması kan şekerini yükseltebilir. Dikkat edilecekler: Belirtiler devam ediyorsa veya kan şekeri ölçümleriniz hekimin belirlediği hedeflerin üzerinde seyrediyorsa sağlık kuruluşuna başvurun; kendi kararınızla ilaç dozunu artırmayın.",
+    "kaynak": "Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD), Diabetes Mellitus Tanı, Tedavi ve İzlem Kılavuzu; Amerikan Diyabet Derneği (ADA), Standards of Care in Diabetes"
+  },
+  {
+    "id": "k13",
+    "konu": "Evde kan şekeri ölçümü",
+    "metin": "Evde kan şekeri ölçümü, tedavinin günlük seyrini izlemeye yardımcı olur. Ölçümden önce ellerinizi sabun ve ılık suyla yıkayıp iyice kurulayın; parmak ucunun tam ortası yerine yan kenarından ölçüm yapın ve her seferinde yeni iğne ucu (lanset) kullanın. Ölçüm sonuçlarını tarih ve saatle birlikte kaydedin. Dikkat edilecekler: Ellerinizde şeker veya yiyecek kalıntısı olması sonucu yüksek gösterebilir. Ölçüm sonuçlarına bakarak insülin veya ilaç dozunuzu kendi başınıza değiştirmeyin.",
+    "kaynak": "Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD), Diabetes Mellitus Tanı, Tedavi ve İzlem Kılavuzu; T.C. Sağlık Bakanlığı, Türkiye Diyabet Programı"
+  },
+  {
+    "id": "k14",
+    "konu": "Diyabette sağlıklı beslenme ve öğün düzeni",
+    "metin": "Diyabette öğün saatlerinin düzenli olması ve porsiyon kontrolü kan şekeri dalgalanmalarını azaltır. Şekerli içecekler, hamur işleri ve işlenmiş gıdalar yerine sebze, tam tahıllar ve lifli besinler tercih edilmelidir. Dikkat edilecekler: Uzun süre aç kalmak veya öğün atlamak özellikle ilaç kullananlarda kan şekeri düşüklüğüne yol açabilir. Beslenme planınızı yaşınıza ve eşlik eden hastalıklarınıza göre hekiminize veya diyetisyeninize danışarak oluşturun.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Türkiye Beslenme Rehberi; Amerikan Diyabet Derneği (ADA), Standards of Care in Diabetes"
+  },
+  {
+    "id": "k15",
+    "konu": "İnhaler (nefes açıcı) cihazların doğru kullanımı",
+    "metin": "Solunum yolu hastalıklarında kullanılan inhaler cihazların etkili olabilmesi için doğru teknikle uygulanması gerekir. İlacı çekmeden önce nefesinizi dışarı verin, ağızlığı dudaklarınızla sıkıca kavrayıp ilacı derin ve yavaşça içinize çekin ve nefesinizi yaklaşık 5-10 saniye tutun. Dikkat edilecekler: Kortizon içeren inhaler kullandıktan sonra ağızda pamukçuk oluşumunu önlemek için ağzınızı suyla çalkalayıp tükürün. Cihazı doğru kullanıp kullanmadığınızı eczacınıza veya hemşirenize kontrol ettirin.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Kronik Hava Yolu Hastalıkları Önleme ve Kontrol Programı; Türk Toraks Derneği, Hasta Bilgilendirme Materyalleri"
+  },
+  {
+    "id": "k16",
+    "konu": "İlaç yan etkileri ve alerjik reaksiyon farkı",
+    "metin": "İlaç kullanımına bağlı hafif mide bulantısı veya uyku hali gibi beklenen yan etkiler ile acil müdahale gerektiren alerjik reaksiyonlar farklıdır. Hafif yan etkilerde ilacı kendi kararınızla bırakmak yerine hekiminize veya eczacınıza danışmalısınız. Dikkat edilecekler: İlaç aldıktan sonra ciltte yaygın döküntü, kaşıntı, dudak veya dilde şişme ya da nefes darlığı gelişirse ilacı durdurun ve vakit kaybetmeden 112'yi arayın veya acil servise başvurun.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Medication Without Harm; T.C. Sağlık Bakanlığı, Akılcı İlaç Kullanımı materyalleri"
+  },
+  {
+    "id": "k17",
+    "konu": "Çoklu ilaç kullanımında güvenlik",
+    "metin": "Birden fazla kronik hastalığı olan bireylerde kullanılan ilaç sayısı arttıkça ilaç etkileşimi riski yükselir. Reçeteli ilaçların yanı sıra reçetesiz ağrı kesiciler, vitaminler ve bitkisel ürünler de birbirinin etkisini değiştirebilir. Dikkat edilecekler: Bitkisel ürün veya takviye kullanmadan önce mutlaka hekiminize veya eczacınıza danışın. Mümkünse tüm ilaçlarınızı aynı eczaneden temin ederek etkileşim kontrolü yapılmasını kolaylaştırın.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Medication Safety in Polypharmacy; T.C. Sağlık Bakanlığı, Akılcı İlaç Kullanımı materyalleri"
+  },
+  {
+    "id": "k18",
+    "konu": "Evde ateş ölçümü ve takibi",
+    "metin": "Vücut sıcaklığı ölçülürken temiz ve çalışır durumda bir termometre kullanılmalıdır. Sıcak veya soğuk bir şey içtikten hemen sonra ağızdan, yoğun hareket veya sıcak banyo sonrasında ise ciltten yapılan ölçümler yanıltıcı olabilir. Dikkat edilecekler: Ateş düşürücü ilacı hekim veya eczacı önerisi olmadan sık aralıklarla ya da yüksek dozda almayın. Yüksek ateşe ense sertliği, bilinç bulanıklığı, döküntü veya nefes darlığı eşlik ediyorsa hemen sağlık kuruluşuna başvurun.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Temel İlk Yardım Rehberi; Türk Kızılay, İlk Yardım Eğitim Materyalleri"
+  },
+  {
+    "id": "k19",
+    "konu": "Kronik hastalıklarda su tüketimi",
+    "metin": "Yeterli su tüketimi böbrek sağlığını ve genel vücut dengesini destekler; sıcak havalarda, ateş veya ishal durumunda sıvı ihtiyacı artar. Ağız kuruluğu, koyu renkli idrar ve halsizlik sıvı yetersizliğinin erken işaretleri olabilir. Dikkat edilecekler: Kalp yetmezliği veya ileri evre böbrek hastalığınız varsa hekiminizin belirlediği günlük sıvı kısıtlamasına uyun; kendi başınıza aşırı sıvı tüketmeyin.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Türkiye Beslenme Rehberi; Dünya Sağlık Örgütü (WHO), Healthy Diet fact sheet"
+  },
+  {
+    "id": "k20",
+    "konu": "Hekim ve eczane görüşmesine hazırlık",
+    "metin": "Kontrol randevularına gitmeden önce evde ölçtüğünüz tansiyon ve kan şekeri kayıtlarını, güncel ilaç listenizi ve sormak istediğiniz soruları bir kâğıda yazmanız görüşmenin verimini artırır. Görüşme sırasında anlaşılmayan ilaç saatlerini veya kullanım şekillerini tekrar sorup not alın. Dikkat edilecekler: Başka bir hekimin yazdığı yeni ilaçları veya yaşadığınız yan etkileri mutlaka paylaşın; sağlık kayıtlarınızı düzenli bir dosyada saklayın.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Medication Without Harm; T.C. Sağlık Bakanlığı, Hasta Güvenliği Rehberi"
+  },
+    {
+    "id": "k21",
+    "konu": "Hipertansiyonda fiziksel aktivite ve egzersiz",
+    "metin": "Düzenli orta düzey fiziksel aktivite (örneğin tempolu yürüyüş), kan basıncının kontrolüne ve kalp-damar sağlığına katkı sağlar. Egzersize başlamadan önce ısınma hareketleri yapmak ve yavaşça soğumak önemlidir. Dikkat edilecekler: Yeni bir egzersiz programına başlamadan önce özellikle kronik hastalığınız varsa hekiminize danışın. Egzersiz sırasında göğüs ağrısı, nefes darlığı, baş dönmesi veya çarpıntı olursa aktiviteyi durdurun ve belirtiler geçmezse veya şiddetlenirse 112'yi arayın.",
+    "kaynak": "Dünya Sağlık Örgütü (WHO), Physical activity fact sheet; T.C. Sağlık Bakanlığı, Türkiye Hipertansiyon Önleme ve Kontrol Programı"
+  },
+  {
+    "id": "k22",
+    "konu": "Diyabette enfeksiyon riski ve kişisel hijyen",
+    "metin": "Kan şekeri kontrolündeki dalgalanmalar enfeksiyonlara yatkınlığı artırabilir ve iyileşmeyi yavaşlatabilir. Cilt temizliği, ağız ve diş bakımı ile el hijyeni günlük rutinde ihmal edilmemelidir. Dikkat edilecekler: İdrar yaparken yanma, ateş, öksürük veya ciltte kızarıklık gibi enfeksiyon belirtileri fark ederseniz kendi başınıza ilaç kullanmak yerine hekime başvurun. Enfeksiyon dönemlerinde kan şekerinizi daha sık takip edin.",
+    "kaynak": "Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD), Diabetes Mellitus Tanı, Tedavi ve İzlem Kılavuzu; T.C. Sağlık Bakanlığı, Türkiye Diyabet Programı"
+  },
+  {
+    "id": "k23",
+    "konu": "İlaçların son kullanma tarihi ve güvenli imhası",
+    "metin": "Son kullanma tarihi geçmiş ilaçların etkinliği azalabilir veya istenmeyen etkilere yol açabilir. İlaçların son kullanma tarihi kutu ve blister üzerinde yazar; açıldıktan sonra kullanım süresi kısalan göz damlası, şurup veya insülin gibi ürünlerde açılış tarihi not edilmelidir. Dikkat edilecekler: Tarihi geçmiş veya artık kullanılmayan ilaçları evsel çöpe atmak ya da lavaboya dökmek yerine eczanelere veya uygun ilaç atık noktalarına teslim edin.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Akılcı İlaç Kullanımı materyalleri; Türk Eczacıları Birliği, Hasta Bilgilendirme Materyalleri"
+  },
+  {
+    "id": "k24",
+    "konu": "Tansiyon ve kan şekeri kayıt defteri tutma",
+    "metin": "Evde yapılan tansiyon ve kan şekeri ölçümlerinin tarih, saat ve ölçüm koşulu (örneğin açlık/tokluk veya ilaç öncesi) ile birlikte kaydedilmesi hekimin tedavi sürecini değerlendirmesini kolaylaştırır. Düzenli kayıtlar ani değişimleri ve tekrarlayan sorunları erken fark etmeye yardımcı olur. Dikkat edilecekler: Tekil yüksek veya düşük ölçümlerde panik yapıp kendi başınıza ilaç dozunu değiştirmeyin; kayıtlarınızı kontrol muayenelerinde mutlaka yanınızda götürün.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Türkiye Hipertansiyon Önleme ve Kontrol Programı; Türkiye Endokrinoloji ve Metabolizma Derneği (TEMD)"
+  },
+  {
+    "id": "k25",
+    "konu": "Acil durum belirtilerinde hızlı hareket etme",
+    "metin": "Göğüste baskı veya ağrı, ani nefes darlığı, yüz veya kolda ani uyuşma/kuvvetsizlik, konuşma bozukluğu, bilinç kaybı veya durdurulamayan kanama gibi durumlar acil tıbbi müdahale gerektirir. Acil durumlarda zaman kaybetmeden profesyonel sağlık ekibine ulaşmak kritik önem taşır. Dikkat edilecekler: Bu tür belirtilerde kendi başınıza araç kullanmak veya belirtilerin geçmesini beklemek yerine vakit kaybetmeden 112'yi arayın.",
+    "kaynak": "T.C. Sağlık Bakanlığı, Temel İlk Yardım Rehberi; Türk Kızılay, İlk Yardım Eğitim Materyalleri"
   }
-]
+  
+
+
+
