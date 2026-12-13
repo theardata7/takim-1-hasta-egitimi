@@ -177,7 +177,7 @@ export default function EgitimDetayEkrani() {
   <Pressable
     onPress={() => router.push("/kalori")}
     style={{
-      backgroundColor: "#087E80",
+      backgroundColor: "#2859A8",
       padding: 20,
       borderRadius: 18,
       marginTop: 20,
@@ -201,7 +201,7 @@ export default function EgitimDetayEkrani() {
     style={{
       backgroundColor: "#FFFFFF",
       borderWidth: 2,
-      borderColor: "#087E80",
+      borderColor: "#2859A8",
       padding: 20,
       borderRadius: 18,
       marginTop: 12,
@@ -210,7 +210,7 @@ export default function EgitimDetayEkrani() {
   >
     <Text
       style={{
-        color: "#087E80",
+        color: "#2859A8",
         fontSize: 16,
         fontWeight: "800",
       }}

@@ -341,7 +341,7 @@ export default function AdminScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F5F8F7" },
+  safe: { flex: 1, backgroundColor: "#F3F6FC" },
   content: {
     width: "100%",
     maxWidth: 1050,
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   pageText: { color: "#778781", fontSize: 11, fontWeight: "700" },
   userList:  { backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#E6EEEB", borderRadius: 18, overflow: "hidden" },
   userRow: { minHeight: 82, flexDirection: "row", alignItems: "center", paddingHorizontal: 13, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: "#EFF3F1", gap: 11 },
-  avatar: { width: 40, height: 40, borderRadius: 14, backgroundColor: "#E5F5EF", alignItems: "center", justifyContent: "center" },
+  avatar: { width: 40, height: 40, borderRadius: 14, backgroundColor: "#EAF1FC", alignItems: "center", justifyContent: "center" },
   avatarText: { color: "#1D765F", fontSize: 16, fontWeight: "900" },
   userInfo: { flex: 1 },
   userName: { color: "#203D35", fontSize: 13, fontWeight: "900" },

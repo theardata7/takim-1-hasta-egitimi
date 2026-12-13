@@ -163,7 +163,7 @@ export default function SorEkrani() {
     }
 
     onayIste(
-      "Sorunuz yanıt oluşturulması için Groq API'ye gönderilecek. Devam edilsin mi?",
+      "Sorunuz ve sohbet geçmişiniz yanıt oluşturulması için OpenAI API'ye gönderilecek. Devam edilsin mi?",
       () => {
         void onaylanmisMesajGonder(metin);
       }
@@ -254,7 +254,7 @@ export default function SorEkrani() {
           `Şu anda yanıt oluşturamadım. 💙\n\n${hataMetni}\n\n${
             apiDurumu === "hazir"
               ? "Biraz sonra tekrar deneyebilirsin."
-              : "API bağlantısı kullanılamıyor. Sunucu ve Gemini API anahtarını kontrol et."
+              : "API bağlantısı kullanılamıyor. Sunucu ve OpenAI API anahtarını kontrol et."
           }`,
         saat: saatAl(),
       };
@@ -442,7 +442,7 @@ export default function SorEkrani() {
 
           {yukleniyor && (
             <View style={styles.yukleniyor}>
-              <ActivityIndicator color="#087E80" />
+              <ActivityIndicator color="#2859A8" />
               <Text style={styles.yukleniyorYazi}>
                 Yapay zekâ yanıt hazırlıyor...
               </Text>
@@ -453,8 +453,8 @@ export default function SorEkrani() {
         <View style={styles.altAlan}>
           <Text style={styles.uyari}>
             Bu uygulama tanı veya tedavi önermez.
-            {" "}Gemini ücretsiz katmanında gönderiler hizmet iyileştirmesinde
-            kullanılabilir; kişisel veya gerçek sağlık bilgisi paylaşmayın.
+            {" "}Sorunuz ve sohbet geçmişiniz OpenAI API&apos;ye gönderilir; kişisel veya gerçek sağlık
+            bilgisi paylaşmayın.
             {" "}Acil durumlarda 112&apos;yi arayın.
           </Text>
 
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 16,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 8,
@@ -564,7 +564,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   aiEtiketYazi: {
-    color: "#087E80",
+    color: "#2859A8",
     fontWeight: "900",
   },
   sohbet: {
@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 12,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 8,
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
     borderColor: "#EDF1F4",
   },
   kullaniciMesaji: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     borderBottomRightRadius: 5,
   },
   mesajMetni: {
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
     width: 43,
     height: 43,
     borderRadius: 15,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     alignItems: "center",
     justifyContent: "center",
   },

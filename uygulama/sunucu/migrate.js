@@ -52,6 +52,7 @@ function safeMessage(error) {
     process.env.INITIAL_ADMIN_PASSWORD,
     process.env.GEMINI_API_KEY,
     process.env.GROQ_API_KEY,
+    process.env.OPENAI_API_KEY,
     process.env.INITIAL_ADMIN_EMAIL,
   ].filter((value) => typeof value === "string" && value.length > 0);
   for (const secret of secrets) {

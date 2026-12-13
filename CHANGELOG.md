@@ -1,5 +1,11 @@
 ﻿# CHANGELOG
 
+## 8 Aralık 2026 — API sağlayıcı yönü
+
+- Sor ekranının sunucu ve Expo API route'ları, kullanıcı seçimiyle mevcut Groq sohbet servisine bağlandı; durum mesajları ve kullanıcı bilgilendirmesi Groq ile tutarlı hale getirildi.
+- Sunucu `.env.example` ve kurulum belgeleri `GROQ_API_KEY` / isteğe bağlı `GROQ_MODEL` kullanacak şekilde güncellendi.
+- Yerel sahte sağlayıcı testleri kullanıldı. Canlı Groq isteği ve production deploy yapılmadı; EAS production'da `GROQ_API_KEY` sensitive olarak ayarlanmadan üretim değişikliği tamamlanmış sayılmaz.
+
 ## 12. Hafta - Yönetim paneli ve hareket rehberi
 
 ### Eklenenler
@@ -168,3 +174,12 @@
 - Sağlanan çalıştırılmış notebook (`docs/kanitlar/embeddinggemma.ipynb`) beş yürütülmüş kod hücresi içeriyor; model hücresi `google/embeddinggemma-2` ve `cuda` aygıtını, sonuç hücresi üç kartın cosine skorlarını ve JSON haritasını veriyor. Ekran görüntüsü (`docs/kanitlar/embeddinggemma-sonuc.png`) aynı sonuçları gösteriyor.
 - Kullanıcı T4 GPU kullandığını bildirdi; notebook cihazın CUDA olduğunu doğruluyor fakat GPU ürün adını yazdırmıyor, bu nedenle T4 modeli kullanıcı bildirimi olarak tutuluyor.
 - Şevval Utku'nun öneri eşleşmelerini onaylaması bekleniyor. Yeni çıktı mevcut eşlemeyle aynı olduğundan teknik entegrasyon değişikliği yoktur.
+
+## 13 Aralık 2026 — Kılavuza göre 13. hafta hazırlığı
+
+- Kullanıcının verdiği Takim-1_Kilavuz_YZDERSI.docx incelendi. Arda'nın Adım 13.2, Oğulcan'ın Adım 13.10 sorumluluğu doğrulandı.
+- 25 GPT yanıtı kabul ölçütleriyle teknik ön incelemeden geçirildi. Ortalama 1,68/2, kenar durum ortalaması 1,80/2. Ürün sahibi onayı alınmadı.
+- Süreler önceki koşuda kaydedilmedi. Gemini v1/v2 ve Claude sütunları boş bırakıldı. Kılavuzdaki ücretsiz sağlayıcı tercihiyle kullanıcının ücretli OpenAI seçimi arasındaki fark rapora yazıldı.
+- Sınıf dışından üç kişiyle yapılacak kullanıcı testi formu ve Oğulcan'a gönderilecek durum metni hazırlandı. Gerçek kullanıcı testi yapılmadı.
+- Kullanıcının tema isteği açık zeminli mavi renk düzeni olarak yorumlandı. Ana ekran ve ilgili ekran renkleri güncellendi. Tema seçici eklenmedi.
+- Lint ve TypeScript kontrolü geçti. Yayın, APK kurulumu, kullanıcı testinden iki düzeltme ve ekip üyelerinin teslimleri tamamlandı olarak işaretlenmedi.

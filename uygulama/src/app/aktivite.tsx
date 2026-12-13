@@ -582,7 +582,7 @@ export default function ActivityScreen() {
 
         {loadState === "loading" ? (
           <View style={styles.stateCard}>
-            <ActivityIndicator color="#087E80" />
+            <ActivityIndicator color="#2859A8" />
             <Text style={styles.bodyText}>İlerlemen yükleniyor…</Text>
           </View>
         ) : loadState === "error" ? (
@@ -1055,7 +1055,7 @@ export default function ActivityScreen() {
             </ScrollView>
           ) : (
             <View style={styles.sessionPage}>
-              <ActivityIndicator color="#087E80" />
+              <ActivityIndicator color="#2859A8" />
             </View>
           )}
         </SafeAreaView>
@@ -1148,22 +1148,22 @@ const styles = StyleSheet.create({
     backgroundColor: "#E8F2EF",
     marginBottom: 18,
   },
-  backText: { color: "#087E80", fontSize: 13, fontWeight: "800" },
+  backText: { color: "#2859A8", fontSize: 13, fontWeight: "800" },
   eyebrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.8,
     marginBottom: 9,
   },
   title: {
-    color: "#1C3435",
+    color: "#203657",
     fontSize: 30,
     lineHeight: 37,
     fontWeight: "900",
     letterSpacing: -0.8,
   },
-  titleAccent: { color: "#0D8B83" },
+  titleAccent: { color: "#2859A8" },
   subtitle: {
     color: "#718782",
     fontSize: 14,
@@ -1198,7 +1198,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 20,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     borderRadius: 24,
     padding: 23,
     marginBottom: 15,
@@ -1219,7 +1219,7 @@ const styles = StyleSheet.create({
   progressCaption: { color: "#D8F3ED", fontSize: 10, fontWeight: "800" },
   heroCopy: { flex: 1 },
   heroEyebrow: {
-    color: "#BEEBDB",
+    color: "#D4E4FF",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.4,
@@ -1252,7 +1252,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionEyebrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.4,
@@ -1284,7 +1284,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  todayNumberText: { color: "#087E80", fontSize: 24, fontWeight: "900" },
+  todayNumberText: { color: "#2859A8", fontSize: 24, fontWeight: "900" },
   todayNumberCaption: {
     color: "#71928B",
     fontSize: 8,
@@ -1292,7 +1292,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   flex: { flex: 1 },
-  phaseLabel: { color: "#0D8B83", fontSize: 10, fontWeight: "800" },
+  phaseLabel: { color: "#2859A8", fontSize: 10, fontWeight: "800" },
   todayTitle: { color: "#203D3A", fontSize: 15, fontWeight: "900", marginTop: 4 },
   bodyText: { color: "#718782", fontSize: 12, lineHeight: 19, marginTop: 5 },
   todayMotivation: {
@@ -1304,7 +1304,7 @@ const styles = StyleSheet.create({
   button: {
     minHeight: 42,
     borderRadius: 13,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     paddingHorizontal: 16,
     alignItems: "center",
     justifyContent: "center",
@@ -1314,7 +1314,7 @@ const styles = StyleSheet.create({
   buttonDisabled: { opacity: 0.48 },
   buttonPressed: { opacity: 0.82 },
   buttonText: { color: "#FFFFFF", fontSize: 12, fontWeight: "900" },
-  buttonTextSecondary: { color: "#087E80" },
+  buttonTextSecondary: { color: "#2859A8" },
   completionCard: {
     backgroundColor: "#FFFFFF",
     borderRadius: 22,
@@ -1360,7 +1360,7 @@ const styles = StyleSheet.create({
     marginTop: 9,
   },
   feedback: {
-    color: "#087E80",
+    color: "#2859A8",
     fontSize: 12,
     lineHeight: 18,
     marginVertical: 10,
@@ -1439,7 +1439,7 @@ const styles = StyleSheet.create({
   dayCellComplete: { backgroundColor: "#DDF5EC" },
   dayCellNext: { borderColor: "#0D9B87", borderWidth: 2 },
   dayCellNumber: { color: "#627A74", fontSize: 12, fontWeight: "800" },
-  dayCellNumberComplete: { color: "#087E80" },
+  dayCellNumberComplete: { color: "#2859A8" },
   reminderCard: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -1471,7 +1471,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 22,
   },
-  modalSafe: { flex: 1, backgroundColor: "#F5F8F7" },
+  modalSafe: { flex: 1, backgroundColor: "#F3F6FC" },
   modalContent: {
     padding: 20,
     paddingBottom: 40,
@@ -1495,7 +1495,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   avatarModalEyebrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.4,
@@ -1528,7 +1528,7 @@ const styles = StyleSheet.create({
   },
   detailMeta: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginVertical: 14 },
   metaChip: {
-    color: "#087E80",
+    color: "#2859A8",
     backgroundColor: "#E5F4EF",
     borderRadius: 20,
     paddingHorizontal: 11,
@@ -1554,7 +1554,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  movementIconText: { color: "#087E80", fontSize: 21, fontWeight: "900" },
+  movementIconText: { color: "#2859A8", fontSize: 21, fontWeight: "900" },
   movementName: { color: "#23433F", fontSize: 13, fontWeight: "900" },
   movementDose: { color: "#0C8C80", fontSize: 10, fontWeight: "800", marginTop: 4 },
   guidePanel: {
@@ -1585,7 +1585,7 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
   },
   avatarPlayText: { color: "#FFFFFF", fontSize: 13, fontWeight: "900" },
   avatarPreviewCopy: { flex: 1 },
@@ -1600,7 +1600,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   avatarPreviewArrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 25,
     fontWeight: "400",
   },
@@ -1643,7 +1643,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  timerIllustrationIcon: { color: "#087E80", fontSize: 56, fontWeight: "900" },
+  timerIllustrationIcon: { color: "#2859A8", fontSize: 56, fontWeight: "900" },
   timerIllustrationText: { color: "#386D62", fontSize: 11, fontWeight: "800" },
   timerText: {
     color: "#193B38",

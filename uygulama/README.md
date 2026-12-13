@@ -8,7 +8,7 @@ Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları 
 - Tansiyon, su ve beslenme takibi
 - 5.464 Türkçe besin/yemek kaydıyla besin günlüğü: 5.432 USDA FNDDS kaydı ve 32 tahmini temel besin/Türk yemeği kaydı; makro, mikro ve 65 kaynak besin alanı
 - Yetişkinler için yaklaşık kalori/makro hesaplayıcı
-- Gemini API destekli genel sağlık sohbeti (ücretsiz plan kotasıyla; kota/erişim garantisi yoktur)
+- OpenAI API destekli genel sağlık sohbeti (kullanım ücretli olabilir)
 - Eğitim detaylarında benzer öneriler
 - Kullanıcının kendi belirlediği ilaç adı/saatleri için cihaz içi kayıt ve kullanım işaretleme
 - iOS/Android yerel ilaç hatırlatmaları; web bildirimleri desteklenmez
@@ -35,7 +35,7 @@ Node.js ve npm gerekir.
 
 Komutları depo kökünden çalıştırın.
 
-1. `sunucu/.env.example` dosyasını `sunucu/.env` olarak kopyalayın. Yerel API için ücretsiz Gemini katmanından alınan `GEMINI_API_KEY` ve `GEMINI_MODEL`, PostgreSQL için `DATABASE_URL`/`DATABASE_SSL`, ilk yönetici için `INITIAL_ADMIN_EMAIL`/`INITIAL_ADMIN_PASSWORD` değerlerini girin. Gemini anahtarını [Google AI Studio](https://aistudio.google.com/apikey) üzerinden alın; ücretli plana/faturalandırmaya geçmeyin. `.env` dosyasını commit etmeyin. Gerçek kişiye ait sağlık bilgilerini ücretsiz AI API'sine göndermeyin.
+1. `sunucu/.env.example` dosyasını `sunucu/.env` olarak kopyalayın. Yerel API için `OPENAI_API_KEY` ve isteğe bağlı `OPENAI_MODEL` değerlerini, PostgreSQL için `DATABASE_URL`/`DATABASE_SSL`, ilk yönetici için `INITIAL_ADMIN_EMAIL`/`INITIAL_ADMIN_PASSWORD` değerlerini girin. API kullanımı ücretli olabilir. `.env` dosyasını commit etmeyin. Gerçek kişiye ait sağlık bilgilerini AI API'sine göndermeyin.
 2. `uygulama/.env.example` dosyasını `uygulama/.env` olarak kopyalayın. Yerel mobil API için `EXPO_PUBLIC_API_URL`, web geliştirmede doğrudan Express API'ye bağlanmak için `EXPO_PUBLIC_WEB_API_URL` değerlerini yerel sunucu adresine ayarlayın. İkisi de herkese açık adreslerdir; API anahtarı veya veritabanı bilgisi koymayın.
 3. PostgreSQL şemasını kurup yönetici bootstrap işlemini çalıştırın:
 
@@ -68,7 +68,7 @@ Komutları depo kökünden çalıştırın.
    npx.cmd expo start --web
    ```
 
-   Telefonda `EXPO_PUBLIC_API_URL`, web geliştirmede `EXPO_PUBLIC_WEB_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın (ör. `http://192.168.1.100:3002`) ve API `.env` içindeki `CORS_ORIGINS` listesini web origin'inize göre düzenleyin. PostgreSQL veya Gemini anahtarı yapılandırılmamışsa ilgili API uç noktaları açıkça hata verir. EAS Hosting'de hesap/içerik API'leri Expo Router API route'ları üzerinden doğrudan PostgreSQL'e bağlanır; ayrı Express sunucusu veya `API_SERVER_URL` gerekmez.
+   Telefonda `EXPO_PUBLIC_API_URL`, web geliştirmede `EXPO_PUBLIC_WEB_API_URL` değerini bilgisayarın yerel IP adresine ayarlayın (ör. `http://192.168.1.100:3002`) ve API `.env` içindeki `CORS_ORIGINS` listesini web origin'inize göre düzenleyin. PostgreSQL veya OpenAI anahtarı yapılandırılmamışsa ilgili API uç noktaları açıkça hata verir. EAS Hosting'de hesap/içerik API'leri Expo Router API route'ları üzerinden doğrudan PostgreSQL'e bağlanır; ayrı Express sunucusu veya `API_SERVER_URL` gerekmez.
 
 Yönetim paneli hesap özetlerini, kullanıcı aramasını/sayfalamayı ve içerik
 yönetimini sunar. Sağlık takip verilerini veya kullanıcı parolalarını göstermez.
@@ -87,21 +87,21 @@ npx.cmd expo-doctor
 npx.cmd expo export --platform web
 ```
 
-Otomatik Gemini testleri sağlayıcıyı mock'lar ve gerçek kota tüketmez. `sunucu/groq-test.js` eski Groq deneme aracıdır; bu uygulama akışında kullanılmaz.
+Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketmez. `sunucu/openai-test.js` ayrı bir deneme aracıdır; otomatik testlerden bağımsızdır.
 
 ## API ve yayın
 
-- Üretim ve yerel Express Gemini servisi: `src/ai/gemini-chat-service.cjs`
+- Expo API ve yerel Express OpenAI servisi: `src/ai/chat-service.cjs`
 - Yanıt kuralları: `../skills/hasta-egitimi-asistani/SKILL.md` (runtime kuralı `src/ai/skill.cjs`)
 - Benzer öneriler: `src/data/benzerler.json`; EmbeddingGemma 2 Colab defteri `../notebooks/embeddinggemma.ipynb`
 - Web API route'u: `src/app/api/sor+api.ts`
 - Yerel mobil API: `sunucu/server.js`
-- `GEMINI_API_KEY` yalnızca sunucu tarafında tutulmalıdır. Expo Hosting `secret` türü değişkenleri desteklemez; Expo proje ortamında `sensitive` görünürlük kullanın. Bu değerler API route'larının sunucu ortamında kalır, istemci bundle'ına konmaz; Expo hesabındaki yetkili ekip üyelerinin erişebileceğini unutmayın.
+- `OPENAI_API_KEY` yalnızca sunucu tarafında tutulmalıdır. Expo Hosting `secret` türü değişkenleri desteklemez; Expo proje ortamında `sensitive` görünürlük kullanın. Bu değer API route'larının sunucu ortamında kalır, istemci bundle'ına konmaz; Expo hesabındaki yetkili ekip üyelerinin erişebileceğini unutmayın.
 - PostgreSQL migration dosyası: `sunucu/migrations/001_init.sql`; migration 60 günlük içerikleri de ilk kez ekler.
-- Expo Hosting API route'ları Cloudflare Workers üzerinde çalışır. Neon `Pool` her API isteğinde oluşturulup istek bitince kapatılır; bu, Worker WebSocket bağlantılarının istek ömrünü aşmamasını sağlar. `DATABASE_URL` ve `GEMINI_API_KEY` yalnızca sunucu tarafında kullanılır. `node sunucu/migrate.js` önce kök `.env.local`, sonra `sunucu/.env` dosyasını yükler; önceden tanımlı process değişkenleri ve ilk dosyadaki değerler önceliklidir. Migration `DATABASE_URL_UNPOOLED` kullanır ve TLS doğrulamasını `verify-full` olarak zorunlu tutar.
-- EAS Hosting ücretsiz planda kota/limitlerle çalışır; sıfır kesinti veya sürekli ücretsiz kullanılabilirlik garantisi yoktur. Gemini ücretsiz katmanının kota ve veri kullanım şartlarını da inceleyin.
+- Expo Hosting API route'ları Cloudflare Workers üzerinde çalışır. Neon `Pool` her API isteğinde oluşturulup istek bitince kapatılır; bu, Worker WebSocket bağlantılarının istek ömrünü aşmamasını sağlar. `DATABASE_URL` ve `OPENAI_API_KEY` yalnızca sunucu tarafında kullanılır. `node sunucu/migrate.js` önce kök `.env.local`, sonra `sunucu/.env` dosyasını yükler; önceden tanımlı process değişkenleri ve ilk dosyadaki değerler önceliklidir. Migration `DATABASE_URL_UNPOOLED` kullanır ve TLS doğrulamasını `verify-full` olarak zorunlu tutar.
+- EAS Hosting ve OpenAI kullanımında kota/limitler hesaba bağlıdır; sıfır kesinti veya sürekli ücretsiz kullanılabilirlik garantisi yoktur.
 - `eas.json` içindeki `production` profili `com.theardata7.iyiyasam` kimliğiyle dahili APK üretir. Expo projesi/hesap yetkisi, production ortam değişkenleri ve EAS imzalama ayarları gereklidir.
-- EAS projesi `theardatas-team` hesabına bağlıdır. Üretim sitesi [iyi-yasam alias'ında](https://theardatas-team-uygulama--iyi-yasam.expo.app) yayındadır; production API, Gemini uçları, kalıcı yönetici girişi ve admin özeti Neon ile doğrulanmıştır.
+- EAS projesi `theardatas-team` hesabına bağlıdır. Üretim sitesi [iyi-yasam alias'ında](https://theardatas-team-uygulama--iyi-yasam.expo.app) yayındadır. Bu OpenAI sağlayıcı değişikliği henüz production'a deploy edilmedi; yayımdan önce EAS production ortamına `OPENAI_API_KEY` sensitive değişkeni eklenip sunucu tarafında doğrulanmalıdır.
 - YouTube Short 2 ve tanıtım sayfası yayınları içerik/web sorumlularının hesap ve incelemesini bekliyor.
 - iPhone/PWA, fiziksel cihaz bildirimleri ve herkese açık API testleri henüz tamamlanmamıştır.
 
@@ -109,7 +109,7 @@ Otomatik Gemini testleri sağlayıcıyı mock'lar ve gerçek kota tüketmez. `su
 
 1. Neon'daki mevcut production projesini kullanın; bağlantı bilgilerini sohbete göndermeyin. Neon CLI'nin çektiği kök `.env.local` içindeki `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` değerlerini Git'e eklemeyin. İlk yönetici için `sunucu/.env` dosyasına benzersiz `INITIAL_ADMIN_EMAIL` ve en az 12 karakterli `INITIAL_ADMIN_PASSWORD` ekleyip `uygulama` klasöründe `node sunucu/migrate.js` çalıştırın. Migration şemayı ve 60 günlük programı hazırlar; yalnızca başarılı bootstrap sonrasında parolayı güvenli bir parola yöneticisine aktardıysanız `.env` içinden kaldırın. Eksik/uyumsuz bootstrap değişkenleri varsa migration veritabanına yazmadan durur.
 2. EAS projesi zaten `theardatas-team` hesabına bağlıdır. Expo CLI girişini `npx.cmd eas-cli@latest whoami` ile doğrulayın; `web.output: "server"` ayarını koruyun.
-3. EAS `production` environment'ında `DATABASE_URL` ve `GEMINI_API_KEY` **sensitive**; `EXPO_PUBLIC_API_URL` ve `EXPO_PUBLIC_WEB_API_URL` ise **plaintext** olmalıdır. Bu projede production URL'si `https://theardatas-team-uygulama--iyi-yasam.expo.app` şeklindedir. `GEMINI_MODEL=gemini-4-hydrogen` sunucu değişkenidir. Hosting değişken türleri ve sınırları için [Expo ortam değişkenleri belgesine](https://docs.expo.dev/eas/environment-variables/usage/#using-environment-variables-with-expo-hosting) bakın.
+3. EAS `production` environment'ında `DATABASE_URL` ve `OPENAI_API_KEY` **sensitive**; `EXPO_PUBLIC_API_URL` ve `EXPO_PUBLIC_WEB_API_URL` ise **plaintext** olmalıdır. `OPENAI_MODEL` isteğe bağlı sunucu değişkenidir. Hosting değişken türleri ve sınırları için [Expo ortam değişkenleri belgesine](https://docs.expo.dev/eas/environment-variables/usage/#using-environment-variables-with-expo-hosting) bakın. Anahtar değerini Git'e veya sohbete koymayın.
 4. `uygulama` klasöründe web export sırasında mevcut yerel `.env` adresinin bundle'a girmesini engelleyin:
 
    ```powershell
@@ -123,4 +123,4 @@ Otomatik Gemini testleri sağlayıcıyı mock'lar ve gerçek kota tüketmez. `su
 
    Ardından aynı `production` environment ile `npx.cmd eas-cli@latest build --profile production --platform android` APK'sini alın. `EXPO_PUBLIC_API_URL` değişirse APK'yi yeniden oluşturun.
 
-**Ücretsiz katman uyarısı:** EAS Hosting, Neon ve Gemini'nin ücretsiz planlarında kullanım/kota sınırları, servis uykuya geçmesi veya geçici 429/503 yanıtları olabilir. Ücretli plan/faturalandırma açmayın. Gemini ücretsiz katmanındaki içerik kullanımı şartlarını inceleyin; hasta adı, iletişim bilgisi veya gerçek sağlık verisi göndermeyin. Hiçbir sır değerini sohbete yazmayın.
+**Ücretsiz katman uyarısı:** EAS Hosting, Neon ve OpenAI kullanımında kota/limit veya geçici 429/503 yanıtları olabilir; OpenAI limitleri hesaba göre değişebilir. Ücretli plan/faturalandırma açmayın. Hasta adı, iletişim bilgisi veya gerçek sağlık verisi göndermeyin. Hiçbir sır değerini sohbete yazmayın.

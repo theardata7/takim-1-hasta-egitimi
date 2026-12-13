@@ -28,13 +28,13 @@ function fakeChatService() {
   };
 }
 
-test("reports server configuration without invoking Gemini", async () => {
+test("reports server configuration without invoking OpenAI", async () => {
   await withServer(createApp({ chatService: fakeChatService() }), async (url) => {
     const response = await fetch(`${url}/api/durum`);
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
       basarili: true,
-      mesaj: "Gemini API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır.",
+      mesaj: "OpenAI API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır.",
     });
   });
 });

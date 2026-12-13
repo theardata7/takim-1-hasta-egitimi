@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
   geriYazi: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#087E80",
+    color: "#2859A8",
   },
   baslik: {
     fontSize: 28,
@@ -423,7 +423,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   kaydetButonu: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     paddingVertical: 16,
     borderRadius: 13,
     alignItems: "center",
@@ -465,7 +465,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
   },
   retryText: {
     color: "#FFFFFF",

@@ -223,3 +223,21 @@ Erişim tarihi: 29 Kasım 2026.
 - EAS production web ana sayfası ve `GET /api/sor` yapılandırma kontrolü 200 döndürdü. Bu GET, Gemini isteği göndermez. Production APK build'i tamamlanmış ve Git dışında kalıcı yedeklenmiştir; SHA-256 yan dosyasıyla doğrulanmıştır. Kullanıcı APK'yı telefona kurup uygulamanın hatasız çalıştığını bildirmiştir; bu kullanıcı doğrulamasıdır, burada bağımsız fiziksel cihaz testi yapılmadı.
 - GitHub'da açık issue yok; PR #1, #2 ve #3 birleştirilmiş durumda. PR #3'te silinen kök `veri.json` mevcut `main` dalında geri yüklenmiş.
 - Yerel doğrulama: 57/57 test, TypeScript, lint ve Expo web export başarılı. APK yedeği EAS'ten indirilmiş mevcut derlemedir; yeni build veya ücretli hizmet kullanılmadı.
+
+### 8 Aralık 2026 — API hata incelemesi ve Groq'a dönüş
+
+- Ekran görüntüsü bu incelemede kullanılmadı. Yerel backend `localhost:3002/api/durum` HTTP 200 verdi; acil durum için yapılan yerel POST testi doğrudan 112 yanıtı verdi ve sağlayıcı çağrısı yapmadı. Yerel web geliştirme sunucularının 8093/8094 portları erişilebilir değildi.
+- Production `GET /api/sor` HTTP 200 ve Gemini anahtarının yapılandırılmış olduğunu bildirdi. Bu uç nokta yalnızca anahtar varlığını kontrol eder; sağlayıcı bağlantısını veya model yanıtını doğrulamaz. Gerçek Gemini isteği, önceki kota kısıtı korunarak yapılmadı.
+- Önceki canlı test kaydında Gemini için 503 geçici sunucu hatası ve 429 kota yanıtları bulunuyordu. Kaynak kodundaki `gemini-4-hydrogen` model adı Google'ın güncel model listesinde yer alıyor; model adı tek başına hata nedeni olarak doğrulanmadı.
+- Kullanıcı Groq seçeneğini belirledi. Bu özellik dalında Express ve Expo API route'ları mevcut, mock testleri olan `src/ai/chat-service.cjs` servisine bağlandı. İstemci hata metni, veri paylaşımı uyarısı ve sunucu `.env.example` Groq ile eşitlendi.
+- Bu değişiklik sırasında canlı Groq isteği gönderilmedi; anahtar veya diğer sırlar okunup çıktılanmadı. Ücretsiz kullanım limiti hesap/organizasyona bağlıdır ve bu hesabın güncel kotası doğrulanmadı.
+- Production deploy edilmedi. Üretime geçiş için EAS `production` ortamına `GROQ_API_KEY` sensitive değişkeni kullanıcının kendisinin eklemesi, sonra canlı sentetik istekle doğrulama gerekir. Claude API'ye geçilmedi; ücretlendirme ve ayrı anahtar gerekir.
+
+## 13 Aralık 2026 — Kılavuza göre 13. hafta hazırlığı
+
+- Kullanıcının verdiği Takim-1_Kilavuz_YZDERSI.docx incelendi. Arda'nın Adım 13.2, Oğulcan'ın Adım 13.10 sorumluluğu doğrulandı.
+- 25 GPT yanıtı kabul ölçütleriyle teknik ön incelemeden geçirildi. Ortalama 1,68/2, kenar durum ortalaması 1,80/2. Ürün sahibi onayı alınmadı.
+- Süreler önceki koşuda kaydedilmedi. Gemini v1/v2 ve Claude sütunları boş bırakıldı. Kılavuzdaki ücretsiz sağlayıcı tercihiyle kullanıcının ücretli OpenAI seçimi arasındaki fark rapora yazıldı.
+- Sınıf dışından üç kişiyle yapılacak kullanıcı testi formu ve Oğulcan'a gönderilecek durum metni hazırlandı. Gerçek kullanıcı testi yapılmadı.
+- Kullanıcının tema isteği açık zeminli mavi renk düzeni olarak yorumlandı. Ana ekran ve ilgili ekran renkleri güncellendi. Tema seçici eklenmedi.
+- Lint ve TypeScript kontrolü geçti. Yayın, APK kurulumu, kullanıcı testinden iki düzeltme ve ekip üyelerinin teslimleri tamamlandı olarak işaretlenmedi.

@@ -33,7 +33,7 @@ const ozellikler: {
     baslik: "60 Günde Zinde Kal",
     aciklama: "Başlangıç seviyesine uygun hareket programını keşfet.",
     ikon: "↗",
-    tonu: "#E5F5EF",
+    tonu: "#EAF1FC",
     etiketi: "FİZİKSEL AKTİVİTE",
     yol: "/aktivite",
   },
@@ -49,7 +49,7 @@ const ozellikler: {
     baslik: "Hasta Eğitimi",
     aciklama: "Güvenilir bilgilerle sağlığını daha iyi tanı.",
     ikon: "▤",
-    tonu: "#E5F5EF",
+    tonu: "#EAF1FC",
     etiketi: "ÖĞREN",
     yol: "/egitim",
   },
@@ -354,12 +354,12 @@ export default function AnaSayfa() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#F5F8F7",
+    backgroundColor: "#F3F6FC",
   },
   page: {
     flex: 1,
     flexDirection: "row",
-    backgroundColor: "#F5F8F7",
+    backgroundColor: "#F3F6FC",
   },
   sidebar: {
     width: 260,
@@ -379,7 +379,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 11,
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
     fontWeight: "900",
   },
   brandName: {
-    color: "#173B3D",
+    color: "#203657",
     fontSize: 17,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   navIconActive: {
-    color: "#087E80",
+    color: "#2859A8",
   },
   navLabel: {
     color: "#6F8581",
@@ -439,12 +439,12 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   navLabelActive: {
-    color: "#087E80",
+    color: "#2859A8",
     fontWeight: "800",
   },
   sidebarNote: {
     marginTop: "auto",
-    backgroundColor: "#F3F8F6",
+    backgroundColor: "#F3F6FC",
     borderRadius: 18,
     padding: 18,
   },
@@ -502,7 +502,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   mobileBrandName: {
-    color: "#173B3D",
+    color: "#203657",
     fontSize: 16,
     fontWeight: "900",
   },
@@ -522,11 +522,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#E7F2EE",
+    backgroundColor: "#E8EFFA",
     marginRight: 10,
   },
   profileBadgeText: {
-    color: "#087E80",
+    color: "#2859A8",
     fontSize: 18,
   },
   profileName: {
@@ -543,14 +543,14 @@ const styles = StyleSheet.create({
     marginBottom: 23,
   },
   eyebrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 2,
     marginBottom: 10,
   },
   title: {
-    color: "#1C3435",
+    color: "#203657",
     fontSize: 29,
     lineHeight: 37,
     fontWeight: "900",
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
     lineHeight: 44,
   },
   titleAccent: {
-    color: "#0D8B83",
+    color: "#2859A8",
   },
   introDescription: {
     color: "#81928F",
@@ -572,7 +572,7 @@ const styles = StyleSheet.create({
   },
   hero: {
     minHeight: 300,
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     borderRadius: 27,
     paddingHorizontal: 25,
     paddingVertical: 26,
@@ -594,7 +594,7 @@ const styles = StyleSheet.create({
     borderRadius: 165,
     right: -85,
     top: -98,
-    backgroundColor: "#149697",
+    backgroundColor: "#376EC2",
     opacity: 0.72,
   },
   heroCopy: {
@@ -615,11 +615,11 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: "#BEEBDB",
+    backgroundColor: "#D4E4FF",
     marginRight: 7,
   },
   heroPillText: {
-    color: "#D5F3EC",
+    color: "#E7F0FF",
     fontSize: 8,
     fontWeight: "900",
     letterSpacing: 1,
@@ -632,7 +632,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.6,
   },
   heroDescription: {
-    color: "#D6F1EF",
+    color: "#E7F0FF",
     fontSize: 12,
     lineHeight: 19,
     maxWidth: 335,
@@ -655,12 +655,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   heroButtonText: {
-    color: "#087E80",
+    color: "#2859A8",
     fontSize: 11,
     fontWeight: "900",
   },
   heroButtonArrow: {
-    color: "#087E80",
+    color: "#2859A8",
     fontSize: 16,
     marginLeft: 10,
   },
@@ -738,14 +738,14 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionEyebrow: {
-    color: "#0D8B83",
+    color: "#2859A8",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.5,
     marginBottom: 5,
   },
   sectionTitle: {
-    color: "#1C3435",
+    color: "#203657",
     fontSize: 22,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -806,7 +806,7 @@ const styles = StyleSheet.create({
     width: 29,
     height: 29,
     borderRadius: 10,
-    backgroundColor: "#F5F8F7",
+    backgroundColor: "#F3F6FC",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -843,7 +843,7 @@ const styles = StyleSheet.create({
   tipCard: {
     flex: 1,
     flexDirection: "row",
-    backgroundColor: "#EAF5F0",
+    backgroundColor: "#EAF1FC",
     borderRadius: 19,
     padding: 19,
     marginBottom: 12,
@@ -852,7 +852,7 @@ const styles = StyleSheet.create({
     width: 39,
     height: 39,
     borderRadius: 13,
-    backgroundColor: "#D7EDE3",
+    backgroundColor: "#DCE8FA",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 13,

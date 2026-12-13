@@ -534,7 +534,7 @@ function ActionButton({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F5F8F7" },
+  safe: { flex: 1, backgroundColor: "#F3F6FC" },
   flex: { flex: 1 },
   content: { width: "100%", maxWidth: 760, alignSelf: "center", padding: 20, paddingBottom: 52 },
   back: { alignSelf: "flex-start", paddingVertical: 12, marginBottom: 18 },

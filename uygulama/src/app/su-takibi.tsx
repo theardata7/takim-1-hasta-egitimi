@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   geriText: {
-    color: "#087E80",
+    color: "#2859A8",
     fontSize: 17,
     fontWeight: "700",
   },
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   kart: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     padding: 26,
     borderRadius: 26,
     marginBottom: 20,
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   hedef: {
-    color: "#D6F1EF",
+    color: "#E7F0FF",
     marginTop: 8,
   },
   cubukArka: {
@@ -363,12 +363,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F6F2",
   },
   ekle: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
   },
   azaltYazi: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#087E80",
+    color: "#2859A8",
   },
   ekleYazi: {
     fontSize: 14,
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
   bilgiDeger: {
     fontSize: 27,
     fontWeight: "900",
-    color: "#087E80",
+    color: "#2859A8",
   },
   bilgiAlt: {
     color: "#7C8CA1",
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   kaydet: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",

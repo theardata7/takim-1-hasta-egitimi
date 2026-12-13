@@ -35,7 +35,7 @@ const egitimler = [
     kategori: "KİŞİSEL BAKIM",
     sure: "3 dk",
     renk: "#E0F5F0",
-    vurgu: "#087E80",
+    vurgu: "#2859A8",
   },
   {
     id: "saglikli-beslenme",
@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#087E80",
+    color: "#2859A8",
   },
   eyebrow: {
     fontSize: 12,

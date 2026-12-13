@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   keyboard: { flex: 1 },
   content: { padding: 22, paddingBottom: 45 },
   back: {
-    fontSize: 16, color: "#087E80",
+    fontSize: 16, color: "#2859A8",
     fontWeight: "700", marginBottom: 25,
   },
   eyebrow: {
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     borderRadius: 12, alignItems: "center",
     backgroundColor: "#F1F5F9",
   },
-  selected: { backgroundColor: "#087E80" },
+  selected: { backgroundColor: "#2859A8" },
   optionText: {
     color: "#65758B", fontWeight: "700",
   },
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   button: {
-    backgroundColor: "#087E80",
+    backgroundColor: "#2859A8",
     borderRadius: 15, padding: 17,
     alignItems: "center", marginTop: 20,
   },
@@ -378,7 +378,7 @@ const styles = StyleSheet.create({
   },
   resultEyebrow: {
     fontSize: 11, fontWeight: "800",
-    letterSpacing: 1.5, color: "#087E80",
+    letterSpacing: 1.5, color: "#2859A8",
   },
   calories: {
     fontSize: 48, fontWeight: "900",

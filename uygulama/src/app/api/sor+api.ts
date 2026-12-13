@@ -1,9 +1,9 @@
-import { createGeminiChatService } from "../../ai/gemini-chat-service.cjs";
+import { createChatService } from "../../ai/chat-service.cjs";
 import { createFixedWindowLimiter } from "../../ai/rate-limit.cjs";
 
 const MAX_BODY_BYTES = 50 * 1024;
 const rateLimit = createFixedWindowLimiter();
-const chatService = createGeminiChatService();
+const chatService = createChatService();
 
 function rateLimitKey(request: Request) {
   return (
@@ -20,8 +20,8 @@ export function GET() {
     {
       basarili: apiAnahtariYapilandirilmis,
       mesaj: apiAnahtariYapilandirilmis
-        ? "Gemini API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
-        : "Gemini API anahtarı sunucu ortamında tanımlı değil.",
+        ? "OpenAI API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
+        : "OpenAI API anahtarı sunucu ortamında tanımlı değil.",
     },
     { status: apiAnahtariYapilandirilmis ? 200 : 503 }
   );
