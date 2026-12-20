@@ -801,6 +801,8 @@ export default function ActivityScreen() {
                     </Text>
                   </View>
                 </View>
+                <View style={styles.phaseProgressRow}><Text style={styles.phaseProgressText}>{progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length} / {phase.end-phase.start+1} gün tamamlandı</Text><Text style={styles.phaseProgressText}>{Math.round(100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1))}%</Text></View>
+                <View style={styles.phaseProgressTrack}><View style={[styles.phaseProgressFill,{width:`${100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1)}%`,backgroundColor:phase.color}]}/></View>
                 <View style={styles.daysGrid}>
                   {activityDays.filter(
                     (day) => day.day >= phase.start && day.day <= phase.end && (showCompleted || !progress.completedDays.includes(day.day))
@@ -1144,6 +1146,10 @@ export default function ActivityScreen() {
 }
 
 const styles = StyleSheet.create({
+  phaseProgressRow:{flexDirection:"row",justifyContent:"space-between",marginTop:12},
+  phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
+  phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
+  phaseProgressFill:{height:7,borderRadius:8},
   journeyCard:{backgroundColor:"#102F38",borderRadius:24,padding:22,marginBottom:18},
   journeyEyebrow:{color:"#99F6E4",fontSize:12,fontWeight:"800",letterSpacing:1.5},
   journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
