@@ -21,6 +21,7 @@ export default function RootLayout() {
       <Stack.Screen name="auth" />
       <Stack.Screen name="account" />
       <Stack.Screen name="admin" />
+      <Stack.Screen name="yemek-hazirlama" />
       <Stack.Screen name="admin-content" />
     </Stack>
   );
