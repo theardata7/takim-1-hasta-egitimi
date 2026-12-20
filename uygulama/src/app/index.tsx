@@ -276,6 +276,24 @@ export default function AnaSayfa() {
             )}
           </View>
 
+          <View style={styles.dashboardQuickGrid}>
+            <Pressable accessibilityRole="button" onPress={()=>router.push("/aktivite")} style={[styles.dashboardQuickCard,{backgroundColor:"#E3F5F0"}]}>
+              <Text style={styles.dashboardQuickEmoji}>🏃</Text>
+              <Text style={styles.dashboardQuickTitle}>60 Günlük Program</Text>
+              <Text style={styles.dashboardQuickSub}>Bugünkü hareketine geç ↗</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={()=>router.push("/beslenme")} style={[styles.dashboardQuickCard,{backgroundColor:"#FFF1E1"}]}>
+              <Text style={styles.dashboardQuickEmoji}>🥗</Text>
+              <Text style={styles.dashboardQuickTitle}>Beslenme Günlüğü</Text>
+              <Text style={styles.dashboardQuickSub}>Öğünlerini kaydet ↗</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={()=>router.push("/su-takibi")} style={[styles.dashboardQuickCard,{backgroundColor:"#E5F1FF"}]}>
+              <Text style={styles.dashboardQuickEmoji}>💧</Text>
+              <Text style={styles.dashboardQuickTitle}>Su Takibi</Text>
+              <Text style={styles.dashboardQuickSub}>Günlük tüketimini izle ↗</Text>
+            </Pressable>
+          </View>
+
           <View style={styles.sectionHeader}>
             <View>
               <Text style={styles.sectionEyebrow}>İYİ YAŞAM ARAÇLARI</Text>
@@ -359,6 +377,12 @@ export default function AnaSayfa() {
 }
 
 const styles = StyleSheet.create({
+  dashboardQuickGrid:{flexDirection:"row",flexWrap:"wrap",gap:12,marginBottom:25},
+  dashboardQuickCard:{flexGrow:1,flexBasis:185,borderRadius:20,padding:19,minHeight:137,justifyContent:"center"},
+  dashboardQuickEmoji:{fontSize:25,marginBottom:8},
+  dashboardQuickTitle:{color:"#163D40",fontSize:15,fontWeight:"900"},
+  dashboardQuickSub:{color:"#526E69",fontSize:11,marginTop:6,fontWeight:"700"},
+
   quickNav:{gap:9,paddingVertical:12,paddingBottom:22},
   quickNavChip:{backgroundColor:"#E4F4F1",paddingVertical:11,paddingHorizontal:15,borderRadius:22,borderWidth:1,borderColor:"#C6E6E1"},
   quickNavText:{color:"#0D514B",fontWeight:"800",fontSize:12},
