@@ -14,6 +14,10 @@ import {
   fetchPublishedArticles,
 } from "../services/auth-client";
 
+import veri from "../data/veri.json";
+
+const hipertansiyon = veri.kaynakliKartlar.find((kart) => kart.id === "k01");
+
 type PublishedArticle = {
   id: string | number;
   title: string;
@@ -27,6 +31,16 @@ type PublishedAnnouncement = {
 };
 
 const egitimler = [
+  ...(hipertansiyon ? [{
+    id: hipertansiyon.id,
+    baslik: hipertansiyon.konu,
+    aciklama: "Kartı ve bilgi kaynaklarını incele.",
+    ikon: "♥",
+    kategori: "TANSİYON",
+    sure: "1 dk",
+    renk: "#FFE9E9",
+    vurgu: "#9E2045",
+  }] : []),
   {
     id: "el-hijyeni",
     baslik: "El Hijyeni",
@@ -64,26 +78,24 @@ export default function EgitimEkrani() {
   const [announcements, setAnnouncements] = useState<PublishedAnnouncement[]>([]);
   const [remoteError, setRemoteError] = useState("");
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
+    setRemoteError("");
     let active = true;
-    Promise.all([fetchPublishedArticles(), fetchPublishedAnnouncements()])
-      .then(([publishedArticles, publishedAnnouncements]) => {
-        if (!active) return;
-        setArticles(publishedArticles);
-        setAnnouncements(publishedAnnouncements);
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        setRemoteError(
-          error instanceof Error
-            ? `Ek eğitimler ve duyurular şu an yüklenemedi: ${error.message}`
-            : "Ek eğitimler ve duyurular şu an yüklenemedi."
-        );
-      });
+    const failed = () => {
+      if (active) setRemoteError("Bazı ek içerikler yüklenemedi. Kayıtlı eğitim kartlarını açabilirsin.");
+    };
+    fetchPublishedArticles().then((items) => {
+      if (active) setArticles(items);
+    }).catch(failed);
+    fetchPublishedAnnouncements().then((items) => {
+      if (active) setAnnouncements(items);
+    }).catch(failed);
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -126,9 +138,13 @@ export default function EgitimEkrani() {
         ))}
 
         {!!remoteError && (
-          <Text accessibilityRole="alert" style={styles.remoteError}>
-            {remoteError}
-          </Text>
+          <View>
+            <Text accessibilityRole="alert" style={styles.remoteError}>{remoteError}</Text>
+            <Pressable accessibilityRole="button" style={styles.backButton}
+              onPress={() => setAttempt((n) => n + 1)}>
+              <Text style={styles.backText}>Yeniden dene</Text>
+            </Pressable>
+          </View>
         )}
 
         <View style={styles.sectionHeader}>
