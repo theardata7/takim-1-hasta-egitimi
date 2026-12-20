@@ -587,29 +587,16 @@ export default function ActivityScreen() {
             <View style={[styles.hero, desktop && styles.heroDesktop]}>
               <View style={styles.progressRing}>
                 <Text style={styles.progressNumber}>{summary.percent}%</Text>
-                <Text style={styles.progressCaption}>ilerleme</Text>
+                <Text style={styles.progressCaption}>tamamlandı</Text>
               </View>
               <View style={styles.heroCopy}>
-                <Text style={styles.heroEyebrow}>60 GÜNLÜK YOLCULUK</Text>
-                <Text style={styles.heroTitle}>
-                  {summary.completedDays} gün tamamlandı
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.remainingDays} gün kaldı · {summary.totalMinutes} dk
-                  planlı hareket · {summary.currentStreak} günlük seri
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.completedExercises} tamamlanan günlük egzersiz planı
-                </Text>
+                <Text style={styles.heroEyebrow}>60 GÜNLÜK HAREKET YOLCULUĞU</Text>
+                <Text style={styles.heroTitle}>{summary.completedDays===60?"Hedef tamamlandı!": "Her hareket bir adım."}</Text>
+                <Text style={styles.heroText}>{summary.completedDays} / 60 gün · {summary.remainingDays} gün kaldı</Text>
+                <View style={styles.heroProgressTrack}><View style={[styles.heroProgressFill,{width:`${Math.max(0,Math.min(100,summary.percent))}%`}]}/></View>
+                <View style={styles.heroMilestones}>{[1,15,30,45,60].map(day=><Text key={day} style={styles.heroMilestone}>{day}</Text>)}</View>
+                {summary.nextDay ? <Pressable accessibilityRole="button" onPress={()=>setSelectedDayNumber(summary.nextDay)} style={styles.heroStart}><Text style={styles.heroStartText}>▶ {summary.nextDay}. günün programını incele</Text></Pressable>:null}
               </View>
-            </View>
-
-            <View style={styles.journeyCard}>
-              <Text style={styles.journeyEyebrow}>YOLCULUK HARİTAN</Text>
-              <Text style={styles.journeyTitle}>{summary.completedDays === 60 ? "60 günlük hedef tamamlandı! 🏆" : `Hedefe ${summary.remainingDays} gün kaldı`}</Text>
-              <View style={styles.journeyTrack}><View style={[styles.journeyFill,{width:`${Math.max(0,Math.min(100,summary.percent))}%`}]}/></View>
-              <View style={styles.journeyMilestones}>{[1,15,30,45,60].map(day=><Text key={day} style={styles.journeyMilestone}>{day}. gün</Text>)}</View>
-              {summary.nextDay ? <Pressable accessibilityRole="button" accessibilityLabel="Sıradaki günün programını incele" onPress={()=>setSelectedDayNumber(summary.nextDay)} style={styles.journeyAction}><Text style={styles.journeyActionText}>▶ {summary.nextDay}. günün programına geç</Text></Pressable>:null}
             </View>
 
             <View style={styles.statsGrid}>
@@ -1167,6 +1154,12 @@ const styles = StyleSheet.create({
   motionFigure:{width:90,height:128,borderRadius:18,backgroundColor:"#1B4B52",alignItems:"center",justifyContent:"center"},
   motionFigureText:{color:"#5EEAD4",fontSize:64,fontWeight:"300"},
   motionFigureSub:{color:"#CFFAF2",fontSize:13,fontWeight:"900"},
+  heroProgressTrack:{height:10,backgroundColor:"rgba(255,255,255,0.2)",borderRadius:9,overflow:"hidden",marginTop:17},
+  heroProgressFill:{height:10,backgroundColor:"#5EEAD4",borderRadius:9},
+  heroMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:8},
+  heroMilestone:{color:"#D1FAE5",fontSize:11,fontWeight:"800"},
+  heroStart:{backgroundColor:"#2DD4BF",paddingVertical:13,paddingHorizontal:16,borderRadius:13,alignSelf:"flex-start",marginTop:17},
+  heroStartText:{color:"#083344",fontWeight:"900",fontSize:13},
   journeyCard:{backgroundColor:"#102F38",borderRadius:24,padding:22,marginBottom:18},
   journeyEyebrow:{color:"#99F6E4",fontSize:12,fontWeight:"800",letterSpacing:1.5},
   journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
