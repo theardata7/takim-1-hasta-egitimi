@@ -999,6 +999,8 @@ export default function ActivityScreen() {
               <Text style={styles.modalTitle}>
                 {activeStep.isRest ? "Dinlen ve nefesini düzenle" : activeStep.movement.name}
               </Text>
+              <View style={styles.sessionProgressTrack}><View style={[styles.sessionProgressFill,{width:`${Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%`}]}/></View>
+              <View style={styles.sessionProgressLabels}><Text style={styles.sessionProgressLabel}>Antrenman ilerlemesi</Text><Text style={styles.sessionProgressLabel}>{Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%</Text></View>
               <View style={styles.timerCard}>
                 <View style={styles.timerIllustration}>
                   <Text style={styles.timerIllustrationIcon}>
@@ -1027,6 +1029,7 @@ export default function ActivityScreen() {
                   </Text>
                 )}
               </View>
+              {!activeStep.isRest && <Pressable accessibilityRole="button" onPress={()=>{setRunning(false);setPreviewMovement(activeStep.movement);}} style={styles.sessionMuscleButton}><Text style={styles.sessionMuscleButtonText}>◎  Hareketin kas haritasını aç</Text><Text style={styles.sessionMuscleButtonText}>↗</Text></Pressable>}
               <View style={styles.timerButtons}>
                 <Button
                   label={running ? "Duraklat" : "Başlat / devam et"}
@@ -1143,6 +1146,12 @@ const styles = StyleSheet.create({
   phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
+  sessionProgressTrack:{height:10,backgroundColor:"#DDEAE7",borderRadius:10,overflow:"hidden",marginTop:6},
+  sessionProgressFill:{height:10,backgroundColor:"#0D9488",borderRadius:10},
+  sessionProgressLabels:{flexDirection:"row",justifyContent:"space-between",marginTop:3,marginBottom:6},
+  sessionProgressLabel:{fontSize:11,color:"#52746D",fontWeight:"800"},
+  sessionMuscleButton:{backgroundColor:"#DDF5EE",borderRadius:15,padding:16,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  sessionMuscleButtonText:{color:"#115E59",fontSize:14,fontWeight:"900"},
   compactActions:{flexDirection:"row",flexWrap:"wrap",gap:10,marginTop:15},
   compactPrimary:{backgroundColor:"#0F766E",paddingVertical:13,paddingHorizontal:16,borderRadius:13,flexGrow:1,alignItems:"center"},
   compactPrimaryText:{color:"#FFFFFF",fontSize:12,fontWeight:"900"},
