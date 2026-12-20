@@ -154,7 +154,7 @@ export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { mov
   const { muscles, focus } = getExerciseMuscles(movementName);
   const activeMuscles = new Set(muscles);
   const safeZoom = Math.max(1, Math.min(2, zoom));
-  const viewWidth = 480 / safeZoom;
+  const viewWidth = 440 / safeZoom;
   const viewHeight = 837 / safeZoom;
   const centerX = view === "front" ? 240 : 760;
   const viewBox = `${centerX - viewWidth / 2} ${418.5 - viewHeight / 2} ${viewWidth} ${viewHeight}`;
@@ -207,6 +207,7 @@ export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { mov
           height="100%"
           viewBox={viewBox}
           preserveAspectRatio="xMidYMid meet"
+          style={{ overflow: "hidden" }}
         >
           <Image
             href={MUSCLE_ART}
@@ -255,8 +256,8 @@ const styles = StyleSheet.create({
   stage: {
     width: "100%",
     borderRadius: 22,
-    paddingHorizontal: 18,
-    paddingTop: 18,
+    paddingHorizontal: 12,
+    paddingTop: 14,
     paddingBottom: 15,
     backgroundColor: "#F5F6F7",
     borderWidth: 1,
@@ -302,7 +303,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   diagram: {
-    height: 530,
+    height: 570,
     width: "100%",
     marginTop: 4,
   },
