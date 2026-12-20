@@ -241,6 +241,10 @@ export default function SuTakibi() {
           </Pressable>
         </View>
 
+        <View style={styles.quickMetrics}>
+          <View style={styles.quickMetricCard}><Text style={styles.quickMetricLabel}>BUGÜN</Text><Text style={styles.quickMetricValue}>{bugunkuBardak} bardak</Text><Text style={styles.quickMetricHint}>{toplam.toLocaleString("tr-TR")} ml içildi</Text></View>
+          <View style={styles.quickMetricCard}><Text style={styles.quickMetricLabel}>KALAN HEDEF</Text><Text style={styles.quickMetricValue}>{Math.max(0,hedef-toplam).toLocaleString("tr-TR")} ml</Text><Text style={styles.quickMetricHint}>{Math.max(0,Math.ceil((hedef-toplam)/BARDAK_ML))} bardak kaldı</Text></View>
+        </View>
         <View style={styles.bilgiKarti}>
           <Text style={styles.bilgiBaslik}>Bugünkü kayıt</Text>
           <Text style={styles.bilgiDeger}>
@@ -293,6 +297,12 @@ export default function SuTakibi() {
 }
 
 const styles = StyleSheet.create({
+  quickMetrics:{flexDirection:"row",gap:12,flexWrap:"wrap",marginBottom:14},
+  quickMetricCard:{flex:1,minWidth:145,backgroundColor:"#FFFFFF",borderRadius:19,padding:17,borderWidth:1,borderColor:"#D8E9E5"},
+  quickMetricLabel:{color:"#0F766E",fontSize:10,fontWeight:"900",letterSpacing:1},
+  quickMetricValue:{color:"#163D40",fontSize:22,fontWeight:"900",marginTop:9},
+  quickMetricHint:{color:"#64748B",fontSize:11,marginTop:5},
+
   container: {
     flex: 1,
     backgroundColor: "#F3F8F7",
