@@ -167,6 +167,7 @@ function MovementCard({
   movement: ExercisePlan;
   onPreview: (movement: ExercisePlan) => void;
 }) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   return (
     <View style={styles.movementCard}>
       <View style={styles.movementHeading}>
@@ -182,49 +183,25 @@ function MovementCard({
           </Text>
         </View>
       </View>
-      <View style={styles.guidePanel}>
-        <View style={styles.motionHero}>
-          <View style={styles.motionHeroCopy}>
-            <Text style={styles.motionEyebrow}>HAREKET REHBERİ · 3B ÖNİZLEME</Text>
-            <Text style={styles.motionTitle}>{movement.name}</Text>
-            <Text style={styles.motionCaption}>Hedef kas bölgelerini farklı açılardan incele.</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={movement.name+" için 3B modeli aç"} onPress={()=>onPreview(movement)} style={styles.motionAction}>
-              <Text style={styles.motionActionText}>3B modeli keşfet  ↗</Text>
-            </Pressable>
-          </View>
-          <View style={styles.motionFigure}><Text style={styles.motionFigureText}>◉</Text><Text style={styles.motionFigureSub}>360°</Text></View>
-        </View>
-        <ExerciseHowTo movement={movement} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${movement.name} için hedef kas gruplarını incele`}
-          onPress={() => onPreview(movement)}
-          style={({ pressed }) => [
-            styles.avatarPreviewButton,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <View style={styles.avatarPlayIcon}>
-            <Text style={styles.avatarPlayText}>▶</Text>
-          </View>
-          <View style={styles.avatarPreviewCopy}>
-            <Text style={styles.avatarPreviewTitle}>Kas grupları analizi</Text>
-            <Text style={styles.avatarPreviewSubtitle}>
-              Ön ve arka görünüşte hedef bölgeleri incele
-            </Text>
-          </View>
-          <Text style={styles.avatarPreviewArrow}>›</Text>
+      <View style={styles.compactActions}>
+        <Pressable accessibilityRole="button" accessibilityState={{expanded:detailsOpen}} onPress={() => setDetailsOpen(value => !value)} style={styles.compactPrimary}>
+          <Text style={styles.compactPrimaryText}>{detailsOpen ? "Rehberi gizle ↑" : "Hareketi nasıl yaparım? ↓"}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => onPreview(movement)} style={styles.compactSecondary}>
+          <Text style={styles.compactSecondaryText}>Kas haritası ↗</Text>
         </Pressable>
       </View>
-      <Text style={styles.bodyText}>{movement.form}</Text>
-      <Text style={styles.alternativeText}>
-        Daha hafif seçenek: {movement.alternative}
-      </Text>
-      <Text style={styles.accessibilityNote}>
-        Kas vurgusu yaklaşık anatomik gösterimdir; kişiye özel egzersiz talimatı
-        değildir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında
-        hemen dur.
-      </Text>
+      {detailsOpen && (
+        <View style={styles.guidePanel}>
+          <ExerciseHowTo movement={movement} />
+          <Text style={styles.bodyText}>{movement.form}</Text>
+          <Text style={styles.alternativeText}>Daha hafif seçenek: {movement.alternative}</Text>
+          <Text style={styles.accessibilityNote}>
+            Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.
+            Bu genel eğitim içeriği kişiye özel egzersiz önerisi değildir.
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -253,7 +230,7 @@ export default function ActivityScreen() {
   const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
     null
   );
-  const [modelMode,setModelMode]=useState<"3d"|"2d">("3d");
+  const [modelMode,setModelMode]=useState<"3d"|"2d">("2d");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
   const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -1117,8 +1094,8 @@ export default function ActivityScreen() {
               </Pressable>
             </View>
             <View style={{flexDirection:"row",gap:10,marginVertical:10}}>
-              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="3d"}} onPress={()=>setModelMode("3d")} style={{backgroundColor:modelMode==="3d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="3d"?"#FFFFFF":"#334155",fontWeight:"800"}}>3B model</Text></Pressable>
-              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="2d"}} onPress={()=>setModelMode("2d")} style={{backgroundColor:modelMode==="2d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="2d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Anatomi çizimi</Text></Pressable>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="3d"}} onPress={()=>setModelMode("3d")} style={{backgroundColor:modelMode==="3d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="3d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Deneysel 3B</Text></Pressable>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="2d"}} onPress={()=>setModelMode("2d")} style={{backgroundColor:modelMode==="2d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="2d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Kas haritası</Text></Pressable>
             </View>
             <ScrollView style={{flex:1}} contentContainerStyle={{paddingBottom:20}}>
               {previewMovement && (modelMode==="3d"
@@ -1166,6 +1143,11 @@ const styles = StyleSheet.create({
   phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
+  compactActions:{flexDirection:"row",flexWrap:"wrap",gap:10,marginTop:15},
+  compactPrimary:{backgroundColor:"#0F766E",paddingVertical:13,paddingHorizontal:16,borderRadius:13,flexGrow:1,alignItems:"center"},
+  compactPrimaryText:{color:"#FFFFFF",fontSize:12,fontWeight:"900"},
+  compactSecondary:{backgroundColor:"#E2F4EF",paddingVertical:13,paddingHorizontal:16,borderRadius:13,alignItems:"center"},
+  compactSecondaryText:{color:"#0F766E",fontSize:12,fontWeight:"900"},
   motionHero:{width:"100%",backgroundColor:"#102F38",borderRadius:20,padding:18,flexDirection:"row",alignItems:"center",gap:10},
   motionHeroCopy:{flex:1},
   motionEyebrow:{color:"#7DE4D3",fontSize:10,fontWeight:"900",letterSpacing:1},
