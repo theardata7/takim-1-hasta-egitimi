@@ -442,7 +442,7 @@ export default function SorEkrani() {
 
           {yukleniyor && (
             <View style={styles.yukleniyor}>
-              <ActivityIndicator color="#2859A8" />
+              <ActivityIndicator color="#0F766E" />
               <Text style={styles.yukleniyorYazi}>
                 Yapay zekâ yanıt hazırlıyor...
               </Text>
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 16,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 8,
@@ -564,7 +564,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   aiEtiketYazi: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontWeight: "900",
   },
   sohbet: {
@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 12,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 8,
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
     borderColor: "#EDF1F4",
   },
   kullaniciMesaji: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     borderBottomRightRadius: 5,
   },
   mesajMetni: {
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
     width: 43,
     height: 43,
     borderRadius: 15,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     alignItems: "center",
     justifyContent: "center",
   },
