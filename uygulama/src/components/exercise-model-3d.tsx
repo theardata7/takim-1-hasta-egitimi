@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Svg, { Ellipse, Line, Polygon } from "react-native-svg";
+import Svg, { Ellipse } from "react-native-svg";
 import { getExerciseMuscles } from "../data/exercise-muscles.cjs";
 
 type Part = { id: string; x: number; y: number; z: number; rx: number; ry: number; rz: number };
@@ -20,21 +20,18 @@ const PARTS: Part[] = [
  {id:"calves",x:-18,y:164,z:0,rx:12,ry:33,rz:12},
  {id:"calves",x:18,y:164,z:0,rx:12,ry:33,rz:12},
 ];
-const FRONT = new Set(["chest","core","shoulders","biceps","forearms","quadriceps"]);
-const BACK = new Set(["trapezius","rearShoulders","triceps","lats","backCore","glutes","hamstrings","calves"]);
 export function ExerciseModel3D({movementName}:{movementName:string}) {
  const [angle,setAngle]=useState(0);
  const {muscles,focus}=getExerciseMuscles(movementName);
- const active: Set<string>=new Set(muscles);
  const rad=angle*Math.PI/180;
- const parts=useMemo(()=>PARTS.map((p,i)=>{
+ const parts=useMemo(()=>{const active: Set<string>=new Set(muscles);return PARTS.map((p,i)=>{
   const depth=p.x*Math.sin(rad)+p.z*Math.cos(rad);
   const px=p.x*Math.cos(rad)-p.z*Math.sin(rad);
   const scale=350/(350-depth);
   const front=Math.cos(rad)>=0;
   const highlight=active.has(p.id)||(front&&p.id==="chest"&&active.has("chest"))||(!front&&p.id==="chest"&&(active.has("lats")||active.has("trapezius")||active.has("backCore")))||(p.id==="core"&&active.has(front?"core":"backCore"))||(p.id==="quadriceps"&&active.has(front?"quadriceps":"hamstrings"))||(p.id==="calves"&&active.has(front?"shins":"calves"))||(p.id==="shoulders"&&active.has(front?"shoulders":"rearShoulders"))||(p.id==="rearShoulders"&&active.has(front?"shoulders":"rearShoulders"))||(p.id==="biceps"&&active.has(front?"biceps":"triceps"))||(p.id==="triceps"&&active.has(front?"biceps":"triceps"));
   return {...p,i,depth,cx:150+px*scale,cy:152+p.y*scale,rx2:Math.max(3,Math.sqrt(Math.pow(p.rx*Math.cos(rad),2)+Math.pow(p.rz*Math.sin(rad),2))*scale),ry2:p.ry*scale,highlight};
- }).sort((a,b)=>a.depth-b.depth),[rad,active]);
+ }).sort((a,b)=>a.depth-b.depth);},[rad,muscles]);
  return <View style={styles.container}>
   <Text style={styles.eyebrow}>ETKİLEŞİMLİ 3B ANATOMİ ÖNİZLEMESİ</Text>
   <Text style={styles.title}>{focus}</Text>
