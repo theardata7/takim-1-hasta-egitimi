@@ -25,7 +25,7 @@ const BACK = new Set(["trapezius","rearShoulders","triceps","lats","backCore","g
 export function ExerciseModel3D({movementName}:{movementName:string}) {
  const [angle,setAngle]=useState(0);
  const {muscles,focus}=getExerciseMuscles(movementName);
- const active=new Set(muscles);
+ const active: Set<string>=new Set(muscles);
  const rad=angle*Math.PI/180;
  const parts=useMemo(()=>PARTS.map((p,i)=>{
   const depth=p.x*Math.sin(rad)+p.z*Math.cos(rad);
