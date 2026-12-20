@@ -400,7 +400,17 @@ const sonuclar = useMemo(() => {
           <Text style={styles.geri}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.baslik}>🥗 Beslenme günlüğü</Text>
+        <View style={styles.nutritionHero}>
+          <Text style={styles.nutritionEyebrow}>GÜNLÜK BESLENME MERKEZİ</Text>
+          <Text style={styles.nutritionTitle}>🥗 Dengeli beslenme, adım adım.</Text>
+          <Text style={styles.nutritionBody}>Öğünlerini kaydet, besin değerlerini incele ve yeni tarifler keşfet.</Text>
+          <View style={styles.nutritionHeroStats}>
+            <View><Text style={styles.nutritionStatValue}>{ogunler.length}</Text><Text style={styles.nutritionStatLabel}>Öğün kaydı</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.kalori)}</Text><Text style={styles.nutritionStatLabel}>Bugünkü kcal</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.protein)} g</Text><Text style={styles.nutritionStatLabel}>Protein</Text></View>
+          </View>
+        </View>
+        <Text style={styles.baslik}>Beslenme günlüğü</Text>
         <Text style={styles.altBaslik}>
           Türk mutfağından ve dünyadan yemekleri ara, porsiyonunu ekle ve
           günlük besin değerlerini takip et.
@@ -836,6 +846,14 @@ const sonuclar = useMemo(() => {
 }
 
 const styles = StyleSheet.create({
+  nutritionHero:{backgroundColor:"#123F46",padding:23,borderRadius:26,marginBottom:20},
+  nutritionEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.2},
+  nutritionTitle:{color:"#FFFFFF",fontSize:25,fontWeight:"900",marginTop:10},
+  nutritionBody:{color:"#C6E7E1",fontSize:13,lineHeight:20,marginTop:9},
+  nutritionHeroStats:{flexDirection:"row",justifyContent:"space-between",flexWrap:"wrap",gap:14,marginTop:22,paddingTop:16,borderTopWidth:1,borderTopColor:"#39646A"},
+  nutritionStatValue:{color:"#FFFFFF",fontSize:21,fontWeight:"900"},
+  nutritionStatLabel:{color:"#A8D7D0",fontSize:11,marginTop:5},
+
   safe: {
     flex: 1,
     backgroundColor: "#F4F8FA",
