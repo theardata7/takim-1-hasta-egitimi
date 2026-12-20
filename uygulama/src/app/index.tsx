@@ -362,10 +362,10 @@ const styles = StyleSheet.create({
   quickNav:{gap:9,paddingVertical:12,paddingBottom:22},
   quickNavChip:{backgroundColor:"#E4F4F1",paddingVertical:11,paddingHorizontal:15,borderRadius:22,borderWidth:1,borderColor:"#C6E6E1"},
   quickNavText:{color:"#0D514B",fontWeight:"800",fontSize:12},
-  welcomeStrip:{backgroundColor:"#DFF6EF",padding:19,borderRadius:21,marginBottom:16,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  welcomeStrip:{backgroundColor:"#DFF6EF",padding:14,borderRadius:18,marginBottom:12,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
   welcomeEyebrow:{color:"#087D6D",fontSize:10,fontWeight:"900",letterSpacing:1.5},
-  welcomeTitle:{color:"#12473F",fontSize:16,fontWeight:"800",marginTop:7,maxWidth:450},
-  welcomeSymbol:{color:"#0D9488",fontSize:40},
+  welcomeTitle:{color:"#12473F",fontSize:14,fontWeight:"800",marginTop:5,maxWidth:450},
+  welcomeSymbol:{color:"#0D9488",fontSize:28},
   activitySpotlight:{backgroundColor:"#173D42",padding:21,borderRadius:22,marginBottom:17,flexDirection:"row",alignItems:"center",gap:15},
   activitySpotlightIcon:{width:58,height:58,borderRadius:18,backgroundColor:"#2C5B60",alignItems:"center",justifyContent:"center"},
   activitySpotlightTag:{color:"#77E5D4",fontSize:10,fontWeight:"900",letterSpacing:1},
@@ -387,13 +387,13 @@ const styles = StyleSheet.create({
     borderRightWidth: 1,
     borderRightColor: "#214650",
     paddingHorizontal: 24,
-    paddingTop: 34,
-    paddingBottom: 24,
+    paddingTop: 25,
+    paddingBottom: 20,
   },
   brand: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 58,
+    marginBottom: 32,
   },
   brandIcon: {
     width: 42,
@@ -431,10 +431,10 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   navList: {
-    gap: 7,
+    gap: 3,
   },
   navItem: {
-    minHeight: 46,
+    minHeight: 43,
     borderRadius: 13,
     flexDirection: "row",
     alignItems: "center",
@@ -455,7 +455,7 @@ const styles = StyleSheet.create({
   },
   sidebarNote: {
     marginTop: "auto",
-    backgroundColor: "#F3F8F7",
+    backgroundColor: "#214650",
     borderRadius: 18,
     padding: 18,
   },
@@ -471,7 +471,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   sidebarNoteBody: {
-    color: "#7D928E",
+    color: "#D1E7E5",
     fontSize: 11,
     lineHeight: 17,
     marginTop: 9,
@@ -502,11 +502,11 @@ const styles = StyleSheet.create({
   topbar: {
     flexDirection: "row",
     alignItems: "center",
-    marginBottom: 28,
+    marginBottom: 14,
     minHeight: 46,
   },
   topbarDesktop: {
-    marginBottom: 35,
+    marginBottom: 16,
   },
   mobileBrand: {
     flexDirection: "row",
@@ -551,7 +551,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   intro: {
-    marginBottom: 23,
+    marginBottom: 12,
   },
   eyebrow: {
     color: "#0F766E",
@@ -582,21 +582,21 @@ const styles = StyleSheet.create({
     maxWidth: 560,
   },
   hero: {
-    minHeight: 340,
+    minHeight: 285,
     backgroundColor: "#123F46",
     borderRadius: 32,
     paddingHorizontal: 25,
     paddingVertical: 26,
-    marginBottom: 35,
+    marginBottom: 24,
     overflow: "hidden",
     position: "relative",
     justifyContent: "center",
   },
   heroDesktop: {
-    minHeight: 370,
+    minHeight: 320,
     paddingHorizontal: 38,
     paddingVertical: 34,
-    marginBottom: 43,
+    marginBottom: 27,
   },
   heroGlow: {
     position: "absolute",
@@ -744,7 +744,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
   },
   sectionHint: {
-    color: "#9AA9A6",
+    color: "#58756E",
     fontSize: 10,
     marginBottom: 3,
   },
@@ -816,7 +816,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   featureDescription: {
-    color: "#82928E",
+    color: "#526D67",
     fontSize: 10,
     lineHeight: 16,
   },
