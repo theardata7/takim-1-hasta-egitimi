@@ -242,6 +242,8 @@ export default function ActivityScreen() {
     null
   );
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
+  const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
+  const [showCompleted, setShowCompleted] = useState(true);
 
   const summary = useMemo(() => getActivitySummary(progress), [progress]);
   const week = useMemo(() => getLastSevenDays(progress), [progress]);
@@ -612,6 +614,14 @@ export default function ActivityScreen() {
               </View>
             </View>
 
+            <View style={styles.journeyCard}>
+              <Text style={styles.journeyEyebrow}>YOLCULUK HARİTAN</Text>
+              <Text style={styles.journeyTitle}>{summary.completedDays === 60 ? "60 günlük hedef tamamlandı! 🏆" : `Hedefe ${summary.remainingDays} gün kaldı`}</Text>
+              <View style={styles.journeyTrack}><View style={[styles.journeyFill,{width:`${Math.max(0,Math.min(100,summary.percent))}%`}]}/></View>
+              <View style={styles.journeyMilestones}>{[1,15,30,45,60].map(day=><Text key={day} style={styles.journeyMilestone}>{day}. gün</Text>)}</View>
+              {summary.nextDay ? <Pressable accessibilityRole="button" accessibilityLabel="Sıradaki günün programını incele" onPress={()=>setSelectedDayNumber(summary.nextDay)} style={styles.journeyAction}><Text style={styles.journeyActionText}>▶ {summary.nextDay}. günün programına geç</Text></Pressable>:null}
+            </View>
+
             <View style={styles.statsGrid}>
               {[
                 ["✓", `${summary.completedDays}/60`, "Tamamlanan gün"],
@@ -770,7 +780,12 @@ export default function ActivityScreen() {
                 <Text style={styles.sectionTitle}>Program takvimi</Text>
               </View>
             </View>
-            {PHASES.map((phase) => (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.phaseFilters}>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:phaseFilter===null}} onPress={()=>setPhaseFilter(null)} style={[styles.phaseFilter,phaseFilter===null&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===null&&styles.phaseFilterTextActive]}>Tüm aşamalar</Text></Pressable>
+              {PHASES.map(phase=><Pressable key={phase.start} accessibilityRole="button" accessibilityState={{selected:phaseFilter===phase.start}} onPress={()=>setPhaseFilter(phase.start)} style={[styles.phaseFilter,phaseFilter===phase.start&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===phase.start&&styles.phaseFilterTextActive]}>{phase.title}</Text></Pressable>)}
+            </ScrollView>
+            <Pressable accessibilityRole="checkbox" accessibilityState={{checked:showCompleted}} onPress={()=>setShowCompleted(v=>!v)} style={styles.completedToggle}><Text style={styles.bodyText}>{showCompleted?"☑":"☐"} Tamamlanan günleri göster</Text></Pressable>
+            {PHASES.filter(phase=>phaseFilter===null||phaseFilter===phase.start).map((phase) => (
               <View key={phase.start} style={styles.phaseCard}>
                 <View style={styles.phaseHeading}>
                   <View
@@ -788,7 +803,7 @@ export default function ActivityScreen() {
                 </View>
                 <View style={styles.daysGrid}>
                   {activityDays.filter(
-                    (day) => day.day >= phase.start && day.day <= phase.end
+                    (day) => day.day >= phase.start && day.day <= phase.end && (showCompleted || !progress.completedDays.includes(day.day))
                   ).map((day) => {
                     const complete = progress.completedDays.includes(day.day);
                     return (
@@ -1129,6 +1144,21 @@ export default function ActivityScreen() {
 }
 
 const styles = StyleSheet.create({
+  journeyCard:{backgroundColor:"#102F38",borderRadius:24,padding:22,marginBottom:18},
+  journeyEyebrow:{color:"#99F6E4",fontSize:12,fontWeight:"800",letterSpacing:1.5},
+  journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
+  journeyTrack:{height:14,backgroundColor:"#31535B",borderRadius:12,overflow:"hidden"},
+  journeyFill:{height:14,backgroundColor:"#2DD4BF",borderRadius:12},
+  journeyMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:10},
+  journeyMilestone:{color:"#CDECE8",fontSize:11},
+  journeyAction:{backgroundColor:"#2DD4BF",padding:14,borderRadius:14,alignItems:"center",marginTop:20},
+  journeyActionText:{color:"#083344",fontSize:15,fontWeight:"800"},
+  phaseFilters:{gap:8,paddingVertical:12},
+  phaseFilter:{paddingHorizontal:15,paddingVertical:10,borderRadius:20,backgroundColor:"#E8F2F6"},
+  phaseFilterActive:{backgroundColor:"#0F766E"},
+  phaseFilterText:{color:"#28516A",fontWeight:"700"},
+  phaseFilterTextActive:{color:"#FFFFFF"},
+  completedToggle:{paddingVertical:10,alignSelf:"flex-start"},
   safe: { flex: 1, backgroundColor: "#F4F8F6" },
   page: {
     width: "100%",
