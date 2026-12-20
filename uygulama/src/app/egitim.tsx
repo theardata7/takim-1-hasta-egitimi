@@ -49,7 +49,7 @@ const egitimler = [
     kategori: "KİŞİSEL BAKIM",
     sure: "3 dk",
     renk: "#E0F5F0",
-    vurgu: "#2859A8",
+    vurgu: "#0F766E",
   },
   {
     id: "saglikli-beslenme",
@@ -244,7 +244,7 @@ export default function EgitimEkrani() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor: "#F3F8F7",
   },
   content: {
     paddingHorizontal: 22,
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#2859A8",
+    color: "#0F766E",
   },
   eyebrow: {
     fontSize: 12,
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "900",
     lineHeight: 41,
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 12,
   },
   subtitle: {
@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#172B4D",
+    color: "#163D40",
   },
   count: {
     fontSize: 13,
@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 6,
   },
   cardDescription: {
