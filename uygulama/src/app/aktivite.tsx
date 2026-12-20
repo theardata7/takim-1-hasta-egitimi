@@ -48,8 +48,8 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
-import { ExerciseModel3D } from "../components/exercise-model-3d";
 import { ExerciseHowTo } from "../components/exercise-how-to";
+import { getExerciseGuide } from "../data/exercise-guides.cjs";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
@@ -1103,8 +1103,13 @@ export default function ActivityScreen() {
                   <Text style={styles.anatomySideBody}>{previewMovement.form}</Text>
                   <Text style={styles.anatomySideSection}>Daha hafif seçenek</Text>
                   <Text style={styles.anatomySideBody}>{previewMovement.alternative}</Text>
-                  <Text style={styles.anatomySideSection}>Hareket şeması</Text>
-                  <ExerciseHowTo movement={previewMovement}/>
+                  <Text style={styles.anatomySideSection}>Adım adım uygulama</Text>
+                  {(getExerciseGuide(previewMovement.name)?.steps ?? [previewMovement.form]).map((step: string, index: number) => (
+                    <View key={`${previewMovement.name}-${index}`} style={styles.anatomyStepRow}>
+                      <View style={styles.anatomyStepNumber}><Text style={styles.anatomyStepNumberText}>{index + 1}</Text></View>
+                      <Text style={styles.anatomyStepText}>{step}</Text>
+                    </View>
+                  ))}
                 </>}
                 <Text style={styles.anatomySideWarning}>Kas vurguları yaklaşık eğitim gösterimidir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.</Text>
               </ScrollView>
@@ -1151,6 +1156,10 @@ const styles = StyleSheet.create({
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
   anatomyWorkspace:{flex:1,gap:12,minHeight:0},
+  anatomyStepRow:{flexDirection:"row",alignItems:"flex-start",gap:12,backgroundColor:"#F2F8F6",borderRadius:14,padding:13,marginBottom:9},
+  anatomyStepNumber:{width:28,height:28,borderRadius:14,backgroundColor:"#0F766E",alignItems:"center",justifyContent:"center"},
+  anatomyStepNumberText:{color:"#FFFFFF",fontSize:13,fontWeight:"900"},
+  anatomyStepText:{flex:1,color:"#294B47",fontSize:13,lineHeight:21},
   anatomyWorkspaceDesktop:{flexDirection:"row"},
   anatomyCanvas:{flex:1,minWidth:0,backgroundColor:"#EAF4F2",borderRadius:20,overflow:"hidden"},
   anatomyToolbar:{flexDirection:"row",justifyContent:"center",alignItems:"center",gap:7,padding:12,flexWrap:"wrap"},
