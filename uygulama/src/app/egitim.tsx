@@ -81,7 +81,6 @@ export default function EgitimEkrani() {
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    setRemoteError("");
     let active = true;
     const failed = () => {
       if (active) setRemoteError("Bazı ek içerikler yüklenemedi. Kayıtlı eğitim kartlarını açabilirsin.");
@@ -141,7 +140,7 @@ export default function EgitimEkrani() {
           <View>
             <Text accessibilityRole="alert" style={styles.remoteError}>{remoteError}</Text>
             <Pressable accessibilityRole="button" style={styles.backButton}
-              onPress={() => setAttempt((n) => n + 1)}>
+              onPress={() => { setRemoteError(""); setAttempt((n) => n + 1); }}>
               <Text style={styles.backText}>Yeniden dene</Text>
             </Pressable>
           </View>
