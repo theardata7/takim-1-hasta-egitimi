@@ -268,3 +268,9 @@ Su/aktivite eğitim kartları ve uygulama kapsamı talimatı, başarısız testl
 ## 13 Aralık 2026 doğrulama güncellemesi
 
 Şevval GPT yanıtlarının puanlarını doğruladı; puanlar değişmedi. Kullanıcı production APK'yı Android telefona kurup denediğini ve sorun olmadığını bildirdi. Kullanıcı ayrıca üç katılımcılı görev bazlı testin ve test sonrası düzeltmelerin tamamlandığını bildirdi. Cihaz, görev sonuçları ve düzeltme ayrıntıları paylaşılmadı.
+
+## 14. hafta • 20 Aralık 2026
+
+| Kim | Araç ve model | İstek | Sonuç ve değişiklikler |
+| --- | --- | --- | --- |
+| Arda Ataseven | ChatGPT Codex, GPT-6 | Final demosunu planla, 3D görsellerle uygulamayı iyileştir ve kontrol et | Ana sayfada ikonlar ve kalp modeli, tansiyon günlüğünde kalp, su takibinde doluluk ve hedef mesajları eklendi. TSX sözdizimi ve izole arayüz mantığı denetlendi. Önceki yayında bardak ekleme ve çıkarma çalıştı. Yeni sürümün tam derlemesi, telefon kaydı ve ekip provası bekliyor. |
