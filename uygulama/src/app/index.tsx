@@ -200,6 +200,15 @@ export default function AnaSayfa() {
             </Pressable>
           </View>
 
+          {!masaustu && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.quickNav}>
+            {[
+              {title:"🏃 60 Gün",path:"/aktivite" as const},
+              {title:"🥗 Beslenme",path:"/beslenme" as const},
+              {title:"💧 Su takibi",path:"/su-takibi" as const},
+              {title:"🩺 Tansiyon",path:"/tansiyon" as const},
+              {title:"✦ Asistan",path:"/sor" as const},
+            ].map(item=><Pressable key={item.path} accessibilityRole="button" onPress={()=>router.push(item.path)} style={styles.quickNavChip}><Text style={styles.quickNavText}>{item.title}</Text></Pressable>)}
+          </ScrollView>}
           <View style={styles.intro}>
             <Text style={styles.eyebrow}>İYİ YAŞAM</Text>
             <Text style={[styles.title, masaustu && styles.titleDesktop]}>
@@ -210,6 +219,7 @@ export default function AnaSayfa() {
             </Text>
           </View>
 
+          <View style={styles.welcomeStrip}><View><Text style={styles.welcomeEyebrow}>SAĞLIK KONTROL MERKEZİ</Text><Text style={styles.welcomeTitle}>Bugünün küçük adımı, yarının güçlü alışkanlığı.</Text></View><Text style={styles.welcomeSymbol}>✦</Text></View>
           <View style={[styles.hero, masaustu && styles.heroDesktop]}>
             <View style={styles.heroGlow} />
             {!heroGorseli && (
@@ -276,6 +286,11 @@ export default function AnaSayfa() {
 
           <Pressable accessibilityRole="button" accessibilityLabel="Yemek hazırlama stüdyosunu aç" onPress={() => router.push("/yemek-hazirlama")} style={{ backgroundColor: "#0F766E", borderRadius: 22, padding: 22, marginBottom: 20, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><View style={{ flex: 1, paddingRight: 12 }}><Text style={{ color: "#CCFBF1", fontSize: 12, fontWeight: "800", letterSpacing: 1 }}>YENİ · BESLENME</Text><Text style={{ color: "#FFFFFF", fontSize: 22, fontWeight: "900", marginTop: 6 }}>👨‍🍳 Yemek Hazırlama Stüdyosu</Text><Text style={{ color: "#CCFBF1", fontSize: 14, marginTop: 8, lineHeight: 20 }}>Tarifleri keşfet, porsiyonları ayarla ve adım adım pişir.</Text></View><Text style={{ color: "#FFFFFF", fontSize: 26 }}>→</Text></Pressable>
 
+          <Pressable accessibilityRole="button" onPress={()=>router.push("/aktivite")} style={styles.activitySpotlight}>
+            <View style={styles.activitySpotlightIcon}><Text style={{fontSize:30}}>🏃</Text></View>
+            <View style={{flex:1}}><Text style={styles.activitySpotlightTag}>ÖNE ÇIKAN PROGRAM · 60 GÜN</Text><Text style={styles.activitySpotlightTitle}>Hareket yolculuğuna devam et</Text><Text style={styles.activitySpotlightBody}>Günlük egzersiz, ilerleme takvimi ve 3B kas analizi.</Text></View>
+            <Text style={{fontSize:24,color:"#FFFFFF"}}>↗</Text>
+          </Pressable>
           <View style={styles.featureGrid}>
             {ozellikler.map((ozellik) => (
               <Pressable
@@ -344,20 +359,33 @@ export default function AnaSayfa() {
 }
 
 const styles = StyleSheet.create({
+  quickNav:{gap:9,paddingVertical:12,paddingBottom:22},
+  quickNavChip:{backgroundColor:"#E4F4F1",paddingVertical:11,paddingHorizontal:15,borderRadius:22,borderWidth:1,borderColor:"#C6E6E1"},
+  quickNavText:{color:"#0D514B",fontWeight:"800",fontSize:12},
+  welcomeStrip:{backgroundColor:"#DFF6EF",padding:19,borderRadius:21,marginBottom:16,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  welcomeEyebrow:{color:"#087D6D",fontSize:10,fontWeight:"900",letterSpacing:1.5},
+  welcomeTitle:{color:"#12473F",fontSize:16,fontWeight:"800",marginTop:7,maxWidth:450},
+  welcomeSymbol:{color:"#0D9488",fontSize:40},
+  activitySpotlight:{backgroundColor:"#173D42",padding:21,borderRadius:22,marginBottom:17,flexDirection:"row",alignItems:"center",gap:15},
+  activitySpotlightIcon:{width:58,height:58,borderRadius:18,backgroundColor:"#2C5B60",alignItems:"center",justifyContent:"center"},
+  activitySpotlightTag:{color:"#77E5D4",fontSize:10,fontWeight:"900",letterSpacing:1},
+  activitySpotlightTitle:{color:"#FFFFFF",fontSize:19,fontWeight:"900",marginTop:6},
+  activitySpotlightBody:{color:"#C6E7E1",fontSize:12,lineHeight:18,marginTop:6},
+
   safe: {
     flex: 1,
-    backgroundColor: "#F3F6FC",
+    backgroundColor: "#F3F8F7",
   },
   page: {
     flex: 1,
     flexDirection: "row",
-    backgroundColor: "#F3F6FC",
+    backgroundColor: "#F3F8F7",
   },
   sidebar: {
-    width: 260,
-    backgroundColor: "#FFFFFF",
+    width: 282,
+    backgroundColor: "#102D35",
     borderRightWidth: 1,
-    borderRightColor: "#E9EFED",
+    borderRightColor: "#214650",
     paddingHorizontal: 24,
     paddingTop: 34,
     paddingBottom: 24,
@@ -371,7 +399,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0D9488",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 11,
@@ -382,7 +410,7 @@ const styles = StyleSheet.create({
     fontWeight: "900",
   },
   brandName: {
-    color: "#203657",
+    color: "#FFFFFF",
     fontSize: 17,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -395,7 +423,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   navCaption: {
-    color: "#A0B1AE",
+    color: "#91B7BA",
     fontSize: 10,
     fontWeight: "800",
     letterSpacing: 1.5,
@@ -413,10 +441,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   navItemActive: {
-    backgroundColor: "#19568A",
+    backgroundColor: "#0F766E",
   },
   navLabel: {
-    color: "#47615F",
+    color: "#C5DDDD",
     fontSize: 13,
     fontWeight: "600",
     marginLeft: 8,
@@ -427,7 +455,7 @@ const styles = StyleSheet.create({
   },
   sidebarNote: {
     marginTop: "auto",
-    backgroundColor: "#F3F6FC",
+    backgroundColor: "#F3F8F7",
     borderRadius: 18,
     padding: 18,
   },
@@ -437,7 +465,7 @@ const styles = StyleSheet.create({
     marginBottom: 11,
   },
   sidebarNoteTitle: {
-    color: "#234A48",
+    color: "#FFFFFF",
     fontSize: 14,
     fontWeight: "900",
     lineHeight: 20,
@@ -485,7 +513,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   mobileBrandName: {
-    color: "#203657",
+    color: "#163D40",
     fontSize: 16,
     fontWeight: "900",
   },
@@ -509,7 +537,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   profileBadgeText: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 18,
   },
   profileName: {
@@ -526,14 +554,14 @@ const styles = StyleSheet.create({
     marginBottom: 23,
   },
   eyebrow: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 2,
     marginBottom: 10,
   },
   title: {
-    color: "#203657",
+    color: "#163D40",
     fontSize: 29,
     lineHeight: 37,
     fontWeight: "900",
@@ -544,7 +572,7 @@ const styles = StyleSheet.create({
     lineHeight: 44,
   },
   titleAccent: {
-    color: "#2859A8",
+    color: "#0F766E",
   },
   introDescription: {
     color: "#81928F",
@@ -554,9 +582,9 @@ const styles = StyleSheet.create({
     maxWidth: 560,
   },
   hero: {
-    minHeight: 300,
-    backgroundColor: "#103960",
-    borderRadius: 27,
+    minHeight: 340,
+    backgroundColor: "#123F46",
+    borderRadius: 32,
     paddingHorizontal: 25,
     paddingVertical: 26,
     marginBottom: 35,
@@ -565,7 +593,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   heroDesktop: {
-    minHeight: 310,
+    minHeight: 370,
     paddingHorizontal: 38,
     paddingVertical: 34,
     marginBottom: 43,
@@ -577,7 +605,7 @@ const styles = StyleSheet.create({
     borderRadius: 165,
     right: -85,
     top: -98,
-    backgroundColor: "#125776",
+    backgroundColor: "#14665F",
     opacity: 0.72,
   },
   heroCopy: {
@@ -609,8 +637,8 @@ const styles = StyleSheet.create({
   },
   heroTitle: {
     color: "#FFFFFF",
-    fontSize: 29,
-    lineHeight: 36,
+    fontSize: 34,
+    lineHeight: 41,
     fontWeight: "900",
     letterSpacing: -0.6,
   },
@@ -638,12 +666,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   heroButtonText: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 11,
     fontWeight: "900",
   },
   heroButtonArrow: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 16,
     marginLeft: 10,
   },
@@ -703,14 +731,14 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   sectionEyebrow: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.5,
     marginBottom: 5,
   },
   sectionTitle: {
-    color: "#203657",
+    color: "#163D40",
     fontSize: 22,
     fontWeight: "900",
     letterSpacing: -0.5,
@@ -727,9 +755,9 @@ const styles = StyleSheet.create({
   },
   featureCard: {
     width: "100%",
-    minHeight: 178,
+    minHeight: 196,
     backgroundColor: "#FFFFFF",
-    borderRadius: 19,
+    borderRadius: 23,
     borderWidth: 1,
     borderColor: "#EAF0EE",
     padding: 17,
@@ -766,7 +794,7 @@ const styles = StyleSheet.create({
     width: 29,
     height: 29,
     borderRadius: 10,
-    backgroundColor: "#F3F6FC",
+    backgroundColor: "#F3F8F7",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -804,7 +832,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: "row",
     backgroundColor: "#EAF1FC",
-    borderRadius: 19,
+    borderRadius: 23,
     padding: 19,
     marginBottom: 12,
   },
@@ -847,7 +875,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: "#FFFFFF",
-    borderRadius: 19,
+    borderRadius: 23,
     borderWidth: 1,
     borderColor: "#EAF0EE",
     padding: 18,
