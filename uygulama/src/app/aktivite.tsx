@@ -48,6 +48,7 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
+import { ExerciseModel3D } from "../components/exercise-model-3d";
 import { ExerciseHowTo } from "../components/exercise-how-to";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
@@ -241,6 +242,7 @@ export default function ActivityScreen() {
   const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
     null
   );
+  const [modelMode,setModelMode]=useState<"3d"|"2d">("3d");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
   const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -1103,12 +1105,15 @@ export default function ActivityScreen() {
                 <Text style={styles.avatarCloseText}>Kapat</Text>
               </Pressable>
             </View>
-            {previewMovement && (
-              <ExerciseAvatar
-                key={previewMovement.name}
-                movementName={previewMovement.name}
-              />
-            )}
+            <View style={{flexDirection:"row",gap:10,marginVertical:10}}>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="3d"}} onPress={()=>setModelMode("3d")} style={{backgroundColor:modelMode==="3d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="3d"?"#FFFFFF":"#334155",fontWeight:"800"}}>3B model</Text></Pressable>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="2d"}} onPress={()=>setModelMode("2d")} style={{backgroundColor:modelMode==="2d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="2d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Anatomi çizimi</Text></Pressable>
+            </View>
+            <ScrollView style={{flex:1}} contentContainerStyle={{paddingBottom:20}}>
+              {previewMovement && (modelMode==="3d"
+                ? <ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name}/>
+                : <ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name}/>)}
+            </ScrollView>
             <Text style={styles.avatarModalNote}>
               Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
