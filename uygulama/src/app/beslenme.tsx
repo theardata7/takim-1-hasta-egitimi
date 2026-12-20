@@ -848,7 +848,7 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
   },
   geri: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontWeight: "700",
     marginBottom: 20,
   },
@@ -879,6 +879,8 @@ const styles = StyleSheet.create({
     lineHeight: 19,
   },
   kart: {
+    borderWidth: 1,
+    borderColor: "#CDE9E2",
     backgroundColor: "#FFFFFF",
     padding: 20,
     borderRadius: 22,
@@ -907,12 +909,12 @@ const styles = StyleSheet.create({
   },
   doluluk: {
     height: "100%",
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     borderRadius: 20,
   },
   kalan: {
     marginTop: 10,
-    color: "#2859A8",
+    color: "#0F766E",
     fontWeight: "700",
   },
   makrolar: {
@@ -989,7 +991,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   hizliDetay: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 10,
     marginTop: 5,
   },
@@ -1007,7 +1009,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   chipSelected: {
-    borderColor: "#2859A8",
+    borderColor: "#0F766E",
     backgroundColor: "#E4F6F2",
   },
   chipText: {
@@ -1016,7 +1018,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   chipTextSelected: {
-    color: "#2859A8",
+    color: "#0F766E",
   },
   bolum: {
     fontSize: 19,
@@ -1069,7 +1071,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   arti: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 25,
   },
   secimBaslik: {
@@ -1078,7 +1080,7 @@ const styles = StyleSheet.create({
     color: "#123047",
   },
   degistir: {
-    color: "#2859A8",
+    color: "#0F766E",
     marginTop: 8,
     marginBottom: 20,
   },
@@ -1102,7 +1104,7 @@ const styles = StyleSheet.create({
   hesapKalori: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#2859A8",
+    color: "#0F766E",
     marginBottom: 10,
   },
   hesapMakro: {
@@ -1116,7 +1118,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   hesapKaynak: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
@@ -1128,7 +1130,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#D8E9E4",
   },
   nutrientToggleText: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1181,7 +1183,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   buton: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     padding: 18,
     borderRadius: 15,
     alignItems: "center",
@@ -1206,7 +1208,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     alignSelf: "center",
   },
   retryText: {
@@ -1225,7 +1227,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   ogunBaslik: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 8,
