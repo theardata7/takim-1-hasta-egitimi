@@ -150,9 +150,14 @@ const MUSCLE_REGIONS: MuscleRegion[] = [
 
 const MUSCLE_ART = require("../../assets/images/muscles-front-back-neutral.png");
 
-export function ExerciseAvatar({ movementName }: { movementName: string }) {
+export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { movementName: string; view?: "front" | "back"; zoom?: number }) {
   const { muscles, focus } = getExerciseMuscles(movementName);
   const activeMuscles = new Set(muscles);
+  const safeZoom = Math.max(1, Math.min(2, zoom));
+  const viewWidth = 480 / safeZoom;
+  const viewHeight = 837 / safeZoom;
+  const centerX = view === "front" ? 240 : 760;
+  const viewBox = `${centerX - viewWidth / 2} ${418.5 - viewHeight / 2} ${viewWidth} ${viewHeight}`;
   const [pulse] = useState(() => new Animated.Value(0.9));
 
   useEffect(() => {
@@ -200,7 +205,7 @@ export function ExerciseAvatar({ movementName }: { movementName: string }) {
         <Svg
           width="100%"
           height="100%"
-          viewBox="0 0 960 837"
+          viewBox={viewBox}
           preserveAspectRatio="xMidYMid meet"
         >
           <Image
@@ -297,7 +302,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   diagram: {
-    height: 300,
+    height: 530,
     width: "100%",
     marginTop: 4,
   },
