@@ -230,7 +230,8 @@ export default function ActivityScreen() {
   const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
     null
   );
-  const [modelMode,setModelMode]=useState<"3d"|"2d">("2d");
+  const [anatomyView,setAnatomyView]=useState<"front"|"back">("front");
+  const [anatomyZoom,setAnatomyZoom]=useState(1);
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
   const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -1083,15 +1084,31 @@ export default function ActivityScreen() {
                 <Text style={styles.avatarCloseText}>Kapat</Text>
               </Pressable>
             </View>
-            <View style={{flexDirection:"row",gap:10,marginVertical:10}}>
-              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="3d"}} onPress={()=>setModelMode("3d")} style={{backgroundColor:modelMode==="3d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="3d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Deneysel 3B</Text></Pressable>
-              <Pressable accessibilityRole="button" accessibilityState={{selected:modelMode==="2d"}} onPress={()=>setModelMode("2d")} style={{backgroundColor:modelMode==="2d"?"#0F766E":"#E2E8F0",padding:12,borderRadius:12}}><Text style={{color:modelMode==="2d"?"#FFFFFF":"#334155",fontWeight:"800"}}>Kas haritası</Text></Pressable>
+            <View style={[styles.anatomyWorkspace,width>=960&&styles.anatomyWorkspaceDesktop]}>
+              <View style={styles.anatomyCanvas}>
+                <View style={styles.anatomyToolbar}>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" onPress={()=>setAnatomyZoom(v=>Math.max(1,Math.round((v-.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>−</Text></Pressable>
+                  <Text style={styles.anatomyZoomText}>%{Math.round(anatomyZoom*100)}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" onPress={()=>setAnatomyZoom(v=>Math.min(2,Math.round((v+.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>+</Text></Pressable>
+                </View>
+                {previewMovement && <ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>}
+              </View>
+              <ScrollView style={styles.anatomyInstructions} contentContainerStyle={{padding:18}}>
+                <Text style={styles.anatomySideEyebrow}>HAREKET REHBERİ</Text>
+                <Text style={styles.anatomySideTitle}>{previewMovement?.name}</Text>
+                {previewMovement && <>
+                  <Text style={styles.anatomySideSection}>Nasıl yapılır?</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.form}</Text>
+                  <Text style={styles.anatomySideSection}>Daha hafif seçenek</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.alternative}</Text>
+                  <Text style={styles.anatomySideSection}>Hareket şeması</Text>
+                  <ExerciseHowTo movement={previewMovement}/>
+                </>}
+                <Text style={styles.anatomySideWarning}>Kas vurguları yaklaşık eğitim gösterimidir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.</Text>
+              </ScrollView>
             </View>
-            <ScrollView style={{flex:1}} contentContainerStyle={{paddingBottom:20}}>
-              {previewMovement && (modelMode==="3d"
-                ? <ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name}/>
-                : <ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name}/>)}
-            </ScrollView>
             <Text style={styles.avatarModalNote}>
               Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
@@ -1133,6 +1150,21 @@ const styles = StyleSheet.create({
   phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
+  anatomyWorkspace:{flex:1,gap:12,minHeight:0},
+  anatomyWorkspaceDesktop:{flexDirection:"row"},
+  anatomyCanvas:{flex:1,minWidth:0,backgroundColor:"#EAF4F2",borderRadius:20,overflow:"hidden"},
+  anatomyToolbar:{flexDirection:"row",justifyContent:"center",alignItems:"center",gap:7,padding:12,flexWrap:"wrap"},
+  anatomyTool:{paddingHorizontal:14,paddingVertical:10,borderRadius:11,backgroundColor:"#FFFFFF"},
+  anatomyToolActive:{backgroundColor:"#0F766E"},
+  anatomyToolText:{color:"#134E4A",fontWeight:"900"},
+  anatomyToolTextActive:{color:"#FFFFFF"},
+  anatomyZoomText:{fontSize:12,color:"#134E4A",fontWeight:"800"},
+  anatomyInstructions:{flex:1,minWidth:0,backgroundColor:"#FFFFFF",borderRadius:20},
+  anatomySideEyebrow:{color:"#0F766E",fontSize:11,fontWeight:"900",letterSpacing:1},
+  anatomySideTitle:{color:"#123F46",fontSize:22,fontWeight:"900",marginTop:8},
+  anatomySideSection:{color:"#134E4A",fontSize:16,fontWeight:"900",marginTop:20,marginBottom:8},
+  anatomySideBody:{color:"#475569",fontSize:14,lineHeight:23},
+  anatomySideWarning:{color:"#92400E",fontSize:12,lineHeight:19,marginTop:20},
   sessionProgressTrack:{height:10,backgroundColor:"#DDEAE7",borderRadius:10,overflow:"hidden",marginTop:6},
   sessionProgressFill:{height:10,backgroundColor:"#0D9488",borderRadius:10},
   sessionProgressLabels:{flexDirection:"row",justifyContent:"space-between",marginTop:3,marginBottom:6},
@@ -1529,7 +1561,7 @@ const styles = StyleSheet.create({
   avatarModalContent: {
     flex: 1,
     width: "100%",
-    maxWidth: 840,
+    maxWidth: 1350,
     alignSelf: "center",
     justifyContent: "center",
     padding: 20,
