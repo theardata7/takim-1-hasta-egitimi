@@ -295,7 +295,7 @@ export default function SuTakibi() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor: "#F3F8F7",
   },
   keyboard: {
     flex: 1,
@@ -311,14 +311,14 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   geriText: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 17,
     fontWeight: "700",
   },
   baslik: {
     fontSize: 30,
     fontWeight: "900",
-    color: "#172B4D",
+    color: "#163D40",
   },
   aciklama: {
     color: "#7C8CA1",
@@ -327,7 +327,9 @@ const styles = StyleSheet.create({
   },
   summary: { flexDirection: "row", alignItems: "center", gap: 8 },
   kart: {
-    backgroundColor: "#103960",
+    borderWidth: 1,
+    borderColor: "#275B60",
+    backgroundColor: "#123F46",
     padding: 20,
     borderRadius: 26,
     marginBottom: 20,
@@ -378,12 +380,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F6F2",
   },
   ekle: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
   },
   azaltYazi: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#2859A8",
+    color: "#0F766E",
   },
   ekleYazi: {
     fontSize: 14,
@@ -401,13 +403,13 @@ const styles = StyleSheet.create({
   bilgiBaslik: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 12,
   },
   bilgiDeger: {
     fontSize: 27,
     fontWeight: "900",
-    color: "#2859A8",
+    color: "#0F766E",
   },
   bilgiAlt: {
     color: "#7C8CA1",
@@ -419,11 +421,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 14,
     fontSize: 16,
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 12,
   },
   kaydet: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",
