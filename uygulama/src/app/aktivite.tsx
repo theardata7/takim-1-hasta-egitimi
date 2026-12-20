@@ -183,6 +183,17 @@ function MovementCard({
         </View>
       </View>
       <View style={styles.guidePanel}>
+        <View style={styles.motionHero}>
+          <View style={styles.motionHeroCopy}>
+            <Text style={styles.motionEyebrow}>HAREKET REHBERİ · 3B ÖNİZLEME</Text>
+            <Text style={styles.motionTitle}>{movement.name}</Text>
+            <Text style={styles.motionCaption}>Hedef kas bölgelerini farklı açılardan incele.</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={movement.name+" için 3B modeli aç"} onPress={()=>onPreview(movement)} style={styles.motionAction}>
+              <Text style={styles.motionActionText}>3B modeli keşfet  ↗</Text>
+            </Pressable>
+          </View>
+          <View style={styles.motionFigure}><Text style={styles.motionFigureText}>◉</Text><Text style={styles.motionFigureSub}>360°</Text></View>
+        </View>
         <ExerciseHowTo movement={movement} />
         <Pressable
           accessibilityRole="button"
@@ -1155,6 +1166,16 @@ const styles = StyleSheet.create({
   phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
+  motionHero:{width:"100%",backgroundColor:"#102F38",borderRadius:20,padding:18,flexDirection:"row",alignItems:"center",gap:10},
+  motionHeroCopy:{flex:1},
+  motionEyebrow:{color:"#7DE4D3",fontSize:10,fontWeight:"900",letterSpacing:1},
+  motionTitle:{color:"#FFFFFF",fontSize:19,fontWeight:"900",marginTop:8},
+  motionCaption:{color:"#C1E7E2",fontSize:12,lineHeight:18,marginTop:6},
+  motionAction:{backgroundColor:"#2DD4BF",borderRadius:12,paddingHorizontal:14,paddingVertical:11,alignSelf:"flex-start",marginTop:14},
+  motionActionText:{color:"#083344",fontSize:12,fontWeight:"900"},
+  motionFigure:{width:90,height:128,borderRadius:18,backgroundColor:"#1B4B52",alignItems:"center",justifyContent:"center"},
+  motionFigureText:{color:"#5EEAD4",fontSize:64,fontWeight:"300"},
+  motionFigureSub:{color:"#CFFAF2",fontSize:13,fontWeight:"900"},
   journeyCard:{backgroundColor:"#102F38",borderRadius:24,padding:22,marginBottom:18},
   journeyEyebrow:{color:"#99F6E4",fontSize:12,fontWeight:"800",letterSpacing:1.5},
   journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
