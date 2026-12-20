@@ -469,7 +469,7 @@ const sonuclar = useMemo(() => {
           </Text>
         </View>
 
-        <Pressable accessibilityRole="button" onPress={() => router.push("/yemek-hazirlama")} style={{ backgroundColor: "#0F766E", borderRadius: 18, padding: 18, marginTop: 14, marginBottom: 12 }}><Text style={{ color: "#FFFFFF", fontSize: 19, fontWeight: "800" }}>👨‍🍳 Yemek hazırlama stüdyosu →</Text><Text style={{ color: "#CCFBF1", marginTop: 6 }}>Tarif seç, porsiyonunu hesapla, malzemeleri ve adımları gör.</Text></Press>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/yemek-hazirlama")} style={{ backgroundColor: "#0F766E", borderRadius: 18, padding: 18, marginTop: 14, marginBottom: 12 }}><Text style={{ color: "#FFFFFF", fontSize: 19, fontWeight: "800" }}>👨‍🍳 Yemek hazırlama stüdyosu →</Text><Text style={{ color: "#CCFBF1", marginTop: 6 }}>Tarif seç, porsiyonunu hesapla, malzemeleri ve adımları gör.</Text></Pressable>
 
         <Text style={styles.bolum}>🍽️ Öğün türü</Text>
         <ScrollView
