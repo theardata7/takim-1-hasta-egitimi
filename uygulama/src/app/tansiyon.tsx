@@ -233,6 +233,12 @@ export default function TansiyonEkrani() {
         Ölçümlerini kaydet, geçmiş değerlerini takip et.
       </Text>
 
+      <View style={styles.overview}>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>TOPLAM KAYIT</Text><Text style={styles.overviewValue}>{olcumler.length}</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON ÖLÇÜM</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].buyuk+"/"+olcumler[0].kucuk:"—"}</Text><Text style={styles.overviewHint}>mmHg</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON NABIZ</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].nabiz:"—"}</Text><Text style={styles.overviewHint}>atım/dk</Text></View>
+      </View>
+
       <View style={styles.kart}>
         <Text style={styles.kartBaslik}>Yeni Ölçüm</Text>
 
@@ -359,6 +365,12 @@ export default function TansiyonEkrani() {
 }
 
 const styles = StyleSheet.create({
+  overview:{flexDirection:"row",flexWrap:"wrap",gap:10,marginBottom:18},
+  overviewItem:{flexGrow:1,flexBasis:140,backgroundColor:"#E4F5EF",borderRadius:17,padding:17,borderWidth:1,borderColor:"#C7E8DD"},
+  overviewLabel:{color:"#0F766E",fontSize:10,fontWeight:"900",letterSpacing:0.8},
+  overviewValue:{color:"#163D40",fontSize:25,fontWeight:"900",marginTop:9},
+  overviewHint:{color:"#58746E",fontSize:11,marginTop:3},
+
   safe: {
     flex: 1,
     backgroundColor: "#F3F8F7",
