@@ -116,6 +116,14 @@ export default function EgitimEkrani() {
           ve anlaşılır sağlık eğitimleri.
         </Text>
 
+        <View style={styles.libraryHero}>
+          <View style={{flex:1}}>
+            <Text style={styles.libraryEyebrow}>ÖĞRENME MERKEZİ</Text>
+            <Text style={styles.libraryHeroTitle}>Sağlığın hakkında güvenilir bilgiler keşfet.</Text>
+            <Text style={styles.libraryHeroBody}>Kısa eğitim kartlarıyla kendi hızında ilerle. İçerikler tıbbi değerlendirme yerine geçmez.</Text>
+          </View>
+          <Text style={styles.libraryHeroIcon}>✚</Text>
+        </View>
         <View style={styles.banner}>
           <Text style={styles.bannerIcon}>✨</Text>
           <View style={styles.bannerContent}>
@@ -242,11 +250,20 @@ export default function EgitimEkrani() {
 }
 
 const styles = StyleSheet.create({
+  libraryHero:{backgroundColor:"#123F46",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
+  libraryEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.5},
+  libraryHeroTitle:{color:"#FFFFFF",fontSize:23,fontWeight:"900",lineHeight:30,marginTop:9},
+  libraryHeroBody:{color:"#D1ECE7",fontSize:12,lineHeight:19,marginTop:9},
+  libraryHeroIcon:{color:"#5EEAD4",fontSize:48,marginLeft:12},
+
   container: {
     flex: 1,
     backgroundColor: "#F3F8F7",
   },
   content: {
+    width:"100%",
+    maxWidth:1000,
+    alignSelf:"center",
     paddingHorizontal: 22,
     paddingTop: 15,
     paddingBottom: 40,
