@@ -1,4 +1,5 @@
 
+import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
@@ -224,7 +225,10 @@ export default function TansiyonEkrani() {
         <Text style={styles.geriYazi}>← Geri</Text>
       </TouchableOpacity>
 
-      <Text style={styles.baslik}>❤️ Tansiyon Günlüğü</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Heart size={60} />
+        <Text style={[styles.baslik, { flex: 1 }]}>Tansiyon Günlüğü</Text>
+      </View>
       <Text style={styles.aciklama}>
         Ölçümlerini kaydet, geçmiş değerlerini takip et.
       </Text>

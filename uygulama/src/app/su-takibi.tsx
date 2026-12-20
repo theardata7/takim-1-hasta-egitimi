@@ -7,7 +7,6 @@ import {
   KeyboardAvoidingView,
   Pressable,
   StyleSheet,
-  Alert,
   TextInput,
   Platform,
 } from "react-native";
@@ -18,6 +17,8 @@ import {
   accountStorageKey,
   migrateLegacyGuestValue,
 } from "../services/account-storage";
+
+import { WaterBottle } from "../components/HealthArt";
 
 const KAYIT_ANAHTARI = "@saglik/su-takibi-v1";
 const BARDAK_ML = 250;
@@ -76,6 +77,7 @@ export default function SuTakibi() {
   );
   const [loadError, setLoadError] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [goalMessage, setGoalMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const [storageKey, setStorageKey] = useState(KAYIT_ANAHTARI);
 
@@ -115,24 +117,27 @@ export default function SuTakibi() {
   useEffect(() => {
     if (loadState !== "ready") return;
 
+    let current = true;
     AsyncStorage.setItem(
       storageKey,
       JSON.stringify({ tarih, bardak, hedef })
-    ).catch(() => {
-      setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
+    ).then(() => {
+      if (current) setFeedback("");
+    }).catch(() => {
+      if (current) setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
     });
+    return () => { current = false; };
   }, [tarih, bardak, hedef, loadState, storageKey]);
 
   function bardakDegistir(degisim: number) {
     if (loadState !== "ready") return;
     const simdi = bugun();
-    const mevcut = tarih === simdi ? bardak : 0;
 
     if (tarih !== simdi) {
       setTarih(simdi);
     }
 
-    setBardak(Math.max(0, mevcut + degisim));
+    setBardak((previous) => Math.max(0, (tarih === simdi ? previous : 0) + degisim));
   }
 
   function hedefKaydet() {
@@ -144,16 +149,13 @@ export default function SuTakibi() {
       yeniHedef < 250 ||
       yeniHedef > 10000
     ) {
-      Alert.alert(
-        "Geçersiz hedef",
-        "250 ile 10.000 ml arasında bir hedef gir."
-      );
+      setGoalMessage("250 ile 10.000 ml arasında tam sayı gir.");
       return;
     }
 
     setHedef(yeniHedef);
-    setFeedback("");
-    Alert.alert("Kaydedildi", "Günlük hedef güncellendi.");
+    setHedefGirdisi(String(yeniHedef));
+    setGoalMessage(`Günlük hedef ${yeniHedef.toLocaleString("tr-TR")} ml olarak ayarlandı.`);
   }
 
   const bugunkuBardak = tarih === bugun() ? bardak : 0;
@@ -186,29 +188,31 @@ export default function SuTakibi() {
           </View>
         ) : null}
 
-        {feedback ? (
-          <Text accessibilityRole="alert" style={styles.uyari}>
-            {feedback}
-          </Text>
-        ) : null}
 
-        <Text style={styles.baslik}>Su Takibi 💧</Text>
+        <Text style={styles.baslik}>Su Takibi</Text>
         <Text style={styles.aciklama}>
           Günlük su tüketimini kolayca takip et.
         </Text>
 
         <View style={styles.kart}>
-          <Text style={styles.kartUst}>BUGÜN İÇİLEN SU</Text>
+          <View style={styles.summary}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.kartUst}>BUGÜN İÇİLEN SU</Text>
 
-          <Text style={styles.miktar}>
-            {toplam.toLocaleString("tr-TR")} ml
-          </Text>
+              <Text style={styles.miktar}>
+                {toplam.toLocaleString("tr-TR")} ml
+              </Text>
 
-          <Text style={styles.hedef}>
-            Günlük hedef: {hedef.toLocaleString("tr-TR")} ml
-          </Text>
+              <Text style={styles.hedef}>
+                Günlük hedef: {hedef.toLocaleString("tr-TR")} ml
+              </Text>
+            </View>
+            <WaterBottle percent={yuzde} />
+          </View>
 
-          <View style={styles.cubukArka}>
+          <View accessibilityRole="progressbar" accessibilityLabel="Günlük su hedefi"
+            accessibilityValue={{ min: 0, max: 100, now: Math.round(yuzde) }}
+            style={styles.cubukArka}>
             <View
               style={[styles.cubuk, { width: `${yuzde}%` }]}
             />
@@ -223,7 +227,7 @@ export default function SuTakibi() {
           <Pressable
             style={[styles.buton, styles.azalt]}
             onPress={() => bardakDegistir(-1)}
-            disabled={loadState !== "ready"}
+            disabled={loadState !== "ready" || bugunkuBardak === 0}
           >
             <Text style={styles.azaltYazi}>− 1 Bardak</Text>
           </Pressable>
@@ -255,7 +259,11 @@ export default function SuTakibi() {
           <TextInput
             style={styles.input}
             value={hedefGirdisi}
-            onChangeText={setHedefGirdisi}
+            accessibilityLabel="Günlük su hedefi, mililitre"
+            onChangeText={(value) => {
+              setGoalMessage("");
+              setHedefGirdisi(value);
+            }}
             keyboardType="number-pad"
             placeholder="Örneğin 2000"
             maxLength={5}
@@ -269,6 +277,9 @@ export default function SuTakibi() {
           >
             <Text style={styles.kaydetYazi}>Hedefi Kaydet</Text>
           </Pressable>
+          {feedback ? <Text accessibilityRole="alert" style={styles.uyari}>{feedback}</Text> : goalMessage ? (
+            <Text accessibilityLiveRegion="polite" style={styles.bilgiAlt}>{goalMessage}</Text>
+          ) : null}
         </View>
 
         <Text style={styles.uyari}>
@@ -290,7 +301,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: 22,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 20,
     paddingBottom: 45,
   },
   geri: {
@@ -311,9 +325,10 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 24,
   },
+  summary: { flexDirection: "row", alignItems: "center", gap: 8 },
   kart: {
-    backgroundColor: "#2859A8",
-    padding: 26,
+    backgroundColor: "#103960",
+    padding: 20,
     borderRadius: 26,
     marginBottom: 20,
   },
@@ -324,7 +339,7 @@ const styles = StyleSheet.create({
   },
   miktar: {
     color: "#FFFFFF",
-    fontSize: 36,
+    fontSize: 30,
     fontWeight: "900",
     marginTop: 15,
   },

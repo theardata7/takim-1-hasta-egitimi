@@ -11,6 +11,8 @@ import {
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Heart, ToolIcon } from "../components/HealthArt";
+
 type Rota =
   | "/aktivite"
   | "/tansiyon"
@@ -24,7 +26,6 @@ type Rota =
 const ozellikler: {
   baslik: string;
   aciklama: string;
-  ikon: string;
   tonu: string;
   etiketi: string;
   yol: Rota;
@@ -32,7 +33,6 @@ const ozellikler: {
   {
     baslik: "60 Günde Zinde Kal",
     aciklama: "Başlangıç seviyesine uygun hareket programını keşfet.",
-    ikon: "↗",
     tonu: "#EAF1FC",
     etiketi: "FİZİKSEL AKTİVİTE",
     yol: "/aktivite",
@@ -40,7 +40,6 @@ const ozellikler: {
   {
     baslik: "Tansiyon Günlüğü",
     aciklama: "Ölçümlerini kaydet, değişimleri takip et.",
-    ikon: "♡",
     tonu: "#FFE9E9",
     etiketi: "ÖLÇÜM TAKİBİ",
     yol: "/tansiyon",
@@ -48,7 +47,6 @@ const ozellikler: {
   {
     baslik: "Hasta Eğitimi",
     aciklama: "Güvenilir bilgilerle sağlığını daha iyi tanı.",
-    ikon: "▤",
     tonu: "#EAF1FC",
     etiketi: "ÖĞREN",
     yol: "/egitim",
@@ -56,7 +54,6 @@ const ozellikler: {
   {
     baslik: "İlaçlarım",
     aciklama: "İlaçlarını ve kullanım saatlerini düzenle.",
-    ikon: "✳",
     tonu: "#EEEAFE",
     etiketi: "GÜNLÜK RUTİN",
     yol: "/ilaclarim",
@@ -64,7 +61,6 @@ const ozellikler: {
   {
     baslik: "Yapay Zekâya Sor",
     aciklama: "Genel sağlık sorularına anlaşılır yanıtlar al.",
-    ikon: "✦",
     tonu: "#FFF0DD",
     etiketi: "AKILLI ASİSTAN",
     yol: "/sor",
@@ -72,7 +68,6 @@ const ozellikler: {
   {
     baslik: "Su Takibi",
     aciklama: "Günlük su tüketimini takip etmeyi kolaylaştır.",
-    ikon: "滴",
     tonu: "#E2F2FF",
     etiketi: "İYİ YAŞAM",
     yol: "/su-takibi",
@@ -80,7 +75,6 @@ const ozellikler: {
   {
     baslik: "Beslenme Günlüğü",
     aciklama: "Günlük öğünlerini ve besin değerlerini kaydet.",
-    ikon: "🥗",
     tonu: "#E6F3E2",
     etiketi: "BESLENME",
     yol: "/beslenme",
@@ -88,7 +82,6 @@ const ozellikler: {
   {
     baslik: "Kalori Hesaplayıcı",
     aciklama: "Besin miktarlarına göre yaklaşık değerleri incele.",
-    ikon: "◉",
     tonu: "#FCE8D8",
     etiketi: "BİLGİLENDİRME",
     yol: "/kalori",
@@ -96,21 +89,21 @@ const ozellikler: {
 ];
 
 const gezinme = [
-  { baslik: "Genel Bakış", ikon: "⌂", yol: "/" as const },
-  { baslik: "Fiziksel Aktivite", ikon: "↗", yol: "/aktivite" as const },
-  { baslik: "Hasta Eğitimi", ikon: "▤", yol: "/egitim" as const },
-  { baslik: "Tansiyon Günlüğü", ikon: "♡", yol: "/tansiyon" as const },
-  { baslik: "İlaçlarım", ikon: "✳", yol: "/ilaclarim" as const },
-  { baslik: "Su Takibi", ikon: "滴", yol: "/su-takibi" as const },
-  { baslik: "Yapay Zekâya Sor", ikon: "✦", yol: "/sor" as const },
-  { baslik: "Beslenme Günlüğü", ikon: "🥗", yol: "/beslenme" as const },
-  { baslik: "Kalori Hesaplayıcı", ikon: "◉", yol: "/kalori" as const },
+  { baslik: "Genel Bakış", yol: "/" as const },
+  { baslik: "Fiziksel Aktivite", yol: "/aktivite" as const },
+  { baslik: "Hasta Eğitimi", yol: "/egitim" as const },
+  { baslik: "Tansiyon Günlüğü", yol: "/tansiyon" as const },
+  { baslik: "İlaçlarım", yol: "/ilaclarim" as const },
+  { baslik: "Su Takibi", yol: "/su-takibi" as const },
+  { baslik: "Yapay Zekâya Sor", yol: "/sor" as const },
+  { baslik: "Beslenme Günlüğü", yol: "/beslenme" as const },
+  { baslik: "Kalori Hesaplayıcı", yol: "/kalori" as const },
 ];
 
 export default function AnaSayfa() {
   const { width } = useWindowDimensions();
   const masaustu = width >= 980;
-  const heroGorseli = width >= 1200;
+  const heroGorseli = width >= 1260 || (width >= 880 && !masaustu);
   const genisKartlar = width >= 700;
 
   return (
@@ -135,6 +128,8 @@ export default function AnaSayfa() {
               {gezinme.map((oge, index) => (
                 <Pressable
                   key={oge.baslik}
+                  accessibilityRole="button"
+                  accessibilityLabel={oge.baslik}
                   onPress={() => router.push(oge.yol)}
                   style={({ pressed }) => [
                     styles.navItem,
@@ -142,14 +137,7 @@ export default function AnaSayfa() {
                     pressed && styles.pressed,
                   ]}
                 >
-                  <Text
-                    style={[
-                      styles.navIcon,
-                      index === 0 && styles.navIconActive,
-                    ]}
-                  >
-                    {oge.ikon}
-                  </Text>
+                  <ToolIcon route={oge.yol} active={index === 0} />
                   <Text
                     style={[
                       styles.navLabel,
@@ -213,30 +201,32 @@ export default function AnaSayfa() {
           </View>
 
           <View style={styles.intro}>
-            <Text style={styles.eyebrow}>HOŞ GELDİN 👋</Text>
+            <Text style={styles.eyebrow}>İYİ YAŞAM</Text>
             <Text style={[styles.title, masaustu && styles.titleDesktop]}>
-              Sağlığın için{" "}
-              <Text style={styles.titleAccent}>iyi bir başlangıç.</Text>
+              Bugün{" "}<Text style={styles.titleAccent}>nasılsın?</Text>
             </Text>
             <Text style={styles.introDescription}>
-              Kendini tanı, sağlıklı alışkanlıklar edin ve ihtiyaç duyduğun
-              bilgilere kolayca ulaş.
+              Günlük kayıtlarını ve eğitimlerini buradan takip edebilirsin.
             </Text>
           </View>
 
           <View style={[styles.hero, masaustu && styles.heroDesktop]}>
             <View style={styles.heroGlow} />
+            {!heroGorseli && (
+              <View style={{ alignSelf: "center", marginBottom: 12 }} pointerEvents="none">
+                <Heart size={112} />
+              </View>
+            )}
             <View style={styles.heroCopy}>
               <View style={styles.heroPill}>
                 <View style={styles.heroPillDot} />
-                <Text style={styles.heroPillText}>YANINDA BİR SAĞLIK ASİSTANI</Text>
+                <Text style={styles.heroPillText}>HASTA EĞİTİMİ</Text>
               </View>
               <Text style={styles.heroTitle}>
-                Bilgiyle güçlen,{"\n"}kendine iyi bak.
+                Sağlık hakkında{"\n"}ne merak ediyorsun?
               </Text>
               <Text style={styles.heroDescription}>
-                Eğitim içeriklerini keşfet, günlük takibini yap ve merak
-                ettiklerini güvenle sor.
+                Bir eğitim kartı aç veya genel bilgi almak için asistana sor.
               </Text>
               <View style={styles.heroActions}>
                 <Pressable
@@ -265,9 +255,7 @@ export default function AnaSayfa() {
               <View style={styles.heroArt} pointerEvents="none">
                 <View style={styles.artOrbitOuter} />
                 <View style={styles.artOrbitInner} />
-                <View style={styles.artHeart}>
-                  <Text style={styles.artHeartText}>♥</Text>
-                </View>
+                <Heart size={204} />
                 <View style={styles.artSparkleOne}>
                   <Text style={styles.artSparkleText}>✦</Text>
                 </View>
@@ -290,6 +278,8 @@ export default function AnaSayfa() {
             {ozellikler.map((ozellik) => (
               <Pressable
                 key={ozellik.yol}
+                accessibilityRole="button"
+                accessibilityLabel={ozellik.baslik}
                 onPress={() => router.push(ozellik.yol)}
                 style={({ pressed }) => [
                   styles.featureCard,
@@ -304,7 +294,7 @@ export default function AnaSayfa() {
                       { backgroundColor: ozellik.tonu },
                     ]}
                   >
-                    <Text style={styles.featureIcon}>{ozellik.ikon}</Text>
+                    <ToolIcon route={ozellik.yol} />
                   </View>
                   <View style={styles.featureArrow}>
                     <Text style={styles.featureArrowText}>↗</Text>
@@ -421,25 +411,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   navItemActive: {
-    backgroundColor: "#EAF6F2",
-  },
-  navIcon: {
-    color: "#8CA19D",
-    width: 28,
-    fontSize: 20,
-    textAlign: "center",
-  },
-  navIconActive: {
-    color: "#2859A8",
+    backgroundColor: "#19568A",
   },
   navLabel: {
-    color: "#6F8581",
+    color: "#47615F",
     fontSize: 13,
     fontWeight: "600",
     marginLeft: 8,
   },
   navLabelActive: {
-    color: "#2859A8",
+    color: "#FFFFFF",
     fontWeight: "800",
   },
   sidebarNote: {
@@ -572,7 +553,7 @@ const styles = StyleSheet.create({
   },
   hero: {
     minHeight: 300,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#103960",
     borderRadius: 27,
     paddingHorizontal: 25,
     paddingVertical: 26,
@@ -594,7 +575,7 @@ const styles = StyleSheet.create({
     borderRadius: 165,
     right: -85,
     top: -98,
-    backgroundColor: "#376EC2",
+    backgroundColor: "#125776",
     opacity: 0.72,
   },
   heroCopy: {
@@ -699,24 +680,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.22)",
   },
-  artHeart: {
-    width: 115,
-    height: 115,
-    borderRadius: 38,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-    transform: [{ rotate: "-8deg" }],
-    shadowColor: "#004B4D",
-    shadowOpacity: 0.2,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 12 },
-  },
-  artHeartText: {
-    color: "#E97478",
-    fontSize: 59,
-    lineHeight: 68,
-  },
   artSparkleOne: {
     position: "absolute",
     top: 48,
@@ -796,11 +759,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
-  },
-  featureIcon: {
-    color: "#355A57",
-    fontSize: 29,
-    fontWeight: "800",
   },
   featureArrow: {
     width: 29,
