@@ -89,7 +89,7 @@ const ilkMesaj: Mesaj = {
     "Sağlık konularındaki genel sorularını yanıtlamak ve " +
     "sağlık bilgilerini daha iyi anlamana yardımcı olmak için buradayım.\n\n" +
     "Bugün ne hakkında bilgi almak istersin?",
-  saat: saatAl(),
+  saat: "",
 };
 
 export default function SorEkrani() {
@@ -99,13 +99,15 @@ export default function SorEkrani() {
   const [girdi, setGirdi] = useState("");
   const [yukleniyor, setYukleniyor] = useState(false);
   const [apiDurumu, setApiDurumu] = useState<ApiDurumu>("kontrol");
+  const [apiKontrolDenemesi, setApiKontrolDenemesi] = useState(0);
 
   const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
   const mesajIdRef = useRef(0);
 
   useEffect(() => {
+    let active = true;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
+    const timeout = setTimeout(() => controller.abort(), 8000);
 
     async function apiDurumunuKontrolEt() {
       try {
@@ -113,9 +115,9 @@ export default function SorEkrani() {
           signal: controller.signal,
         });
         const data = await response.json();
-        setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
+        if (active) setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
       } catch {
-        setApiDurumu("kapali");
+        if (active) setApiDurumu("kapali");
       } finally {
         clearTimeout(timeout);
       }
@@ -123,10 +125,11 @@ export default function SorEkrani() {
 
     void apiDurumunuKontrolEt();
     return () => {
+      active = false;
       clearTimeout(timeout);
       controller.abort();
     };
-  }, []);
+  }, [apiKontrolDenemesi]);
 
   useEffect(() => {
     scrollRef.current?.scrollToEnd({
@@ -323,7 +326,7 @@ export default function SorEkrani() {
           contentContainerStyle={styles.sohbetIcerik}
           keyboardShouldPersistTaps="handled"
         >
-          {!sohbetBasladi && apiDurumu === "kapali" && (
+          {apiDurumu === "kapali" && (
             <View style={styles.baglantiUyarisi}>
               <Text style={styles.baglantiUyarisiBaslik}>
                 Şu an bağlanılamıyor
@@ -333,6 +336,10 @@ export default function SorEkrani() {
                 sunucuda anahtar yapılandırılmamış. Acil belirtilerde 112&apos;yi
                 arayın.
               </Text>
+              <View style={styles.retryActions}>
+                <Pressable accessibilityRole="button" onPress={() => {setApiDurumu("kontrol");setApiKontrolDenemesi(v=>v+1);}} style={styles.retryButton}><Text style={styles.retryText}>Bağlantıyı tekrar kontrol et ↻</Text></Pressable>
+                <Pressable accessibilityRole="button" onPress={() => router.push("/egitim")} style={styles.retrySecondary}><Text style={styles.retrySecondaryText}>Eğitimleri aç →</Text></Pressable>
+              </View>
             </View>
           )}
 
@@ -392,14 +399,14 @@ export default function SorEkrani() {
                     {mesaj.metin}
                   </Text>
 
-                  <Text
+                  {!!mesaj.saat && <Text
                     style={[
                       styles.saat,
                       kullanici && styles.kullaniciSaat,
                     ]}
                   >
                     {mesaj.saat}
-                  </Text>
+                  </Text>}
                 </View>
               </View>
             );
@@ -489,6 +496,11 @@ export default function SorEkrani() {
 }
 
 const styles = StyleSheet.create({
+  retryActions:{flexDirection:"row",flexWrap:"wrap",gap:9,marginTop:12},
+  retryButton:{backgroundColor:"#174940",borderRadius:10,padding:12},
+  retryText:{color:"#FFFFFF",fontSize:12,fontWeight:"800"},
+  retrySecondary:{backgroundColor:"#E1F2EB",borderRadius:10,padding:12},
+  retrySecondaryText:{color:"#1F5C4D",fontSize:12,fontWeight:"800"},
   safe: {
     flex: 1,
     backgroundColor: "#F5F8FA",
