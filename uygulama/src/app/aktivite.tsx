@@ -12,7 +12,6 @@ import {
   Text,
   TextInput,
   View,
-  useWindowDimensions,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -48,6 +47,8 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
+import { ExerciseModel3D } from "../components/exercise-model-3d";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { ExerciseHowTo } from "../components/exercise-how-to";
 import { getExerciseGuide } from "../data/exercise-guides.cjs";
 
@@ -207,7 +208,7 @@ function MovementCard({
 }
 
 export default function ActivityScreen() {
-  const { width } = useWindowDimensions();
+  const { width } = useResponsiveWidth();
   const desktop = width >= 900;
   const [progress, setProgress] = useState<ActivityProgress>(
     createEmptyProgress()
@@ -232,6 +233,7 @@ export default function ActivityScreen() {
   );
   const [anatomyView,setAnatomyView]=useState<"front"|"back">("front");
   const [anatomyZoom,setAnatomyZoom]=useState(1);
+  const [anatomyMode,setAnatomyMode]=useState<"atlas"|"model">("atlas");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
   const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -861,8 +863,8 @@ export default function ActivityScreen() {
       </ScrollView>
 
       <Modal
-        animationType="slide"
-        visible={!!selectedDay && !sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={!!selectedDay && !sessionOpen && !previewMovement}
         onRequestClose={() => setSelectedDayNumber(null)}
       >
         {selectedDay && (
@@ -945,8 +947,8 @@ export default function ActivityScreen() {
       </Modal>
 
       <Modal
-        animationType="slide"
-        visible={sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={sessionOpen && !previewMovement}
         onRequestClose={() => {
           setRunning(false);
           setSessionOpen(false);
@@ -1060,7 +1062,7 @@ export default function ActivityScreen() {
       </Modal>
 
       <Modal
-        animationType="slide"
+        animationType={Platform.OS==="web"?"none":"slide"}
         visible={previewMovement !== null}
         onRequestClose={() => setPreviewMovement(null)}
       >
@@ -1084,18 +1086,20 @@ export default function ActivityScreen() {
                 <Text style={styles.avatarCloseText}>Kapat</Text>
               </Pressable>
             </View>
-            <View style={[styles.anatomyWorkspace,width>=960&&styles.anatomyWorkspaceDesktop]}>
-              <View style={styles.anatomyCanvas}>
+            <ScrollView style={{flex:1}} contentContainerStyle={[styles.anatomyWorkspace,width>=960&&styles.anatomyWorkspaceDesktop]}>
+              <View style={[styles.anatomyCanvas,width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
                 <View style={styles.anatomyToolbar}>
-                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
-                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="atlas"}} onPress={()=>setAnatomyMode("atlas")} style={[styles.anatomyTool,anatomyMode==="atlas"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="atlas"&&styles.anatomyToolTextActive]}>Atlas</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="model"}} onPress={()=>setAnatomyMode("model")} style={[styles.anatomyTool,anatomyMode==="model"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="model"&&styles.anatomyToolTextActive]}>3B Model</Text></Pressable>
+                  {anatomyMode==="atlas"&&<><Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable></>}
                   <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" onPress={()=>setAnatomyZoom(v=>Math.max(1,Math.round((v-.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>−</Text></Pressable>
                   <Text style={styles.anatomyZoomText}>%{Math.round(anatomyZoom*100)}</Text>
                   <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" onPress={()=>setAnatomyZoom(v=>Math.min(2,Math.round((v+.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>+</Text></Pressable>
                 </View>
-                {previewMovement && <ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>}
+                {previewMovement && (anatomyMode==="atlas"?<ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>:<ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name} zoom={anatomyZoom} tall={width>=960}/>)}
               </View>
-              <ScrollView style={styles.anatomyInstructions} contentContainerStyle={{padding:18}}>
+              <View style={[styles.anatomyInstructions,{padding:18},width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
                 <Text style={styles.anatomySideEyebrow}>HAREKET REHBERİ</Text>
                 <Text style={styles.anatomySideTitle}>{previewMovement?.name}</Text>
                 {previewMovement && <>
@@ -1112,8 +1116,8 @@ export default function ActivityScreen() {
                   ))}
                 </>}
                 <Text style={styles.anatomySideWarning}>Kas vurguları yaklaşık eğitim gösterimidir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.</Text>
-              </ScrollView>
-            </View>
+              </View>
+            </ScrollView>
             <Text style={styles.avatarModalNote}>
               Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
@@ -1155,7 +1159,7 @@ const styles = StyleSheet.create({
   phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
   phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
   phaseProgressFill:{height:7,borderRadius:8},
-  anatomyWorkspace:{flex:1,gap:12,minHeight:0},
+  anatomyWorkspace:{flexGrow:1,gap:12,minHeight:0},
   anatomyStepRow:{flexDirection:"row",alignItems:"flex-start",gap:12,backgroundColor:"#F2F8F6",borderRadius:14,padding:13,marginBottom:9},
   anatomyStepNumber:{width:28,height:28,borderRadius:14,backgroundColor:"#0F766E",alignItems:"center",justifyContent:"center"},
   anatomyStepNumberText:{color:"#FFFFFF",fontSize:13,fontWeight:"900"},

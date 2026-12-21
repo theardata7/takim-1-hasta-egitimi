@@ -110,7 +110,7 @@ Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketm
 1. Neon'daki mevcut production projesini kullanın; bağlantı bilgilerini sohbete göndermeyin. Neon CLI'nin çektiği kök `.env.local` içindeki `DATABASE_URL` ve `DATABASE_URL_UNPOOLED` değerlerini Git'e eklemeyin. İlk yönetici için `sunucu/.env` dosyasına benzersiz `INITIAL_ADMIN_EMAIL` ve en az 12 karakterli `INITIAL_ADMIN_PASSWORD` ekleyip `uygulama` klasöründe `node sunucu/migrate.js` çalıştırın. Migration şemayı ve 60 günlük programı hazırlar; yalnızca başarılı bootstrap sonrasında parolayı güvenli bir parola yöneticisine aktardıysanız `.env` içinden kaldırın. Eksik/uyumsuz bootstrap değişkenleri varsa migration veritabanına yazmadan durur.
 2. EAS projesi zaten `theardatas-team` hesabına bağlıdır. Expo CLI girişini `npx.cmd eas-cli@latest whoami` ile doğrulayın; `web.output: "server"` ayarını koruyun.
 3. EAS `production` environment'ında `DATABASE_URL` ve `OPENAI_API_KEY` **sensitive**; `EXPO_PUBLIC_API_URL` ve `EXPO_PUBLIC_WEB_API_URL` ise **plaintext** olmalıdır. `OPENAI_MODEL` isteğe bağlı sunucu değişkenidir. Hosting değişken türleri ve sınırları için [Expo ortam değişkenleri belgesine](https://docs.expo.dev/eas/environment-variables/usage/#using-environment-variables-with-expo-hosting) bakın. Anahtar değerini Git'e veya sohbete koymayın.
-4. `uygulama` klasöründe web export sırasında mevcut yerel `.env` adresinin bundle'a girmesini engelleyin:
+4. `uygulama` klasöründe web export ve yayını yapın. Production web istemcisi API isteklerini her zaman kendi origin adresine gönderir; geliştirme için tanımlanan yerel adresler production web isteklerinde kullanılmaz:
 
    ```powershell
    $env:EXPO_PUBLIC_WEB_API_URL = ""
@@ -118,9 +118,16 @@ Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketm
    npx.cmd expo export --platform web
    Remove-Item Env:EXPO_PUBLIC_WEB_API_URL
    Remove-Item Env:EXPO_PUBLIC_API_URL
-   npx.cmd eas-cli@latest deploy --environment production --prod
+   npx.cmd eas-cli@latest deploy --environment production --prod --alias iyi-yasam
    ```
 
    Ardından aynı `production` environment ile `npx.cmd eas-cli@latest build --profile production --platform android` APK'sini alın. `EXPO_PUBLIC_API_URL` değişirse APK'yi yeniden oluşturun.
 
 **Ücretsiz katman uyarısı:** EAS Hosting, Neon ve OpenAI kullanımında kota/limit veya geçici 429/503 yanıtları olabilir; OpenAI limitleri hesaba göre değişebilir. Ücretli plan/faturalandırma açmayın. Hasta adı, iletişim bilgisi veya gerçek sağlık verisi göndermeyin. Hiçbir sır değerini sohbete yazmayın.
+
+### Premium arayüz ve yayın kontrolü
+
+- Aktivite ekranında kas atlası, döndürülebilir şematik 3B model ve başlangıç/bitiş hareket kılavuzu bulunur. Model klinik düzeyde bir anatomi simülasyonu değildir.
+- Yemek stüdyosunda dokuz görselli tarif, porsiyon ölçekleme, malzeme ve yapılış kontrol listeleri bulunur. Görseller yapay zekâ ile üretilmiş temsili sunumlardır. Doğrulanmamış besin değerleri yerine süre, malzeme ve hazırlık adımları gösterilir.
+- EAS GitHub bağlantısı ve yayın yetkisi varsa `.eas/workflows/publish-web.yml` elle çalıştırılabilir; otomatik production yayını yapmaz. Mevcut `iyi-yasam` alias'ını günceller. Yayın öncesinde production environment ayarlarını yetkili hesapta doğrulayın.
+- Yayın sonrasında `/api/durum` ve `/sor` ekranını kontrol edin. Durum uç noktasının anahtar bildirimi gerçek AI yanıtının kanıtı değildir; kişisel veri içermeyen bir eğitim sorusuyla yanıtı ayrıca doğrulayın. Anahtarın kendisini istemciye göndermeyin.

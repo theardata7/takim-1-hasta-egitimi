@@ -1,5 +1,5 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Line, Path, Rect, Text as SvgText } from "react-native-svg";
 import type { ExercisePlan } from "../data/activity-program.cjs";
 import {
@@ -250,12 +250,18 @@ const POSES: Record<ExercisePose, Pose> = {
 
 function Person({
   center,
-  poseName,
+  poseName, endPose, progress = 0,
 }: {
   center: number;
   poseName: ExercisePose;
+  endPose?: ExercisePose;
+  progress?: number;
 }) {
-  const pose = POSES[poseName];
+  const start = POSES[poseName];
+  const end = endPose ? POSES[endPose] : start;
+  const blend=(a:number,b:number)=>a+(b-a)*progress;
+  const blendLimb=(a:Pose["arms"],b:Pose["arms"]):Pose["arms"]=>a.map((limb,i)=>limb.map((n,j)=>blend(n,b[i][j]))) as Pose["arms"];
+  const pose:Pose={arms:blendLimb(start.arms,end.arms),legs:blendLimb(start.legs,end.legs),lean:blend(start.lean??0,end.lean??0)};
   const lean = pose.lean ?? 0;
   const shoulderX = center + lean * 0.25;
   const hipX = center + lean;
@@ -400,6 +406,14 @@ function MotionCue({ diagram }: { diagram: string }) {
 
 export function ExerciseHowTo({ movement }: { movement: ExercisePlan }) {
   const guide = getExerciseGuide(movement.name);
+  const [playing,setPlaying] = useState(false);
+  const [phase,setPhase] = useState(0);
+  useEffect(()=>{
+    if(!playing)return;
+    const timer=setInterval(()=>setPhase(p=>(p+0.05)%2),65);
+    return ()=>clearInterval(timer);
+  },[playing]);
+  const animationProgress=phase<=1?phase:2-phase;
 
   if (!guide) {
     return (
@@ -491,6 +505,14 @@ export function ExerciseHowTo({ movement }: { movement: ExercisePlan }) {
           HAREKET
         </SvgText>
       </Svg>
+      <Pressable accessibilityRole="button" onPress={()=>setPlaying(v=>!v)} style={styles.playButton}><Text style={styles.playText}>{playing?"Animasyonu duraklat":"Hareket animasyonunu oynat"}</Text><Text style={styles.playText}>{playing?"Ⅱ":"▶"}</Text></Pressable>
+      {playing&&<View style={styles.animation}><Svg width="100%" height={154} viewBox="0 0 160 105" accessibilityLabel="Başlangıç ve hareket pozları arasında şematik animasyon">
+        <Line x1="10" y1="94" x2="150" y2="94" stroke="#BADBD0" strokeWidth="2"/>
+        {guide.support==="chair"&&<Path d="M45 58V79H70M45 79V93M70 79V93" stroke="#8BAEA1" strokeWidth="3" fill="none"/>}
+        {guide.support==="wall"&&<Line x1="110" y1="13" x2="110" y2="94" stroke="#8BAEA1" strokeWidth="3"/>}
+        {guide.support==="support"&&<Path d="M110 45V93M101 45H115" stroke="#8BAEA1" strokeWidth="3" fill="none"/>}
+        <Person center={80} poseName={guide.startPose} endPose={guide.endPose} progress={animationProgress}/>
+      </Svg><Text style={styles.headingNote}>Şematik gösterim · gerçek hareket hızı değildir</Text></View>}
       <View style={styles.steps}>
         {guide.steps.map((step, index) => (
           <View key={step} style={styles.step}>
@@ -504,6 +526,9 @@ export function ExerciseHowTo({ movement }: { movement: ExercisePlan }) {
 }
 
 const styles = StyleSheet.create({
+  playButton:{backgroundColor:"#174940",padding:11,borderRadius:11,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  playText:{color:"white",fontSize:12,fontWeight:"800"},
+  animation:{backgroundColor:"#EAF4EE",padding:7,borderRadius:12,alignItems:"center"},
   container: {
     width: "100%",
     gap: 8,

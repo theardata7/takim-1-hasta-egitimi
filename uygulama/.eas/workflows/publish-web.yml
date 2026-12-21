@@ -1,0 +1,10 @@
+name: İyi Yaşam - Canlı web yayını
+on:
+  workflow_dispatch:
+jobs:
+  deploy_web:
+    type: deploy
+    environment: production
+    params:
+      alias: iyi-yasam
+      prod: true

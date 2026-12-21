@@ -1,54 +1,37 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Svg, { Ellipse } from "react-native-svg";
+import Svg, { Ellipse, Path } from "react-native-svg";
 import { getExerciseMuscles } from "../data/exercise-muscles.cjs";
+import { projectBody } from "../data/body-mesh.cjs";
 
-type Part = { id: string; x: number; y: number; z: number; rx: number; ry: number; rz: number };
-const PARTS: Part[] = [
- {id:"head",x:0,y:-105,z:0,rx:17,ry:21,rz:16},
- {id:"chest",x:0,y:-48,z:0,rx:38,ry:46,rz:21},
- {id:"core",x:0,y:7,z:0,rx:27,ry:31,rz:18},
- {id:"shoulders",x:-48,y:-60,z:0,rx:16,ry:17,rz:16},
- {id:"rearShoulders",x:48,y:-60,z:0,rx:16,ry:17,rz:16},
- {id:"biceps",x:-54,y:-25,z:0,rx:13,ry:29,rz:13},
- {id:"triceps",x:54,y:-25,z:0,rx:13,ry:29,rz:13},
- {id:"forearms",x:-61,y:27,z:0,rx:11,ry:27,rz:11},
- {id:"forearms",x:61,y:27,z:0,rx:11,ry:27,rz:11},
- {id:"glutes",x:0,y:48,z:0,rx:29,ry:21,rz:19},
- {id:"quadriceps",x:-17,y:92,z:0,rx:16,ry:42,rz:15},
- {id:"quadriceps",x:17,y:92,z:0,rx:16,ry:42,rz:15},
- {id:"calves",x:-18,y:164,z:0,rx:12,ry:33,rz:12},
- {id:"calves",x:18,y:164,z:0,rx:12,ry:33,rz:12},
-];
-export function ExerciseModel3D({movementName}:{movementName:string}) {
+export function ExerciseModel3D({movementName,zoom=1,tall=false}:{movementName:string;zoom?:number;tall?:boolean}) {
  const [angle,setAngle]=useState(0);
+ const [rotating,setRotating]=useState(false);
  const {muscles,focus}=getExerciseMuscles(movementName);
- const rad=angle*Math.PI/180;
- const parts=useMemo(()=>{const active: Set<string>=new Set(muscles);return PARTS.map((p,i)=>{
-  const depth=p.x*Math.sin(rad)+p.z*Math.cos(rad);
-  const px=p.x*Math.cos(rad)-p.z*Math.sin(rad);
-  const scale=350/(350-depth);
-  const front=Math.cos(rad)>=0;
-  const highlight=active.has(p.id)||(front&&p.id==="chest"&&active.has("chest"))||(!front&&p.id==="chest"&&(active.has("lats")||active.has("trapezius")||active.has("backCore")))||(p.id==="core"&&active.has(front?"core":"backCore"))||(p.id==="quadriceps"&&active.has(front?"quadriceps":"hamstrings"))||(p.id==="calves"&&active.has(front?"shins":"calves"))||(p.id==="shoulders"&&active.has(front?"shoulders":"rearShoulders"))||(p.id==="rearShoulders"&&active.has(front?"shoulders":"rearShoulders"))||(p.id==="biceps"&&active.has(front?"biceps":"triceps"))||(p.id==="triceps"&&active.has(front?"biceps":"triceps"));
-  return {...p,i,depth,cx:150+px*scale,cy:152+p.y*scale,rx2:Math.max(3,Math.sqrt(Math.pow(p.rx*Math.cos(rad),2)+Math.pow(p.rz*Math.sin(rad),2))*scale),ry2:p.ry*scale,highlight};
- }).sort((a,b)=>a.depth-b.depth);},[rad,muscles]);
- return <View style={styles.container}>
-  <Text style={styles.eyebrow}>ETKİLEŞİMLİ 3B ANATOMİ ÖNİZLEMESİ</Text>
-  <Text style={styles.title}>{focus}</Text>
-  <Svg width="100%" height={390} viewBox="0 0 300 390" accessibilityLabel={movementName+" için döndürülebilir şematik vücut modeli"}>
-   <Ellipse cx="150" cy="365" rx="75" ry="10" fill="#D7E6E8"/>
-   {parts.map(p=><Ellipse key={p.i} cx={p.cx} cy={p.cy} rx={p.rx2} ry={p.ry2} fill={p.highlight?"#F97373":"#8DAFB9"} stroke={p.highlight?"#C24150":"#557F8D"} strokeWidth={1.5}/>)}
-  </Svg>
-  <View style={styles.controls}>
-   <Pressable accessibilityRole="button" onPress={()=>setAngle(a=>(a-30+360)%360)} style={styles.button}><Text style={styles.buttonText}>↶ 30°</Text></Pressable>
-   <Text style={styles.angle}>{angle}°</Text>
-   <Pressable accessibilityRole="button" onPress={()=>setAngle(a=>(a+30)%360)} style={styles.button}><Text style={styles.buttonText}>30° ↷</Text></Pressable>
+ useEffect(()=>{
+   if(!rotating)return;
+   const timer=setInterval(()=>setAngle(v=>(v+10)%360),150);
+   return ()=>clearInterval(timer);
+ },[rotating]);
+ const faces=useMemo(()=>projectBody(angle,muscles,zoom),[angle,muscles,zoom]);
+ function turn(value:number){setRotating(false);setAngle((value+360)%360);}
+ return <View style={s.container}>
+  <View style={s.header}><View style={{flex:1}}><Text style={s.title}>Döndürülebilir 3B model</Text><Text style={s.focus}>{focus}</Text></View><Text style={s.angle}>{angle}°</Text></View>
+  <View style={s.stage}><Svg width="100%" height={tall?500:340} viewBox="0 0 300 330" accessibilityLabel={movementName+" için döndürülebilir eğitim modeli"}>
+   <Ellipse cx="150" cy="310" rx="55" ry="8" fill="#091D1D" opacity={.4}/>
+   {faces.map(f=><Path key={f.key} d={f.path} fill={f.fill} stroke={f.fill} strokeWidth={.5}/>)}
+  </Svg></View>
+  <View style={s.controls}>
+   <Pressable accessibilityRole="button" accessibilityLabel="Sola döndür" onPress={()=>turn(angle-30)} style={s.button}><Text style={s.buttonText}>−30°</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityState={{selected:rotating}} onPress={()=>setRotating(v=>!v)} style={s.play}><Text style={s.playText}>{rotating?"Durdur":"Otomatik döndür"}</Text></Pressable>
+   <Pressable accessibilityRole="button" accessibilityLabel="Sağa döndür" onPress={()=>turn(angle+30)} style={s.button}><Text style={s.buttonText}>+30°</Text></Pressable>
   </View>
-  <View style={styles.controls}>
-   <Pressable accessibilityRole="button" onPress={()=>setAngle(0)} style={styles.secondary}><Text style={styles.secondaryText}>Ön görünüş</Text></Pressable>
-   <Pressable accessibilityRole="button" onPress={()=>setAngle(180)} style={styles.secondary}><Text style={styles.secondaryText}>Arka görünüş</Text></Pressable>
+  <View style={s.controls}>
+   <Pressable accessibilityRole="button" onPress={()=>turn(0)} style={s.secondary}><Text style={s.secondaryText}>Ön</Text></Pressable>
+   <Pressable accessibilityRole="button" onPress={()=>turn(90)} style={s.secondary}><Text style={s.secondaryText}>Yan</Text></Pressable>
+   <Pressable accessibilityRole="button" onPress={()=>turn(180)} style={s.secondary}><Text style={s.secondaryText}>Arka</Text></Pressable>
   </View>
-  <Text style={styles.note}>Bu, 3B koordinatlardan oluşturulan basitleştirilmiş bir anatomi modelidir; tıbbi doğrulukta kas atlası veya gerçekçi insan taraması değildir. Kırmızı bölgeler yaklaşık hedef kasları gösterir.</Text>
+  <Text style={s.note}>Kırmızı bölgeler hedef kasları yaklaşık gösterir. Model, gerçekçi tıbbi tarama değil, 3B eğitim mankenidir; ayrıntılı kas haritası için Atlas görünümünü aç.</Text>
  </View>;
 }
-const styles=StyleSheet.create({container:{backgroundColor:"#F0FAFA",borderRadius:20,padding:16,marginVertical:12,borderWidth:1,borderColor:"#C8E6E7"},eyebrow:{fontSize:10,letterSpacing:1.2,fontWeight:"900",color:"#0F766E"},title:{fontSize:19,fontWeight:"800",color:"#134E4A",marginTop:6},controls:{flexDirection:"row",alignItems:"center",justifyContent:"center",gap:12,marginTop:10},button:{backgroundColor:"#0F766E",paddingVertical:11,paddingHorizontal:20,borderRadius:12},buttonText:{color:"#FFFFFF",fontWeight:"800"},angle:{minWidth:48,textAlign:"center",fontWeight:"800",color:"#134E4A"},secondary:{backgroundColor:"#D4F4F0",padding:10,borderRadius:10},secondaryText:{color:"#115E59",fontWeight:"700"},note:{fontSize:11,color:"#64748B",lineHeight:17,marginTop:14}});
+const s=StyleSheet.create({container:{backgroundColor:"#142E34",borderRadius:19,padding:13},header:{flexDirection:"row",alignItems:"center",gap:8,marginBottom:8},title:{fontSize:15,fontWeight:"800",color:"#EAF5F1"},focus:{fontSize:11,color:"#A8CFC3",marginTop:3},angle:{fontSize:16,fontWeight:"800",color:"#BCEBDA"},stage:{borderRadius:14,overflow:"hidden",backgroundColor:"#203F43"},controls:{flexDirection:"row",alignItems:"center",justifyContent:"center",gap:7,flexWrap:"wrap",marginTop:10},button:{backgroundColor:"#2F6E62",paddingVertical:10,paddingHorizontal:12,borderRadius:10},buttonText:{color:"#FFF",fontWeight:"800",fontSize:12},play:{backgroundColor:"#C7EACD",paddingVertical:10,paddingHorizontal:12,borderRadius:10},playText:{color:"#1D5144",fontWeight:"800",fontSize:12},secondary:{backgroundColor:"#305157",paddingHorizontal:14,paddingVertical:9,borderRadius:9},secondaryText:{color:"#E5F0EC",fontWeight:"700",fontSize:11},note:{fontSize:10,color:"#BBCDC8",lineHeight:16,marginTop:12}});

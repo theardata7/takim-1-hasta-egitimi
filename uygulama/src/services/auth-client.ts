@@ -1,6 +1,7 @@
 import { Platform } from "react-native";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
+import { resolveApiBase } from "./api-base.cjs";
 
 export type AuthUser = {
   id: string;
@@ -17,8 +18,6 @@ type ApiEnvelope<T> = {
 
 const TOKEN_KEY = "iyi-yasam.auth-token";
 const USER_KEY = "iyi-yasam.auth-user";
-const DEFAULT_API_URL =
-  Platform.OS === "web" ? "" : "http://localhost:3002";
 
 export class AuthApiError extends Error {
   constructor(
@@ -31,20 +30,13 @@ export class AuthApiError extends Error {
 }
 
 function apiBaseUrl() {
-  if (Platform.OS === "web") {
-    const webUrl = process.env.EXPO_PUBLIC_WEB_API_URL;
-    if (typeof webUrl === "string") {
-      return webUrl.trim().replace(/\/+$/, "");
-    }
-  }
-  const configured = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
-  if (configured) return configured;
-  if (Platform.OS === "web") return "";
-  const hostUri = Constants.expoConfig?.hostUri;
-  if (hostUri) {
-    return `http://${hostUri.split(":")[0]}:3002`;
-  }
-  return DEFAULT_API_URL;
+  return resolveApiBase({
+    platform: Platform.OS,
+    development: __DEV__,
+    webUrl: process.env.EXPO_PUBLIC_WEB_API_URL,
+    nativeUrl: process.env.EXPO_PUBLIC_API_URL,
+    hostUri: Constants.expoConfig?.hostUri,
+  });
 }
 
 async function readToken() {

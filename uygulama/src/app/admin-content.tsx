@@ -29,6 +29,7 @@ import {
 
 export default function AdminContentScreen() {
   const [content, setContent] = useState<AdminContent | null>(null);
+  const [section,setSection]=useState<"program"|"articles"|"announcements">("program");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -66,12 +67,14 @@ export default function AdminContentScreen() {
       }
       const next = await fetchAdminContent();
       setContent(next);
-      setDayTitle(next.program?.days[0]?.title || "");
+      const currentDay = next.program?.days[0];
+      setDayNumber(currentDay?.day ?? 1);
+      setDayTitle(currentDay?.title || "");
       setDayMotivation(
-        String(next.program?.days[0]?.content?.motivation || "")
+        String(currentDay?.content?.motivation || "")
       );
       setDayMinutes(
-        String(next.program?.days[0]?.content?.durationMinutes || "")
+        String(currentDay?.content?.durationMinutes || "")
       );
     } catch (requestError) {
       setError(
@@ -262,13 +265,12 @@ export default function AdminContentScreen() {
           <Pressable onPress={() => router.back()} style={styles.back}>
             <Text style={styles.backText}>← Yönetim paneli</Text>
           </Pressable>
-          <Text style={styles.eyebrow}>İÇERİK STÜDYOSU</Text>
+          <View style={styles.hero}><Text style={styles.eyebrow}>İÇERİK STÜDYOSU</Text>
           <Text style={styles.title}>Eğitim ve duyurular</Text>
           <Text style={styles.subtitle}>
             Yayınlanan içerikleri doğru ve güncel tut. Sağlık içerikleri uzman
             değerlendirmesi yapılmadan tıbbi öneri olarak sunulmamalıdır.
-          </Text>
-
+          </Text></View>
           {loading && !content ? (
             <View style={styles.loading}>
               <ActivityIndicator size="large" color="#1D765F" />
@@ -282,8 +284,9 @@ export default function AdminContentScreen() {
                 </View>
               )}
               {!!notice && <Text style={styles.success}>{notice}</Text>}
+              <View style={styles.tabs}>{([{id:"program",title:"60 gün programı"},{id:"articles",title:"Eğitimler"},{id:"announcements",title:"Duyurular"}] as const).map(tab=><Pressable accessibilityRole="button" accessibilityState={{selected:section===tab.id}} key={tab.id} onPress={()=>setSection(tab.id)} style={[styles.tab,section===tab.id&&styles.tabActive]}><Text style={[styles.tabText,section===tab.id&&styles.tabTextActive]}>{tab.title}</Text></Pressable>)}</View>
 
-              <View style={styles.card}>
+              {section==="program"&&<View style={styles.card}>
                 <SectionTitle
                   eyebrow="PROGRAM EDİTÖRÜ"
                   title={content?.program?.title || "60 günlük program"}
@@ -337,9 +340,9 @@ export default function AdminContentScreen() {
                   onPress={saveDay}
                   busy={saving}
                 />
-              </View>
+              </View>}
 
-              <View style={styles.card}>
+              {section==="articles"&&<View style={styles.card}>
                 <SectionTitle eyebrow="HASTA EĞİTİMİ" title="Eğitim içeriği" />
                 <Text style={styles.muted}>
                   Taslaklar yönetim alanında kalır; yayınlanan içerikler eğitim
@@ -400,9 +403,9 @@ export default function AdminContentScreen() {
                     </Pressable>
                   )}
                 </View>
-              </View>
+              </View>}
 
-              <View style={styles.card}>
+              {section==="announcements"&&<View style={styles.card}>
                 <SectionTitle eyebrow="BİLGİLENDİRME" title="Duyurular" />
                 <Pressable
                   onPress={() => {
@@ -463,7 +466,7 @@ export default function AdminContentScreen() {
                   onPress={saveAnnouncement}
                   busy={saving}
                 />
-              </View>
+              </View>}
             </>
           )}
         </ScrollView>
@@ -534,14 +537,17 @@ function ActionButton({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  hero:{backgroundColor:"#174940",padding:22,borderRadius:21,marginBottom:16},
+  tabs:{flexDirection:"row",flexWrap:"wrap",padding:5,gap:6,backgroundColor:"#E7F0EB",borderRadius:13,marginBottom:14},
+  tab:{flexGrow:1,paddingHorizontal:12,paddingVertical:11,borderRadius:10,alignItems:"center"},tabActive:{backgroundColor:"#216B58"},tabText:{color:"#36534B",fontSize:12,fontWeight:"800"},tabTextActive:{color:"white"},
+  safe: { flex: 1, backgroundColor: "#F5F8F7" },
   flex: { flex: 1 },
-  content: { width: "100%", maxWidth: 760, alignSelf: "center", padding: 20, paddingBottom: 52 },
+  content: { width: "100%", maxWidth: 1120, alignSelf: "center", padding: 20, paddingBottom: 52 },
   back: { alignSelf: "flex-start", paddingVertical: 12, marginBottom: 18 },
   backText: { color: "#45655D", fontWeight: "800" },
-  eyebrow: { color: "#1D765F", letterSpacing: 1.4, fontSize: 10, fontWeight: "900" },
-  title: { color: "#193B33", fontSize: 28, fontWeight: "900", marginTop: 7 },
-  subtitle: { color: "#70817C", fontSize: 13, lineHeight: 20, marginTop: 9, marginBottom: 20 },
+  eyebrow: { color: "#BCEBDA", letterSpacing: 1.4, fontSize: 10, fontWeight: "900" },
+  title: { color: "#FFFFFF", fontSize: 30, fontWeight: "900", marginTop: 7 },
+  subtitle: { color: "#C5E5D8", fontSize: 13, lineHeight: 20, marginTop: 9, marginBottom: 20 },
   loading: { paddingVertical: 70, alignItems: "center", gap: 12 },
   muted: { color: "#778781", fontSize: 12, lineHeight: 18, marginBottom: 12 },
   card: { backgroundColor: "#FFFFFF", borderColor: "#E6EEEB", borderWidth: 1, borderRadius: 19, padding: 17, marginBottom: 14 },

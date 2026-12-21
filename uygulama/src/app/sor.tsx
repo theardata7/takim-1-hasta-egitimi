@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Constants from "expo-constants";
+import { resolveApiBase } from "../services/api-base.cjs";
 import { isEmergency } from "../ai/emergency.cjs";
 import { onayIste } from "../lib/onay";
 
@@ -27,23 +28,13 @@ type Mesaj = {
 type ApiDurumu = "kontrol" | "hazir" | "kapali";
 
 function apiAdresiniAl() {
-  if (Platform.OS === "web") {
-    const webUrl = process.env.EXPO_PUBLIC_WEB_API_URL?.trim().replace(/\/+$/, "");
-    return webUrl ? `${webUrl}/api/sor` : "/api/sor";
-  }
-
-  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
-  if (envUrl) return `${envUrl}/api/sor`;
-
-  const hostUri = Constants.expoConfig?.hostUri;
-  if (hostUri) {
-    const host = hostUri.split(":")[0];
-    return `http://${host}:3002/api/sor`;
-  }
-
-  throw new Error(
-    "API adresi bulunamadı. uygulama/.env dosyasına EXPO_PUBLIC_API_URL ekle."
-  );
+  return resolveApiBase({
+    platform: Platform.OS,
+    development: __DEV__,
+    webUrl: process.env.EXPO_PUBLIC_WEB_API_URL,
+    nativeUrl: process.env.EXPO_PUBLIC_API_URL,
+    hostUri: Constants.expoConfig?.hostUri,
+  }) + "/api/sor";
 }
 
 function durumAdresiniAl() {
@@ -113,6 +104,7 @@ export default function SorEkrani() {
       try {
         const response = await fetch(durumAdresiniAl(), {
           signal: controller.signal,
+          cache: "no-store",
         });
         const data = await response.json();
         if (active) setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
@@ -210,7 +202,7 @@ export default function SorEkrani() {
       const veri = await yanit.json().catch(() => null);
 
       if (!yanit.ok || veri?.basarili === false) {
-        if ([401, 403, 429, 500, 502, 503, 504].includes(yanit.status)) {
+        if ([401, 403, 503].includes(yanit.status)) {
           setApiDurumu("kapali");
         }
         throw new Error(
