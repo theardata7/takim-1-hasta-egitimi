@@ -400,7 +400,17 @@ const sonuclar = useMemo(() => {
           <Text style={styles.geri}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.baslik}>🥗 Beslenme günlüğü</Text>
+        <View style={styles.nutritionHero}>
+          <Text style={styles.nutritionEyebrow}>GÜNLÜK BESLENME MERKEZİ</Text>
+          <Text style={styles.nutritionTitle}>🥗 Dengeli beslenme, adım adım.</Text>
+          <Text style={styles.nutritionBody}>Öğünlerini kaydet, besin değerlerini incele ve yeni tarifler keşfet.</Text>
+          <View style={styles.nutritionHeroStats}>
+            <View><Text style={styles.nutritionStatValue}>{ogunler.length}</Text><Text style={styles.nutritionStatLabel}>Öğün kaydı</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.kalori)}</Text><Text style={styles.nutritionStatLabel}>Bugünkü kcal</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.protein)} g</Text><Text style={styles.nutritionStatLabel}>Protein</Text></View>
+          </View>
+        </View>
+        <Text style={styles.baslik}>Beslenme günlüğü</Text>
         <Text style={styles.altBaslik}>
           Türk mutfağından ve dünyadan yemekleri ara, porsiyonunu ekle ve
           günlük besin değerlerini takip et.
@@ -468,6 +478,8 @@ const sonuclar = useMemo(() => {
             {Math.round(toplam.kalsiyum)} mg · Demir {sayi(toplam.demir)} mg
           </Text>
         </View>
+
+        <Pressable accessibilityRole="button" onPress={() => router.push("/yemek-hazirlama")} style={{ backgroundColor: "#0F766E", borderRadius: 18, padding: 18, marginTop: 14, marginBottom: 12 }}><Text style={{ color: "#FFFFFF", fontSize: 19, fontWeight: "800" }}>👨‍🍳 Yemek hazırlama stüdyosu →</Text><Text style={{ color: "#CCFBF1", marginTop: 6 }}>Tarif seç, porsiyonunu hesapla, malzemeleri ve adımları gör.</Text></Pressable>
 
         <Text style={styles.bolum}>🍽️ Öğün türü</Text>
         <ScrollView
@@ -834,6 +846,14 @@ const sonuclar = useMemo(() => {
 }
 
 const styles = StyleSheet.create({
+  nutritionHero:{backgroundColor:"#123F46",padding:23,borderRadius:26,marginBottom:20},
+  nutritionEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.2},
+  nutritionTitle:{color:"#FFFFFF",fontSize:25,fontWeight:"900",marginTop:10},
+  nutritionBody:{color:"#C6E7E1",fontSize:13,lineHeight:20,marginTop:9},
+  nutritionHeroStats:{flexDirection:"row",justifyContent:"space-between",flexWrap:"wrap",gap:14,marginTop:22,paddingTop:16,borderTopWidth:1,borderTopColor:"#39646A"},
+  nutritionStatValue:{color:"#FFFFFF",fontSize:21,fontWeight:"900"},
+  nutritionStatLabel:{color:"#A8D7D0",fontSize:11,marginTop:5},
+
   safe: {
     flex: 1,
     backgroundColor: "#F4F8FA",
@@ -846,7 +866,7 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
   },
   geri: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontWeight: "700",
     marginBottom: 20,
   },
@@ -877,6 +897,8 @@ const styles = StyleSheet.create({
     lineHeight: 19,
   },
   kart: {
+    borderWidth: 1,
+    borderColor: "#CDE9E2",
     backgroundColor: "#FFFFFF",
     padding: 20,
     borderRadius: 22,
@@ -905,12 +927,12 @@ const styles = StyleSheet.create({
   },
   doluluk: {
     height: "100%",
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     borderRadius: 20,
   },
   kalan: {
     marginTop: 10,
-    color: "#2859A8",
+    color: "#0F766E",
     fontWeight: "700",
   },
   makrolar: {
@@ -987,7 +1009,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   hizliDetay: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 10,
     marginTop: 5,
   },
@@ -1005,7 +1027,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   chipSelected: {
-    borderColor: "#2859A8",
+    borderColor: "#0F766E",
     backgroundColor: "#E4F6F2",
   },
   chipText: {
@@ -1014,7 +1036,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   chipTextSelected: {
-    color: "#2859A8",
+    color: "#0F766E",
   },
   bolum: {
     fontSize: 19,
@@ -1067,7 +1089,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   arti: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 25,
   },
   secimBaslik: {
@@ -1076,7 +1098,7 @@ const styles = StyleSheet.create({
     color: "#123047",
   },
   degistir: {
-    color: "#2859A8",
+    color: "#0F766E",
     marginTop: 8,
     marginBottom: 20,
   },
@@ -1100,7 +1122,7 @@ const styles = StyleSheet.create({
   hesapKalori: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#2859A8",
+    color: "#0F766E",
     marginBottom: 10,
   },
   hesapMakro: {
@@ -1114,7 +1136,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   hesapKaynak: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
@@ -1126,7 +1148,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#D8E9E4",
   },
   nutrientToggleText: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1179,7 +1201,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   buton: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     padding: 18,
     borderRadius: 15,
     alignItems: "center",
@@ -1204,7 +1226,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     alignSelf: "center",
   },
   retryText: {
@@ -1223,7 +1245,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   ogunBaslik: {
-    color: "#2859A8",
+    color: "#0F766E",
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 8,

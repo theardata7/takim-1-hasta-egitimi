@@ -12,7 +12,6 @@ import {
   Text,
   TextInput,
   View,
-  useWindowDimensions,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -48,7 +47,10 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
+import { ExerciseModel3D } from "../components/exercise-model-3d";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { ExerciseHowTo } from "../components/exercise-how-to";
+import { getExerciseGuide } from "../data/exercise-guides.cjs";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
@@ -166,6 +168,7 @@ function MovementCard({
   movement: ExercisePlan;
   onPreview: (movement: ExercisePlan) => void;
 }) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   return (
     <View style={styles.movementCard}>
       <View style={styles.movementHeading}>
@@ -181,44 +184,31 @@ function MovementCard({
           </Text>
         </View>
       </View>
-      <View style={styles.guidePanel}>
-        <ExerciseHowTo movement={movement} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${movement.name} için hedef kas gruplarını incele`}
-          onPress={() => onPreview(movement)}
-          style={({ pressed }) => [
-            styles.avatarPreviewButton,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <View style={styles.avatarPlayIcon}>
-            <Text style={styles.avatarPlayText}>▶</Text>
-          </View>
-          <View style={styles.avatarPreviewCopy}>
-            <Text style={styles.avatarPreviewTitle}>Kas grupları analizi</Text>
-            <Text style={styles.avatarPreviewSubtitle}>
-              Ön ve arka görünüşte hedef bölgeleri incele
-            </Text>
-          </View>
-          <Text style={styles.avatarPreviewArrow}>›</Text>
+      <View style={styles.compactActions}>
+        <Pressable accessibilityRole="button" accessibilityState={{expanded:detailsOpen}} onPress={() => setDetailsOpen(value => !value)} style={styles.compactPrimary}>
+          <Text style={styles.compactPrimaryText}>{detailsOpen ? "Rehberi gizle ↑" : "Hareketi nasıl yaparım? ↓"}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => onPreview(movement)} style={styles.compactSecondary}>
+          <Text style={styles.compactSecondaryText}>Kas haritası ↗</Text>
         </Pressable>
       </View>
-      <Text style={styles.bodyText}>{movement.form}</Text>
-      <Text style={styles.alternativeText}>
-        Daha hafif seçenek: {movement.alternative}
-      </Text>
-      <Text style={styles.accessibilityNote}>
-        Kas vurgusu yaklaşık anatomik gösterimdir; kişiye özel egzersiz talimatı
-        değildir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında
-        hemen dur.
-      </Text>
+      {detailsOpen && (
+        <View style={styles.guidePanel}>
+          <ExerciseHowTo movement={movement} />
+          <Text style={styles.bodyText}>{movement.form}</Text>
+          <Text style={styles.alternativeText}>Daha hafif seçenek: {movement.alternative}</Text>
+          <Text style={styles.accessibilityNote}>
+            Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.
+            Bu genel eğitim içeriği kişiye özel egzersiz önerisi değildir.
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
 
 export default function ActivityScreen() {
-  const { width } = useWindowDimensions();
+  const { width } = useResponsiveWidth();
   const desktop = width >= 900;
   const [progress, setProgress] = useState<ActivityProgress>(
     createEmptyProgress()
@@ -241,7 +231,12 @@ export default function ActivityScreen() {
   const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
     null
   );
+  const [anatomyView,setAnatomyView]=useState<"front"|"back">("front");
+  const [anatomyZoom,setAnatomyZoom]=useState(1);
+  const [anatomyMode,setAnatomyMode]=useState<"atlas"|"model">("atlas");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
+  const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
+  const [showCompleted, setShowCompleted] = useState(true);
 
   const summary = useMemo(() => getActivitySummary(progress), [progress]);
   const week = useMemo(() => getLastSevenDays(progress), [progress]);
@@ -595,20 +590,15 @@ export default function ActivityScreen() {
             <View style={[styles.hero, desktop && styles.heroDesktop]}>
               <View style={styles.progressRing}>
                 <Text style={styles.progressNumber}>{summary.percent}%</Text>
-                <Text style={styles.progressCaption}>ilerleme</Text>
+                <Text style={styles.progressCaption}>tamamlandı</Text>
               </View>
               <View style={styles.heroCopy}>
-                <Text style={styles.heroEyebrow}>60 GÜNLÜK YOLCULUK</Text>
-                <Text style={styles.heroTitle}>
-                  {summary.completedDays} gün tamamlandı
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.remainingDays} gün kaldı · {summary.totalMinutes} dk
-                  planlı hareket · {summary.currentStreak} günlük seri
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.completedExercises} tamamlanan günlük egzersiz planı
-                </Text>
+                <Text style={styles.heroEyebrow}>60 GÜNLÜK HAREKET YOLCULUĞU</Text>
+                <Text style={styles.heroTitle}>{summary.completedDays===60?"Hedef tamamlandı!": "Her hareket bir adım."}</Text>
+                <Text style={styles.heroText}>{summary.completedDays} / 60 gün · {summary.remainingDays} gün kaldı</Text>
+                <View style={styles.heroProgressTrack}><View style={[styles.heroProgressFill,{width:`${Math.max(0,Math.min(100,summary.percent))}%`}]}/></View>
+                <View style={styles.heroMilestones}>{[1,15,30,45,60].map(day=><Text key={day} style={styles.heroMilestone}>{day}</Text>)}</View>
+                {summary.nextDay ? <Pressable accessibilityRole="button" onPress={()=>setSelectedDayNumber(summary.nextDay)} style={styles.heroStart}><Text style={styles.heroStartText}>▶ {summary.nextDay}. günün programını incele</Text></Pressable>:null}
               </View>
             </View>
 
@@ -770,7 +760,12 @@ export default function ActivityScreen() {
                 <Text style={styles.sectionTitle}>Program takvimi</Text>
               </View>
             </View>
-            {PHASES.map((phase) => (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.phaseFilters}>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:phaseFilter===null}} onPress={()=>setPhaseFilter(null)} style={[styles.phaseFilter,phaseFilter===null&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===null&&styles.phaseFilterTextActive]}>Tüm aşamalar</Text></Pressable>
+              {PHASES.map(phase=><Pressable key={phase.start} accessibilityRole="button" accessibilityState={{selected:phaseFilter===phase.start}} onPress={()=>setPhaseFilter(phase.start)} style={[styles.phaseFilter,phaseFilter===phase.start&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===phase.start&&styles.phaseFilterTextActive]}>{phase.title}</Text></Pressable>)}
+            </ScrollView>
+            <Pressable accessibilityRole="checkbox" accessibilityState={{checked:showCompleted}} onPress={()=>setShowCompleted(v=>!v)} style={styles.completedToggle}><Text style={styles.bodyText}>{showCompleted?"☑":"☐"} Tamamlanan günleri göster</Text></Pressable>
+            {PHASES.filter(phase=>phaseFilter===null||phaseFilter===phase.start).map((phase) => (
               <View key={phase.start} style={styles.phaseCard}>
                 <View style={styles.phaseHeading}>
                   <View
@@ -786,9 +781,11 @@ export default function ActivityScreen() {
                     </Text>
                   </View>
                 </View>
+                <View style={styles.phaseProgressRow}><Text style={styles.phaseProgressText}>{progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length} / {phase.end-phase.start+1} gün tamamlandı</Text><Text style={styles.phaseProgressText}>{Math.round(100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1))}%</Text></View>
+                <View style={styles.phaseProgressTrack}><View style={[styles.phaseProgressFill,{width:`${100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1)}%`,backgroundColor:phase.color}]}/></View>
                 <View style={styles.daysGrid}>
                   {activityDays.filter(
-                    (day) => day.day >= phase.start && day.day <= phase.end
+                    (day) => day.day >= phase.start && day.day <= phase.end && (showCompleted || !progress.completedDays.includes(day.day))
                   ).map((day) => {
                     const complete = progress.completedDays.includes(day.day);
                     return (
@@ -866,8 +863,8 @@ export default function ActivityScreen() {
       </ScrollView>
 
       <Modal
-        animationType="slide"
-        visible={!!selectedDay && !sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={!!selectedDay && !sessionOpen && !previewMovement}
         onRequestClose={() => setSelectedDayNumber(null)}
       >
         {selectedDay && (
@@ -950,8 +947,8 @@ export default function ActivityScreen() {
       </Modal>
 
       <Modal
-        animationType="slide"
-        visible={sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={sessionOpen && !previewMovement}
         onRequestClose={() => {
           setRunning(false);
           setSessionOpen(false);
@@ -992,6 +989,8 @@ export default function ActivityScreen() {
               <Text style={styles.modalTitle}>
                 {activeStep.isRest ? "Dinlen ve nefesini düzenle" : activeStep.movement.name}
               </Text>
+              <View style={styles.sessionProgressTrack}><View style={[styles.sessionProgressFill,{width:`${Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%`}]}/></View>
+              <View style={styles.sessionProgressLabels}><Text style={styles.sessionProgressLabel}>Antrenman ilerlemesi</Text><Text style={styles.sessionProgressLabel}>{Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%</Text></View>
               <View style={styles.timerCard}>
                 <View style={styles.timerIllustration}>
                   <Text style={styles.timerIllustrationIcon}>
@@ -1020,6 +1019,7 @@ export default function ActivityScreen() {
                   </Text>
                 )}
               </View>
+              {!activeStep.isRest && <Pressable accessibilityRole="button" onPress={()=>{setRunning(false);setPreviewMovement(activeStep.movement);}} style={styles.sessionMuscleButton}><Text style={styles.sessionMuscleButtonText}>◎  Hareketin kas haritasını aç</Text><Text style={styles.sessionMuscleButtonText}>↗</Text></Pressable>}
               <View style={styles.timerButtons}>
                 <Button
                   label={running ? "Duraklat" : "Başlat / devam et"}
@@ -1062,7 +1062,7 @@ export default function ActivityScreen() {
       </Modal>
 
       <Modal
-        animationType="slide"
+        animationType={Platform.OS==="web"?"none":"slide"}
         visible={previewMovement !== null}
         onRequestClose={() => setPreviewMovement(null)}
       >
@@ -1086,12 +1086,38 @@ export default function ActivityScreen() {
                 <Text style={styles.avatarCloseText}>Kapat</Text>
               </Pressable>
             </View>
-            {previewMovement && (
-              <ExerciseAvatar
-                key={previewMovement.name}
-                movementName={previewMovement.name}
-              />
-            )}
+            <ScrollView style={{flex:1}} contentContainerStyle={[styles.anatomyWorkspace,width>=960&&styles.anatomyWorkspaceDesktop]}>
+              <View style={[styles.anatomyCanvas,width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
+                <View style={styles.anatomyToolbar}>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="atlas"}} onPress={()=>setAnatomyMode("atlas")} style={[styles.anatomyTool,anatomyMode==="atlas"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="atlas"&&styles.anatomyToolTextActive]}>Atlas</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="model"}} onPress={()=>setAnatomyMode("model")} style={[styles.anatomyTool,anatomyMode==="model"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="model"&&styles.anatomyToolTextActive]}>3B Model</Text></Pressable>
+                  {anatomyMode==="atlas"&&<><Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable></>}
+                  <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" onPress={()=>setAnatomyZoom(v=>Math.max(1,Math.round((v-.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>−</Text></Pressable>
+                  <Text style={styles.anatomyZoomText}>%{Math.round(anatomyZoom*100)}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" onPress={()=>setAnatomyZoom(v=>Math.min(2,Math.round((v+.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>+</Text></Pressable>
+                </View>
+                {previewMovement && (anatomyMode==="atlas"?<ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>:<ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name} zoom={anatomyZoom} tall={width>=960}/>)}
+              </View>
+              <View style={[styles.anatomyInstructions,{padding:18},width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
+                <Text style={styles.anatomySideEyebrow}>HAREKET REHBERİ</Text>
+                <Text style={styles.anatomySideTitle}>{previewMovement?.name}</Text>
+                {previewMovement && <>
+                  <Text style={styles.anatomySideSection}>Nasıl yapılır?</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.form}</Text>
+                  <Text style={styles.anatomySideSection}>Daha hafif seçenek</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.alternative}</Text>
+                  <Text style={styles.anatomySideSection}>Adım adım uygulama</Text>
+                  {(getExerciseGuide(previewMovement.name)?.steps ?? [previewMovement.form]).map((step: string, index: number) => (
+                    <View key={`${previewMovement.name}-${index}`} style={styles.anatomyStepRow}>
+                      <View style={styles.anatomyStepNumber}><Text style={styles.anatomyStepNumberText}>{index + 1}</Text></View>
+                      <Text style={styles.anatomyStepText}>{step}</Text>
+                    </View>
+                  ))}
+                </>}
+                <Text style={styles.anatomySideWarning}>Kas vurguları yaklaşık eğitim gösterimidir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.</Text>
+              </View>
+            </ScrollView>
             <Text style={styles.avatarModalNote}>
               Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
@@ -1129,6 +1155,71 @@ export default function ActivityScreen() {
 }
 
 const styles = StyleSheet.create({
+  phaseProgressRow:{flexDirection:"row",justifyContent:"space-between",marginTop:12},
+  phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
+  phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
+  phaseProgressFill:{height:7,borderRadius:8},
+  anatomyWorkspace:{flexGrow:1,gap:12,minHeight:0},
+  anatomyStepRow:{flexDirection:"row",alignItems:"flex-start",gap:12,backgroundColor:"#F2F8F6",borderRadius:14,padding:13,marginBottom:9},
+  anatomyStepNumber:{width:28,height:28,borderRadius:14,backgroundColor:"#0F766E",alignItems:"center",justifyContent:"center"},
+  anatomyStepNumberText:{color:"#FFFFFF",fontSize:13,fontWeight:"900"},
+  anatomyStepText:{flex:1,color:"#294B47",fontSize:13,lineHeight:21},
+  anatomyWorkspaceDesktop:{flexDirection:"row"},
+  anatomyCanvas:{flex:1,minWidth:0,backgroundColor:"#EAF4F2",borderRadius:20,overflow:"hidden"},
+  anatomyToolbar:{flexDirection:"row",justifyContent:"center",alignItems:"center",gap:7,padding:12,flexWrap:"wrap"},
+  anatomyTool:{paddingHorizontal:14,paddingVertical:10,borderRadius:11,backgroundColor:"#FFFFFF"},
+  anatomyToolActive:{backgroundColor:"#0F766E"},
+  anatomyToolText:{color:"#134E4A",fontWeight:"900"},
+  anatomyToolTextActive:{color:"#FFFFFF"},
+  anatomyZoomText:{fontSize:12,color:"#134E4A",fontWeight:"800"},
+  anatomyInstructions:{flex:1,minWidth:0,backgroundColor:"#FFFFFF",borderRadius:20},
+  anatomySideEyebrow:{color:"#0F766E",fontSize:11,fontWeight:"900",letterSpacing:1},
+  anatomySideTitle:{color:"#123F46",fontSize:22,fontWeight:"900",marginTop:8},
+  anatomySideSection:{color:"#134E4A",fontSize:16,fontWeight:"900",marginTop:20,marginBottom:8},
+  anatomySideBody:{color:"#475569",fontSize:14,lineHeight:23},
+  anatomySideWarning:{color:"#92400E",fontSize:12,lineHeight:19,marginTop:20},
+  sessionProgressTrack:{height:10,backgroundColor:"#DDEAE7",borderRadius:10,overflow:"hidden",marginTop:6},
+  sessionProgressFill:{height:10,backgroundColor:"#0D9488",borderRadius:10},
+  sessionProgressLabels:{flexDirection:"row",justifyContent:"space-between",marginTop:3,marginBottom:6},
+  sessionProgressLabel:{fontSize:11,color:"#52746D",fontWeight:"800"},
+  sessionMuscleButton:{backgroundColor:"#DDF5EE",borderRadius:15,padding:16,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  sessionMuscleButtonText:{color:"#115E59",fontSize:14,fontWeight:"900"},
+  compactActions:{flexDirection:"row",flexWrap:"wrap",gap:10,marginTop:15},
+  compactPrimary:{backgroundColor:"#0F766E",paddingVertical:13,paddingHorizontal:16,borderRadius:13,flexGrow:1,alignItems:"center"},
+  compactPrimaryText:{color:"#FFFFFF",fontSize:12,fontWeight:"900"},
+  compactSecondary:{backgroundColor:"#E2F4EF",paddingVertical:13,paddingHorizontal:16,borderRadius:13,alignItems:"center"},
+  compactSecondaryText:{color:"#0F766E",fontSize:12,fontWeight:"900"},
+  motionHero:{width:"100%",backgroundColor:"#102F38",borderRadius:20,padding:18,flexDirection:"row",alignItems:"center",gap:10},
+  motionHeroCopy:{flex:1},
+  motionEyebrow:{color:"#7DE4D3",fontSize:10,fontWeight:"900",letterSpacing:1},
+  motionTitle:{color:"#FFFFFF",fontSize:19,fontWeight:"900",marginTop:8},
+  motionCaption:{color:"#C1E7E2",fontSize:12,lineHeight:18,marginTop:6},
+  motionAction:{backgroundColor:"#2DD4BF",borderRadius:12,paddingHorizontal:14,paddingVertical:11,alignSelf:"flex-start",marginTop:14},
+  motionActionText:{color:"#083344",fontSize:12,fontWeight:"900"},
+  motionFigure:{width:90,height:128,borderRadius:18,backgroundColor:"#1B4B52",alignItems:"center",justifyContent:"center"},
+  motionFigureText:{color:"#5EEAD4",fontSize:64,fontWeight:"300"},
+  motionFigureSub:{color:"#CFFAF2",fontSize:13,fontWeight:"900"},
+  heroProgressTrack:{height:10,backgroundColor:"rgba(255,255,255,0.2)",borderRadius:9,overflow:"hidden",marginTop:17},
+  heroProgressFill:{height:10,backgroundColor:"#5EEAD4",borderRadius:9},
+  heroMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:8},
+  heroMilestone:{color:"#D1FAE5",fontSize:11,fontWeight:"800"},
+  heroStart:{backgroundColor:"#2DD4BF",paddingVertical:13,paddingHorizontal:16,borderRadius:13,alignSelf:"flex-start",marginTop:17},
+  heroStartText:{color:"#083344",fontWeight:"900",fontSize:13},
+  journeyCard:{backgroundColor:"#102F38",borderRadius:24,padding:22,marginBottom:18},
+  journeyEyebrow:{color:"#99F6E4",fontSize:12,fontWeight:"800",letterSpacing:1.5},
+  journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
+  journeyTrack:{height:14,backgroundColor:"#31535B",borderRadius:12,overflow:"hidden"},
+  journeyFill:{height:14,backgroundColor:"#2DD4BF",borderRadius:12},
+  journeyMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:10},
+  journeyMilestone:{color:"#CDECE8",fontSize:11},
+  journeyAction:{backgroundColor:"#2DD4BF",padding:14,borderRadius:14,alignItems:"center",marginTop:20},
+  journeyActionText:{color:"#083344",fontSize:15,fontWeight:"800"},
+  phaseFilters:{gap:8,paddingVertical:12},
+  phaseFilter:{paddingHorizontal:15,paddingVertical:10,borderRadius:20,backgroundColor:"#E8F2F6"},
+  phaseFilterActive:{backgroundColor:"#0F766E"},
+  phaseFilterText:{color:"#28516A",fontWeight:"700"},
+  phaseFilterTextActive:{color:"#FFFFFF"},
+  completedToggle:{paddingVertical:10,alignSelf:"flex-start"},
   safe: { flex: 1, backgroundColor: "#F4F8F6" },
   page: {
     width: "100%",
@@ -1483,7 +1574,7 @@ const styles = StyleSheet.create({
   avatarModalContent: {
     flex: 1,
     width: "100%",
-    maxWidth: 840,
+    maxWidth: 1350,
     alignSelf: "center",
     justifyContent: "center",
     padding: 20,

@@ -1,4 +1,5 @@
 
+import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
@@ -224,10 +225,19 @@ export default function TansiyonEkrani() {
         <Text style={styles.geriYazi}>← Geri</Text>
       </TouchableOpacity>
 
-      <Text style={styles.baslik}>❤️ Tansiyon Günlüğü</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Heart size={60} />
+        <Text style={[styles.baslik, { flex: 1 }]}>Tansiyon Günlüğü</Text>
+      </View>
       <Text style={styles.aciklama}>
         Ölçümlerini kaydet, geçmiş değerlerini takip et.
       </Text>
+
+      <View style={styles.overview}>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>TOPLAM KAYIT</Text><Text style={styles.overviewValue}>{olcumler.length}</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON ÖLÇÜM</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].buyuk+"/"+olcumler[0].kucuk:"—"}</Text><Text style={styles.overviewHint}>mmHg</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON NABIZ</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].nabiz:"—"}</Text><Text style={styles.overviewHint}>atım/dk</Text></View>
+      </View>
 
       <View style={styles.kart}>
         <Text style={styles.kartBaslik}>Yeni Ölçüm</Text>
@@ -355,18 +365,27 @@ export default function TansiyonEkrani() {
 }
 
 const styles = StyleSheet.create({
+  overview:{flexDirection:"row",flexWrap:"wrap",gap:10,marginBottom:18},
+  overviewItem:{flexGrow:1,flexBasis:140,backgroundColor:"#E4F5EF",borderRadius:17,padding:17,borderWidth:1,borderColor:"#C7E8DD"},
+  overviewLabel:{color:"#0F766E",fontSize:10,fontWeight:"900",letterSpacing:0.8},
+  overviewValue:{color:"#163D40",fontSize:25,fontWeight:"900",marginTop:9},
+  overviewHint:{color:"#58746E",fontSize:11,marginTop:3},
+
   safe: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor: "#F3F8F7",
   },
   keyboard: {
     flex: 1,
   },
   sayfa: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor: "#F3F8F7",
   },
   icerik: {
+    width: "100%",
+    maxWidth: 900,
+    alignSelf: "center",
     padding: 20,
     paddingTop: 20,
     paddingBottom: 50,
@@ -377,12 +396,12 @@ const styles = StyleSheet.create({
   geriYazi: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#2859A8",
+    color: "#0F766E",
   },
   baslik: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 8,
   },
   aciklama: {
@@ -402,7 +421,7 @@ const styles = StyleSheet.create({
   kartBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 18,
   },
   etiket: {
@@ -419,11 +438,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 17,
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 18,
   },
   kaydetButonu: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
     paddingVertical: 16,
     borderRadius: 13,
     alignItems: "center",
@@ -440,7 +459,7 @@ const styles = StyleSheet.create({
   bolumBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 14,
   },
   bosKart: {
@@ -465,7 +484,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#0F766E",
   },
   retryText: {
     color: "#FFFFFF",
@@ -505,7 +524,7 @@ const styles = StyleSheet.create({
   deger: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
   },
   degerEtiket: {
     fontSize: 12,

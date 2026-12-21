@@ -86,6 +86,7 @@ export default function EgitimDetayEkrani() {
     };
   }, [id]);
 
+  const kart = veri.kaynakliKartlar.find((item) => item.id === "k01" && item.id === id);
   const icerik =
     typeof id === "string"
       ? icerikler[id as keyof typeof icerikler]
@@ -105,7 +106,16 @@ export default function EgitimDetayEkrani() {
           <Text style={styles.back}>← Geri</Text>
         </Pressable>
 
-        {dynamicArticle ? (
+        {kart ? (
+          <>
+            <Text style={styles.title}>{kart.konu}</Text>
+            <View style={styles.card}>
+              <Text style={styles.itemText}>{kart.metin}</Text>
+            </View>
+            <Text style={styles.sectionTitle}>Kaynaklar</Text>
+            <Text selectable style={styles.intro}>{kart.kaynak}</Text>
+          </>
+        ) : dynamicArticle ? (
           <>
             <Text style={styles.icon}>📘</Text>
             <Text style={styles.title}>{dynamicArticle.title}</Text>

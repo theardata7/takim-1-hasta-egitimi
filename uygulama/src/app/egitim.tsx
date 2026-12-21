@@ -14,6 +14,10 @@ import {
   fetchPublishedArticles,
 } from "../services/auth-client";
 
+import veri from "../data/veri.json";
+
+const hipertansiyon = veri.kaynakliKartlar.find((kart) => kart.id === "k01");
+
 type PublishedArticle = {
   id: string | number;
   title: string;
@@ -27,6 +31,16 @@ type PublishedAnnouncement = {
 };
 
 const egitimler = [
+  ...(hipertansiyon ? [{
+    id: hipertansiyon.id,
+    baslik: hipertansiyon.konu,
+    aciklama: "Kartı ve bilgi kaynaklarını incele.",
+    ikon: "♥",
+    kategori: "TANSİYON",
+    sure: "1 dk",
+    renk: "#FFE9E9",
+    vurgu: "#9E2045",
+  }] : []),
   {
     id: "el-hijyeni",
     baslik: "El Hijyeni",
@@ -35,7 +49,7 @@ const egitimler = [
     kategori: "KİŞİSEL BAKIM",
     sure: "3 dk",
     renk: "#E0F5F0",
-    vurgu: "#2859A8",
+    vurgu: "#0F766E",
   },
   {
     id: "saglikli-beslenme",
@@ -64,26 +78,23 @@ export default function EgitimEkrani() {
   const [announcements, setAnnouncements] = useState<PublishedAnnouncement[]>([]);
   const [remoteError, setRemoteError] = useState("");
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
     let active = true;
-    Promise.all([fetchPublishedArticles(), fetchPublishedAnnouncements()])
-      .then(([publishedArticles, publishedAnnouncements]) => {
-        if (!active) return;
-        setArticles(publishedArticles);
-        setAnnouncements(publishedAnnouncements);
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        setRemoteError(
-          error instanceof Error
-            ? `Ek eğitimler ve duyurular şu an yüklenemedi: ${error.message}`
-            : "Ek eğitimler ve duyurular şu an yüklenemedi."
-        );
-      });
+    const failed = () => {
+      if (active) setRemoteError("Bazı ek içerikler yüklenemedi. Kayıtlı eğitim kartlarını açabilirsin.");
+    };
+    fetchPublishedArticles().then((items) => {
+      if (active) setArticles(items);
+    }).catch(failed);
+    fetchPublishedAnnouncements().then((items) => {
+      if (active) setAnnouncements(items);
+    }).catch(failed);
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -105,6 +116,14 @@ export default function EgitimEkrani() {
           ve anlaşılır sağlık eğitimleri.
         </Text>
 
+        <View style={styles.libraryHero}>
+          <View style={{flex:1}}>
+            <Text style={styles.libraryEyebrow}>ÖĞRENME MERKEZİ</Text>
+            <Text style={styles.libraryHeroTitle}>Sağlığın hakkında güvenilir bilgiler keşfet.</Text>
+            <Text style={styles.libraryHeroBody}>Kısa eğitim kartlarıyla kendi hızında ilerle. İçerikler tıbbi değerlendirme yerine geçmez.</Text>
+          </View>
+          <Text style={styles.libraryHeroIcon}>✚</Text>
+        </View>
         <View style={styles.banner}>
           <Text style={styles.bannerIcon}>✨</Text>
           <View style={styles.bannerContent}>
@@ -126,9 +145,13 @@ export default function EgitimEkrani() {
         ))}
 
         {!!remoteError && (
-          <Text accessibilityRole="alert" style={styles.remoteError}>
-            {remoteError}
-          </Text>
+          <View>
+            <Text accessibilityRole="alert" style={styles.remoteError}>{remoteError}</Text>
+            <Pressable accessibilityRole="button" style={styles.backButton}
+              onPress={() => { setRemoteError(""); setAttempt((n) => n + 1); }}>
+              <Text style={styles.backText}>Yeniden dene</Text>
+            </Pressable>
+          </View>
         )}
 
         <View style={styles.sectionHeader}>
@@ -227,11 +250,20 @@ export default function EgitimEkrani() {
 }
 
 const styles = StyleSheet.create({
+  libraryHero:{backgroundColor:"#123F46",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
+  libraryEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.5},
+  libraryHeroTitle:{color:"#FFFFFF",fontSize:23,fontWeight:"900",lineHeight:30,marginTop:9},
+  libraryHeroBody:{color:"#D1ECE7",fontSize:12,lineHeight:19,marginTop:9},
+  libraryHeroIcon:{color:"#5EEAD4",fontSize:48,marginLeft:12},
+
   container: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor: "#F3F8F7",
   },
   content: {
+    width:"100%",
+    maxWidth:1000,
+    alignSelf:"center",
     paddingHorizontal: 22,
     paddingTop: 15,
     paddingBottom: 40,
@@ -244,7 +276,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#2859A8",
+    color: "#0F766E",
   },
   eyebrow: {
     fontSize: 12,
@@ -257,7 +289,7 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "900",
     lineHeight: 41,
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 12,
   },
   subtitle: {
@@ -333,7 +365,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#172B4D",
+    color: "#163D40",
   },
   count: {
     fontSize: 13,
@@ -378,7 +410,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#163D40",
     marginBottom: 6,
   },
   cardDescription: {
