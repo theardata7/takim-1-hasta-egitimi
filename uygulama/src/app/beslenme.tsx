@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -387,7 +388,7 @@ const sonuclar = useMemo(() => {
   );
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -856,7 +857,7 @@ const styles = StyleSheet.create({
 
   safe: {
     flex: 1,
-    backgroundColor: "#F4F8FA",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
@@ -866,17 +867,17 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
   },
   geri: {
-    color: "#24665E",
+    color:"#DDF4E8",
     fontWeight: "700",
     marginBottom: 20,
   },
   baslik: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#12383D",
+    color:"#F5FFFC",
   },
   altBaslik: {
-    color: "#526E66",
+    color:"#D2E9E1",
     marginTop: 8,
     marginBottom: 24,
   },
@@ -984,7 +985,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   hizliBaslik: {
-    color: "#52677B",
+    color:"#F5FFFC",
     fontSize: 13,
     fontWeight: "800",
     marginBottom: 9,
@@ -1041,7 +1042,7 @@ const styles = StyleSheet.create({
   bolum: {
     fontSize: 19,
     fontWeight: "900",
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   input: {
@@ -1245,7 +1246,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   ogunBaslik: {
-    color: "#24665E",
+    color:"#F5FFFC",
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 8,

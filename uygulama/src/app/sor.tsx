@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -293,7 +294,7 @@ export default function SorEkrani() {
   const gonderilebilir = !yukleniyor;
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={[styles.ana, wide && styles.anaWide]}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -512,7 +513,7 @@ export default function SorEkrani() {
 }
 
 const styles = StyleSheet.create({
-  anaWide: {width:"100%",maxWidth:1050,alignSelf:"center",borderLeftWidth:1,borderRightWidth:1,borderColor:"#DCEAE4"},
+  anaWide: {width:"100%",maxWidth:1050,alignSelf:"center",borderLeftWidth:1,borderRightWidth:1,borderColor:"transparent"},
   errorMessage:{backgroundColor:"#FFF2EC",borderColor:"#EDD0C4"},
   retryActions:{flexDirection:"row",flexWrap:"wrap",gap:9,marginTop:12},
   retryButton:{backgroundColor:"#12383D",borderRadius:10,padding:12},
@@ -521,7 +522,7 @@ const styles = StyleSheet.create({
   retrySecondaryText:{color:"#1F5C4D",fontSize:12,fontWeight:"800"},
   safe: {
     flex: 1,
-    backgroundColor: "#F2F7F5",
+    backgroundColor:"#12383D",
   },
   ana: {
     flex: 1,
@@ -529,11 +530,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor:"rgba(12,37,42,0.82)",
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "#C6DAD0",
+    borderBottomColor:"#517573",
   },
   geriButon: {
     width: 36,
@@ -541,7 +542,7 @@ const styles = StyleSheet.create({
   },
   geriYazi: {
     fontSize: 34,
-    color: "#12383D",
+    color:"#F5FFFC",
   },
   avatar: {
     width: 44,
@@ -561,7 +562,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   headerBaslik: {
-    color: "#12383D",
+    color:"#F5FFFC",
     fontSize: 17,
     fontWeight: "900",
   },
@@ -584,7 +585,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#D59B48",
   },
   durumYazi: {
-    color: "#526E66",
+    color:"#D2E9E1",
     fontSize: 12,
   },
   aiEtiket: {
@@ -712,7 +713,7 @@ const styles = StyleSheet.create({
   oneriBaslik: {
     fontSize: 16,
     fontWeight: "900",
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   oneriGrid: {
@@ -751,7 +752,7 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   yukleniyorYazi: {
-    color: "#526E66",
+    color:"#D2E9E1",
     marginLeft: 10,
   },
   altAlan: {

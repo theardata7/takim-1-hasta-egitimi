@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
 import {
@@ -63,7 +64,7 @@ export default function EgitimEkrani() {
   }, [attempt]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><AppBackdrop/>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
@@ -216,7 +217,7 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: "#DCEAE4",
+    backgroundColor:"#12383D",
   },
   content: {
     width:"100%",
@@ -234,25 +235,25 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#24665E",
+    color:"#DDF4E8",
   },
   eyebrow: {
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 2,
-    color: "#0C938D",
+    color:"#BAE4CC",
     marginBottom: 12,
   },
   title: {
     fontSize: 26,
     fontWeight: "900",
     lineHeight: 41,
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 15,
-    color: "#74859A",
+    color:"#D2E9E1",
     lineHeight: 24,
     marginBottom: 24,
   },
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   remoteError: {
-    color: "#8C3434",
+    color:"#FFDFD4",
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 12,
@@ -323,11 +324,11 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#12383D",
+    color:"#F5FFFC",
   },
   count: {
     fontSize: 13,
-    color: "#8A9AAF",
+    color:"#D2E9E1",
     fontWeight: "600",
   },
   card: {

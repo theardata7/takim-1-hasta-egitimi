@@ -33,15 +33,17 @@ export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:numb
 }
 
 export function AppBackdrop(){
+ const uid=React.useId().replace(/[^A-Za-z0-9_-]/g,"");
+ const bg="bg-"+uid,glow="glow-"+uid;
  return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
   <Svg width="100%" height="100%" viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice">
    <Defs>
-    <LinearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#577F7F"/><Stop offset=".42" stopColor="#20494D"/><Stop offset="1" stopColor="#102B33"/></LinearGradient>
-    <RadialGradient id="glow"><Stop offset="0" stopColor="#CBDFCB" stopOpacity=".42"/><Stop offset="1" stopColor="#C3DBD0" stopOpacity="0"/></RadialGradient>
+    <LinearGradient id={bg} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#577F7F"/><Stop offset=".42" stopColor="#20494D"/><Stop offset="1" stopColor="#102B33"/></LinearGradient>
+    <RadialGradient id={glow}><Stop offset="0" stopColor="#CBDFCB" stopOpacity=".42"/><Stop offset="1" stopColor="#C3DBD0" stopOpacity="0"/></RadialGradient>
    </Defs>
-   <Rect width="500" height="800" fill="url(#bg)"/>
-   <Circle cx="72" cy="60" r="280" fill="url(#glow)"/>
-   <Circle cx="470" cy="560" r="230" fill="url(#glow)" opacity=".35"/>
+   <Rect width="500" height="800" fill={`url(#${bg})`}/>
+   <Circle cx="72" cy="60" r="280" fill={`url(#${glow})`}/>
+   <Circle cx="470" cy="560" r="230" fill={`url(#${glow})`} opacity=".35"/>
   </Svg>
  </View>;
 }

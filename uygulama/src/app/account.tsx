@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -127,17 +128,17 @@ export default function AccountScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe}>
+      <SafeAreaView style={styles.safe}><AppBackdrop/>
         <View style={styles.loading}>
           <ActivityIndicator size="large" color="#1D765F" />
-          <Text style={styles.muted}>Hesap bilgilerin yükleniyor...</Text>
+          <Text style={[styles.muted,{color:"#D2E9E1"}]}>Hesap bilgilerin yükleniyor...</Text>
         </View>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -270,7 +271,7 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#DCEAE4" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -282,10 +283,10 @@ const styles = StyleSheet.create({
   loading: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
   muted: { color: "#70817C", fontSize: 14 },
   back: { paddingVertical: 12, marginBottom: 24, alignSelf: "flex-start" },
-  backText: { color: "#45655D", fontWeight: "700" },
-  eyebrow: { color: "#24665E", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
-  title: { color: "#12383D", fontSize: 26, fontWeight: "900", marginTop: 10 },
-  subtitle: { color: "#70817C", fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 24 },
+  backText: { color:"#DDF4E8", fontWeight: "700" },
+  eyebrow: { color:"#BAE4CC", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
+  title: { color:"#F5FFFC", fontSize: 26, fontWeight: "900", marginTop: 10 },
+  subtitle: { color:"#D2E9E1", fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 24 },
   card: { backgroundColor: "#FFFFFF", borderRadius: 22, padding: 20, borderColor: "#CADDD3", borderWidth: 1, marginBottom: 12 },
   label: { color: "#45655D", fontWeight: "800", fontSize: 13 },
   email: { color: "#203D35", fontSize: 16, marginTop: 8 },

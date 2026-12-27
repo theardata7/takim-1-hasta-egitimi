@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -253,7 +254,7 @@ export default function AdminContentScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -274,7 +275,7 @@ export default function AdminContentScreen() {
           {loading && !content ? (
             <View style={styles.loading}>
               <ActivityIndicator size="large" color="#1D765F" />
-              <Text style={styles.muted}>İçerikler yükleniyor...</Text>
+              <Text style={[styles.muted,{color:"#D2E9E1"}]}>İçerikler yükleniyor...</Text>
             </View>
           ) : (
             <>
@@ -283,7 +284,7 @@ export default function AdminContentScreen() {
                   <Text style={styles.errorText}>{error}</Text>
                 </View>
               )}
-              {!!notice && <Text style={styles.success}>{notice}</Text>}
+              {!!notice && <Text style={[styles.success,{color:"#C8F1DA"}]}>{notice}</Text>}
               <View style={styles.tabs}>{([{id:"program",title:"60 gün programı"},{id:"articles",title:"Eğitimler"},{id:"announcements",title:"Duyurular"}] as const).map(tab=><Pressable accessibilityRole="button" accessibilityState={{selected:section===tab.id}} key={tab.id} onPress={()=>setSection(tab.id)} style={[styles.tab,section===tab.id&&styles.tabActive]}><Text style={[styles.tabText,section===tab.id&&styles.tabTextActive]}>{tab.title}</Text></Pressable>)}</View>
 
               {section==="program"&&<View style={styles.card}>
@@ -540,11 +541,11 @@ const styles = StyleSheet.create({
   hero:{backgroundColor:"#174940",padding:22,borderRadius:21,marginBottom:16},
   tabs:{flexDirection:"row",flexWrap:"wrap",padding:5,gap:6,backgroundColor:"#E7F0EB",borderRadius:13,marginBottom:14},
   tab:{flexGrow:1,paddingHorizontal:12,paddingVertical:11,borderRadius:10,alignItems:"center"},tabActive:{backgroundColor:"#216B58"},tabText:{color:"#36534B",fontSize:12,fontWeight:"800"},tabTextActive:{color:"white"},
-  safe: { flex: 1, backgroundColor: "#F5F8F7" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   flex: { flex: 1 },
   content: { width: "100%", maxWidth: 1120, alignSelf: "center", padding: 20, paddingBottom: 52 },
   back: { alignSelf: "flex-start", paddingVertical: 12, marginBottom: 18 },
-  backText: { color: "#45655D", fontWeight: "800" },
+  backText: { color:"#DDF4E8", fontWeight: "800" },
   eyebrow: { color: "#BCEBDA", letterSpacing: 1.4, fontSize: 10, fontWeight: "900" },
   title: { color: "#FFFFFF", fontSize: 30, fontWeight: "900", marginTop: 7 },
   subtitle: { color: "#C5E5D8", fontSize: 13, lineHeight: 20, marginTop: 9, marginBottom: 20 },
@@ -584,3 +585,4 @@ const styles = StyleSheet.create({
   errorText: { color: "#9E3535", fontSize: 12, lineHeight: 18 },
   success: { color: "#1D765F", fontSize: 12, fontWeight: "800", marginBottom: 12 },
 });
+

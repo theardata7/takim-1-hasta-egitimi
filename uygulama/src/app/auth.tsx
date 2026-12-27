@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -72,7 +73,7 @@ export default function AuthScreen() {
 
   const registering = mode === "register";
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -230,7 +231,7 @@ export default function AuthScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#DCEAE4" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -241,7 +242,7 @@ const styles = StyleSheet.create({
     paddingBottom: 48,
   },
   back: { alignSelf: "flex-start", paddingVertical: 12, marginBottom: 28 },
-  backText: { color: "#45655D", fontSize: 14, fontWeight: "700" },
+  backText: { color:"#DDF4E8", fontSize: 14, fontWeight: "700" },
   brandIcon: {
     width: 52,
     height: 52,
@@ -253,27 +254,27 @@ const styles = StyleSheet.create({
   },
   brandIconText: { color: "#FFFFFF", fontSize: 25, fontWeight: "800" },
   eyebrow: {
-    color: "#24665E",
+    color:"#BAE4CC",
     fontSize: 11,
     letterSpacing: 1.4,
     fontWeight: "900",
   },
   title: {
-    color: "#12383D",
+    color:"#F5FFFC",
     fontSize: 26,
     lineHeight: 38,
     fontWeight: "900",
     marginTop: 10,
   },
   subtitle: {
-    color: "#70817C",
+    color:"#D2E9E1",
     fontSize: 15,
     lineHeight: 23,
     marginTop: 10,
     marginBottom: 26,
   },
   adminHint: {
-    color: "#45655D",
+    color:"#D2E9E1",
     fontSize: 12,
     lineHeight: 18,
     marginTop: -14,

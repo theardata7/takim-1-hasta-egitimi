@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
@@ -163,7 +164,7 @@ export default function SuTakibi() {
   const yuzde = Math.min(100, (toplam / hedef) * 100);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -174,7 +175,7 @@ export default function SuTakibi() {
         </Pressable>
 
         {loadState === "loading" ? (
-          <Text style={styles.uyari}>Su takibi yükleniyor...</Text>
+          <Text style={[styles.uyari,{color:"#D2E9E1"}]}>Su takibi yükleniyor...</Text>
         ) : loadState === "error" ? (
           <View style={styles.bilgiKarti}>
             <Text style={styles.bilgiBaslik}>Kayıtlar açılamadı</Text>
@@ -286,7 +287,7 @@ export default function SuTakibi() {
           ) : null}
         </View>
 
-        <Text style={styles.uyari}>
+        <Text style={[styles.uyari,{color:"#D2E9E1"}]}>
           Bu ekran yalnızca kişisel takip amaçlıdır.
           Günlük su ihtiyacı kişiye ve sağlık durumuna göre değişir.
         </Text>
@@ -305,7 +306,7 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: "#DCEAE4",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
@@ -321,17 +322,17 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   geriText: {
-    color: "#24665E",
+    color:"#DDF4E8",
     fontSize: 17,
     fontWeight: "700",
   },
   baslik: {
     fontSize: 26,
     fontWeight: "900",
-    color: "#12383D",
+    color:"#F5FFFC",
   },
   aciklama: {
-    color: "#7C8CA1",
+    color:"#D2E9E1",
     marginTop: 8,
     marginBottom: 24,
   },

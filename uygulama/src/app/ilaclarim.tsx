@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -343,7 +344,7 @@ export default function IlaclarimEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -614,7 +615,7 @@ export default function IlaclarimEkrani() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#DCEAE4" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   content: {
     width: "100%",
     maxWidth: 760,
@@ -624,15 +625,15 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   backButton: { alignSelf: "flex-start", paddingVertical: 10, marginBottom: 18 },
-  backText: { color: "#24665E", fontSize: 16, fontWeight: "800" },
+  backText: { color:"#DDF4E8", fontSize: 16, fontWeight: "800" },
   eyebrow: {
-    color: "#24665E",
+    color:"#BAE4CC",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.6,
   },
-  title: { color: "#12383D", fontSize: 26, fontWeight: "900", marginTop: 8 },
-  subtitle: { color: "#718581", fontSize: 14, lineHeight: 22, marginTop: 8 },
+  title: { color:"#F5FFFC", fontSize: 26, fontWeight: "900", marginTop: 8 },
+  subtitle: { color:"#D2E9E1", fontSize: 14, lineHeight: 22, marginTop: 8 },
   notice: {
     backgroundColor: "#FFF4E4",
     borderRadius: 16,
@@ -667,8 +668,8 @@ const styles = StyleSheet.create({
     marginTop: 28,
     marginBottom: 14,
   },
-  sectionTitle: { color: "#12383D", fontSize: 19, fontWeight: "900" },
-  sectionHint: { color: "#82928E", fontSize: 12, marginTop: 4 },
+  sectionTitle: { color:"#F5FFFC", fontSize: 19, fontWeight: "900" },
+  sectionHint: { color:"#D2E9E1", fontSize: 12, marginTop: 4 },
   addButton: {
     backgroundColor: "#24665E",
     borderRadius: 13,

@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
 import {
@@ -63,7 +64,7 @@ export default function EgitimDetayEkrani() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container}><AppBackdrop/>
       <ScrollView contentContainerStyle={styles.content}>
         <Pressable accessibilityRole="button" onPress={() => router.canGoBack() ? router.back() : router.replace("/egitim")}>
           <Text style={styles.back}>← Geri</Text>
@@ -75,7 +76,7 @@ export default function EgitimDetayEkrani() {
             <View style={styles.card}>
               <Text style={styles.itemText}>{kart.metin}</Text>
             </View>
-            <View style={{marginTop:24}}><Text style={styles.sectionTitle}>Kaynaklar</Text></View>
+            <View style={{marginTop:24}}><Text style={[styles.sectionTitle,{color:"#F5FFFC"}]}>Kaynaklar</Text></View>
             <Text selectable style={styles.intro}>{kart.kaynak}</Text>
           </>
         ) : dynamicArticle ? (
@@ -124,7 +125,7 @@ export default function EgitimDetayEkrani() {
         )}
         {icerik && benzerEgitimler.length > 0 && (
           <View style={styles.relatedSection}>
-            <Text style={styles.sectionTitle}>Benzer öneriler</Text>
+            <Text style={[styles.sectionTitle,{color:"#F5FFFC"}]}>Benzer öneriler</Text>
             {benzerEgitimler.map((egitim) => (
               <Pressable
                 key={egitim.id}
@@ -206,7 +207,7 @@ export default function EgitimDetayEkrani() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#DCEAE4",
+    backgroundColor:"#12383D",
   },
   content: {
     width:"100%", maxWidth:850,alignSelf:"center",
@@ -215,7 +216,7 @@ const styles = StyleSheet.create({
   },
   back: {
     fontSize: 16,
-    color: "#24665E",
+    color:"#DDF4E8",
     marginBottom: 24,
     fontWeight: "700",
   },
@@ -226,12 +227,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: "800",
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   intro: {
     fontSize: 16,
-    color: "#65758B",
+    color:"#D2E9E1",
     lineHeight: 25,
     marginBottom: 24,
   },

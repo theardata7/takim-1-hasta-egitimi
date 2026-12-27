@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 
 import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
@@ -208,7 +209,7 @@ export default function TansiyonEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -294,7 +295,7 @@ export default function TansiyonEkrani() {
       </Text>
 
       {loadState === "loading" ? (
-        <Text style={styles.bosMetin}>Kayıtlar yükleniyor...</Text>
+        <Text style={[styles.bosMetin,{color:"#D2E9E1"}]}>Kayıtlar yükleniyor...</Text>
       ) : loadState === "error" ? (
         <View style={styles.bosKart}>
           <Text style={styles.bosMetin}>
@@ -373,14 +374,14 @@ const styles = StyleSheet.create({
 
   safe: {
     flex: 1,
-    backgroundColor: "#DCEAE4",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
   },
   sayfa: {
     flex: 1,
-    backgroundColor: "#DCEAE4",
+    backgroundColor:"transparent",
   },
   icerik: {
     width: "100%",
@@ -396,17 +397,17 @@ const styles = StyleSheet.create({
   geriYazi: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#24665E",
+    color:"#DDF4E8",
   },
   baslik: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 8,
   },
   aciklama: {
     fontSize: 15,
-    color: "#526E66",
+    color:"#D2E9E1",
     marginBottom: 24,
     lineHeight: 22,
   },
@@ -459,7 +460,7 @@ const styles = StyleSheet.create({
   bolumBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#12383D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   bosKart: {

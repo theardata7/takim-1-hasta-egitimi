@@ -1,3 +1,4 @@
+import { AppBackdrop } from "../components/app-ui";
 import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -109,7 +110,7 @@ export default function AdminScreen() {
   ] as const;
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe}><AppBackdrop/>
       <ScrollView
         contentContainerStyle={[styles.content, desktop && styles.contentDesktop]}
         refreshControl={
@@ -146,7 +147,7 @@ export default function AdminScreen() {
           </View>
         </View>
 
-        <Text style={styles.description}>
+        <Text style={[styles.description,{color:"#D2E9E1"}]}>
           Kullanıcı hesaplarını ve anonim kullanım özetlerini yönet. Sağlık
           kayıtları ve kişisel takip verileri bu ekranda gösterilmez.
         </Text>
@@ -163,7 +164,7 @@ export default function AdminScreen() {
         {loading && !summary ? (
           <View style={styles.loading}>
             <ActivityIndicator size="large" color="#1D765F" />
-            <Text style={styles.muted}>Yönetim verileri yükleniyor...</Text>
+            <Text style={[styles.muted,{color:"#D2E9E1"}]}>Yönetim verileri yükleniyor...</Text>
           </View>
         ) : (
           <>
@@ -314,7 +315,7 @@ export default function AdminScreen() {
                 >
                   <Text style={styles.pageButtonText}>Önceki</Text>
                 </Pressable>
-                <Text style={styles.pageText}>
+                <Text style={[styles.pageText,{color:"#D2E9E1"}]}>
                   {userOffset + 1}–{Math.min(userOffset + users.length, userTotal)} / {userTotal}
                 </Text>
                 <Pressable
@@ -346,7 +347,7 @@ export default function AdminScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F5F8F7" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   content: {
     width: "100%",
     maxWidth: 1320,
@@ -385,9 +386,9 @@ const styles = StyleSheet.create({
   completionDescription: { color: "#D6EEE6", fontSize: 11, lineHeight: 17, marginTop: 5, maxWidth: 440 },
   completionRate: { color: "#FFFFFF", fontSize: 27, fontWeight: "900" },
   sectionHeader: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", marginTop: 30, marginBottom: 12 },
-  sectionEyebrow: { color: "#1D765F", letterSpacing: 1.2, fontSize: 9, fontWeight: "900" },
-  sectionTitle: { color: "#193B33", fontSize: 20, fontWeight: "900", marginTop: 5 },
-  countText: { color: "#778781", fontSize: 12, paddingBottom: 3 },
+  sectionEyebrow: { color:"#BAE4CC", letterSpacing: 1.2, fontSize: 9, fontWeight: "900" },
+  sectionTitle: { color:"#F5FFFC", fontSize: 20, fontWeight: "900", marginTop: 5 },
+  countText: { color:"#D2E9E1", fontSize: 12, paddingBottom: 3 },
   searchRow: { flexDirection: "row", gap: 8, marginBottom: 12 },
   searchInput: {
     flex: 1,
@@ -446,3 +447,4 @@ const styles = StyleSheet.create({
   emptyTitle: { color: "#36534B", fontSize: 14, fontWeight: "900", marginBottom: 6 },
   privacyFootnote: { color: "#8B9893", fontSize: 11, lineHeight: 17, marginTop: 16 },
 });
+
