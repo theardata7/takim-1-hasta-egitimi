@@ -74,6 +74,8 @@ test("sends multi-turn history to OpenAI with the system prompt separated", asyn
   assert.match(captured.body.messages[0].content, /GÜVENİLİR EĞİTİM KARTLARI/);
   assert.match(captured.body.messages[0].content, /kaynakliKartlar/);
   assert.match(captured.body.messages[0].content, /Hipertansiyon ve ilaç düzeni/);
+  assert.match(captured.body.messages[0].content, /Uyku düzeni ve uyku kalitesi/);
+  assert.match(captured.body.messages[0].content, /Kalp sağlığını koruma/);
   assert.match(captured.body.messages[0].content, /UYGULAMA ÖZELLİKLERİ/);
   assert.match(captured.body.messages[0].content, /isteğe bağlı hatırlatma saatleri/);
   assert.match(captured.body.messages[0].content, /hava durumu ya da telefon önerisi/);

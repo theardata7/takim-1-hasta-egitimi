@@ -3,6 +3,7 @@ const sourceGroups = {
   k01: "Tansiyon", k02: "Tansiyon", k03: "Tansiyon",
   k04: "Diyabet", k05: "Diyabet", k06: "İlaçlar", k07: "İlaçlar",
   k08: "İlaçlar", k09: "Kişisel Bakım", k10: "İlaçlar",
+  k11: "Uyku", k12: "Kalp Sağlığı",
 };
 const presentation = {
   Tansiyon:["♥","#FBE8E8","#9E2045"],
@@ -10,6 +11,8 @@ const presentation = {
   İlaçlar:["✚","#EDE7FA","#65519B"],
   "Kişisel Bakım":["✦","#E0F5F0","#0F766E"],
   Beslenme:["🥗","#FFF0DB","#925C19"],
+  Uyku:["☾","#EAE9FA","#525291"],
+  "Kalp Sağlığı":["♥","#FBE8E8","#9E2045"],
   "Aktif Yaşam":["↗","#E9E8FF","#5C50B2"],
 };
 function decorate(card) {

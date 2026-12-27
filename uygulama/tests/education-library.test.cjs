@@ -12,3 +12,12 @@ test("search handles Turkish case, accents, and multiple words",()=>{
   assert.equal(matchesEducation("evde diyabet","Evde tansiyon ölçümü"),false);
   assert.equal(matchesEducation("","Hipertansiyon"),true);
 });
+
+test("suggested sleep and heart topics have sourced, searchable education cards",()=>{
+  for (const [id,query] of [["k11","uyku kalitesi"],["k12","kalp sağlığı"]]) {
+    const card=educationCards.find(c=>c.id===id);
+    assert.ok(card?.source);
+    assert.ok(matchesEducation(query,card.baslik,card.kategori));
+    assert.match(data.kaynakliKartlar.find(c=>c.id===id).kaynak,/https:\/\/www\.cdc\.gov\//);
+  }
+});
