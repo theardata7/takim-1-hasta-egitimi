@@ -173,8 +173,11 @@ export default function BeslenmeEkrani() {
     if (typeof tarif !== "string") return;
     const item=tarifYemekById.get(tarif);
     if (!item) return;
-    jumpToTarif.current=true;
-    setSeciliYemek(item);setArama(item.ad);setTarifPorsiyon("1");setSeciliMutfak(MUTFAK_TARIFLERI);setBesinDetaylariAcik(false);
+    const timer = setTimeout(() => {
+      jumpToTarif.current=true;
+      setSeciliYemek(item);setArama(item.ad);setTarifPorsiyon("1");setSeciliMutfak(MUTFAK_TARIFLERI);setBesinDetaylariAcik(false);
+    },0);
+    return () => clearTimeout(timer);
   }, [tarif]);
 
   useEffect(() => {
