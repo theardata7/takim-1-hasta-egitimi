@@ -33,7 +33,7 @@ export default function YemekHazirlama() {
  const wide=useResponsiveWidth().width>=900;
  const choose=(r:Recipe)=>{setSelected(r.id);setServings(r.servings);setCompleted([]);setCheckedIngredients([]);};
  return <SafeAreaView style={styles.safe}><ScrollView contentContainerStyle={styles.container}>
- <View style={styles.top}><Pressable accessibilityRole="button" onPress={()=>router.back()} style={styles.backButton}><Text style={styles.back}>‹ Geri</Text></Pressable><Pressable accessibilityRole="button" onPress={()=>router.push("/beslenme")}><Text style={styles.link}>Beslenme günlüğü →</Text></Pressable></View>
+ <View style={styles.top}><Pressable accessibilityRole="button" onPress={()=>router.back()} style={styles.backButton}><Text style={styles.back}>‹ Geri</Text></Pressable><Pressable accessibilityRole="button" onPress={()=>router.push("/tarifler")}><Text style={styles.link}>Tüm tarifler →</Text></Pressable></View>
  <View style={[styles.hero,wide&&styles.heroWide]}>
  <View style={styles.heroCopy}><Text style={styles.eyebrow}>İYİ YAŞAM MUTFAĞI</Text><Text style={styles.title}>Yemek hazırlama stüdyosu</Text><Text style={styles.subtitle}>Tarifini seç, porsiyonunu ayarla ve adım adım hazırla.</Text><View style={styles.heroTags}><Text style={styles.heroTag}>{RECIPES.length} tarif</Text><Text style={styles.heroTag}>Alışveriş listesi</Text><Text style={styles.heroTag}>Hazırlık takibi</Text></View></View>
  <Image source={require("../../assets/images/meal-studio.jpg")} accessibilityLabel="Yemek stüdyosu menüsü" style={[styles.heroImage,wide&&styles.heroImageWide]} resizeMode="cover"/>

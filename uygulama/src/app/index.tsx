@@ -6,13 +6,14 @@ import {useResponsiveWidth} from "../hooks/use-responsive-width";
 import {useHealthSummary} from "../hooks/use-health-summary";
 import {AppBackdrop,AppIcon,GlassCard,SectionHeader,Ring,WeeklyChart,AppTool,theme,type IconName} from "../components/app-ui";
 
-type Route="/"|"/aktivite"|"/egitim"|"/tansiyon"|"/ilaclarim"|"/sor"|"/su-takibi"|"/beslenme"|"/kalori"|"/yemek-hazirlama"|"/istatistik"|"/profil";
+type Route="/"|"/aktivite"|"/egitim"|"/tansiyon"|"/ilaclarim"|"/sor"|"/su-takibi"|"/beslenme"|"/kalori"|"/yemek-hazirlama"|"/tarifler"|"/istatistik"|"/profil";
 type Tool={route:Route;title:string;detail:string;icon:IconName;accent:string};
 const tools:Tool[]=[
  {route:"/egitim",title:"Hasta eğitimi",detail:"Konu konu öğren",icon:"book",accent:"#CEF0D9"},
  {route:"/kalori",title:"Enerji hesabı",detail:"Kalori ve makro",icon:"energy",accent:"#F5E9CA"},
  {route:"/beslenme",title:"Beslenme günlüğü",detail:"Öğün kaydet",icon:"food",accent:"#DEEBCC"},
- {route:"/yemek-hazirlama",title:"Tarif stüdyosu",detail:"Tarifler ve alışveriş",icon:"recipe",accent:"#F1E3D0"},
+ {route:"/tarifler",title:"Tarif kütüphanesi",detail:"178 tarif · Elimdekiler",icon:"recipe",accent:"#F1E3D0"},
+ {route:"/yemek-hazirlama",title:"Fotoğraflı mutfak",detail:"Adım adım hazırlık",icon:"recipe",accent:"#F1E3D0"},
  {route:"/su-takibi",title:"Su takibi",detail:"Günlük kayıt",icon:"water",accent:"#CEE7E8"},
  {route:"/tansiyon",title:"Tansiyon",detail:"Ölçüm günlüğü",icon:"heart",accent:"#EEDDD8"},
  {route:"/ilaclarim",title:"İlaçlarım",detail:"Plan ve hatırlatma",icon:"pill",accent:"#E4DEEF"},

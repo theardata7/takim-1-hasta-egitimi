@@ -32,7 +32,7 @@ export default function Statistics(){
     </View>
     <SectionHeader title="Beslenme araçları"/>
     <AppTool icon="energy" label="Enerji hesabı" detail="Günlük enerji harcamanı tahmin et" accent="#F2E5C7" onPress={()=>router.navigate("/kalori")}/>
-    <AppTool icon="recipe" label="Tarif stüdyosu" detail="Hazırlık ve porsiyonlar" accent="#F1E3D0" onPress={()=>router.navigate("/yemek-hazirlama")}/>
+    <AppTool icon="recipe" label="Tarif kütüphanesi" detail="178 tarif ve alışveriş" accent="#F1E3D0" onPress={()=>router.navigate("/tarifler")}/>
    </View>
   </View>
   <Text style={s.foot}>Grafik yalnızca tamamlandı olarak kaydedilen hareketleri gösterir. Ölçümlerin tıbbi değerlendirmesi sağlık uzmanına aittir.</Text>

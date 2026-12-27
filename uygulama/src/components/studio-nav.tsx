@@ -12,7 +12,7 @@ export function StudioNav(){
  const path=usePathname();
  // Deep settings and education are still reached from the app, with back navigation.
  if(path==="/auth"||path==="/admin"||path==="/admin-content")return null;
- const active=path==="/account"?"/profil":path==="/tansiyon"||path==="/su-takibi"||path==="/ilaclarim"||path==="/beslenme"||path==="/kalori"?"/istatistik":path;
+ const active=path==="/account"?"/profil":path==="/tansiyon"||path==="/su-takibi"||path==="/ilaclarim"||path==="/beslenme"||path==="/kalori"||path==="/tarifler"||path==="/yemek-hazirlama"?"/istatistik":path;
  return <SafeAreaView edges={["bottom"]} style={s.safe}><View style={s.dock}>{tabs.map(tab=>{
   const current=active===tab.route;
   return <Pressable key={tab.route} accessibilityRole="tab" accessibilityLabel={tab.label} accessibilityState={{selected:current}} onPress={()=>{if(path!==tab.route)router.navigate(tab.route);}} style={({pressed})=>[s.tab,current&&s.active,pressed&&{opacity:.8}]}><AppIcon name={tab.icon} size={21} color={current?theme.ink:"#D8EEE6"}/><Text numberOfLines={1} style={[s.label,current&&s.activeLabel]}>{tab.label}</Text></Pressable>;
