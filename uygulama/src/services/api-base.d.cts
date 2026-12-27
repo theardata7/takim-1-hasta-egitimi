@@ -5,3 +5,5 @@ export function resolveApiBase(options: {
   nativeUrl?: string;
   hostUri?: string | null;
 }): string;
+
+export const PRODUCTION_API: string;

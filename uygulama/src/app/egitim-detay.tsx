@@ -13,44 +13,7 @@ import { fetchPublishedArticle } from "../services/auth-client";
 import veri from "../data/veri.json";
 import benzerler from "../data/benzerler.json";
 
-const icerikler = {
-  "el-hijyeni": {
-    baslik: "El Hijyeni",
-    ikon: "🧼",
-    giris: "El hijyeni, mikropların yayılmasını azaltmaya yardımcı olur.",
-    maddeler: [
-      "Ellerinizi temiz, akan suyla ıslatın ve sabunlayın.",
-      "Avuç içlerini, el sırtlarını, parmak aralarını ve tırnak çevresini ovalayın.",
-      "Ellerinizi en az 20 saniye sabunla ovalayın.",
-      "Temiz suyla durulayın ve temiz havluyla kurulayın.",
-      "Yemek hazırlamadan önce ve tuvaletten sonra ellerinizi temizleyin.",
-    ],
-  },
-  "saglikli-beslenme": {
-    baslik: "Sağlıklı Beslenme",
-    ikon: "🥗",
-    giris: "Dengeli beslenme, vücudun ihtiyaç duyduğu besinleri almasını destekler.",
-    maddeler: [
-      "Günlük öğünlerde farklı sebze ve meyvelere yer verin.",
-      "Tam tahıllı besinleri tercih etmeye çalışın.",
-      "Protein kaynaklarını çeşitlendirin.",
-      "Aşırı tuz ve ilave şeker tüketimini sınırlandırın.",
-      "Gün boyunca yeterli miktarda su tüketin.",
-    ],
-  },
-  "fiziksel-aktivite": {
-    baslik: "Fiziksel Aktivite",
-    ikon: "🏃",
-    giris: "Düzenli hareket, genel sağlığı ve yaşam kalitesini destekler.",
-    maddeler: [
-      "Gün içinde uzun süre hareketsiz kalmamaya çalışın.",
-      "Yürüyüş gibi sevdiğiniz hareketlerle başlayın.",
-      "Aktivite süresini ve yoğunluğunu zamanla artırın.",
-      "Kendi fiziksel kapasitenize uygun hareketleri seçin.",
-      "Kronik hastalığınız varsa egzersiz konusunda sağlık uzmanına danışın.",
-    ],
-  },
-};
+const icons: Record<string,string> = {"el-hijyeni":"🧼","saglikli-beslenme":"🥗","fiziksel-aktivite":"🏃"};
 
 export default function EgitimDetayEkrani() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -86,10 +49,10 @@ export default function EgitimDetayEkrani() {
     };
   }, [id]);
 
-  const kart = veri.kaynakliKartlar.find((item) => item.id === "k01" && item.id === id);
+  const kart = veri.kaynakliKartlar.find((item) => item.id === id);
   const icerik =
     typeof id === "string"
-      ? icerikler[id as keyof typeof icerikler]
+      ? veri.egitimler.find(item => item.id === id)
       : undefined;
   const benzerIds =
     typeof id === "string"
@@ -102,7 +65,7 @@ export default function EgitimDetayEkrani() {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Pressable onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" onPress={() => router.canGoBack() ? router.back() : router.replace("/egitim")}>
           <Text style={styles.back}>← Geri</Text>
         </Pressable>
 
@@ -112,7 +75,7 @@ export default function EgitimDetayEkrani() {
             <View style={styles.card}>
               <Text style={styles.itemText}>{kart.metin}</Text>
             </View>
-            <Text style={styles.sectionTitle}>Kaynaklar</Text>
+            <View style={{marginTop:24}}><Text style={styles.sectionTitle}>Kaynaklar</Text></View>
             <Text selectable style={styles.intro}>{kart.kaynak}</Text>
           </>
         ) : dynamicArticle ? (
@@ -133,7 +96,7 @@ export default function EgitimDetayEkrani() {
           </>
         ) : icerik ? (
           <>
-            <Text style={styles.icon}>{icerik.ikon}</Text>
+            <Text style={styles.icon}>{icons[icerik.id] || "✚"}</Text>
             <Text style={styles.title}>{icerik.baslik}</Text>
             <Text style={styles.intro}>{icerik.giris}</Text>
 
@@ -246,6 +209,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F5F8FC",
   },
   content: {
+    width:"100%", maxWidth:850,alignSelf:"center",
     padding: 22,
     paddingBottom: 40,
   },

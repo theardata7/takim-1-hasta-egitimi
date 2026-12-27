@@ -17,12 +17,15 @@ import Constants from "expo-constants";
 import { resolveApiBase } from "../services/api-base.cjs";
 import { isEmergency } from "../ai/emergency.cjs";
 import { onayIste } from "../lib/onay";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 
 type Mesaj = {
   id: string;
   rol: "kullanici" | "asistan";
   metin: string;
   saat: string;
+  hata?: boolean;
+  yerel?: boolean;
 };
 
 type ApiDurumu = "kontrol" | "hazir" | "kapali";
@@ -84,6 +87,8 @@ const ilkMesaj: Mesaj = {
 };
 
 export default function SorEkrani() {
+  const { width } = useResponsiveWidth();
+  const wide = width >= 850;
   const [mesajlar, setMesajlar] = useState<Mesaj[]>([
     ilkMesaj,
   ]);
@@ -94,11 +99,16 @@ export default function SorEkrani() {
 
   const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
   const mesajIdRef = useRef(0);
+  const sendingRef = useRef(false);
+  const requestEpoch = useRef(0);
+  const [sonHata, setSonHata] = useState("");
+  const [dogrulandi, setDogrulandi] = useState(false);
 
   useEffect(() => {
     let active = true;
+    const epoch = requestEpoch.current;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 12000);
 
     async function apiDurumunuKontrolEt() {
       try {
@@ -107,9 +117,9 @@ export default function SorEkrani() {
           cache: "no-store",
         });
         const data = await response.json();
-        if (active) setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
+        if (active && epoch === requestEpoch.current) setApiDurumu(response.ok && data?.basarili ? "hazir" : "kapali");
       } catch {
-        if (active) setApiDurumu("kapali");
+        if (active && epoch === requestEpoch.current) setApiDurumu("kapali");
       } finally {
         clearTimeout(timeout);
       }
@@ -135,18 +145,19 @@ export default function SorEkrani() {
 
     if (
       !metin ||
-      yukleniyor ||
-      (apiDurumu !== "hazir" && !acilDurum)
+      yukleniyor || sendingRef.current
     ) return;
 
     if (acilDurum) {
       const yeniMesaj: Mesaj = {
+        yerel: true,
         id: `${++mesajIdRef.current}-k`,
         rol: "kullanici",
         metin,
         saat: saatAl(),
       };
       const acilYanit: Mesaj = {
+        yerel: true,
         id: `${++mesajIdRef.current}-a`,
         rol: "asistan",
         metin: "Hemen 112'yi arayın.",
@@ -166,6 +177,10 @@ export default function SorEkrani() {
   }
 
   async function onaylanmisMesajGonder(metin: string) {
+    if (sendingRef.current) return;
+    sendingRef.current = true;
+    requestEpoch.current += 1;
+    setSonHata("");
     const yeniMesaj: Mesaj = {
       id: `${++mesajIdRef.current}-k`,
       rol: "kullanici",
@@ -175,7 +190,8 @@ export default function SorEkrani() {
 
     // Ilk karsilama mesajini gecmise dahil etmiyoruz.
     const gecmis = mesajlar
-      .filter((mesaj) => mesaj.id !== "hosgeldin")
+      .filter((mesaj) => mesaj.id !== "hosgeldin" && !mesaj.hata && !mesaj.yerel)
+      .filter((mesaj) => mesaj.metin.length <= 2000)
       .slice(-10)
       .map((mesaj) => ({
         rol: mesaj.rol,
@@ -186,8 +202,11 @@ export default function SorEkrani() {
     setGirdi("");
     setYukleniyor(true);
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 40000);
     try {
       const yanit = await fetch(apiAdresiniAl(), {
+        signal: controller.signal,
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -231,31 +250,34 @@ export default function SorEkrani() {
         saat: saatAl(),
       };
 
+      setApiDurumu("hazir");
+      setDogrulandi(true);
       setMesajlar((onceki) => [...onceki, cevap]);
     } catch (hata) {
-      if (!(hata instanceof Error) || hata.name === "TypeError") {
+      setDogrulandi(false);
+      setSonHata(metin);
+      if (!(hata instanceof Error) || ["TypeError", "AbortError"].includes(hata.name)) {
         setApiDurumu("kapali");
       }
 
       const hataMetni =
         hata instanceof Error
-          ? hata.message
+          ? hata.name === "AbortError" ? "İstek zaman aşımına uğradı." : hata.message
           : "Bilinmeyen bir hata oluştu.";
 
       const hataMesaji: Mesaj = {
         id: `${++mesajIdRef.current}-h`,
         rol: "asistan",
-        metin:
-          `Şu anda yanıt oluşturamadım. 💙\n\n${hataMetni}\n\n${
-            apiDurumu === "hazir"
-              ? "Biraz sonra tekrar deneyebilirsin."
-              : "API bağlantısı kullanılamıyor. Sunucu ve OpenAI API anahtarını kontrol et."
-          }`,
+        hata: true,
+        metin: `Şu anda yanıt oluşturamadım.\n\n${hataMetni}\n\nSorunu yeniden deneyebilir veya eğitim kartlarını açabilirsin.`,
         saat: saatAl(),
       };
 
-      setMesajlar((onceki) => [...onceki, hataMesaji]);
+      setMesajlar((onceki) => [...onceki.filter(m => m.id !== yeniMesaj.id), hataMesaji]);
+      setGirdi(metin);
     } finally {
+      clearTimeout(timeout);
+      sendingRef.current = false;
       setYukleniyor(false);
     }
   }
@@ -265,20 +287,21 @@ export default function SorEkrani() {
     apiDurumu === "kontrol"
       ? "Bağlantı kontrol ediliyor"
       : apiDurumu === "hazir"
-        ? "API yapılandırıldı"
-        : "Yapay zekâ bağlantısı yok";
-  const gonderilebilir =
-    (apiDurumu === "hazir" || isEmergency(girdi.trim())) && !yukleniyor;
+        ? dogrulandi ? "Yanıt alındı" : "API hazır · soru ile doğrulanır"
+        : "Bağlantı doğrulanamadı";
+  // The status request is advisory. A temporary status error must not lock out a real question.
+  const gonderilebilir = !yukleniyor;
 
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAvoidingView
-        style={styles.ana}
+        style={[styles.ana, wide && styles.anaWide]}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <View style={styles.header}>
           <Pressable
-            onPress={() => router.back()}
+            onPress={() => router.canGoBack() ? router.back() : router.replace("/")}
+            accessibilityRole="button" accessibilityLabel="Ana sayfaya dön"
             style={styles.geriButon}
           >
             <Text style={styles.geriYazi}>‹</Text>
@@ -308,7 +331,7 @@ export default function SorEkrani() {
           </View>
 
           <View style={styles.aiEtiket}>
-            <Text style={styles.aiEtiketYazi}>AI</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="Yeni sohbet" disabled={yukleniyor} onPress={() => {setMesajlar([ilkMesaj]);setGirdi("");setSonHata("");}}><Text style={styles.aiEtiketYazi}>Yeni sohbet +</Text></Pressable>
           </View>
         </View>
 
@@ -324,9 +347,7 @@ export default function SorEkrani() {
                 Şu an bağlanılamıyor
               </Text>
               <Text style={styles.baglantiUyarisiMetni}>
-                Genel sağlık soruları için API sunucusuna erişilemiyor veya
-                sunucuda anahtar yapılandırılmamış. Acil belirtilerde 112&apos;yi
-                arayın.
+                Durum kontrolü başarısız oldu. Sorunu göndererek bağlantıyı tekrar deneyebilir veya eğitim kartlarını açabilirsin. Acil belirtilerde 112&apos;yi arayın.
               </Text>
               <View style={styles.retryActions}>
                 <Pressable accessibilityRole="button" onPress={() => {setApiDurumu("kontrol");setApiKontrolDenemesi(v=>v+1);}} style={styles.retryButton}><Text style={styles.retryText}>Bağlantıyı tekrar kontrol et ↻</Text></Pressable>
@@ -344,18 +365,16 @@ export default function SorEkrani() {
               </View>
 
               <Text style={styles.karsilamaBaslik}>
-                Merhaba! 👋
+                Bugün ne öğrenmek istersin?
               </Text>
 
               <Text style={styles.karsilamaAciklama}>
-                Sağlık hakkında merak ettiklerini sor.
-                Genel sağlık bilgilerini keşfetmene
-                yardımcı olalım.
+                Eğitim kartlarına dayanan Türkçe sağlık bilgileri. Kullanıcı kayıtlarına erişim ve kişisel tanı yoktur.
               </Text>
             </View>
           )}
 
-          {mesajlar.map((mesaj) => {
+          {mesajlar.filter(m => m.id !== "hosgeldin").map((mesaj) => {
             const kullanici = mesaj.rol === "kullanici";
 
             return (
@@ -380,6 +399,7 @@ export default function SorEkrani() {
                     kullanici
                       ? styles.kullaniciMesaji
                       : styles.asistanMesaji,
+                    mesaj.hata && styles.errorMessage,
                   ]}
                 >
                   <Text
@@ -439,6 +459,7 @@ export default function SorEkrani() {
             </View>
           )}
 
+          {!!sonHata && !yukleniyor && <Pressable accessibilityRole="button" onPress={() => mesajGonder(sonHata)} style={styles.retryButton}><Text style={styles.retryText}>Soruyu yeniden dene ↻</Text></Pressable>}
           {yukleniyor && (
             <View style={styles.yukleniyor}>
               <ActivityIndicator color="#0F766E" />
@@ -466,6 +487,8 @@ export default function SorEkrani() {
               onChangeText={setGirdi}
               onSubmitEditing={() => mesajGonder()}
               returnKeyType="send"
+              accessibilityLabel="Sağlık sorunuzu yazın"
+              editable={!yukleniyor}
               maxLength={2000}
             />
 
@@ -476,6 +499,7 @@ export default function SorEkrani() {
                   styles.pasifButon,
               ]}
               disabled={!girdi.trim() || !gonderilebilir}
+              accessibilityRole="button" accessibilityLabel="Soruyu gönder"
               onPress={() => mesajGonder()}
             >
               <Text style={styles.gonderYazi}>➤</Text>
@@ -488,6 +512,8 @@ export default function SorEkrani() {
 }
 
 const styles = StyleSheet.create({
+  anaWide: {width:"100%",maxWidth:1050,alignSelf:"center",borderLeftWidth:1,borderRightWidth:1,borderColor:"#DCE9E4"},
+  errorMessage:{backgroundColor:"#FFF2EC",borderColor:"#EDD0C4"},
   retryActions:{flexDirection:"row",flexWrap:"wrap",gap:9,marginTop:12},
   retryButton:{backgroundColor:"#174940",borderRadius:10,padding:12},
   retryText:{color:"#FFFFFF",fontSize:12,fontWeight:"800"},
@@ -495,7 +521,7 @@ const styles = StyleSheet.create({
   retrySecondaryText:{color:"#1F5C4D",fontSize:12,fontWeight:"800"},
   safe: {
     flex: 1,
-    backgroundColor: "#F5F8FA",
+    backgroundColor: "#F2F7F5",
   },
   ana: {
     flex: 1,
@@ -577,10 +603,12 @@ const styles = StyleSheet.create({
   sohbetIcerik: {
     padding: 16,
     paddingBottom: 30,
+    width:"100%", maxWidth:850, alignSelf:"center",
   },
   karsilama: {
     alignItems: "center",
-    marginTop: 20,
+    backgroundColor:"#174940", borderRadius:24, padding:24,
+    marginTop: 8,
     marginBottom: 22,
   },
   buyukAvatar: {
@@ -598,11 +626,11 @@ const styles = StyleSheet.create({
   karsilamaBaslik: {
     fontSize: 27,
     fontWeight: "900",
-    color: "#123047",
+    color: "#FFFFFF", textAlign:"center",
   },
   karsilamaAciklama: {
     textAlign: "center",
-    color: "#64748B",
+    color: "#D8EDE4",
     fontSize: 14,
     lineHeight: 22,
     marginTop: 10,
@@ -700,7 +728,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: "#E8EEF2",
-    minHeight: 145,
+    minHeight: 132,
   },
   oneriEmoji: {
     fontSize: 26,

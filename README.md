@@ -160,3 +160,8 @@ Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/8
 ## 13 Aralık 2026 doğrulama güncellemesi
 
 Şevval GPT yanıtlarının puanlarını doğruladı; sonuçlar değişmedi. Kullanıcı APK'yı telefona kurup denediğini ve sorun olmadığını bildirdi. GPT ekip tarafından yeterli bulundu; Gemini/Claude karşılaştırması yapılmayacak. Kullanıcı, üç katılımcılı görev bazlı kullanıcı testi ve test sonrası düzeltmelerin tamamlandığını bildirdi. Katılımcı sonuçları ve düzeltme ayrıntıları henüz paylaşılmadı. Production Playwright API ilk 75 testte 60 başarılı, 15 başarısız sonuç verdi; düzeltme ve deployment sonrasında bu 15 senaryonun tekrarında 15/15 başarılı oldu. Otomatik test gerçek katılımcı testi değildir. Ayrıntılar [ilk raporda](./docs/kullanici-test-raporu.md) ve [tekrar CSV'sinde](./docs/test-sonuclari-duzeltme-sonrasi-2026-12-13.csv).
+
+
+## 27 Aralık sürüm adayı
+
+[Final kontrolü, yeni özellikler ve yayın durumu](docs/final-kontrol-2026-12-27.md).

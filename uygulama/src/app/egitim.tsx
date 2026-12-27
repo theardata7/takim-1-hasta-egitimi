@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
+  TextInput,
   ScrollView,
   Pressable,
   StyleSheet,
@@ -14,9 +15,8 @@ import {
   fetchPublishedArticles,
 } from "../services/auth-client";
 
-import veri from "../data/veri.json";
-
-const hipertansiyon = veri.kaynakliKartlar.find((kart) => kart.id === "k01");
+import { educationCards, matchesEducation } from "../data/education-library.cjs";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 
 type PublishedArticle = {
   id: string | number;
@@ -30,48 +30,8 @@ type PublishedAnnouncement = {
   body: string;
 };
 
-const egitimler = [
-  ...(hipertansiyon ? [{
-    id: hipertansiyon.id,
-    baslik: hipertansiyon.konu,
-    aciklama: "Kartı ve bilgi kaynaklarını incele.",
-    ikon: "♥",
-    kategori: "TANSİYON",
-    sure: "1 dk",
-    renk: "#FFE9E9",
-    vurgu: "#9E2045",
-  }] : []),
-  {
-    id: "el-hijyeni",
-    baslik: "El Hijyeni",
-    aciklama: "Doğru el yıkama tekniklerini öğren.",
-    ikon: "🧼",
-    kategori: "KİŞİSEL BAKIM",
-    sure: "3 dk",
-    renk: "#E0F5F0",
-    vurgu: "#0F766E",
-  },
-  {
-    id: "saglikli-beslenme",
-    baslik: "Sağlıklı Beslenme",
-    aciklama: "Dengeli beslenmenin temel ilkelerini keşfet.",
-    ikon: "🥗",
-    kategori: "BESLENME",
-    sure: "5 dk",
-    renk: "#FFF0DB",
-    vurgu: "#C77D22",
-  },
-  {
-    id: "fiziksel-aktivite",
-    baslik: "Fiziksel Aktivite",
-    aciklama: "Hareketli yaşam için ilk adımı at.",
-    ikon: "🏃",
-    kategori: "AKTİF YAŞAM",
-    sure: "4 dk",
-    renk: "#E9E8FF",
-    vurgu: "#6B5BD2",
-  },
-] as const;
+const egitimler = educationCards;
+const categories = ["Tümü", ...new Set(egitimler.map(card=>card.kategori)), "Yeni Eğitim"];
 
 export default function EgitimEkrani() {
   const [articles, setArticles] = useState<PublishedArticle[]>([]);
@@ -79,6 +39,12 @@ export default function EgitimEkrani() {
   const [remoteError, setRemoteError] = useState("");
 
   const [attempt, setAttempt] = useState(0);
+  const [query,setQuery] = useState("");
+  const [category,setCategory] = useState("Tümü");
+  const {width} = useResponsiveWidth();
+  const wide = width >= 800;
+  const visibleCards = egitimler.filter(card=>(category==="Tümü" || card.kategori===category) && matchesEducation(query,card.baslik,card.aciklama,card.kategori));
+  const visibleArticles = articles.filter(article=>(category==="Tümü" || category==="Yeni Eğitim") && matchesEducation(query,article.title,article.body));
 
   useEffect(() => {
     let active = true;
@@ -103,7 +69,8 @@ export default function EgitimEkrani() {
         contentContainerStyle={styles.content}
       >
         <Pressable
-          onPress={() => router.back()}
+          onPress={() => router.canGoBack() ? router.back() : router.replace("/")}
+          accessibilityRole="button"
           style={styles.backButton}
         >
           <Text style={styles.backText}>← Geri</Text>
@@ -124,17 +91,12 @@ export default function EgitimEkrani() {
           </View>
           <Text style={styles.libraryHeroIcon}>✚</Text>
         </View>
-        <View style={styles.banner}>
-          <Text style={styles.bannerIcon}>✨</Text>
-          <View style={styles.bannerContent}>
-            <Text style={styles.bannerTitle}>
-              Bilgi, sağlıklı yaşamın ilk adımı.
-            </Text>
-            <Text style={styles.bannerText}>
-              Bir konu seç ve öğrenmeye başla.
-            </Text>
-          </View>
+        <View style={styles.searchBox}>
+          <Text style={styles.searchIcon}>⌕</Text>
+          <TextInput accessibilityLabel="Eğitimlerde ara" placeholder="Eğitimlerde ara..." placeholderTextColor="#758A87" value={query} onChangeText={setQuery} style={styles.searchInput}/>
+          {!!query && <Pressable accessibilityRole="button" accessibilityLabel="Aramayı temizle" onPress={()=>setQuery("")}><Text style={styles.clear}>✕</Text></Pressable>}
         </View>
+        <View style={styles.filters}>{categories.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:category===name}} onPress={()=>setCategory(name)} style={[styles.filter,category===name&&styles.filterActive]}><Text style={[styles.filterText,category===name&&styles.filterTextActive]}>{name}</Text></Pressable>)}</View>
 
         {announcements.map((announcement) => (
           <View key={String(announcement.id)} style={styles.announcement}>
@@ -157,17 +119,19 @@ export default function EgitimEkrani() {
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Eğitimler</Text>
           <Text style={styles.count}>
-            {egitimler.length + articles.length} içerik
+            {visibleCards.length + visibleArticles.length} içerik
           </Text>
         </View>
 
-        {egitimler.map((egitim) => (
+        <View style={wide ? styles.cardsWide : undefined}>
+        {visibleCards.map((egitim) => (
           <Pressable
             key={egitim.id}
             style={({ pressed }) => [
-              styles.card,
+              styles.card, wide && styles.cardWide,
               pressed && styles.pressed,
             ]}
+            accessibilityRole="button"
             onPress={() =>
               router.push({
                 pathname: "/egitim-detay",
@@ -191,7 +155,7 @@ export default function EgitimEkrani() {
                   { color: egitim.vurgu },
                 ]}
               >
-                {egitim.kategori}
+                {egitim.kategori.toLocaleUpperCase("tr-TR")}{egitim.source?" · KAYNAKLI":""}
               </Text>
               <Text style={styles.cardTitle}>
                 {egitim.baslik}
@@ -208,10 +172,11 @@ export default function EgitimEkrani() {
           </Pressable>
         ))}
 
-        {articles.map((article) => (
+        {visibleArticles.map((article) => (
           <Pressable
             key={`article-${article.id}`}
-            style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.card, wide && styles.cardWide, pressed && styles.pressed]}
             onPress={() =>
               router.push({
                 pathname: "/egitim-detay",
@@ -238,6 +203,8 @@ export default function EgitimEkrani() {
           </Pressable>
         ))}
 
+        </View>
+        {visibleCards.length+visibleArticles.length===0 && <View style={styles.empty}><Text style={styles.cardTitle}>Sonuç bulunamadı.</Text><Text style={styles.cardDescription}>Başka bir kelime veya kategori deneyebilirsin.</Text><Pressable accessibilityRole="button" onPress={()=>{setCategory("Tümü");setQuery("");}}><Text style={styles.backText}>Filtreleri temizle</Text></Pressable></View>}
         <View style={styles.notice}>
           <Text style={styles.noticeText}>
             Bu uygulama tanı veya tedavi önermez.
@@ -250,6 +217,10 @@ export default function EgitimEkrani() {
 }
 
 const styles = StyleSheet.create({
+  searchBox:{backgroundColor:"white",borderRadius:15,paddingHorizontal:14,minHeight:52,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:"#DCE8E4",marginBottom:12},
+  searchIcon:{fontSize:25,color:"#347567"},searchInput:{flex:1,fontSize:15,color:"#163D40",paddingVertical:12},clear:{fontSize:17,color:"#496B63",padding:5},
+  filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:24},filter:{paddingHorizontal:13,paddingVertical:9,borderRadius:18,backgroundColor:"#E5EFEC"},filterActive:{backgroundColor:"#174940"},filterText:{color:"#345D57",fontSize:12,fontWeight:"700"},filterTextActive:{color:"white"},
+  cardsWide:{flexDirection:"row",flexWrap:"wrap",gap:12},cardWide:{flexBasis:"48%",flexGrow:1,marginBottom:0},empty:{padding:20,backgroundColor:"white",borderRadius:20,marginVertical:16},
   libraryHero:{backgroundColor:"#123F46",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
   libraryEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.5},
   libraryHeroTitle:{color:"#FFFFFF",fontSize:23,fontWeight:"900",lineHeight:30,marginTop:9},
