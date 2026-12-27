@@ -614,7 +614,7 @@ export default function IlaclarimEkrani() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F8F7" },
+  safe: { flex: 1, backgroundColor: "#DCEAE4" },
   content: {
     width: "100%",
     maxWidth: 760,
@@ -624,14 +624,14 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   backButton: { alignSelf: "flex-start", paddingVertical: 10, marginBottom: 18 },
-  backText: { color: "#0F766E", fontSize: 16, fontWeight: "800" },
+  backText: { color: "#24665E", fontSize: 16, fontWeight: "800" },
   eyebrow: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.6,
   },
-  title: { color: "#203657", fontSize: 30, fontWeight: "900", marginTop: 8 },
+  title: { color: "#12383D", fontSize: 26, fontWeight: "900", marginTop: 8 },
   subtitle: { color: "#718581", fontSize: 14, lineHeight: 22, marginTop: 8 },
   notice: {
     backgroundColor: "#FFF4E4",
@@ -651,7 +651,7 @@ const styles = StyleSheet.create({
     padding: 14,
     marginTop: 12,
   },
-  statusIcon: { color: "#0F766E", fontSize: 23, marginRight: 12 },
+  statusIcon: { color: "#24665E", fontSize: 23, marginRight: 12 },
   statusCopy: { flex: 1 },
   statusTitle: { color: "#1F504D", fontSize: 12, fontWeight: "900" },
   statusText: { color: "#557B76", fontSize: 12, marginTop: 3 },
@@ -667,10 +667,10 @@ const styles = StyleSheet.create({
     marginTop: 28,
     marginBottom: 14,
   },
-  sectionTitle: { color: "#203657", fontSize: 19, fontWeight: "900" },
+  sectionTitle: { color: "#12383D", fontSize: 19, fontWeight: "900" },
   sectionHint: { color: "#82928E", fontSize: 12, marginTop: 4 },
   addButton: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     borderRadius: 13,
     paddingHorizontal: 15,
     paddingVertical: 11,
@@ -687,7 +687,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   emptyIcon: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 30,
     fontWeight: "700",
     marginBottom: 8,
@@ -701,7 +701,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   retryButton: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 11,
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
   medicineName: { color: "#203B3A", fontSize: 15, fontWeight: "900" },
   medicineMeta: { color: "#84938F", fontSize: 11, marginTop: 4 },
   actionButton: { paddingHorizontal: 8, paddingVertical: 8 },
-  editText: { color: "#0F766E", fontWeight: "800", fontSize: 12 },
+  editText: { color: "#24665E", fontWeight: "800", fontSize: 12 },
   timeRow: {
     minHeight: 46,
     borderTopWidth: 1,
@@ -750,7 +750,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 4,
   },
-  takenButtonDone: { backgroundColor: "#0F766E" },
+  takenButtonDone: { backgroundColor: "#24665E" },
   takenButtonText: { color: "#176B70", fontSize: 11, fontWeight: "900" },
   takenButtonTextDone: { color: "#FFFFFF" },
   deleteButton: {
@@ -778,13 +778,13 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   modalEyebrow: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
   modalTitle: {
-    color: "#203657",
+    color: "#12383D",
     fontSize: 22,
     fontWeight: "900",
     marginTop: 7,
@@ -822,7 +822,7 @@ const styles = StyleSheet.create({
   saveButton: {
     flex: 1,
     minHeight: 48,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
@@ -830,3 +830,4 @@ const styles = StyleSheet.create({
   saveText: { color: "#FFFFFF", fontSize: 14, fontWeight: "900" },
   disabledButton: { opacity: 0.6 },
 });
+

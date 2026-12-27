@@ -299,13 +299,13 @@ export default function SuTakibi() {
 const styles = StyleSheet.create({
   quickMetrics:{flexDirection:"row",gap:12,flexWrap:"wrap",marginBottom:14},
   quickMetricCard:{flex:1,minWidth:145,backgroundColor:"#FFFFFF",borderRadius:19,padding:17,borderWidth:1,borderColor:"#D8E9E5"},
-  quickMetricLabel:{color:"#0F766E",fontSize:10,fontWeight:"900",letterSpacing:1},
-  quickMetricValue:{color:"#163D40",fontSize:22,fontWeight:"900",marginTop:9},
-  quickMetricHint:{color:"#64748B",fontSize:11,marginTop:5},
+  quickMetricLabel:{color:"#24665E",fontSize:10,fontWeight:"900",letterSpacing:1},
+  quickMetricValue:{color:"#12383D",fontSize:22,fontWeight:"900",marginTop:9},
+  quickMetricHint:{color:"#526E66",fontSize:11,marginTop:5},
 
   container: {
     flex: 1,
-    backgroundColor: "#F3F8F7",
+    backgroundColor: "#DCEAE4",
   },
   keyboard: {
     flex: 1,
@@ -321,14 +321,14 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   geriText: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 17,
     fontWeight: "700",
   },
   baslik: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: "900",
-    color: "#163D40",
+    color: "#12383D",
   },
   aciklama: {
     color: "#7C8CA1",
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   kart: {
     borderWidth: 1,
     borderColor: "#275B60",
-    backgroundColor: "#123F46",
+    backgroundColor: "#12383D",
     padding: 20,
     borderRadius: 26,
     marginBottom: 20,
@@ -390,12 +390,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F6F2",
   },
   ekle: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
   },
   azaltYazi: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#0F766E",
+    color: "#24665E",
   },
   ekleYazi: {
     fontSize: 14,
@@ -413,13 +413,13 @@ const styles = StyleSheet.create({
   bilgiBaslik: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 12,
   },
   bilgiDeger: {
     fontSize: 27,
     fontWeight: "900",
-    color: "#0F766E",
+    color: "#24665E",
   },
   bilgiAlt: {
     color: "#7C8CA1",
@@ -431,11 +431,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 14,
     fontSize: 16,
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 12,
   },
   kaydet: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",
@@ -452,3 +452,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 });
+

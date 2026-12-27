@@ -76,21 +76,8 @@ export default function EgitimEkrani() {
           <Text style={styles.backText}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.eyebrow}>SAĞLIK KÜTÜPHANESİ</Text>
-        <Text style={styles.title}>Öğren, keşfet,{"\n"}iyi hisset.</Text>
-        <Text style={styles.subtitle}>
-          Günlük yaşamında kullanabileceğin güvenilir
-          ve anlaşılır sağlık eğitimleri.
-        </Text>
-
-        <View style={styles.libraryHero}>
-          <View style={{flex:1}}>
-            <Text style={styles.libraryEyebrow}>ÖĞRENME MERKEZİ</Text>
-            <Text style={styles.libraryHeroTitle}>Sağlığın hakkında güvenilir bilgiler keşfet.</Text>
-            <Text style={styles.libraryHeroBody}>Kısa eğitim kartlarıyla kendi hızında ilerle. İçerikler tıbbi değerlendirme yerine geçmez.</Text>
-          </View>
-          <Text style={styles.libraryHeroIcon}>✚</Text>
-        </View>
+        <Text style={styles.title}>Eğitim kütüphanesi</Text>
+        <Text style={styles.subtitle}>Sağlık konularını keşfet, eğitimlerde ara.</Text>
         <View style={styles.searchBox}>
           <Text style={styles.searchIcon}>⌕</Text>
           <TextInput accessibilityLabel="Eğitimlerde ara" placeholder="Eğitimlerde ara..." placeholderTextColor="#758A87" value={query} onChangeText={setQuery} style={styles.searchInput}/>
@@ -218,10 +205,10 @@ export default function EgitimEkrani() {
 
 const styles = StyleSheet.create({
   searchBox:{backgroundColor:"white",borderRadius:15,paddingHorizontal:14,minHeight:52,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:"#DCE8E4",marginBottom:12},
-  searchIcon:{fontSize:25,color:"#347567"},searchInput:{flex:1,fontSize:15,color:"#163D40",paddingVertical:12},clear:{fontSize:17,color:"#496B63",padding:5},
-  filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:24},filter:{paddingHorizontal:13,paddingVertical:9,borderRadius:18,backgroundColor:"#E5EFEC"},filterActive:{backgroundColor:"#174940"},filterText:{color:"#345D57",fontSize:12,fontWeight:"700"},filterTextActive:{color:"white"},
+  searchIcon:{fontSize:25,color:"#347567"},searchInput:{flex:1,fontSize:15,color:"#12383D",paddingVertical:12},clear:{fontSize:17,color:"#496B63",padding:5},
+  filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:24},filter:{paddingHorizontal:13,paddingVertical:9,borderRadius:18,backgroundColor:"#E5EFEC"},filterActive:{backgroundColor:"#12383D"},filterText:{color:"#345D57",fontSize:12,fontWeight:"700"},filterTextActive:{color:"white"},
   cardsWide:{flexDirection:"row",flexWrap:"wrap",gap:12},cardWide:{flexBasis:"48%",flexGrow:1,marginBottom:0},empty:{padding:20,backgroundColor:"white",borderRadius:20,marginVertical:16},
-  libraryHero:{backgroundColor:"#123F46",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
+  libraryHero:{backgroundColor:"#12383D",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
   libraryEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.5},
   libraryHeroTitle:{color:"#FFFFFF",fontSize:23,fontWeight:"900",lineHeight:30,marginTop:9},
   libraryHeroBody:{color:"#D1ECE7",fontSize:12,lineHeight:19,marginTop:9},
@@ -229,7 +216,7 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    backgroundColor: "#F3F8F7",
+    backgroundColor: "#DCEAE4",
   },
   content: {
     width:"100%",
@@ -247,7 +234,7 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#0F766E",
+    color: "#24665E",
   },
   eyebrow: {
     fontSize: 12,
@@ -257,10 +244,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: {
-    fontSize: 32,
+    fontSize: 26,
     fontWeight: "900",
     lineHeight: 41,
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 12,
   },
   subtitle: {
@@ -336,7 +323,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#163D40",
+    color: "#12383D",
   },
   count: {
     fontSize: 13,
@@ -381,7 +368,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 6,
   },
   cardDescription: {
@@ -417,3 +404,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 });
+

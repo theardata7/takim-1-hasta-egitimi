@@ -367,20 +367,20 @@ export default function TansiyonEkrani() {
 const styles = StyleSheet.create({
   overview:{flexDirection:"row",flexWrap:"wrap",gap:10,marginBottom:18},
   overviewItem:{flexGrow:1,flexBasis:140,backgroundColor:"#E4F5EF",borderRadius:17,padding:17,borderWidth:1,borderColor:"#C7E8DD"},
-  overviewLabel:{color:"#0F766E",fontSize:10,fontWeight:"900",letterSpacing:0.8},
-  overviewValue:{color:"#163D40",fontSize:25,fontWeight:"900",marginTop:9},
+  overviewLabel:{color:"#24665E",fontSize:10,fontWeight:"900",letterSpacing:0.8},
+  overviewValue:{color:"#12383D",fontSize:25,fontWeight:"900",marginTop:9},
   overviewHint:{color:"#58746E",fontSize:11,marginTop:3},
 
   safe: {
     flex: 1,
-    backgroundColor: "#F3F8F7",
+    backgroundColor: "#DCEAE4",
   },
   keyboard: {
     flex: 1,
   },
   sayfa: {
     flex: 1,
-    backgroundColor: "#F3F8F7",
+    backgroundColor: "#DCEAE4",
   },
   icerik: {
     width: "100%",
@@ -396,17 +396,17 @@ const styles = StyleSheet.create({
   geriYazi: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#0F766E",
+    color: "#24665E",
   },
   baslik: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 8,
   },
   aciklama: {
     fontSize: 15,
-    color: "#64748B",
+    color: "#526E66",
     marginBottom: 24,
     lineHeight: 22,
   },
@@ -416,12 +416,12 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 28,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   kartBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 18,
   },
   etiket: {
@@ -431,18 +431,18 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   input: {
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#F3F8F3",
     borderWidth: 1,
     borderColor: "#CBD5E1",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 17,
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 18,
   },
   kaydetButonu: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     paddingVertical: 16,
     borderRadius: 13,
     alignItems: "center",
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
   bolumBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
     marginBottom: 14,
   },
   bosKart: {
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
     padding: 30,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   bosIkon: {
     fontSize: 32,
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
   },
   bosMetin: {
     fontSize: 14,
-    color: "#64748B",
+    color: "#526E66",
     textAlign: "center",
   },
   retryButton: {
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
   },
   retryText: {
     color: "#FFFFFF",
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
     padding: 18,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   olcumUst: {
     flexDirection: "row",
@@ -506,7 +506,7 @@ const styles = StyleSheet.create({
   },
   tarih: {
     fontSize: 13,
-    color: "#64748B",
+    color: "#526E66",
   },
   silYazi: {
     fontSize: 14,
@@ -524,16 +524,16 @@ const styles = StyleSheet.create({
   deger: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#163D40",
+    color: "#12383D",
   },
   degerEtiket: {
     fontSize: 12,
-    color: "#64748B",
+    color: "#526E66",
     marginTop: 4,
   },
   ayrac: {
     fontSize: 23,
-    color: "#94A3B8",
+    color: "#607D76",
     marginHorizontal: 5,
   },
   nabizKutu: {
@@ -561,3 +561,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+

@@ -512,10 +512,10 @@ export default function SorEkrani() {
 }
 
 const styles = StyleSheet.create({
-  anaWide: {width:"100%",maxWidth:1050,alignSelf:"center",borderLeftWidth:1,borderRightWidth:1,borderColor:"#DCE9E4"},
+  anaWide: {width:"100%",maxWidth:1050,alignSelf:"center",borderLeftWidth:1,borderRightWidth:1,borderColor:"#DCEAE4"},
   errorMessage:{backgroundColor:"#FFF2EC",borderColor:"#EDD0C4"},
   retryActions:{flexDirection:"row",flexWrap:"wrap",gap:9,marginTop:12},
-  retryButton:{backgroundColor:"#174940",borderRadius:10,padding:12},
+  retryButton:{backgroundColor:"#12383D",borderRadius:10,padding:12},
   retryText:{color:"#FFFFFF",fontSize:12,fontWeight:"800"},
   retrySecondary:{backgroundColor:"#E1F2EB",borderRadius:10,padding:12},
   retrySecondaryText:{color:"#1F5C4D",fontSize:12,fontWeight:"800"},
@@ -533,7 +533,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "#E8EEF2",
+    borderBottomColor: "#C6DAD0",
   },
   geriButon: {
     width: 36,
@@ -541,13 +541,13 @@ const styles = StyleSheet.create({
   },
   geriYazi: {
     fontSize: 34,
-    color: "#123047",
+    color: "#12383D",
   },
   avatar: {
     width: 44,
     height: 44,
     borderRadius: 16,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     alignItems: "center",
     justifyContent: "center",
     marginLeft: 8,
@@ -561,7 +561,7 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   headerBaslik: {
-    color: "#123047",
+    color: "#12383D",
     fontSize: 17,
     fontWeight: "900",
   },
@@ -584,7 +584,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#D59B48",
   },
   durumYazi: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 12,
   },
   aiEtiket: {
@@ -594,7 +594,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   aiEtiketYazi: {
-    color: "#0F766E",
+    color: "#24665E",
     fontWeight: "900",
   },
   sohbet: {
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
   },
   karsilama: {
     alignItems: "center",
-    backgroundColor:"#174940", borderRadius:24, padding:24,
+    backgroundColor:"#12383D", borderRadius:24, padding:24,
     marginTop: 8,
     marginBottom: 22,
   },
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 12,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 8,
@@ -686,7 +686,7 @@ const styles = StyleSheet.create({
     borderColor: "#EDF1F4",
   },
   kullaniciMesaji: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     borderBottomRightRadius: 5,
   },
   mesajMetni: {
@@ -699,7 +699,7 @@ const styles = StyleSheet.create({
   },
   saat: {
     fontSize: 10,
-    color: "#94A3B8",
+    color: "#607D76",
     textAlign: "right",
     marginTop: 8,
   },
@@ -712,7 +712,7 @@ const styles = StyleSheet.create({
   oneriBaslik: {
     fontSize: 16,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 14,
   },
   oneriGrid: {
@@ -727,7 +727,7 @@ const styles = StyleSheet.create({
     padding: 15,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#E8EEF2",
+    borderColor: "#C6DAD0",
     minHeight: 132,
   },
   oneriEmoji: {
@@ -737,11 +737,11 @@ const styles = StyleSheet.create({
   oneriKartBaslik: {
     fontSize: 14,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 6,
   },
   oneriSoru: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 11,
     lineHeight: 17,
   },
@@ -751,20 +751,20 @@ const styles = StyleSheet.create({
     padding: 14,
   },
   yukleniyorYazi: {
-    color: "#64748B",
+    color: "#526E66",
     marginLeft: 10,
   },
   altAlan: {
     backgroundColor: "#FFFFFF",
     borderTopWidth: 1,
-    borderTopColor: "#E8EEF2",
+    borderTopColor: "#C6DAD0",
     paddingHorizontal: 15,
     paddingTop: 10,
     paddingBottom: 12,
   },
   uyari: {
     fontSize: 10,
-    color: "#94A3B8",
+    color: "#607D76",
     textAlign: "center",
     marginBottom: 10,
     lineHeight: 15,
@@ -774,7 +774,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     backgroundColor: "#F5F8FA",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
     borderRadius: 20,
     padding: 6,
   },
@@ -785,13 +785,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
-    color: "#123047",
+    color: "#12383D",
   },
   gonderButon: {
     width: 43,
     height: 43,
     borderRadius: 15,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -804,3 +804,4 @@ const styles = StyleSheet.create({
     fontWeight: "900",
   },
 });
+

@@ -270,7 +270,7 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  safe: { flex: 1, backgroundColor: "#DCEAE4" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -283,17 +283,17 @@ const styles = StyleSheet.create({
   muted: { color: "#70817C", fontSize: 14 },
   back: { paddingVertical: 12, marginBottom: 24, alignSelf: "flex-start" },
   backText: { color: "#45655D", fontWeight: "700" },
-  eyebrow: { color: "#1D765F", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
-  title: { color: "#193B33", fontSize: 30, fontWeight: "900", marginTop: 10 },
+  eyebrow: { color: "#24665E", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
+  title: { color: "#12383D", fontSize: 26, fontWeight: "900", marginTop: 10 },
   subtitle: { color: "#70817C", fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 24 },
-  card: { backgroundColor: "#FFFFFF", borderRadius: 22, padding: 20, borderColor: "#E6EEEB", borderWidth: 1, marginBottom: 12 },
+  card: { backgroundColor: "#FFFFFF", borderRadius: 22, padding: 20, borderColor: "#CADDD3", borderWidth: 1, marginBottom: 12 },
   label: { color: "#45655D", fontWeight: "800", fontSize: 13 },
   email: { color: "#203D35", fontSize: 16, marginTop: 8 },
   nameLabel: { marginTop: 22, marginBottom: 8 },
   input: { minHeight: 50, borderRadius: 13, borderColor: "#DFE9E5", borderWidth: 1, paddingHorizontal: 14, color: "#203D35", fontSize: 15 },
   error: { color: "#9E3535", marginTop: 12, fontSize: 13 },
-  success: { color: "#1D765F", marginTop: 12, fontSize: 13 },
-  button: { minHeight: 50, borderRadius: 14, backgroundColor: "#1D765F", alignItems: "center", justifyContent: "center", marginTop: 10, paddingHorizontal: 16 },
+  success: { color: "#24665E", marginTop: 12, fontSize: 13 },
+  button: { minHeight: 50, borderRadius: 14, backgroundColor: "#24665E", alignItems: "center", justifyContent: "center", marginTop: 10, paddingHorizontal: 16 },
   buttonText: { color: "#FFFFFF", fontWeight: "800", fontSize: 14 },
   secondaryButton: { backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#DDE8E4" },
   secondaryText: { color: "#36534B" },
@@ -308,3 +308,4 @@ const styles = StyleSheet.create({
   cancelButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14 },
   cancelText: { color: "#785B5B", fontWeight: "700" },
 });
+

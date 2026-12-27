@@ -1,17 +1,21 @@
 import React from "react";
-import { View, Text, Pressable, StyleSheet, Platform } from "react-native";
+import { View, Text, Pressable, StyleSheet } from "react-native";
 import { router, usePathname } from "expo-router";
-import { useResponsiveWidth } from "../hooks/use-responsive-width";
-
-const links=[["/","Genel bakış"],["/egitim","Eğitim"],["/aktivite","Hareket"],["/beslenme","Beslenme"],["/kalori","Enerji hesabı"],["/sor","Asistan"]] as const;
+import { SafeAreaView } from "react-native-safe-area-context";
+import { AppIcon, theme, type IconName } from "./app-ui";
+const tabs:[{route:"/";label:string;icon:IconName},{route:"/aktivite";label:string;icon:IconName},{route:"/istatistik";label:string;icon:IconName},{route:"/sor";label:string;icon:IconName},{route:"/profil";label:string;icon:IconName}]=[
+ {route:"/",label:"Ana sayfa",icon:"home"},{route:"/aktivite",label:"Hareket",icon:"activity"},
+ {route:"/istatistik",label:"Verilerim",icon:"stats"},{route:"/sor",label:"Asistan",icon:"chat"},
+ {route:"/profil",label:"Profil",icon:"profile"}
+];
 export function StudioNav(){
- const {width}=useResponsiveWidth();
  const path=usePathname();
- if(Platform.OS!=="web"||width<930)return null;
- return <View style={s.bar}><View style={s.inner}>
-  <Pressable accessibilityRole="link" onPress={()=>router.push("/")} style={s.brand}><View style={s.mark}><Text style={s.markText}>İY</Text></View><Text style={s.name}>iyi yaşam.</Text></Pressable>
-  <View style={s.links}>{links.map(([href,label])=><Pressable key={href} accessibilityRole="link" accessibilityState={{selected:path===href}} onPress={()=>router.push(href)} style={[s.link,path===href&&s.active]}><Text style={[s.text,path===href&&s.current]}>{label}</Text></Pressable>)}</View>
-  <Pressable accessibilityRole="link" onPress={()=>router.push("/account")} style={s.account}><Text style={s.accountText}>Hesabım ↗</Text></Pressable>
- </View></View>;
+ // Deep settings and education are still reached from the app, with back navigation.
+ if(path==="/auth"||path==="/admin"||path==="/admin-content")return null;
+ const active=path==="/account"?"/profil":path==="/tansiyon"||path==="/su-takibi"||path==="/ilaclarim"||path==="/beslenme"||path==="/kalori"?"/istatistik":path;
+ return <SafeAreaView edges={["bottom"]} style={s.safe}><View style={s.dock}>{tabs.map(tab=>{
+  const current=active===tab.route;
+  return <Pressable key={tab.route} accessibilityRole="tab" accessibilityLabel={tab.label} accessibilityState={{selected:current}} onPress={()=>{if(path!==tab.route)router.navigate(tab.route);}} style={({pressed})=>[s.tab,current&&s.active,pressed&&{opacity:.8}]}><AppIcon name={tab.icon} size={21} color={current?theme.ink:"#D8EEE6"}/><Text numberOfLines={1} style={[s.label,current&&s.activeLabel]}>{tab.label}</Text></Pressable>;
+ })}</View></SafeAreaView>;
 }
-const s=StyleSheet.create({bar:{backgroundColor:"#F5F1E8",borderBottomWidth:1,borderColor:"#D9D3C7"},inner:{width:"100%",maxWidth:1440,alignSelf:"center",paddingHorizontal:32,height:73,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:14},brand:{flexDirection:"row",alignItems:"center",gap:9},mark:{height:34,width:34,backgroundColor:"#192D39",justifyContent:"center",alignItems:"center"},markText:{fontSize:12,fontWeight:"700",color:"#FFF9EE"},name:{fontFamily:"Georgia",fontSize:25,color:"#192D39",letterSpacing:-1.2},links:{flexDirection:"row",gap:17,alignItems:"center"},link:{paddingVertical:24,borderBottomWidth:2,borderColor:"transparent"},active:{borderColor:"#9E492F"},text:{color:"#56635D",fontSize:13,fontWeight:"600"},current:{color:"#192D39",fontWeight:"700"},account:{padding:10,borderWidth:1,borderColor:"#192D39"},accountText:{fontSize:12,color:"#192D39",fontWeight:"700"}});
+const s=StyleSheet.create({safe:{backgroundColor:"#102F35",borderTopWidth:1,borderTopColor:"#45696A",paddingHorizontal:12,paddingTop:7,paddingBottom:7},dock:{width:"100%",maxWidth:560,alignSelf:"center",flexDirection:"row",gap:4,backgroundColor:"#071F24",padding:5,borderRadius:34,borderWidth:1,borderColor:"#547578"},tab:{flex:1,alignItems:"center",justifyContent:"center",minHeight:50,borderRadius:28,gap:4,paddingHorizontal:2},active:{backgroundColor:"#D9F3E6"},label:{color:"#C0DAD2",fontSize:10,fontWeight:"600"},activeLabel:{color:theme.ink,fontWeight:"700"}});

@@ -230,7 +230,7 @@ export default function AuthScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  safe: { flex: 1, backgroundColor: "#DCEAE4" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -246,21 +246,21 @@ const styles = StyleSheet.create({
     width: 52,
     height: 52,
     borderRadius: 18,
-    backgroundColor: "#1D765F",
+    backgroundColor: "#24665E",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 20,
   },
   brandIconText: { color: "#FFFFFF", fontSize: 25, fontWeight: "800" },
   eyebrow: {
-    color: "#1D765F",
+    color: "#24665E",
     fontSize: 11,
     letterSpacing: 1.4,
     fontWeight: "900",
   },
   title: {
-    color: "#193B33",
-    fontSize: 31,
+    color: "#12383D",
+    fontSize: 26,
     lineHeight: 38,
     fontWeight: "900",
     marginTop: 10,
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: "#FFFFFF",
-    borderColor: "#E6EEEB",
+    borderColor: "#CADDD3",
     borderWidth: 1,
     borderRadius: 24,
     padding: 20,
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
   },
   modeActive: { backgroundColor: "#FFFFFF", elevation: 1 },
   modeText: { color: "#75847F", fontWeight: "700", fontSize: 13 },
-  modeTextActive: { color: "#1D765F" },
+  modeTextActive: { color: "#24665E" },
   fieldGroup: { marginBottom: 18 },
   label: { color: "#36534B", fontSize: 13, fontWeight: "800", marginBottom: 8 },
   input: {
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  checked: { backgroundColor: "#1D765F", borderColor: "#1D765F" },
+  checked: { backgroundColor: "#24665E", borderColor: "#24665E" },
   checkmark: { color: "#FFFFFF", fontWeight: "900", fontSize: 14 },
   termsText: { flex: 1, color: "#64746E", fontSize: 12, lineHeight: 18 },
   errorBox: {
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   submit: {
     minHeight: 54,
     borderRadius: 15,
-    backgroundColor: "#1D765F",
+    backgroundColor: "#24665E",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 4,
@@ -360,3 +360,4 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
 });
+

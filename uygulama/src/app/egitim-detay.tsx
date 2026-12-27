@@ -206,7 +206,7 @@ export default function EgitimDetayEkrani() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F8FC",
+    backgroundColor: "#DCEAE4",
   },
   content: {
     width:"100%", maxWidth:850,alignSelf:"center",
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
   },
   back: {
     fontSize: 16,
-    color: "#147D83",
+    color: "#24665E",
     marginBottom: 24,
     fontWeight: "700",
   },
@@ -224,9 +224,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 14,
   },
   intro: {
@@ -240,12 +240,12 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 22,
     borderWidth: 1,
-    borderColor: "#E5ECF4",
+    borderColor: "#CBDDD3",
   },
   sectionTitle: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 20,
   },
   listRow: {
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   number: {
-    color: "#147D83",
+    color: "#24665E",
     fontWeight: "800",
     fontSize: 15,
   },
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#E5ECF4",
+    borderColor: "#CBDDD3",
     padding: 16,
     flexDirection: "row",
     alignItems: "center",
@@ -282,18 +282,18 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   relatedCategory: {
-    color: "#147D83",
+    color: "#24665E",
     fontSize: 11,
     fontWeight: "700",
     textTransform: "uppercase",
   },
   relatedTitle: {
-    color: "#172B4D",
+    color: "#12383D",
     fontSize: 16,
     fontWeight: "700",
   },
   relatedArrow: {
-    color: "#147D83",
+    color: "#24665E",
     fontSize: 26,
     marginLeft: 12,
   },

@@ -846,7 +846,7 @@ const sonuclar = useMemo(() => {
 }
 
 const styles = StyleSheet.create({
-  nutritionHero:{backgroundColor:"#123F46",padding:23,borderRadius:26,marginBottom:20},
+  nutritionHero:{backgroundColor:"#12383D",padding:23,borderRadius:26,marginBottom:20},
   nutritionEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.2},
   nutritionTitle:{color:"#FFFFFF",fontSize:25,fontWeight:"900",marginTop:10},
   nutritionBody:{color:"#C6E7E1",fontSize:13,lineHeight:20,marginTop:9},
@@ -866,17 +866,17 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
   },
   geri: {
-    color: "#0F766E",
+    color: "#24665E",
     fontWeight: "700",
     marginBottom: 20,
   },
   baslik: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
   },
   altBaslik: {
-    color: "#64748B",
+    color: "#526E66",
     marginTop: 8,
     marginBottom: 24,
   },
@@ -905,34 +905,34 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   kucuk: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 12,
     fontWeight: "800",
   },
   buyuk: {
     fontSize: 34,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
     marginVertical: 12,
   },
   birim: {
     fontSize: 15,
-    color: "#94A3B8",
+    color: "#607D76",
   },
   cubuk: {
     height: 12,
-    backgroundColor: "#E2E8F0",
+    backgroundColor: "#CBDDD3",
     borderRadius: 20,
     overflow: "hidden",
   },
   doluluk: {
     height: "100%",
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     borderRadius: 20,
   },
   kalan: {
     marginTop: 10,
-    color: "#0F766E",
+    color: "#24665E",
     fontWeight: "700",
   },
   makrolar: {
@@ -948,13 +948,13 @@ const styles = StyleSheet.create({
     padding: 11,
   },
   makroEtiket: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.3,
   },
   makroDeger: {
-    color: "#123047",
+    color: "#12383D",
     fontSize: 15,
     fontWeight: "800",
     marginTop: 5,
@@ -1004,12 +1004,12 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   hizliYemek: {
-    color: "#123047",
+    color: "#12383D",
     fontSize: 12,
     fontWeight: "700",
   },
   hizliDetay: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 10,
     marginTop: 5,
   },
@@ -1019,7 +1019,7 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: "#DCE6EA",
+    borderColor: "#CBDDD3",
     backgroundColor: "#FFFFFF",
     borderRadius: 22,
     paddingVertical: 9,
@@ -1027,7 +1027,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   chipSelected: {
-    borderColor: "#0F766E",
+    borderColor: "#24665E",
     backgroundColor: "#E4F6F2",
   },
   chipText: {
@@ -1036,22 +1036,22 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   chipTextSelected: {
-    color: "#0F766E",
+    color: "#24665E",
   },
   bolum: {
     fontSize: 19,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 14,
   },
   input: {
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: "#DCE6EA",
+    borderColor: "#CBDDD3",
     borderRadius: 15,
     padding: 16,
     fontSize: 16,
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 12,
   },
   sonucKutusu: {
@@ -1061,7 +1061,7 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   sonucBaslik: {
-    color: "#64748B",
+    color: "#526E66",
     fontWeight: "700",
     marginBottom: 10,
   },
@@ -1073,12 +1073,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   yemekAdi: {
-    color: "#123047",
+    color: "#12383D",
     fontWeight: "700",
     fontSize: 14,
   },
   yemekKalori: {
-    color: "#64748B",
+    color: "#526E66",
     marginTop: 5,
     fontSize: 12,
   },
@@ -1089,22 +1089,22 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   arti: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 25,
   },
   secimBaslik: {
     fontSize: 18,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
   },
   degistir: {
-    color: "#0F766E",
+    color: "#24665E",
     marginTop: 8,
     marginBottom: 20,
   },
   etiket: {
     fontWeight: "700",
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 10,
   },
   inputError: {
@@ -1122,7 +1122,7 @@ const styles = StyleSheet.create({
   hesapKalori: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#0F766E",
+    color: "#24665E",
     marginBottom: 10,
   },
   hesapMakro: {
@@ -1136,7 +1136,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   hesapKaynak: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
@@ -1148,7 +1148,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#D8E9E4",
   },
   nutrientToggleText: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1201,7 +1201,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   buton: {
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     padding: 18,
     borderRadius: 15,
     alignItems: "center",
@@ -1219,14 +1219,14 @@ const styles = StyleSheet.create({
   },
   bosYazi: {
     textAlign: "center",
-    color: "#94A3B8",
+    color: "#607D76",
   },
   retryButton: {
     marginTop: 14,
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#0F766E",
+    backgroundColor: "#24665E",
     alignSelf: "center",
   },
   retryText: {
@@ -1245,7 +1245,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   ogunBaslik: {
-    color: "#0F766E",
+    color: "#24665E",
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 8,
@@ -1256,9 +1256,10 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   uyari: {
-    color: "#94A3B8",
+    color: "#607D76",
     fontSize: 11,
     lineHeight: 18,
     marginTop: 20,
   },
 });
+
