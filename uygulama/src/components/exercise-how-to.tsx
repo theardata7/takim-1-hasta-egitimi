@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View, Platform } from "react-native";
 import Svg, { Circle, Ellipse, Line, Path, Rect, G, Text as SvgText } from "react-native-svg";
 import type { ExercisePlan } from "../data/activity-program.cjs";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { getExerciseGuide, type ExercisePose } from "../data/exercise-guides.cjs";
 
 type P = [number,number];
@@ -77,8 +78,8 @@ function configure(poseName:ExercisePose,other:ExercisePose,diagram:string):Pose
  if(diagram==="wallPlank"&&other==="wallPlank")return wallStart;
  return POSES[poseName];
 }
-function Stage({pose, supportType, label, heel, cue}:{pose:Pose;supportType:string;label:string;heel?:boolean;cue?:string}){
- return <Svg width="100%" height={254} viewBox="0 0 160 200" accessibilityLabel={label}>
+function Stage({pose, supportType, label, heel, cue, tall=false}:{pose:Pose;supportType:string;label:string;heel?:boolean;cue?:string;tall?:boolean}){
+ return <Svg width="100%" height={tall?320:254} viewBox="0 0 160 200" accessibilityLabel={label}>
   <Rect x={0} y={0} width={160} height={200} fill="#EAE5DA"/>
   {[20,40,60,80,100,120,140].map(n=><Line key={"v"+n} x1={n} y1={8} x2={n} y2={186} stroke="#DAD5C9" strokeWidth={.45}/>)}
   {[20,40,60,80,100,120,140,160,180].map(n=><Line key={"h"+n} x1={8} y1={n} x2={152} y2={n} stroke="#DAD5C9" strokeWidth={.45}/>)}
@@ -96,6 +97,8 @@ function Stage({pose, supportType, label, heel, cue}:{pose:Pose;supportType:stri
 }
 export function ExerciseHowTo({movement}:{movement:ExercisePlan}){
  const guide=getExerciseGuide(movement.name);
+ const {width}=useResponsiveWidth();
+ const wide=width>=1060;
  const [playing,setPlaying]=useState(false),[phase,setPhase]=useState(1);
  useEffect(()=>{if(!playing)return;const timer=setInterval(()=>setPhase(p=>(p+.035)%2),55);return ()=>clearInterval(timer);},[playing]);
  if(!guide)return <View><Text style={s.title}>Hareket rehberi</Text><Text style={s.stepText}>{movement.form}</Text></View>;
@@ -105,15 +108,16 @@ export function ExerciseHowTo({movement}:{movement:ExercisePlan}){
  const eased=t*t*(3-2*t);
  return <View style={s.container}>
   <View style={s.heading}><Text style={s.title}>Hareket atölyesi</Text><Text style={s.note}>Görsel egzersiz rehberi</Text></View>
+  <View style={[s.workbench,wide&&s.workbenchWide]}><View style={[s.visual,wide&&{flex:1.8}]}>
   <View style={s.frames}>
-   <View style={s.frame}><Text style={s.frameLabel}>Başlangıç</Text><Stage pose={start} supportType={guide.support} label={movement.name+" başlangıç"}/></View>
-   <View style={s.frame}><Text style={s.frameLabel}>{playing?"Yavaş gösterim":"Hareket"}</Text><Stage pose={mixPose(start,end,eased)} supportType={guide.support} label={movement.name+" hareket pozu"} heel={guide.endPose==="tiptoe"&&t>.75} cue={guide.diagram}/></View>
+   <View style={s.frame}><Text style={s.frameLabel}>Başlangıç</Text><Stage pose={start} supportType={guide.support} label={movement.name+" başlangıç"} tall={wide}/></View>
+   <View style={s.frame}><Text style={s.frameLabel}>{playing?"Yavaş gösterim":"Hareket"}</Text><Stage pose={mixPose(start,end,eased)} supportType={guide.support} label={movement.name+" hareket pozu"} heel={guide.endPose==="tiptoe"&&t>.75} cue={guide.diagram} tall={wide}/></View>
   </View>
   <View style={s.controls}><Pressable accessibilityRole="button" onPress={()=>{if(!playing)setPhase(0);setPlaying(v=>!v);}} style={s.play}><Text style={s.playText}>{playing?"Ⅱ  Duraklat":"▶  Yavaş gösterimi oynat"}</Text></Pressable><Pressable accessibilityRole="button" onPress={()=>{setPlaying(false);setPhase(1);}} style={s.reset}><Text style={s.resetText}>Hareket pozu ↻</Text></Pressable></View>
   <Text style={s.note}>Eğitim amaçlı stilize çizim; hareket aralığı ve hızı kişiye göre değişebilir.</Text>
-  <View style={s.steps}>{guide.steps.map((step,index)=><View key={step} style={s.step}><Text style={s.stepNumber}>{String(index+1).padStart(2,"0")}</Text><Text style={s.stepText}>{step}</Text></View>)}</View>
+  </View><View style={[s.steps,wide&&{flex:1,minWidth:0}]}>{guide.steps.map((step,index)=><View key={step} style={s.step}><Text style={s.stepNumber}>{String(index+1).padStart(2,"0")}</Text><Text style={s.stepText}>{step}</Text></View>)}</View></View>
  </View>;
 }
 const s=StyleSheet.create({
- container:{width:"100%",gap:13},heading:{gap:3},title:{color:"#192D39",fontSize:24,fontFamily:Platform.OS==="web"?"Georgia":Platform.OS==="ios"?"Georgia":"serif"},note:{color:"#5A655E",fontSize:12,lineHeight:18},frames:{flexDirection:"row",gap:8},frame:{flex:1,minWidth:0,borderWidth:1,borderColor:"#D9D3C7",backgroundColor:"#EAE5DA"},frameLabel:{backgroundColor:"#FFFDFA",color:"#192D39",fontSize:12,fontWeight:"700",padding:10},controls:{flexDirection:"row",flexWrap:"wrap",gap:8},play:{backgroundColor:"#192D39",padding:13,flexGrow:1,alignItems:"center"},playText:{color:"#FFF9EE",fontSize:13,fontWeight:"700"},reset:{borderWidth:1,borderColor:"#192D39",padding:12,alignItems:"center"},resetText:{color:"#192D39",fontSize:12,fontWeight:"700"},steps:{gap:0,borderTopWidth:1,borderColor:"#D9D3C7"},step:{flexDirection:"row",alignItems:"flex-start",gap:14,paddingVertical:13,borderBottomWidth:1,borderColor:"#D9D3C7"},stepNumber:{fontFamily:Platform.OS==="web"?"Georgia":"serif",fontSize:22,color:"#9E492F",minWidth:30},stepText:{flex:1,color:"#37494C",fontSize:14,lineHeight:22}
+ container:{width:"100%",gap:13},workbench:{gap:14},workbenchWide:{flexDirection:"row",alignItems:"flex-start",gap:22},visual:{gap:10,minWidth:0},heading:{gap:3},title:{color:"#192D39",fontSize:24,fontFamily:Platform.OS==="web"?"Georgia":Platform.OS==="ios"?"Georgia":"serif"},note:{color:"#5A655E",fontSize:12,lineHeight:18},frames:{flexDirection:"row",gap:8},frame:{flex:1,minWidth:0,borderWidth:1,borderColor:"#D9D3C7",backgroundColor:"#EAE5DA"},frameLabel:{backgroundColor:"#FFFDFA",color:"#192D39",fontSize:12,fontWeight:"700",padding:10},controls:{flexDirection:"row",flexWrap:"wrap",gap:8},play:{backgroundColor:"#192D39",padding:13,flexGrow:1,alignItems:"center"},playText:{color:"#FFF9EE",fontSize:13,fontWeight:"700"},reset:{borderWidth:1,borderColor:"#192D39",padding:12,alignItems:"center"},resetText:{color:"#192D39",fontSize:12,fontWeight:"700"},steps:{gap:0,borderTopWidth:1,borderColor:"#D9D3C7"},step:{flexDirection:"row",alignItems:"flex-start",gap:14,paddingVertical:13,borderBottomWidth:1,borderColor:"#D9D3C7"},stepNumber:{fontFamily:Platform.OS==="web"?"Georgia":"serif",fontSize:22,color:"#9E492F",minWidth:30},stepText:{flex:1,color:"#37494C",fontSize:14,lineHeight:22}
 });
