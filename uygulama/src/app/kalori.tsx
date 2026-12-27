@@ -1,426 +1,70 @@
-
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-} from "react-native";
+import React, { useRef, useState } from "react";
+import { View, Text, ScrollView, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
+import { estimateEnergy, type EnergyErrors, type EnergyResult, type EnergyInput } from "../data/energy-calculator.cjs";
 
-type Cinsiyet = "erkek" | "kadin";
-type Aktivite = "az" | "hafif" | "orta" | "yuksek";
-type Hedef = "koruma" | "verme" | "alma";
-
-const aktiviteKatsayilari: Record<Aktivite, number> = {
-  az: 1.2,
-  hafif: 1.375,
-  orta: 1.55,
-  yuksek: 1.725,
-};
+type Goal = "koruma" | "verme" | "alma";
+const ink="#192D39", paper="#F5F1E8", line="#D9D3C7", accent="#9E492F";
+const serif=Platform.OS==="web"?"Georgia":Platform.OS==="ios"?"Georgia":"serif";
+const activities = [["az","Hareketsiz","Çoğunlukla oturarak"],["hafif","Hafif aktif","Az hareket"],["orta","Orta aktif","Düzenli hareket"],["yuksek","Çok aktif","Yoğun günlük hareket"]] as const;
+const goals = [["koruma","Koruma"],["verme","Kilo verme"],["alma","Kilo alma"]] as const;
+const format=(n:number)=>n.toLocaleString("tr-TR");
 
 export default function KaloriEkrani() {
-  const [yas, setYas] = useState("");
-  const [boy, setBoy] = useState("");
-  const [kilo, setKilo] = useState("");
-
-  const [cinsiyet, setCinsiyet] = useState<Cinsiyet>("erkek");
-  const [aktivite, setAktivite] = useState<Aktivite>("hafif");
-  const [hedef, setHedef] = useState<Hedef>("koruma");
-
-  const [sonuc, setSonuc] = useState<null | {
-    bmr: number;
-    tdee: number;
-    kalori: number;
-    protein: number;
-    karbonhidrat: number;
-    yag: number;
-  }>(null);
-
-  function hesapla() {
-    const y = Number(yas.replace(",", "."));
-    const b = Number(boy.replace(",", "."));
-    const k = Number(kilo.replace(",", "."));
-
-    if (
-      !Number.isInteger(y) ||
-      !Number.isFinite(b) ||
-      !Number.isFinite(k) ||
-      y < 18 || y > 100 ||
-      b < 100 || b > 230 ||
-      k < 30 || k > 350
-    ) {
-      Alert.alert(
-        "Bilgileri kontrol et",
-        "18-100 yaşında tam sayı, 100-230 cm boy ve 30-350 kg aralığında geçerli bilgiler gir."
-      );
-      return;
-    }
-
-    // Mifflin-St Jeor formülü
-    const bmr =
-      10 * k + 6.25 * b - 5 * y +
-      (cinsiyet === "erkek" ? 5 : -161);
-
-    const tdee = bmr * aktiviteKatsayilari[aktivite];
-
-    const kalori =
-      hedef === "verme" ? tdee - 300 :
-      hedef === "alma" ? tdee + 300 :
-      tdee;
-
-    // Örnek makro dağılımı: %25 / %50 / %25
-    const protein = (kalori * 0.25) / 4;
-    const karbonhidrat = (kalori * 0.5) / 4;
-    const yag = (kalori * 0.25) / 9;
-
-    setSonuc({
-      bmr: Math.round(bmr),
-      tdee: Math.round(tdee),
-      kalori: Math.round(kalori),
-      protein: Math.round(protein),
-      karbonhidrat: Math.round(karbonhidrat),
-      yag: Math.round(yag),
-    });
-  }
-
-  return (
-    <SafeAreaView style={styles.container}>
-      <KeyboardAvoidingView
-        style={styles.keyboard}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Pressable onPress={() => router.back()}>
-          <Text style={styles.back}>← Geri</Text>
-        </Pressable>
-
-        <Text style={styles.eyebrow}>BESLENME ARAÇLARI</Text>
-        <Text style={styles.title}>Kalori ve{"\n"}Makro Hesapla 🥗</Text>
-        <Text style={styles.subtitle}>
-          Günlük enerji ihtiyacını ve örnek makro
-          dağılımını keşfet.
-        </Text>
-
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Vücut bilgilerin</Text>
-
-          <Text style={styles.label}>Yaş</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Örn: 25"
-            keyboardType="numeric"
-            value={yas}
-            onChangeText={(value) => {
-              setYas(value);
-              setSonuc(null);
-            }}
-            maxLength={3}
-          />
-
-          <Text style={styles.label}>Boy (cm)</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Örn: 178"
-            keyboardType="numeric"
-            value={boy}
-            onChangeText={(value) => {
-              setBoy(value);
-              setSonuc(null);
-            }}
-            maxLength={5}
-          />
-
-          <Text style={styles.label}>Kilo (kg)</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Örn: 80"
-            keyboardType="numeric"
-            value={kilo}
-            onChangeText={(value) => {
-              setKilo(value);
-              setSonuc(null);
-            }}
-            maxLength={5}
-          />
-
-          <Text style={styles.label}>Hesaplama formülü</Text>
-          <View style={styles.options}>
-            {([
-              ["erkek", "Erkek"],
-              ["kadin", "Kadın"],
-            ] as const).map(([value, label]) => (
-              <Pressable
-                key={value}
-                style={[
-                  styles.option,
-                  cinsiyet === value && styles.selected,
-                ]}
-                onPress={() => {
-                  setCinsiyet(value);
-                  setSonuc(null);
-                }}
-              >
-                <Text
-                  style={[
-                    styles.optionText,
-                    cinsiyet === value && styles.selectedText,
-                  ]}
-                >
-                  {label}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-
-          <Text style={styles.label}>Aktivite düzeyi</Text>
-          {([
-            ["az", "Hareketsiz"],
-            ["hafif", "Hafif aktif"],
-            ["orta", "Orta aktif"],
-            ["yuksek", "Çok aktif"],
-          ] as const).map(([value, label]) => (
-            <Pressable
-              key={value}
-              style={[
-                styles.choice,
-                aktivite === value && styles.choiceSelected,
-              ]}
-              onPress={() => {
-                setAktivite(value);
-                setSonuc(null);
-              }}
-            >
-              <Text style={styles.choiceText}>{label}</Text>
-              <Text>{aktivite === value ? "🟢" : "⚪"}</Text>
-            </Pressable>
-          ))}
-
-          <Text style={styles.label}>Hedef</Text>
-          {([
-            ["koruma", "Kilomu korumak"],
-            ["verme", "Kilo vermek"],
-            ["alma", "Kilo almak"],
-          ] as const).map(([value, label]) => (
-            <Pressable
-              key={value}
-              style={[
-                styles.choice,
-                hedef === value && styles.choiceSelected,
-              ]}
-              onPress={() => {
-                setHedef(value);
-                setSonuc(null);
-              }}
-            >
-              <Text style={styles.choiceText}>{label}</Text>
-              <Text>{hedef === value ? "🟢" : "⚪"}</Text>
-            </Pressable>
-          ))}
-
-          <Pressable style={styles.button} onPress={hesapla}>
-            <Text style={styles.buttonText}>Hesapla →</Text>
-          </Pressable>
-        </View>
-
-        {sonuc && (
-          <View style={styles.resultCard}>
-            <Text style={styles.resultEyebrow}>TAHMİNİ GÜNLÜK HEDEF</Text>
-            <Text style={styles.calories}>
-              {sonuc.kalori.toLocaleString("tr-TR")}
-            </Text>
-            <Text style={styles.unit}>kcal / gün</Text>
-
-            <View style={styles.divider} />
-
-            <Text style={styles.resultLine}>
-              Bazal metabolizma: {sonuc.bmr} kcal
-            </Text>
-            <Text style={styles.resultLine}>
-              Koruma kalorisi: {sonuc.tdee} kcal
-            </Text>
-
-            <Text style={styles.macroTitle}>Örnek makro dağılımı</Text>
-
-            <View style={styles.macroRow}>
-              <View style={[styles.macro, { backgroundColor: "#E4F6F2" }]}>
-                <Text style={styles.macroEmoji}>🥩</Text>
-                <Text style={styles.macroValue}>{sonuc.protein} g</Text>
-                <Text style={styles.macroLabel}>Protein</Text>
-              </View>
-              <View style={[styles.macro, { backgroundColor: "#FFF1DF" }]}>
-                <Text style={styles.macroEmoji}>🍞</Text>
-                <Text style={styles.macroValue}>{sonuc.karbonhidrat} g</Text>
-                <Text style={styles.macroLabel}>Karb.</Text>
-              </View>
-              <View style={[styles.macro, { backgroundColor: "#EBEAFF" }]}>
-                <Text style={styles.macroEmoji}>🥑</Text>
-                <Text style={styles.macroValue}>{sonuc.yag} g</Text>
-                <Text style={styles.macroLabel}>Yağ</Text>
-              </View>
-            </View>
-          </View>
-        )}
-
-        <View style={styles.notice}>
-          <Text style={styles.noticeText}>
-            Hesaplamalar yetişkinler için genel tahminlerdir.
-            Aktivite katsayıları ve makro oranları kişisel
-            gereksinimleri tam yansıtmayabilir. Bu araç
-            tıbbi veya kişiye özel diyet önerisi sunmaz.
-          </Text>
-        </View>
-      </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  );
+ const {width}=useResponsiveWidth(), wide=width>=950;
+ const [input,setInput]=useState<EnergyInput>({age:"",height:"",weight:"",sex:"erkek",activity:"hafif"});
+ const [goal,setGoal]=useState<Goal>("koruma");
+ const [errors,setErrors]=useState<EnergyErrors>({});
+ const [result,setResult]=useState<EnergyResult|null>(null);
+ const [showMacros,setShowMacros]=useState(false);
+ const scroll=useRef<ScrollView>(null);
+ function change<K extends keyof EnergyInput>(key:K,value:EnergyInput[K]) {
+  setInput(previous=>({...previous,[key]:value})); setResult(null); setShowMacros(false); setErrors({});
+ }
+ function calculate(){
+  const estimate=estimateEnergy(input);
+  if(!estimate.ok){setErrors(estimate.errors);setResult(null);setShowMacros(false);scroll.current?.scrollTo({y:0,animated:true});return;}
+  setErrors({});setResult(estimate);setShowMacros(false);
+  if(!wide) requestAnimationFrame(()=>scroll.current?.scrollToEnd({animated:true}));
+ }
+ return <SafeAreaView style={s.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":undefined}>
+  <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.page,wide&&s.pageWide]}>
+   <Pressable onPress={()=>router.canGoBack()?router.back():router.replace("/")} accessibilityRole="button"><Text style={s.back}>← Ana araçlar</Text></Pressable>
+   <View style={s.header}><Text style={s.kicker}>BESLENME / ENERJİ</Text><Text style={[s.title,wide&&{fontSize:60,lineHeight:68}]}>Vücudunun enerji dengesi.</Text><Text style={s.sub}>Günlük enerji harcamanın yaklaşık hesabı. Bilgilerin cihazında kalır.</Text></View>
+   <View style={[s.workspace,wide&&s.row]}>
+    <View style={[s.form,wide&&{flex:1.25}]}>
+     <Text style={s.section}>Ölçülerin</Text>
+     <View style={s.fields}>{([["age","Yaş","yıl","30"],["height","Boy","cm","175"],["weight","Ağırlık","kg","70"]] as const).map(([key,label,unit,placeholder])=><View key={key} style={s.field}>
+      <Text style={s.label}>{label}</Text><View style={[s.inputWrap,errors[key]&&s.invalid]}><TextInput accessibilityLabel={label+" ("+unit+")"} style={s.input} placeholder={placeholder} placeholderTextColor="#8C918D" keyboardType="decimal-pad" value={input[key]} onChangeText={v=>change(key,v)} maxLength={7}/><Text style={s.unit}>{unit}</Text></View>{errors[key]&&<Text accessibilityRole="alert" style={s.error}>{errors[key]}</Text>}
+     </View>)}</View>
+     <Text style={s.label}>Formül</Text><View style={s.chips}>{(["erkek","kadin"] as const).map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:input.sex===value}} onPress={()=>change("sex",value)} style={[s.chip,input.sex===value&&s.selected]}><Text style={[s.chipText,input.sex===value&&s.selectedText]}>{value==="erkek"?"Erkek":"Kadın"}</Text></Pressable>)}</View>
+     <Text style={s.label}>Günlük aktivite</Text><View style={s.activityGrid}>{activities.map(([value,label,detail])=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:input.activity===value}} onPress={()=>change("activity",value)} style={[s.choice,input.activity===value&&s.choiceSelected]}><View style={s.choiceTop}><Text style={s.choiceText}>{label}</Text><View style={[s.radio,input.activity===value&&s.radioOn]}/></View><Text style={s.choiceDetail}>{detail}</Text></Pressable>)}</View>
+     <Text style={s.label}>Hedefin</Text><View style={s.chips}>{goals.map(([value,label])=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:goal===value}} onPress={()=>setGoal(value)} style={[s.chip,goal===value&&s.selected]}><Text style={[s.chipText,goal===value&&s.selectedText]}>{label}</Text></Pressable>)}</View>
+     {!!Object.keys(errors).length&&<Text accessibilityRole="alert" style={s.errorBox}>{errors.form||"İşaretlenen ölçüleri kontrol edip tekrar hesapla."}</Text>}
+     <Pressable accessibilityRole="button" style={({pressed})=>[s.submit,pressed&&{opacity:.8}]} onPress={calculate}><Text style={s.submitText}>Enerjimi hesapla</Text><Text style={s.submitText}>↗</Text></Pressable>
+    </View>
+    <View style={[s.result,wide&&{flex:1}]}>
+     <Text style={s.resultLabel}>GÜNLÜK ENERJİ TAHMİNİ</Text>
+     <View accessibilityLiveRegion="polite">
+      <Text style={s.big}>{result?format(result.tdee):"—"}</Text><Text style={s.resultUnit}>kcal / gün · mevcut ağırlığı koruma tahmini</Text>
+      {result?<><View style={s.rule}/><View style={s.stat}><Text style={s.statLabel}>Dinlenme enerjisi (BMR)</Text><Text style={s.statValue}>{format(result.bmr)} kcal</Text></View><View style={s.stat}><Text style={s.statLabel}>Aktivite katsayısı</Text><Text style={s.statValue}>× {String(result.factor).replace(".",",")}</Text></View><View style={s.rule}/><Text style={s.resultCopy}>{goal==="koruma"?"Bu değer mevcut ağırlığın korunması için genel bir harcama tahminidir.":"Kilo değişimi için güvenli enerji hedefi kişiden kişiye değişir. Bu sonuç bir kilo alma/verme reçetesi değildir; sağlık uzmanıyla değerlendirilmelidir."}</Text>
+       <Pressable accessibilityRole="button" accessibilityState={{expanded:showMacros}} onPress={()=>setShowMacros(v=>!v)} style={s.macroButton}><Text style={s.macroToggle}>{showMacros?"Örnek dağılımı gizle −":"Örnek makro dağılımı +"}</Text></Pressable>
+       {showMacros&&<View><Text style={s.resultCopy}>Yalnızca enerji hesabının %25 / %50 / %25 dağılımına matematiksel örnek; kişisel beslenme hedefi değildir.</Text><View style={s.macroBar}><View style={{flex:1,backgroundColor:"#CB775A"}}/><View style={{flex:2,backgroundColor:"#E7D6AE"}}/><View style={{flex:1,backgroundColor:"#88A79B"}}/></View>{([["Protein",result.macros.protein],["Karbonhidrat",result.macros.carbohydrate],["Yağ",result.macros.fat]] as const).map(([name,val])=><View key={name} style={s.stat}><Text style={s.statLabel}>{name}</Text><Text style={s.statValue}>{val} g</Text></View>)}</View>}
+      </>:<Text style={s.empty}>Ölçülerini gir, aktivite düzeyini seç ve hesapla. Sonuç burada anında görünecek.</Text>}
+     </View>
+     <Text style={s.formula}>Mifflin–St Jeor · BMR × aktivite katsayısı</Text>
+    </View>
+   </View>
+   <Text style={s.note}>18 yaş ve üzeri yetişkinler için genel eğitim aracıdır. Gebelik, emzirme veya sağlık durumlarına özel değerlendirme yapmaz. Tıbbi görüş ya da kişisel diyet yerine geçmez.</Text>
+  </ScrollView>
+ </KeyboardAvoidingView></SafeAreaView>;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F6F9FC" },
-  keyboard: { flex: 1 },
-  content: { padding: 22, paddingBottom: 45 },
-  back: {
-    fontSize: 16, color: "#2859A8",
-    fontWeight: "700", marginBottom: 25,
-  },
-  eyebrow: {
-    fontSize: 12, fontWeight: "800",
-    letterSpacing: 2, color: "#0C938D",
-    marginBottom: 12,
-  },
-  title: {
-    fontSize: 31, fontWeight: "900",
-    color: "#172B4D", lineHeight: 40,
-    marginBottom: 12,
-  },
-  subtitle: {
-    fontSize: 15, color: "#74859A",
-    lineHeight: 24, marginBottom: 25,
-  },
-  card: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 24, padding: 20,
-    borderWidth: 1, borderColor: "#EAF0F5",
-  },
-  sectionTitle: {
-    fontSize: 20, fontWeight: "800",
-    color: "#172B4D", marginBottom: 20,
-  },
-  label: {
-    fontSize: 14, fontWeight: "700",
-    color: "#45556C", marginBottom: 9,
-    marginTop: 12,
-  },
-  input: {
-    backgroundColor: "#F6F9FC",
-    borderRadius: 13, padding: 15,
-    fontSize: 16, color: "#172B4D",
-    borderWidth: 1, borderColor: "#E4ECF3",
-    marginBottom: 5,
-  },
-  options: {
-    flexDirection: "row", gap: 10,
-    marginBottom: 10,
-  },
-  option: {
-    flex: 1, padding: 14,
-    borderRadius: 12, alignItems: "center",
-    backgroundColor: "#F1F5F9",
-  },
-  selected: { backgroundColor: "#2859A8" },
-  optionText: {
-    color: "#65758B", fontWeight: "700",
-  },
-  selectedText: { color: "#FFFFFF" },
-  choice: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: "#F6F9FC",
-    padding: 14, borderRadius: 12,
-    marginBottom: 8,
-    borderWidth: 1, borderColor: "#EAF0F5",
-  },
-  choiceSelected: {
-    borderColor: "#0C938D",
-    backgroundColor: "#EAF6F2",
-  },
-  choiceText: {
-    fontSize: 14, color: "#45556C",
-    fontWeight: "600",
-  },
-  button: {
-    backgroundColor: "#2859A8",
-    borderRadius: 15, padding: 17,
-    alignItems: "center", marginTop: 20,
-  },
-  buttonText: {
-    color: "#FFFFFF", fontWeight: "800",
-    fontSize: 16,
-  },
-  resultCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 24, padding: 22,
-    marginTop: 20,
-    borderWidth: 1, borderColor: "#EAF0F5",
-    alignItems: "center",
-  },
-  resultEyebrow: {
-    fontSize: 11, fontWeight: "800",
-    letterSpacing: 1.5, color: "#2859A8",
-  },
-  calories: {
-    fontSize: 48, fontWeight: "900",
-    color: "#172B4D", marginTop: 10,
-  },
-  unit: { fontSize: 14, color: "#74859A" },
-  divider: {
-    height: 1, backgroundColor: "#EAF0F5",
-    width: "100%", marginVertical: 20,
-  },
-  resultLine: {
-    fontSize: 14, color: "#65758B",
-    marginBottom: 8,
-  },
-  macroTitle: {
-    fontSize: 18, fontWeight: "800",
-    color: "#172B4D",
-    marginTop: 20, marginBottom: 16,
-  },
-  macroRow: {
-    flexDirection: "row", gap: 8, width: "100%",
-  },
-  macro: {
-    flex: 1, paddingVertical: 15,
-    borderRadius: 15, alignItems: "center",
-  },
-  macroEmoji: { fontSize: 22, marginBottom: 8 },
-  macroValue: {
-    fontSize: 17, fontWeight: "900",
-    color: "#172B4D",
-  },
-  macroLabel: {
-    fontSize: 11, color: "#74859A",
-    marginTop: 5,
-  },
-  notice: {
-    backgroundColor: "#EAF6F2",
-    borderRadius: 16, padding: 18,
-    marginTop: 20,
-  },
-  noticeText: {
-    fontSize: 12, color: "#467B7A",
-    lineHeight: 20,
-  },
+const s=StyleSheet.create({
+ safe:{flex:1,backgroundColor:paper},page:{width:"100%",maxWidth:1250,alignSelf:"center",padding:20,paddingBottom:45,gap:20},pageWide:{paddingHorizontal:40,paddingTop:30},
+ back:{color:ink,fontSize:13,fontWeight:"600"},header:{borderBottomWidth:1,borderBottomColor:line,paddingBottom:22,gap:8},kicker:{color:accent,fontSize:12,fontWeight:"700",letterSpacing:1.4},title:{fontFamily:serif,fontSize:39,lineHeight:45,color:ink,letterSpacing:-1.6},sub:{fontSize:15,lineHeight:23,color:"#54605D"},
+ workspace:{gap:16},row:{flexDirection:"row",alignItems:"flex-start"},form:{backgroundColor:"#FFFDFA",borderWidth:1,borderColor:line,padding:20,gap:13,minWidth:0},section:{fontSize:23,fontFamily:serif,color:ink},fields:{flexDirection:"row",flexWrap:"wrap",gap:10},field:{flexGrow:1,flexBasis:90,minWidth:85},label:{color:ink,fontSize:13,fontWeight:"700",marginBottom:4},inputWrap:{flexDirection:"row",alignItems:"center",borderWidth:1,borderColor:line,backgroundColor:paper,minHeight:52,paddingHorizontal:10},input:{flex:1,minWidth:0,color:ink,fontSize:18,paddingVertical:10},unit:{color:"#5C6863",fontSize:11},invalid:{borderColor:"#A52D28",borderWidth:2},error:{color:"#A52D28",fontSize:12,lineHeight:17,marginTop:4},errorBox:{padding:10,backgroundColor:"#FCE7E2",color:"#922A23",fontSize:13,lineHeight:19},
+ chips:{flexDirection:"row",gap:7,flexWrap:"wrap"},chip:{flexGrow:1,flexBasis:85,padding:13,borderWidth:1,borderColor:line,alignItems:"center"},chipText:{color:ink,fontSize:12,fontWeight:"600"},selected:{backgroundColor:ink,borderColor:ink},selectedText:{color:"#FFFFFF"},activityGrid:{flexDirection:"row",flexWrap:"wrap",gap:8},choice:{flexBasis:"46%",flexGrow:1,borderWidth:1,borderColor:line,padding:12,gap:5},choiceSelected:{borderColor:accent,backgroundColor:"#F8EDE4"},choiceTop:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",gap:6},choiceText:{color:ink,fontWeight:"700",fontSize:13},choiceDetail:{color:"#5A655E",fontSize:11},radio:{width:15,height:15,borderRadius:10,borderWidth:1,borderColor:"#8C938C"},radioOn:{borderColor:accent,borderWidth:5},submit:{marginTop:6,backgroundColor:accent,paddingVertical:16,paddingHorizontal:18,flexDirection:"row",justifyContent:"space-between"},submitText:{color:"white",fontWeight:"700",fontSize:15},
+ result:{backgroundColor:ink,padding:24,minWidth:0,gap:12},resultLabel:{color:"#E5C7B5",fontSize:12,letterSpacing:1.3,fontWeight:"700"},big:{color:"#FFF9EE",fontSize:64,fontFamily:serif,lineHeight:77,letterSpacing:-2},resultUnit:{color:"#E8E5DC",fontSize:13,lineHeight:19},empty:{color:"#E8E5DC",fontSize:15,lineHeight:24,marginVertical:28},rule:{height:1,backgroundColor:"#52616A",marginVertical:18},stat:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",gap:14,marginVertical:7},statLabel:{color:"#E8E5DC",fontSize:13,flex:1},statValue:{color:"#FFF9EE",fontWeight:"700",fontSize:16},resultCopy:{color:"#E8E5DC",fontSize:13,lineHeight:21},formula:{color:"#D7C5B2",fontSize:11,marginTop:17},macroButton:{borderTopWidth:1,borderTopColor:"#52616A",paddingVertical:15,marginTop:12},macroToggle:{color:"#EFC8A5",fontWeight:"700",fontSize:13},macroBar:{height:10,flexDirection:"row",marginVertical:12},note:{fontSize:12,lineHeight:20,color:"#5A615C",maxWidth:900}
 });

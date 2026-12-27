@@ -1,9 +1,13 @@
 
 import React from "react";
+import { View } from "react-native";
+import { StudioNav } from "../components/studio-nav";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {
   return (
+    <View style={{flex:1,backgroundColor:"#F5F1E8"}}>
+    <StudioNav/>
     <Stack
       screenOptions={{
         headerShown: false,
@@ -24,5 +28,6 @@ export default function RootLayout() {
       <Stack.Screen name="yemek-hazirlama" />
       <Stack.Screen name="admin-content" />
     </Stack>
+    </View>
   );
 }
