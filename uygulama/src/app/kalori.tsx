@@ -19,7 +19,7 @@ export default function KaloriEkrani() {
  const [errors,setErrors]=useState<EnergyErrors>({});
  const [result,setResult]=useState<EnergyResult|null>(null);
  const [showMacros,setShowMacros]=useState(false);
- const scroll=useRef<ScrollView>(null);
+ const scroll=useRef<React.ComponentRef<typeof ScrollView>>(null);
  function change<K extends keyof EnergyInput>(key:K,value:EnergyInput[K]) {
   setInput(previous=>({...previous,[key]:value})); setResult(null); setShowMacros(false); setErrors({});
  }
