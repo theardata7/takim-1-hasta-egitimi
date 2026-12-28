@@ -28,3 +28,21 @@ test("duty is valid only between 8am Turkish time and 8am next day",()=>{
  assert.throws(()=>parseDuty(current,before));assert.throws(()=>parseDuty(current,new Date("2026-12-29T05:00:00Z")));
  assert.throws(()=>parseDuty(xml("2026-12-28T08:00:00","2026-12-29T08:00:00","Manavgat"),after));
 });
+
+const {parseMunicipalDuty}=require("../src/data/pharmacy-duty.cjs");
+test("public municipality cards require current published duty date and complete contact details",()=>{
+ const html='<p>28 Aralık 2026 tarihli nöbetçi eczane listesi </p><p> Son güncelleme: 28 Aralık 2026 09:00</p><article itemscope itemtype="https://schema.org/Pharmacy"><h3 itemprop="name">Örnek &amp; Eczane</h3><span><span></span> Alanya Merkez</span><p itemprop="address"><span></span><span>Örnek Cd.</span></p><a href="tel:+902421234567">Ara</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=36.55,32.01">Yol Tarifi</a></article>';
+ const now=new Date("2026-12-28T10:00:00+03:00");
+ const result=parseMunicipalDuty(html,now);
+ assert.equal(result.pharmacies[0].name,"Örnek & Eczane");assert.equal(result.pharmacies[0].longitude,32.01);assert.equal(result.pharmacies[0].region,"Alanya Merkez");
+ assert.throws(()=>parseMunicipalDuty(html,new Date("2026-12-29T09:00:00+03:00")));
+ assert.throws(()=>parseMunicipalDuty(html,new Date("2026-12-28T08:20:00+03:00")));
+ assert.throws(()=>parseMunicipalDuty(html.replace('href="tel:+902421234567"','href="#"'),now));
+});
+test("dated OSM fallback holds real point records and source URLs, and never duty status",()=>{
+ const seed=require("../src/data/alanya-directory.json");
+ const {inAlanyaExtent}=require("../src/data/pharmacies.cjs");
+ assert.equal(seed.pharmacies.length,85);assert.equal(seed.healthcare.length,11);
+ for(const row of [...seed.pharmacies,...seed.healthcare]){assert.ok(inAlanyaExtent(row));assert.ok(row.source.startsWith("https://"));assert.ok(row.name);assert.equal(row.duty,undefined);}
+ assert.equal(new Set(seed.pharmacies.map(x=>x.id)).size,seed.pharmacies.length);
+});

@@ -11,7 +11,7 @@ import {dutyWindow} from "../data/pharmacy-duty.cjs";
 import {resolveApiBase} from "../services/api-base.cjs";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";
 
-type Directory={status:"ok"|"stale"|"unavailable"|"source_required";pharmacies:Pharmacy[];fetchedAt?:string;validFrom?:string;validUntil?:string;source?:string};
+type Directory={status:"ok"|"stale"|"unavailable"|"source_required";pharmacies:Pharmacy[];fetchedAt?:string;validFrom?:string;validUntil?:string;source?:string;snapshot?:boolean;checkedDate?:string};
 const missing:Directory={status:"unavailable",pharmacies:[]};
 const BASE=()=>resolveApiBase({platform:Platform.OS,development:__DEV__,webUrl:process.env.EXPO_PUBLIC_WEB_API_URL,nativeUrl:process.env.EXPO_PUBLIC_API_URL,hostUri:Constants.expoConfig?.hostUri});
 function Button({label,onPress,secondary=false,disabled=false}:{label:string;onPress:()=>void;secondary?:boolean;disabled?:boolean}){
@@ -77,12 +77,12 @@ export function NearbyServices({healthcare=false}:{healthcare?:boolean}){
   <GlassCard style={s.hero}><View style={s.heroIcon}><AppIcon name="pharmacy" color="#A13B39" size={35}/></View><View style={{flex:1}}><Text style={s.heroTitle}>İhtiyacın olduğunda yakınında.</Text><Text style={s.copy}>{healthcare?"Haritada hastane, aile sağlığı merkezi ve klinikleri bul.":"Alanya ilçe sınırlarındaki harita kayıtlarını keşfet."}</Text></View></GlassCard>
   {!healthcare&&<View style={s.tabs}>{([["all","Tüm eczaneler"],["duty","Nöbetçi eczaneler"]] as const).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:tab===id}} onPress={()=>changeTab(id)} style={[s.tab,tab===id&&s.tabOn]}><Text style={[s.tabText,tab===id&&s.tabTextOn]}>{label}</Text></Pressable>)}</View>}
   {tab==="duty"&&<GlassCard style={s.notice}><Text style={s.title}>Resmî nöbet listesi</Text>
-   {dutyIsCurrent?<Text style={s.copy}>{dateText(duty?.validFrom)} – {dateText(duty?.validUntil)} · Antalya Eczacı Odası</Text>:<Text style={s.copy}>Uygulama içi yetkili veri akışı şu an {duty?.status==="source_required"?"bağlı değil":"doğrulanamıyor"}. Güncel listeyi doğrudan resmî sayfadan açabilirsin. Eski nöbet verisini güncel diye göstermiyoruz.</Text>}
+   {dutyIsCurrent?<Text style={s.copy}>{dateText(duty?.validFrom)} – {dateText(duty?.validUntil)} · {duty?.source||"Resmî kaynak"}</Text>:<Text style={s.copy}>Uygulama içi yetkili veri akışı şu an {duty?.status==="source_required"?"bağlı değil":"doğrulanamıyor"}. Güncel listeyi doğrudan resmî sayfadan açabilirsin. Eski nöbet verisini güncel diye göstermiyoruz.</Text>}
    <Text style={s.copy}>Nöbet dönemi 08.00–ertesi gün 08.00 (Türkiye saati). Gitmeden önce telefonla teyit et.</Text>
    <Button label="Alanya Belediyesi · Güncel liste ↗" onPress={()=>void open(MUNICIPAL_URL)}/>
    <Button label="Antalya Eczacı Odası ↗" onPress={()=>void open(CHAMBER_URL)} secondary/>
   </GlassCard>}
-  <GlassCard style={s.gap}><View style={s.row}><View style={{flex:1}}><Text style={s.title}>Konumunu kullan</Text><Text style={s.copy}>İzinle, sadece bu ekranda mesafeyi hesaplar. Konum bilgisi kaydedilmez veya harita API’sine gönderilmez.</Text></View><AppIcon name="location" size={30} color="#387971"/></View>
+  <GlassCard style={s.gap}><View style={s.row}><View style={{flex:1}}><Text style={s.title}>Konumunu kullan</Text><Text style={s.copy}>İzinle, sadece bu ekranda mesafeyi hesaplar. Konum kaydedilmez; en yakın kayıt cihazında hesaplanır. Harita sağlayıcısı görüntülenen bölgeyi alabilir.</Text></View><AppIcon name="location" size={30} color="#387971"/></View>
    <Button label={locating?"Konum alınıyor…":location?"Konumu güncelle":"Bana en yakın kaydı bul"} disabled={locating} onPress={()=>void locate()}/>
    {locMessage&&<Text accessibilityLiveRegion="polite" style={s.copy}>{locMessage}</Text>}
   </GlassCard>
@@ -90,7 +90,7 @@ export function NearbyServices({healthcare=false}:{healthcare?:boolean}){
    <GlassCard style={[s.gap,wide&&{flex:1.2,minWidth:0}]}><View style={s.row}><Text style={[s.title,{flex:1}]}>{healthcare?"Sağlık kuruluşu haritası":"Eczane haritası"}</Text><Button label="Yenile" secondary disabled={busy} onPress={()=>{setLoading(true);void load();}}/></View>
     <PharmacyMap pharmacies={ranked} center={center} zoom={zoom} onZoom={setZoom} selectedId={selectedId} onSelect={select} onReset={reset} userLocation={location} duty={tab==="duty"} healthcare={healthcare}/>
     {selected&&<View style={s.selected}><Text style={s.title}>{selected.name}</Text>{selected.address&&<Text style={s.copy}>{selected.address}</Text>}<Button label="Yol tarifi al ↗" onPress={()=>void open(directionsUrl(selected))}/></View>}
-    {tab==="all"&&<Text style={s.copy}>Kaynak: OpenStreetMap. Kapsam eksik olabilir; çalışma saatlerini kurumdan doğrulayın.{directory?.fetchedAt?" Veri alımı: "+dateText(directory.fetchedAt):""}{directory?.status==="stale"?" · Bağlantı yok, önbellek gösteriliyor.":""}</Text>}
+    {tab==="all"&&<Text style={s.copy}>Kaynak: {directory?.source||"OpenStreetMap"}. Kapsam eksik olabilir; çalışma saatlerini kurumdan doğrulayın.{directory?.fetchedAt?" Veri alımı: "+dateText(directory.fetchedAt):""}{directory?.status==="stale"?" · Canlı harita verisi yok; tarihli ve eksik konum yedeği gösteriliyor.":""}</Text>}
     {linkMessage&&<Text style={s.copy}>{linkMessage}</Text>}
    </GlassCard>
    <GlassCard style={[s.gap,wide&&{flex:1,minWidth:0}]}><Text style={s.title}>{location?"Konumuna göre sıralama":"Sağlık noktaları"}</Text><TextInput accessibilityLabel="Ad veya mahalle ara" placeholder="Ad veya mahalle ara" placeholderTextColor="#55716B" style={s.input} value={query} onChangeText={v=>{setQuery(v);setLimit(18);}}/>
