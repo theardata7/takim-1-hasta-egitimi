@@ -1,4 +1,5 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -6,11 +7,9 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect } from "expo-router";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { onayIste } from "../lib/onay";
@@ -110,7 +109,7 @@ export default function AdminScreen() {
   ] as const;
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <ScrollView
         contentContainerStyle={[styles.content, desktop && styles.contentDesktop]}
         refreshControl={
@@ -342,7 +341,7 @@ export default function AdminScreen() {
           </>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

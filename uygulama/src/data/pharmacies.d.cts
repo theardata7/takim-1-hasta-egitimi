@@ -1,0 +1,18 @@
+export type Point={latitude:number;longitude:number};
+export type Pharmacy={id:string;name:string;address:string;phone:string;region:string;latitude:number|null;longitude:number|null};
+export type RankedPharmacy=Pharmacy & {distance:number|null};
+export const ALANYA_CENTER:Point;
+export const OVERPASS_QUERY:string;
+export const HEALTHCARE_QUERY:string;
+export const MUNICIPAL_URL:string;
+export const CHAMBER_URL:string;
+export const OSM_URL:string;
+export function validPoint(p:unknown):p is Point;
+export function inAlanyaExtent(p:unknown):p is Point;
+export function parseOsm(raw:unknown,mode?:"pharmacy"|"healthcare"):Pharmacy[];
+export function distanceKm(a:unknown,b:unknown):number|null;
+export function rankedPharmacies(items:Pharmacy[],location:Point|null,query?:string):RankedPharmacy[];
+export function tilePoint(p:Point,zoom:number):{x:number;y:number};
+export function directionsUrl(p:Pharmacy):string;
+export function phoneUri(phone:string):string|null;
+export function normalize(s:string):string;

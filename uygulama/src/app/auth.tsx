@@ -1,4 +1,5 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -7,11 +8,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { getCurrentUser, login, register } from "../services/auth-client";
 
@@ -73,7 +72,7 @@ export default function AuthScreen() {
 
   const registering = mode === "register";
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -226,7 +225,7 @@ export default function AuthScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

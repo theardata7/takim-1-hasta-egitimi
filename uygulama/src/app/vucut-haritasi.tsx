@@ -1,0 +1,35 @@
+import { AppText as Text } from "../components/accessibility";
+import React,{useMemo,useState} from "react";
+import {ActivityIndicator,Linking,View,Pressable} from "react-native";
+import Svg,{Ellipse,Path} from "react-native-svg";
+import {router} from "expo-router";
+import {GlassCard,theme} from "../components/app-ui";
+import {Action,Field,HealthPage,h} from "../components/health-kit";
+import {projectBody} from "../data/body-mesh.cjs";
+import {healthApi} from "../services/health-api";
+import {onayIste} from "../lib/onay";
+import {isEmergency} from "../ai/emergency.cjs";
+const regions=["Baş","Boyun","Omuz","Göğüs","Sırt","Karın","Bel","Kalça","Kol","El / bilek","Uyluk","Diz","Baldır / alt bacak","Ayak bileği","Ayak"];
+export default function VucutHaritasi(){
+ const [angle,setAngle]=useState(0),[region,setRegion]=useState(""),[side,setSide]=useState("Belirtmedim"),[detail,setDetail]=useState(""),[reply,setReply]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const faces=useMemo(()=>projectBody(angle,[],1,region),[angle,region]);
+ function choose(r:string){setRegion(r);setReply("");setError("");}
+ async function ask(){
+  const question=region+" bölgesinde rahatsızlık. Taraf: "+side+". Ek açıklama: "+detail;
+  if(isEmergency(question)){setReply("Acil olabilecek belirtiler var. Hemen 112'yi arayın.");return;}
+  setBusy(true);setError("");
+  try{const response=await fetch(healthApi("sor"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mesaj:"Genel sağlık eğitimi ver; tanı veya tedavi koyma, ne zaman sağlık kuruluşuna başvurulacağını ve acil belirtileri açıkla. "+question,gecmis:[]}),signal:AbortSignal.timeout(40000)});
+   const data=await response.json();if(!response.ok||!data.basarili)throw new Error(data.hata||"Asistan bağlantısı yok.");setReply(data.cevap);
+  }catch(e){setError(e instanceof Error?e.message:"Asistan bağlantısı yok.");}finally{setBusy(false);}
+ }
+ return <HealthPage title="İnteraktif 3D vücut haritası" subtitle="Manken üzerinde bir bölge seç, ön ve arka görünümü incele.">
+  <GlassCard style={h.gap}><View style={{backgroundColor:"#E8E5DA",borderRadius:18,overflow:"hidden"}}><Svg width="100%" height={430} viewBox="0 0 300 330" accessibilityLabel="Döndürülebilir 3 boyutlu eğitim mankeni"><Ellipse cx="150" cy="310" rx="53" ry="7" fill="#A5A49B"/>{faces.map(f=><Path key={f.key} d={f.path} fill={f.fill} stroke={f.fill} strokeWidth={.6} onPress={()=>choose(f.region)}/>)}</Svg></View>
+   <View style={h.row}>{[["Ön",0],["Yan",90],["Arka",180]] .map(([label,a])=><Action key={label} label={String(label)} onPress={()=>setAngle(Number(a))} secondary={angle!==a}/>)}<Action label="−30°" secondary onPress={()=>setAngle(a=>(a+330)%360)}/><Action label="+30°" secondary onPress={()=>setAngle(a=>(a+30)%360)}/><Text style={h.copy}>{angle}°</Text></View>
+   <Text style={h.title}>{region?"Seçilen bölge: "+region:"Ağrıyan bölgeyi seç"}</Text>
+   <View style={h.row}>{regions.map(r=><Pressable key={r} accessibilityRole="button" accessibilityState={{selected:r===region}} onPress={()=>choose(r)} style={{borderRadius:14,backgroundColor:r===region?theme.dark:"#D3E8DD",padding:10}}><Text style={{fontWeight:"700",color:r===region?theme.white:theme.ink}}>{r}</Text></Pressable>)}</View>
+   <Text style={h.copy}>Bu 3B eğitim mankenidir; anatomik tarama veya tıbbi görüntü değildir.</Text>
+  </GlassCard>
+  <GlassCard style={h.gap}><Text style={h.title}>Nasıl hissediyorsun?</Text><View style={h.row}>{["Belirtmedim","Sol","Sağ","İki taraf"].map(r=><Action label={r} key={r} secondary={side!==r} onPress={()=>setSide(r)}/>)}</View><Field label="İstersen ne zamandır, ne hissediyorsun?" value={detail} onChangeText={setDetail} multiline maxLength={1100}/><Action label={busy?"Bilgi hazırlanıyor…":"Bölge hakkında bilgi al"} disabled={busy||!region} onPress={()=>isEmergency(detail)?void ask():onayIste("Seçilen bölge ve yazdığın açıklama OpenAI API'ye gönderilecek. Devam edilsin mi?",()=>void ask())}/>{busy&&<ActivityIndicator/>}{error&&<Text style={h.copy}>{error}</Text>}{reply&&<Text style={[h.copy,{fontSize:16,lineHeight:24}]}>{reply}</Text>}</GlassCard>
+  <GlassCard style={h.gap}><Text style={h.title}>Sağlık kuruluşuna ulaş</Text><Text style={h.copy}>Şiddetli veya ani gelişen şikâyetlerde kendini değerlendirmek yerine profesyonel sağlık desteği al.</Text><Action label="Alanya sağlık kuruluşları" onPress={()=>router.navigate("/saglik-kuruluslari")}/><Action label="112 Acil" danger onPress={()=>void Linking.openURL("tel:112")}/></GlassCard>
+ </HealthPage>;
+}

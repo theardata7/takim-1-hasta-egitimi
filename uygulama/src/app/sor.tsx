@@ -1,9 +1,9 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   Pressable,
   ScrollView,
@@ -12,7 +12,6 @@ import {
   StyleSheet,
   ActivityIndicator,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import Constants from "expo-constants";
 import { resolveApiBase } from "../services/api-base.cjs";
@@ -294,7 +293,7 @@ export default function SorEkrani() {
   const gonderilebilir = !yukleniyor;
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={[styles.ana, wide && styles.anaWide]}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -508,7 +507,7 @@ export default function SorEkrani() {
           </View>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

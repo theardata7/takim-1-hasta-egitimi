@@ -1,14 +1,19 @@
+import { AppText as Text } from "../components/accessibility";
 import React, {useState} from "react";
-import {View,Text,ScrollView,StyleSheet,Pressable,TextInput,Image,StatusBar} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
+import {View,ScrollView,StyleSheet,Pressable,TextInput,Image,StatusBar} from "react-native";
 import {router} from "expo-router";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";
 import {useHealthSummary} from "../hooks/use-health-summary";
-import {AppBackdrop,AppIcon,GlassCard,SectionHeader,Ring,WeeklyChart,AppTool,theme,type IconName} from "../components/app-ui";
+import {AppScreen,AppIcon,GlassCard,SectionHeader,Ring,WeeklyChart,AppTool,theme,type IconName} from "../components/app-ui";
 
-type Route="/"|"/aktivite"|"/egitim"|"/tansiyon"|"/ilaclarim"|"/sor"|"/su-takibi"|"/beslenme"|"/kalori"|"/yemek-hazirlama"|"/tarifler"|"/istatistik"|"/profil";
+type Route="/"|"/aktivite"|"/egitim"|"/tansiyon"|"/ilaclarim"|"/sor"|"/su-takibi"|"/beslenme"|"/kalori"|"/yemek-hazirlama"|"/tarifler"|"/istatistik"|"/profil"|"/eczaneler"|"/saglik-kuruluslari"|"/saglik-merkezi"|"/vucut-haritasi"|"/tahlil"|"/sesli-asistan";
 type Tool={route:Route;title:string;detail:string;icon:IconName;accent:string};
 const tools:Tool[]=[
+ {route:"/saglik-merkezi",title:"Sağlık merkezim",detail:"Randevu, cüzdan, aşı, nabız ve aile",icon:"heart",accent:"#DDEADB"},
+ {route:"/tahlil",title:"Tahlil sonuçları",detail:"PDF ve fotoğraftan açıklama",icon:"book",accent:"#E3E9D0"},
+ {route:"/vucut-haritasi",title:"3D vücut haritası",detail:"Ağrıyan bölgeyi seç",icon:"activity",accent:"#E4DDD0"},
+ {route:"/sesli-asistan",title:"Sesli sağlık asistanı",detail:"Konuş ve dinle",icon:"chat",accent:"#D6E5EE"},
+ {route:"/saglik-kuruluslari",title:"Sağlık kuruluşları",detail:"Hastane ve aile sağlığı merkezi",icon:"location",accent:"#E5DAD6"},
  {route:"/egitim",title:"Hasta eğitimi",detail:"Konu konu öğren",icon:"book",accent:"#CEF0D9"},
  {route:"/kalori",title:"Enerji hesabı",detail:"Kalori ve makro",icon:"energy",accent:"#F5E9CA"},
  {route:"/beslenme",title:"Beslenme günlüğü",detail:"Öğün kaydet",icon:"food",accent:"#DEEBCC"},
@@ -16,6 +21,7 @@ const tools:Tool[]=[
  {route:"/yemek-hazirlama",title:"Fotoğraflı mutfak",detail:"Adım adım hazırlık",icon:"recipe",accent:"#F1E3D0"},
  {route:"/su-takibi",title:"Su takibi",detail:"Günlük kayıt",icon:"water",accent:"#CEE7E8"},
  {route:"/tansiyon",title:"Tansiyon",detail:"Ölçüm günlüğü",icon:"heart",accent:"#EEDDD8"},
+ {route:"/eczaneler",title:"Alanya eczaneleri",detail:"Yakındaki ve nöbetçi eczane",icon:"pharmacy",accent:"#F0D9D4"},
  {route:"/ilaclarim",title:"İlaçlarım",detail:"Plan ve hatırlatma",icon:"pill",accent:"#E4DEEF"},
  {route:"/sor",title:"Sağlık asistanı",detail:"Genel sağlık soruları",icon:"chat",accent:"#D7EDE6"},
  {route:"/aktivite",title:"Fiziksel aktivite",detail:"60 günlük program",icon:"activity",accent:"#D5E9DE"},
@@ -36,8 +42,8 @@ export default function AnaSayfa(){
  const visible=tools.filter(t=>(t.title+" "+t.detail).toLocaleLowerCase("tr-TR").includes(query.trim().toLocaleLowerCase("tr-TR")));
  const firstName=user?.fullName.trim().split(/\s+/)[0];
  const currentDay=activity?Math.min(60,activity.days+1):null;
- return <SafeAreaView edges={["top","left","right"]} style={s.safe}>
-  <StatusBar barStyle="light-content"/><AppBackdrop/>
+ return <AppScreen edges={["top","left","right"]} style={s.safe}>
+  <StatusBar barStyle="light-content"/>
   <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.page,desktop&&s.wide]}>
    <View style={s.top}>
     <View style={s.brand}><View style={s.logo}><AppIcon name="spark" size={23} color={theme.ink}/></View><View><Text style={s.brandName}>iyi yaşam</Text><Text style={s.brandDate}>{dateLabel}</Text></View></View>
@@ -77,7 +83,7 @@ export default function AnaSayfa(){
     <Text style={s.footer}>İyi Yaşam eğitim ve kişisel kayıt tutma amaçlıdır. Tanı veya tedavi yerine geçmez. Acil durumlarda 112’yi arayın.</Text>
    </>}
   </ScrollView>
- </SafeAreaView>;
+ </AppScreen>;
 }
 const s=StyleSheet.create({
  safe:{flex:1,backgroundColor:theme.dark},page:{width:"100%",maxWidth:1160,alignSelf:"center",paddingHorizontal:19,paddingTop:17,paddingBottom:28,gap:18},wide:{paddingHorizontal:30,paddingTop:25,gap:21},

@@ -1,10 +1,12 @@
+import { AppText as Text, useAccessibility } from "./accessibility";
 import React from "react";
-import { View, Text, StyleSheet, Pressable, Platform, type ViewStyle } from "react-native";
+import { View, StyleSheet, Pressable, Platform, type ViewStyle, type StyleProp } from "react-native";
 import Svg,{Circle,Path,Rect,Defs,LinearGradient,Stop,RadialGradient} from "react-native-svg";
+import { SafeAreaView, type SafeAreaViewProps } from "react-native-safe-area-context";
 import type {DashboardSummary} from "../data/dashboard.cjs";
 
 export const theme={ink:"#102E32",dark:"#12383D",deep:"#0C252A",mint:"#DDF4E8",pale:"#D9E9E4",glass:"#E8F2EE",line:"#B6CCC4",sub:"#49666A",white:"#F5FFFC",muted:"#BBD5CD",amber:"#DDB987"};
-export type IconName="home"|"activity"|"stats"|"chat"|"profile"|"water"|"heart"|"pill"|"food"|"book"|"energy"|"recipe"|"arrow"|"search"|"spark"|"clock"|"check"|"settings"|"lock"|"back"|"close";
+export type IconName="home"|"activity"|"stats"|"chat"|"profile"|"water"|"heart"|"pill"|"food"|"book"|"energy"|"recipe"|"arrow"|"search"|"spark"|"clock"|"check"|"settings"|"lock"|"back"|"close"|"pharmacy"|"location";
 export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:number;color?:string}){
  const paths:Record<IconName,string>={
   home:"M3 10.5 12 3l9 7.5M5 9.8v10.1h5v-5.7h4v5.7h5V9.8",
@@ -27,14 +29,18 @@ export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:numb
   settings:"M3 7h18M3 17h18M8 4v6M16 14v6",
   lock:"M6 10h12v10H6zM8 10V7a4 4 0 0 1 8 0v3",
   back:"m14 5-7 7 7 7",
-  close:"m6 6 12 12M18 6 6 18"
+  close:"m6 6 12 12M18 6 6 18",
+  pharmacy:"M5 3h14v18H5zM12 7v10M7 12h10",
+  location:"M12 22s7-6 7-13a7 7 0 1 0-14 0c0 7 7 13 7 13zM12 6v6m-3-3h6"
  };
  return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={paths[name]} stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none"/>{name==="activity"&&<Circle cx={14.2} cy={4.1} r={1.8} fill={color}/>}</Svg>;
 }
 
 export function AppBackdrop(){
+ const {settings}=useAccessibility();
  const uid=React.useId().replace(/[^A-Za-z0-9_-]/g,"");
  const bg="bg-"+uid,glow="glow-"+uid;
+ if(settings.contrast)return <View pointerEvents="none" style={[StyleSheet.absoluteFill,{backgroundColor:"#081F25"}]}/>;
  return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
   <Svg width="100%" height="100%" viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice">
    <Defs>
@@ -47,7 +53,11 @@ export function AppBackdrop(){
   </Svg>
  </View>;
 }
-export function GlassCard({children,style}:{children:React.ReactNode;style?:ViewStyle|ViewStyle[]}){
+// Every route and full-screen modal uses the same viewport-sized background.
+export function AppScreen({children,style,edges,...props}:SafeAreaViewProps){
+ return <SafeAreaView {...props} edges={edges} style={[{flex:1,backgroundColor:theme.dark},style]}><AppBackdrop/>{children}</SafeAreaView>;
+}
+export function GlassCard({children,style}:{children:React.ReactNode;style?:StyleProp<ViewStyle>}){
  return <View style={[u.glass,style]}>{children}</View>;
 }
 export function AppHeader({title,subtitle,icon="home",onAction,actionLabel="Profil"}:{title:string;subtitle?:string;icon?:IconName;onAction?:()=>void;actionLabel?:string}){

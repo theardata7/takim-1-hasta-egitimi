@@ -1,4 +1,5 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -7,11 +8,9 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import {
   AuthApiError,
@@ -128,17 +127,17 @@ export default function AccountScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe}><AppBackdrop/>
+      <AppScreen style={styles.safe}>
         <View style={styles.loading}>
           <ActivityIndicator size="large" color="#1D765F" />
           <Text style={[styles.muted,{color:"#D2E9E1"}]}>Hesap bilgilerin yükleniyor...</Text>
         </View>
-      </SafeAreaView>
+      </AppScreen>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -237,7 +236,7 @@ export default function AccountScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

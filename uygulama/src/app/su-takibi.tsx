@@ -1,9 +1,9 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
-  Text,
   ScrollView,
   KeyboardAvoidingView,
   Pressable,
@@ -11,7 +11,6 @@ import {
   TextInput,
   Platform,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -164,7 +163,7 @@ export default function SuTakibi() {
   const yuzde = Math.min(100, (toplam / hedef) * 100);
 
   return (
-    <SafeAreaView style={styles.container}><AppBackdrop/>
+    <AppScreen style={styles.container}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -293,7 +292,7 @@ export default function SuTakibi() {
         </Text>
       </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

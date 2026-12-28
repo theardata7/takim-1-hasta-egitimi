@@ -1,10 +1,10 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   TouchableOpacity,
   ScrollView,
@@ -16,7 +16,6 @@ import {
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   accountStorageKey,
   migrateLegacyGuestValue,
@@ -209,7 +208,7 @@ export default function TansiyonEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -361,7 +360,7 @@ export default function TansiyonEkrani() {
       </View>
     </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

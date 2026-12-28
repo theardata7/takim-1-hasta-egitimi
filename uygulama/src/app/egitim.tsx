@@ -1,16 +1,15 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   ScrollView,
   Pressable,
   StyleSheet,
 } from "react-native";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   fetchPublishedAnnouncements,
   fetchPublishedArticles,
@@ -64,7 +63,7 @@ export default function EgitimEkrani() {
   }, [attempt]);
 
   return (
-    <SafeAreaView style={styles.container}><AppBackdrop/>
+    <AppScreen style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
@@ -200,7 +199,7 @@ export default function EgitimEkrani() {
           </Text>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

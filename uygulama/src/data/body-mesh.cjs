@@ -28,7 +28,15 @@ const meshes=profiles.map(({rings,map,z=0})=>{
  return {vertices,faces};
 });
 
-function projectBody(angle, muscles=[], zoom=1){
+function painRegion(part,group,y){
+ if(part===0)return "Baş";
+ if(part===1)return "Boyun";
+ if(part===2)return group==="chest"?"Göğüs":group==="core"?"Karın":group==="glutes"?"Kalça":group==="backCore"?"Bel":"Sırt";
+ if(part===3||part===6)return /shoulders/i.test(group||"")?"Omuz":y>-15?"El / bilek":"Kol";
+ if(part===4||part===7)return y>105?"Ayak bileği":y>43&&y<58?"Diz":y>=58?"Baldır / alt bacak":"Uyluk";
+ return "Ayak";
+}
+function projectBody(angle, muscles=[], zoom=1, selectedRegion){
   const radians=angle*Math.PI/180, cos=Math.cos(radians), sin=Math.sin(radians);
   const active=new Set(muscles), output=[];
   const scale=Math.min(1.55,Math.max(.9,zoom));
@@ -45,11 +53,12 @@ function projectBody(angle, muscles=[], zoom=1){
       if(nz<0.00001)continue;
       const length=Math.hypot(nx,ny,nz)||1;
       const light=Math.max(0,(-.45*nx-.58*ny+.68*nz)/length);
-      const marked=!!face.group&&active.has(face.group);
+      const region=painRegion(part,face.group,(a.y+b.y+c.y+d.y)/4);
+      const marked=(!!face.group&&active.has(face.group))||selectedRegion===region;
       const base=marked?[155,48,36]:[86,82,74], spread=marked?[90,92,73]:[138,125,111];
       const fill="rgb("+base.map((v,i)=>Math.round(v+spread[i]*light)).join(",")+")";
       const path="M"+[a,b,c,d].map(p=>(150+p.x*scale).toFixed(2)+","+(178+p.y*scale).toFixed(2)).join("L")+"Z";
-      output.push({key:part+"-"+index,path,fill,marked,depth:(a.z+b.z+c.z+d.z)/4});
+      output.push({key:part+"-"+index,path,fill,marked,region,depth:(a.z+b.z+c.z+d.z)/4});
     }
   }
   return output.sort((a,b)=>a.depth-b.depth);

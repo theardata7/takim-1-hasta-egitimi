@@ -1,15 +1,14 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
 import {
   View,
-  Text,
   ScrollView,
   Pressable,
   StyleSheet,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchPublishedArticle } from "../services/auth-client";
 import veri from "../data/veri.json";
 import benzerler from "../data/benzerler.json";
@@ -64,7 +63,7 @@ export default function EgitimDetayEkrani() {
   );
 
   return (
-    <SafeAreaView style={styles.container}><AppBackdrop/>
+    <AppScreen style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <Pressable accessibilityRole="button" onPress={() => router.canGoBack() ? router.back() : router.replace("/egitim")}>
           <Text style={styles.back}>← Geri</Text>
@@ -200,7 +199,7 @@ export default function EgitimDetayEkrani() {
           </Text>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

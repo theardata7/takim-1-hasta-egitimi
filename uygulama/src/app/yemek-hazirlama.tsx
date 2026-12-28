@@ -1,7 +1,7 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useMemo, useState } from "react";
-import { ScrollView, View, Text, Pressable, StyleSheet, TextInput, Image, type ImageSourcePropType } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, View, Pressable, StyleSheet, TextInput, Image, type ImageSourcePropType } from "react-native";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { router } from "expo-router";
 
@@ -33,7 +33,7 @@ export default function YemekHazirlama() {
  const progress=Math.round(completed.length/recipe.steps.length*100);
  const wide=useResponsiveWidth().width>=900;
  const choose=(r:Recipe)=>{setSelected(r.id);setServings(r.servings);setCompleted([]);setCheckedIngredients([]);};
- return <SafeAreaView style={styles.safe}><AppBackdrop/><ScrollView contentContainerStyle={styles.container}>
+ return <AppScreen style={styles.safe}><ScrollView contentContainerStyle={styles.container}>
  <View style={styles.top}><Pressable accessibilityRole="button" onPress={()=>router.back()} style={styles.backButton}><Text style={styles.back}>‹ Geri</Text></Pressable><Pressable accessibilityRole="button" onPress={()=>router.push("/tarifler")}><Text style={styles.link}>Tüm tarifler →</Text></Pressable></View>
  <View style={[styles.hero,wide&&styles.heroWide]}>
  <View style={styles.heroCopy}><Text style={styles.eyebrow}>İYİ YAŞAM MUTFAĞI</Text><Text style={styles.title}>Yemek hazırlama stüdyosu</Text><Text style={styles.subtitle}>Tarifini seç, porsiyonunu ayarla ve adım adım hazırla.</Text><View style={styles.heroTags}><Text style={styles.heroTag}>{RECIPES.length} tarif</Text><Text style={styles.heroTag}>Alışveriş listesi</Text><Text style={styles.heroTag}>Hazırlık takibi</Text></View></View>
@@ -59,7 +59,7 @@ export default function YemekHazirlama() {
  {progress===100&&<View style={styles.success}><Text style={styles.successText}>✓ Tüm hazırlık adımları tamamlandı. Afiyet olsun!</Text></View>}
  <Text style={styles.note}>Tarifler beslenme günlüğüne otomatik kaydedilmez.</Text>
  </View></View>
- </View></ScrollView></SafeAreaView>;
+ </View></ScrollView></AppScreen>;
 }
 const styles=StyleSheet.create({
  safe:{flex:1,backgroundColor:"#12383D"},container:{padding:18,paddingBottom:50,maxWidth:1240,width:"100%",alignSelf:"center"},

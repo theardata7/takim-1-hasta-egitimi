@@ -1,10 +1,10 @@
+import { AppText as Text } from "../components/accessibility";
 import React from "react";
-import { ScrollView, View, Text, StyleSheet, Pressable, StatusBar } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, View, StyleSheet, Pressable, StatusBar } from "react-native";
 import { router } from "expo-router";
 import { useHealthSummary } from "../hooks/use-health-summary";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";
-import {AppBackdrop,AppHeader,SectionHeader,WeeklyChart,GlassCard,Ring,AppIcon,AppTool,theme,type IconName} from "../components/app-ui";
+import {AppScreen,AppHeader,SectionHeader,WeeklyChart,GlassCard,Ring,AppIcon,AppTool,theme,type IconName} from "../components/app-ui";
 type Route="/aktivite"|"/su-takibi"|"/tansiyon"|"/ilaclarim"|"/beslenme";
 function DataTile({label,value,detail,icon,color,route,percent}:{label:string;value:string;detail:string;icon:IconName;color:string;route:Route;percent?:number}){
  return <Pressable accessibilityRole="button" accessibilityLabel={label+", "+value+", "+detail} onPress={()=>router.navigate(route)} style={s.tile}><View style={s.tileTop}><View style={[s.icon,{backgroundColor:color+"22"}]}><AppIcon name={icon} color={color}/></View><AppIcon name="arrow" size={17} color={theme.sub}/></View><Text style={s.tileLabel}>{label}</Text><Text style={s.tileValue}>{value}</Text><Text style={s.tileDetail}>{detail}</Text>{percent!==undefined&&<View style={s.track}><View style={[s.fill,{backgroundColor:color,width:`${Math.max(0,Math.min(100,percent))}%`}]}/></View>}</Pressable>;
@@ -12,7 +12,7 @@ function DataTile({label,value,detail,icon,color,route,percent}:{label:string;va
 export default function Statistics(){
  const {summary,error,loading,retry}=useHealthSummary(), {width}=useResponsiveWidth(),wide=width>=890;
  const activity=summary?.activity,water=summary?.water,pressure=summary?.pressure,med=summary?.medicines,meals=summary?.meals;
- return <SafeAreaView edges={["top","left","right"]} style={s.safe}><StatusBar barStyle="light-content"/><AppBackdrop/><ScrollView contentContainerStyle={[s.page,wide&&{paddingHorizontal:28}]} showsVerticalScrollIndicator={false}>
+ return <AppScreen edges={["top","left","right"]} style={s.safe}><StatusBar barStyle="light-content"/><ScrollView contentContainerStyle={[s.page,wide&&{paddingHorizontal:28}]} showsVerticalScrollIndicator={false}>
   <AppHeader title="Verilerim" subtitle="Cihazındaki sağlık kayıtlarının özeti." icon="home" actionLabel="Ana sayfaya dön" onAction={()=>router.navigate("/")}/>
   {error&&<Pressable accessibilityRole="button" onPress={retry}><GlassCard><Text style={s.tileLabel}>Kayıtlar okunamadı. Yeniden dene.</Text></GlassCard></Pressable>}
   <View style={[s.workspace,wide&&{flexDirection:"row",alignItems:"flex-start"}]}>
@@ -36,6 +36,6 @@ export default function Statistics(){
    </View>
   </View>
   <Text style={s.foot}>Grafik yalnızca tamamlandı olarak kaydedilen hareketleri gösterir. Ölçümlerin tıbbi değerlendirmesi sağlık uzmanına aittir.</Text>
- </ScrollView></SafeAreaView>;
+ </ScrollView></AppScreen>;
 }
 const s=StyleSheet.create({safe:{flex:1,backgroundColor:theme.dark},page:{width:"100%",maxWidth:1100,alignSelf:"center",padding:18,paddingBottom:30,gap:14},workspace:{gap:20},column:{minWidth:0,gap:11},journey:{flexDirection:"row",alignItems:"center",gap:18},large:{fontSize:33,fontWeight:"700",letterSpacing:-1,color:theme.ink,marginVertical:5},small:{fontSize:14,fontWeight:"600",color:theme.sub},grid:{flexDirection:"row",flexWrap:"wrap",gap:10,marginBottom:7},tile:{flexBasis:"46%",flexGrow:1,minWidth:0,backgroundColor:"#EAF4ED",borderRadius:23,borderWidth:1,borderColor:"#F7FFF9",padding:14,gap:6,minHeight:141},tileTop:{flexDirection:"row",alignItems:"center",justifyContent:"space-between"},icon:{width:37,height:37,borderRadius:13,alignItems:"center",justifyContent:"center"},tileLabel:{fontSize:12,fontWeight:"600",color:theme.sub},tileValue:{color:theme.ink,fontWeight:"700",fontSize:25,letterSpacing:-.5},tileDetail:{color:theme.sub,fontSize:11,lineHeight:16},track:{height:6,borderRadius:8,backgroundColor:"#CBDED4",overflow:"hidden",marginTop:4},fill:{height:6,borderRadius:8},foot:{color:theme.muted,fontSize:12,lineHeight:19,textAlign:"center",marginTop:7}});

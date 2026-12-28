@@ -1,4 +1,5 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -10,12 +11,10 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import {
   PHASES,
@@ -541,7 +540,7 @@ export default function ActivityScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <ScrollView
         contentContainerStyle={[styles.page, desktop && styles.pageDesktop]}
         showsVerticalScrollIndicator={false}
@@ -868,7 +867,7 @@ export default function ActivityScreen() {
         onRequestClose={() => setSelectedDayNumber(null)}
       >
         {selectedDay && (
-          <SafeAreaView style={styles.modalSafe}><AppBackdrop/>
+          <AppScreen style={styles.modalSafe}>
             <ScrollView contentContainerStyle={styles.modalContent}>
               <Pressable
                 accessibilityRole="button"
@@ -942,7 +941,7 @@ export default function ActivityScreen() {
                 />
               </View>
             </ScrollView>
-          </SafeAreaView>
+          </AppScreen>
         )}
       </Modal>
 
@@ -954,7 +953,7 @@ export default function ActivityScreen() {
           setSessionOpen(false);
         }}
       >
-        <SafeAreaView style={styles.modalSafe}><AppBackdrop/>
+        <AppScreen style={styles.modalSafe}>
           {sessionFinished ? (
             <View style={styles.sessionPage}>
               <Text style={styles.completionEmoji}>✓</Text>
@@ -1058,7 +1057,7 @@ export default function ActivityScreen() {
               <ActivityIndicator color="#24665E" />
             </View>
           )}
-        </SafeAreaView>
+        </AppScreen>
       </Modal>
 
       <Modal
@@ -1066,7 +1065,7 @@ export default function ActivityScreen() {
         visible={previewMovement !== null}
         onRequestClose={() => setPreviewMovement(null)}
       >
-        <SafeAreaView style={styles.avatarModalSafe}><AppBackdrop/>
+        <AppScreen style={styles.avatarModalSafe}>
           <View style={styles.avatarModalContent}>
             <View style={styles.avatarModalHeader}>
               <View style={styles.flex}>
@@ -1124,7 +1123,7 @@ export default function ActivityScreen() {
               egzersiz talimatı değildir.
             </Text>
           </View>
-        </SafeAreaView>
+        </AppScreen>
       </Modal>
 
       <Modal
@@ -1150,7 +1149,7 @@ export default function ActivityScreen() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

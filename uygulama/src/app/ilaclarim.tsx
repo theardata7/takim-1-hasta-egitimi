@@ -1,4 +1,5 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -9,13 +10,11 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   medicineTakenKey,
   parseMedicineStorage,
@@ -344,7 +343,7 @@ export default function IlaclarimEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -361,6 +360,7 @@ export default function IlaclarimEkrani() {
 
         <Text style={styles.eyebrow}>GÜNLÜK RUTİN</Text>
         <Text style={styles.title}>İlaçlarım 💊</Text>
+        <Pressable accessibilityRole="button" onPress={()=>router.navigate("/eczaneler")} style={{alignSelf:"flex-start",backgroundColor:"#DDF4E8",borderRadius:16,padding:12,marginTop:10}}><Text style={{color:"#12383D",fontWeight:"700"}}>Yakındaki ve nöbetçi eczaneler →</Text></Pressable>
         <Text style={styles.subtitle}>
           Kendi sağlık uzmanından aldığın ilaç adı ve saat bilgilerini
           kaydedebilirsin.
@@ -610,7 +610,7 @@ export default function IlaclarimEkrani() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

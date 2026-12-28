@@ -1,9 +1,9 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   View,
-  Text,
   TextInput,
   Pressable,
   ScrollView,
@@ -13,7 +13,6 @@ import {
   Alert,
   Platform,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useLocalSearchParams } from "expo-router";
 import {RecipePhoto} from "../components/recipe-photo";
 import {recipes} from "../data/recipe-library.cjs";
@@ -443,7 +442,7 @@ const sonuclar = useMemo(() => {
   );
 
   return (
-    <SafeAreaView style={styles.safe}><AppBackdrop/>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -910,7 +909,7 @@ const sonuclar = useMemo(() => {
         </Text>
       </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 

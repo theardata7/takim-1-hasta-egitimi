@@ -3,7 +3,7 @@
     "name": "İyi Yaşam",
     "slug": "uygulama",
     "owner": "theardatas-team",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "uygulama",
@@ -20,7 +20,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 6
+      "versionCode": 7
     },
     "web": {
       "output": "server",
@@ -38,7 +38,24 @@
       ],
       "expo-notifications",
       "expo-image",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "İyi Yaşam, yalnızca yakındaki eczaneleri ve sağlık kuruluşlarını göstermek için konumunuzu kullanır.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false,
+          "isAndroidForegroundServiceEnabled": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "İyi Yaşam, yalnızca başlattığınız sesli soru kaydında mikrofonu kullanır.",
+          "enableBackgroundRecording": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

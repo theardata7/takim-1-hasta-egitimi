@@ -1,8 +1,8 @@
-import { AppBackdrop } from "../components/app-ui";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useRef, useState } from "react";
-import { View, Text, ScrollView, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import { View, ScrollView, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { estimateEnergy, type EnergyErrors, type EnergyResult, type EnergyInput } from "../data/energy-calculator.cjs";
 
@@ -29,7 +29,7 @@ export default function KaloriEkrani() {
   setErrors({});setResult(estimate);setShowMacros(false);
   if(!wide) requestAnimationFrame(()=>requestAnimationFrame(()=>scroll.current?.scrollToEnd({animated:true})));
  }
- return <SafeAreaView style={s.safe}><AppBackdrop/><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":undefined}>
+ return <AppScreen style={s.safe}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==="ios"?"padding":undefined}>
   <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.page,wide&&s.pageWide]}>
    <Pressable onPress={()=>router.canGoBack()?router.back():router.replace("/")} accessibilityRole="button"><Text style={s.back}>← Ana araçlar</Text></Pressable>
    <View style={s.header}><Text style={[s.title,wide&&{fontSize:32,lineHeight:39}]}>Günlük enerji hesabı</Text><Text style={s.sub}>Günlük enerji harcamanın yaklaşık hesabı. Bilgilerin cihazında kalır.</Text></View>
@@ -59,7 +59,7 @@ export default function KaloriEkrani() {
    </View>
    <Text style={s.note}>18 yaş ve üzeri yetişkinler için genel eğitim aracıdır. Gebelik, emzirme veya sağlık durumlarına özel değerlendirme yapmaz. Tıbbi görüş ya da kişisel diyet yerine geçmez.</Text>
   </ScrollView>
- </KeyboardAvoidingView></SafeAreaView>;
+ </KeyboardAvoidingView></AppScreen>;
 }
 const s=StyleSheet.create({
  safe:{flex:1,backgroundColor:"#12383D"},page:{width:"100%",maxWidth:1250,alignSelf:"center",padding:20,paddingBottom:45,gap:20},pageWide:{paddingHorizontal:40,paddingTop:30},

@@ -1,1 +1,2 @@
-export function projectBody(angle:number,muscles?:string[],zoom?:number): {key:string;path:string;fill:string;marked:boolean;depth:number}[];
+export function projectBody(angle:number,muscles?:string[],zoom?:number,selectedRegion?:string): {key:string;path:string;fill:string;marked:boolean;region:string;depth:number}[];
+
