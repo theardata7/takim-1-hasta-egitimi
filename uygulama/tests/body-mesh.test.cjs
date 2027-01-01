@@ -26,3 +26,15 @@ test("refined model retains a continuous finite silhouette across a full rotatio
   assert.ok(faces.every(f=>/^rgb\(\d+,\d+,\d+\)$/.test(f.fill) && !/NaN|Infinity/.test(f.path)));
  }
 });
+test("GPU geometry has finite triangle positions, smooth normals and valid region mapping",()=>{
+ const {getBodyGeometry}=require("../src/data/body-mesh.cjs");
+ const mesh=getBodyGeometry();
+ assert.equal(mesh.positions.length,mesh.normals.length);
+ assert.equal(mesh.positions.length,mesh.regions.length*3);
+ assert.equal(mesh.groups.length,mesh.regions.length);
+ assert.equal(mesh.regions.length%3,0);
+ assert.ok(mesh.regions.length>10000);
+ assert.ok(mesh.positions.every(Number.isFinite)&&mesh.normals.every(Number.isFinite));
+ assert.ok(mesh.regions.includes("El / bilek")&&mesh.regions.includes("Baş"));
+ assert.ok(mesh.normals.some(n=>n>0.9)&&mesh.normals.some(n=>n<-.9));
+});

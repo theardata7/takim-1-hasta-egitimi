@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   kart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 20,
     padding: 20,
     marginBottom: 28,
@@ -442,7 +442,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   kaydetButonu: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     paddingVertical: 16,
     borderRadius: 13,
     alignItems: "center",
@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   bosKart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 16,
     padding: 30,
     alignItems: "center",
@@ -484,14 +484,14 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
   },
   retryText: {
     color: "#FFFFFF",
     fontWeight: "700",
   },
   olcumKart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 16,
     padding: 18,
     marginBottom: 12,

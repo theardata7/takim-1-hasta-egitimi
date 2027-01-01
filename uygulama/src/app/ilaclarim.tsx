@@ -671,7 +671,7 @@ const styles = StyleSheet.create({
   sectionTitle: { color:"#F5FFFC", fontSize: 19, fontWeight: "900" },
   sectionHint: { color:"#D2E9E1", fontSize: 12, marginTop: 4 },
   addButton: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     borderRadius: 13,
     paddingHorizontal: 15,
     paddingVertical: 11,
@@ -681,7 +681,7 @@ const styles = StyleSheet.create({
     minHeight: 155,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     borderWidth: 1,
     borderColor: "#E7EFEC",
@@ -702,7 +702,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   retryButton: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 11,
@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
   },
   retryText: { color: "#FFFFFF", fontSize: 13, fontWeight: "800" },
   medicineCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     borderWidth: 1,
     borderColor: "#E7EFEC",
@@ -751,7 +751,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 4,
   },
-  takenButtonDone: { backgroundColor: "#24665E" },
+  takenButtonDone: { backgroundColor: "#1B5C56" },
   takenButtonText: { color: "#176B70", fontSize: 11, fontWeight: "900" },
   takenButtonTextDone: { color: "#FFFFFF" },
   deleteButton: {
@@ -771,7 +771,7 @@ const styles = StyleSheet.create({
     maxWidth: 620,
     maxHeight: "90%",
     alignSelf: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderTopLeftRadius: 25,
     borderTopRightRadius: 25,
     paddingHorizontal: 22,
@@ -823,7 +823,7 @@ const styles = StyleSheet.create({
   saveButton: {
     flex: 1,
     minHeight: 48,
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",

@@ -967,7 +967,7 @@ const styles = StyleSheet.create({
   kart: {
     borderWidth: 1,
     borderColor: "#CDE9E2",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 20,
     borderRadius: 22,
     marginBottom: 20,
@@ -995,7 +995,7 @@ const styles = StyleSheet.create({
   },
   doluluk: {
     height: "100%",
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     borderRadius: 20,
   },
   kalan: {
@@ -1065,7 +1065,7 @@ const styles = StyleSheet.create({
   hizliKart: {
     width: "48%",
     flexGrow: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderWidth: 1,
     borderColor: "#E3ECEE",
     borderRadius: 13,
@@ -1088,7 +1088,7 @@ const styles = StyleSheet.create({
   chip: {
     borderWidth: 1,
     borderColor: "#CBDDD3",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 22,
     paddingVertical: 9,
     paddingHorizontal: 15,
@@ -1113,7 +1113,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderWidth: 1,
     borderColor: "#CBDDD3",
     borderRadius: 15,
@@ -1123,7 +1123,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sonucKutusu: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     marginBottom: 20,
     padding: 12,
@@ -1270,7 +1270,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   buton: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     padding: 18,
     borderRadius: 15,
     alignItems: "center",
@@ -1281,7 +1281,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   bos: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 25,
     borderRadius: 18,
     marginBottom: 20,
@@ -1295,7 +1295,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     alignSelf: "center",
   },
   retryText: {
@@ -1303,7 +1303,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   ogun: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 16,
     borderRadius: 16,
     marginBottom: 10,

@@ -172,7 +172,7 @@ export default function EgitimDetayEkrani() {
   <Pressable
     onPress={() => router.push("/beslenme")}
     style={{
-      backgroundColor: "#FFFFFF",
+      backgroundColor: "#F6FBF7",
       borderWidth: 2,
       borderColor: "#2859A8",
       padding: 20,
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     padding: 22,
     borderWidth: 1,
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   relatedCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 14,
     borderWidth: 1,
     borderColor: "#CBDDD3",

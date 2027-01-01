@@ -16,3 +16,10 @@
 - Eğitim mankeninde daha sık ve yumuşak kesit interpolasyonu, yüz ve gövde konturları; 24 açı testi.
 - Tahlil ve ses dosyaları için sunucuda dosya imzası ve boyut denetimi, yanlış biçim sağlayıcıya gönderilmez. Bu denetim tam zararlı yazılım taraması değildir.
 - Yerel TypeScript, lint ve 100 otomatik test başarılı. Fiziksel Android cihazı ve klinik doğrulama yapılmadı.
+
+## 1.1.0
+- Android sürüm kodu 11; mevcut uygulama kimliği ve yerel veri uyumluluğu korunur.
+- WebGL üçgen gövde yüzeyi, derinlik tamponu ve yumuşak tepe normalleri ile ışıklandırma; WebGL kullanılamazsa ve Android/iOS'ta aynı geometriyi kullanan yerel vektör sahnesi. Eğitim amaçlı model, klinik anatomi değildir.
+- Ortak ekran kartları, ana sayfa hızlı erişimi, daha büyük gezinme hedefleri ve geri dönüş davranışı yenilendi.
+- TypeScript, lint, 103 otomatik test ve Expo Doctor 20/20 başarılı; web dışa aktarımı tamamlandı.
+- Tahlil ve ses yükleme rotalarında yapay sağlayıcı ile sentetik doğrulama testleri eklendi. Gerçek sağlayıcı dosya yükleme testi, fiziksel cihaz kurulumu, gerçek yönetici oturumu ve e-posta gönderimi ayrıca doğrulanmalıdır.

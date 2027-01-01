@@ -298,7 +298,7 @@ export default function SuTakibi() {
 
 const styles = StyleSheet.create({
   quickMetrics:{flexDirection:"row",gap:12,flexWrap:"wrap",marginBottom:14},
-  quickMetricCard:{flex:1,minWidth:145,backgroundColor:"#FFFFFF",borderRadius:19,padding:17,borderWidth:1,borderColor:"#D8E9E5"},
+  quickMetricCard:{flex:1,minWidth:145,backgroundColor:"#F6FBF7",borderRadius:19,padding:17,borderWidth:1,borderColor:"#D8E9E5"},
   quickMetricLabel:{color:"#24665E",fontSize:10,fontWeight:"900",letterSpacing:1},
   quickMetricValue:{color:"#12383D",fontSize:22,fontWeight:"900",marginTop:9},
   quickMetricHint:{color:"#526E66",fontSize:11,marginTop:5},
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F6F2",
   },
   ekle: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
   },
   azaltYazi: {
     fontSize: 14,
@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   bilgiKarti: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 22,
     borderRadius: 20,
     marginBottom: 16,
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   kaydet: {
-    backgroundColor: "#24665E",
+    backgroundColor: "#1B5C56",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",

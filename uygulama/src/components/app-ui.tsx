@@ -5,7 +5,7 @@ import Svg,{Circle,Path,Rect,Defs,LinearGradient,Stop,RadialGradient} from "reac
 import { SafeAreaView, type SafeAreaViewProps } from "react-native-safe-area-context";
 import type {DashboardSummary} from "../data/dashboard.cjs";
 
-export const theme={ink:"#102E32",dark:"#12383D",deep:"#0C252A",mint:"#DDF4E8",pale:"#D9E9E4",glass:"#E8F2EE",line:"#B6CCC4",sub:"#49666A",white:"#F5FFFC",muted:"#BBD5CD",amber:"#DDB987"};
+export const theme={ink:"#102D32",dark:"#12383D",deep:"#0A222B",mint:"#DDF4E8",pale:"#DCECE5",glass:"#F6FBF7",line:"#BDCEC7",sub:"#45656A",white:"#F6FFFC",muted:"#CCE1D8",amber:"#E3BA87"};
 export type IconName="home"|"activity"|"stats"|"chat"|"profile"|"water"|"heart"|"pill"|"food"|"book"|"energy"|"recipe"|"arrow"|"search"|"spark"|"clock"|"check"|"settings"|"lock"|"back"|"close"|"pharmacy"|"location";
 export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:number;color?:string}){
  const paths:Record<IconName,string>={
@@ -44,8 +44,8 @@ export function AppBackdrop(){
  return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
   <Svg width="100%" height="100%" viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice">
    <Defs>
-    <LinearGradient id={bg} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#326767"/><Stop offset=".42" stopColor="#123B40"/><Stop offset="1" stopColor="#0D262E"/></LinearGradient>
-    <RadialGradient id={glow}><Stop offset="0" stopColor="#CBDFCB" stopOpacity=".42"/><Stop offset="1" stopColor="#C3DBD0" stopOpacity="0"/></RadialGradient>
+    <LinearGradient id={bg} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#294F55"/><Stop offset=".42" stopColor="#12383D"/><Stop offset="1" stopColor="#091F2A"/></LinearGradient>
+    <RadialGradient id={glow}><Stop offset="0" stopColor="#CBDFCB" stopOpacity=".22"/><Stop offset="1" stopColor="#C3DBD0" stopOpacity="0"/></RadialGradient>
    </Defs>
    <Rect width="500" height="800" fill={`url(#${bg})`}/>
    <Circle cx="72" cy="60" r="280" fill={`url(#${glow})`}/>
@@ -82,9 +82,9 @@ export function AppTool({icon,label,detail,onPress,accent="#DEEBE4"}:{icon:IconN
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[u.tool,pressed&&{opacity:.78}]}><View style={[u.toolIcon,{backgroundColor:accent}]}><AppIcon name={icon} size={21}/></View><View style={{flex:1,minWidth:0}}><Text style={u.toolTitle}>{label}</Text>{detail&&<Text style={u.toolDetail}>{detail}</Text>}</View><AppIcon name="arrow" size={16} color="#527871"/></Pressable>;
 }
 export const u=StyleSheet.create({
- glass:{backgroundColor:"#F3FAF6",borderWidth:1,borderColor:"rgba(255,255,255,0.78)",borderRadius:24,padding:16,...Platform.select({web:{boxShadow:"0px 10px 24px rgba(7,35,38,0.15)"},default:{shadowColor:"#082B2D",shadowOpacity:.12,shadowOffset:{width:0,height:4},shadowRadius:10,elevation:3}})},
- header:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:17},headerTitle:{fontSize:27,lineHeight:34,fontWeight:"700",color:theme.white,letterSpacing:-.9},headerSub:{fontSize:13,lineHeight:20,color:theme.muted,marginTop:4},headerButton:{width:45,height:45,alignItems:"center",justifyContent:"center",borderRadius:24,borderColor:"#A3C4BA",borderWidth:1,backgroundColor:"#28575B"},
- sectionHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:11},sectionTitle:{fontSize:18,fontWeight:"700",color:theme.white,letterSpacing:-.25},sectionAction:{flexDirection:"row",alignItems:"center",gap:4,paddingVertical:4},sectionLink:{color:theme.mint,fontSize:13,fontWeight:"600"},
+ glass:{backgroundColor:theme.glass,borderWidth:1,borderColor:"rgba(255,255,255,0.85)",borderRadius:25,padding:18,...Platform.select({web:{boxShadow:"0px 10px 24px rgba(7,35,38,0.15)"},default:{shadowColor:"#082B2D",shadowOpacity:.12,shadowOffset:{width:0,height:4},shadowRadius:10,elevation:3}})},
+ header:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:17},headerTitle:{fontSize:29,lineHeight:36,fontWeight:"800",color:theme.white,letterSpacing:-.9},headerSub:{fontSize:14,lineHeight:22,color:theme.muted,marginTop:4},headerButton:{width:45,height:45,alignItems:"center",justifyContent:"center",borderRadius:24,borderColor:"#A3C4BA",borderWidth:1,backgroundColor:"#28575B"},
+ sectionHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:11},sectionTitle:{fontSize:19,fontWeight:"800",color:theme.white,letterSpacing:-.25},sectionAction:{flexDirection:"row",alignItems:"center",gap:4,paddingVertical:4},sectionLink:{color:theme.mint,fontSize:13,fontWeight:"600"},
  chartCard:{gap:12,padding:17},chartHeader:{flexDirection:"row",alignItems:"center",gap:10},cardLabel:{fontSize:13,color:theme.sub,fontWeight:"600"},chartValue:{fontSize:33,fontWeight:"700",letterSpacing:-1.2,color:theme.ink,marginTop:4},chartUnit:{fontSize:14,color:theme.sub,fontWeight:"600"},chartChip:{flexDirection:"row",alignItems:"center",gap:5,backgroundColor:"#F9FFFB",borderRadius:16,paddingHorizontal:10,paddingVertical:8},chartChipText:{fontSize:11,color:theme.ink,fontWeight:"600"},chartBars:{flexDirection:"row",alignItems:"flex-end",justifyContent:"space-between",gap:7},chartCol:{flex:1,alignItems:"center",gap:5,minWidth:0},barNumber:{fontSize:10,color:theme.sub},barSlot:{width:"100%",height:96,justifyContent:"flex-end",alignItems:"center",backgroundColor:"#D2E2DA",borderRadius:10,overflow:"hidden"},bar:{width:"100%",borderRadius:9,borderWidth:1,borderColor:"#D7E6DC"},barDay:{fontSize:10,color:theme.sub},chartNote:{fontSize:12,color:theme.sub,lineHeight:18},
- tool:{backgroundColor:"#F3FAF6",borderRadius:19,padding:12,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:"#F8FFFC"},toolIcon:{width:43,height:43,borderRadius:14,alignItems:"center",justifyContent:"center"},toolTitle:{fontSize:15,color:theme.ink,fontWeight:"700"},toolDetail:{fontSize:13,color:theme.sub,lineHeight:18,marginTop:3}
+ tool:{backgroundColor:theme.glass,borderRadius:20,padding:14,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:"#F8FFFC"},toolIcon:{width:43,height:43,borderRadius:14,alignItems:"center",justifyContent:"center"},toolTitle:{fontSize:15,color:theme.ink,fontWeight:"700"},toolDetail:{fontSize:13,color:theme.sub,lineHeight:18,marginTop:3}
 });
