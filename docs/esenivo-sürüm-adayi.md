@@ -23,3 +23,11 @@
 - Ortak ekran kartları, ana sayfa hızlı erişimi, daha büyük gezinme hedefleri ve geri dönüş davranışı yenilendi.
 - TypeScript, lint, 103 otomatik test ve Expo Doctor 20/20 başarılı; web dışa aktarımı tamamlandı.
 - Tahlil ve ses yükleme rotalarında yapay sağlayıcı ile sentetik doğrulama testleri eklendi. Gerçek sağlayıcı dosya yükleme testi, fiziksel cihaz kurulumu, gerçek yönetici oturumu ve e-posta gönderimi ayrıca doğrulanmalıdır.
+
+## 1.2.0
+- Android sürüm kodu 12; Esenivo marka kimliği ve önceki kayıt uyumluluğu devam eder.
+- Görsel karşılama alanı, 3B gövde önizlemesi ve yapay zekâ kartı; mobil öncelikli gezinme, 44 dp dokunma hedefleri, etkin sekme eşleşmesi ve erişilebilir kontroller.
+- Egzersiz 3B model varsayılanı, model ve atlas için ayrı yakınlaştırma sınırları, atlas için görüş alanı kırpması, vücut haritasında seçim temizleme ve daha geniş mobil sahne.
+- Parola kurtarma e-posta yapılandırması yoksa açık hata mesajı; güvenlik denetimleri korunur.
+- Önceki 1.1.0 üretiminde sentetik tahlil PDF ve WAV ses isteği başarıyla yanıtlandı. Bu sürümde yeni ücretli API isteği yapılmadı.
+- Fiziksel Android cihazı, gerçek yönetici oturumu, doğrulanmış e-posta göndericisi ve gerçek katılımcı testi ayrıca gereklidir.

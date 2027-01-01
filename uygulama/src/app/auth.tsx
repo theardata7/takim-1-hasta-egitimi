@@ -13,7 +13,7 @@ import {
   View,
 } from "react-native";
 import { router } from "expo-router";
-import { getCurrentUser, login, register, requestPasswordReset, confirmPasswordReset } from "../services/auth-client";
+import { getCurrentUser, login, register, requestPasswordReset, confirmPasswordReset, AuthApiError } from "../services/auth-client";
 
 type Mode = "login" | "register" | "recover" | "confirm";
 
@@ -69,6 +69,7 @@ export default function AuthScreen() {
           : await register(fullName.trim(), email.trim(), password);
       router.replace(user.role === "admin" ? "/admin" : "/");
     } catch (requestError) {
+      if(mode==="recover" && requestError instanceof AuthApiError && requestError.status===503){setError("Şifre kurtarma şu anda etkin değil. Hesabına erişemiyorsan ekip yöneticisiyle iletişime geç; yeni bir hesap oluşturmadan önce mevcut hesabını kurtarmayı dene.");return;}
       setError(
         requestError instanceof Error
           ? requestError.message

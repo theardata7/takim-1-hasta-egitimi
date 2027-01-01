@@ -1,3 +1,4 @@
+import { clampModelZoom, maxModelZoom } from "../data/model-viewport.cjs";
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useMemo, useState } from "react";
@@ -233,7 +234,7 @@ export default function ActivityScreen() {
   );
   const [anatomyView,setAnatomyView]=useState<"front"|"back">("front");
   const [anatomyZoom,setAnatomyZoom]=useState(1);
-  const [anatomyMode,setAnatomyMode]=useState<"atlas"|"model">("atlas");
+  const [anatomyMode,setAnatomyMode]=useState<"atlas"|"model">("model");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
   const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -1088,12 +1089,12 @@ export default function ActivityScreen() {
               <View style={[styles.anatomyCanvas,width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
                 <View style={styles.anatomyToolbar}>
                   <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="atlas"}} onPress={()=>setAnatomyMode("atlas")} style={[styles.anatomyTool,anatomyMode==="atlas"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="atlas"&&styles.anatomyToolTextActive]}>Atlas</Text></Pressable>
-                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="model"}} onPress={()=>setAnatomyMode("model")} style={[styles.anatomyTool,anatomyMode==="model"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="model"&&styles.anatomyToolTextActive]}>3B Model</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="model"}} onPress={()=>{setAnatomyMode("model");setAnatomyZoom(v=>clampModelZoom("model",v));}} style={[styles.anatomyTool,anatomyMode==="model"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="model"&&styles.anatomyToolTextActive]}>3B Model</Text></Pressable>
                   {anatomyMode==="atlas"&&<><Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
                   <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable></>}
-                  <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" onPress={()=>setAnatomyZoom(v=>Math.max(1,Math.round((v-.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>−</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" disabled={anatomyZoom<=1} accessibilityState={{disabled:anatomyZoom<=1}} onPress={()=>setAnatomyZoom(v=>clampModelZoom(anatomyMode,Math.round((v-.25)*100)/100))} style={[styles.anatomyTool,anatomyZoom<=1&&{opacity:.45}]}><Text style={styles.anatomyToolText}>−</Text></Pressable>
                   <Text style={styles.anatomyZoomText}>%{Math.round(anatomyZoom*100)}</Text>
-                  <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" onPress={()=>setAnatomyZoom(v=>Math.min(2,Math.round((v+.25)*100)/100))} style={styles.anatomyTool}><Text style={styles.anatomyToolText}>+</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" disabled={anatomyZoom>=maxModelZoom(anatomyMode)} accessibilityState={{disabled:anatomyZoom>=maxModelZoom(anatomyMode)}} onPress={()=>setAnatomyZoom(v=>clampModelZoom(anatomyMode,Math.round((v+.25)*100)/100))} style={[styles.anatomyTool,anatomyZoom>=maxModelZoom(anatomyMode)&&{opacity:.45}]}><Text style={styles.anatomyToolText}>+</Text></Pressable>
                 </View>
                 {previewMovement && (anatomyMode==="atlas"?<ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>:<ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name} zoom={anatomyZoom} tall={width>=960}/>)}
               </View>
@@ -1117,7 +1118,7 @@ export default function ActivityScreen() {
               </View>
             </ScrollView>
             <Text style={styles.avatarModalNote}>
-              Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
+              Renkli vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
               egzersiz talimatı değildir.
             </Text>
@@ -1165,7 +1166,7 @@ const styles = StyleSheet.create({
   anatomyWorkspaceDesktop:{flexDirection:"row"},
   anatomyCanvas:{flex:1,minWidth:0,backgroundColor:"#EAE5DA",borderRadius:20,overflow:"hidden"},
   anatomyToolbar:{flexDirection:"row",justifyContent:"center",alignItems:"center",gap:7,padding:12,flexWrap:"wrap"},
-  anatomyTool:{paddingHorizontal:14,paddingVertical:10,borderRadius:11,backgroundColor:"#F6FBF7"},
+  anatomyTool:{minHeight:44,justifyContent:"center",paddingHorizontal:14,paddingVertical:10,borderRadius:11,backgroundColor:"#F6FBF7"},
   anatomyToolActive:{backgroundColor:"#12383D"},
   anatomyToolText:{color:"#134E4A",fontWeight:"900"},
   anatomyToolTextActive:{color:"#FFFFFF"},

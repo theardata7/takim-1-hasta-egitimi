@@ -20,7 +20,7 @@ export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:numb
   food:"M6 3v8a3 3 0 0 0 6 0V3M9 3v17M17 3c-3 4-3 8 0 9h2m0-9v17",
   book:"M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zM12 5v15",
   energy:"M13 2 4 14h7l-1 8 10-12h-7z",
-  recipe:"M5 10a4 4 0 0 1 3-6 5 5 0 0 1 8 0 4 4 0 0 1 3 6l-1 2v8H6v-8zM6 16h12",
+  recipe:"M6 3h13a2 2 0 0 1 2 2v15H6a3 3 0 0 1 0-6h15M6 3a3 3 0 0 0-3 3v11M8 7h9M8 10h6",
   arrow:"M5 12h14m-6-6 6 6-6 6",
   search:"M14.9 14.9 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z",
   spark:"M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10z",

@@ -1,12 +1,13 @@
+import { atlasViewport } from "../data/model-viewport.cjs";
 import React, { useEffect, useState } from "react";
+import { AppText as Text } from "./accessibility";
 import {
   Animated,
   Easing,
   StyleSheet,
-  Text,
   View,
 } from "react-native";
-import Svg, { Image, Path } from "react-native-svg";
+import Svg, { ClipPath, Defs, G, Image, Path, Rect } from "react-native-svg";
 import {
   getExerciseMuscles,
   type MuscleId,
@@ -153,11 +154,8 @@ const MUSCLE_ART = require("../../assets/images/muscles-front-back-neutral.png")
 export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { movementName: string; view?: "front" | "back"; zoom?: number }) {
   const { muscles, focus } = getExerciseMuscles(movementName);
   const activeMuscles = new Set(muscles);
-  const safeZoom = Math.max(1, Math.min(2, zoom));
-  const viewWidth = 440 / safeZoom;
-  const viewHeight = 837 / safeZoom;
-  const centerX = view === "front" ? 240 : 760;
-  const viewBox = `${centerX - viewWidth / 2} ${418.5 - viewHeight / 2} ${viewWidth} ${viewHeight}`;
+  const { x, y, width: viewWidth, height: viewHeight, viewBox } = atlasViewport(view, zoom);
+  const clipId = "atlas-" + React.useId().replace(/[^a-zA-Z0-9_-]/g,"");
   const [pulse] = useState(() => new Animated.Value(0.9));
 
   useEffect(() => {
@@ -209,6 +207,8 @@ export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { mov
           preserveAspectRatio="xMidYMid meet"
           style={{ overflow: "hidden" }}
         >
+          <Defs><ClipPath id={clipId}><Rect x={x} y={y} width={viewWidth} height={viewHeight}/></ClipPath></Defs>
+          <G clipPath={`url(#${clipId})`}>
           <Image
             href={MUSCLE_ART}
             x="0"
@@ -231,6 +231,7 @@ export function ExerciseAvatar({ movementName, view = "front", zoom = 1 }: { mov
                 />
               ))
           )}
+          </G>
         </Svg>
       </View>
       <View style={styles.legend}>
@@ -259,7 +260,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 14,
     paddingBottom: 15,
-    backgroundColor: "#F5F6F7",
+    backgroundColor: "#F4F8F5",
     borderWidth: 1,
     borderColor: "#E0E4E7",
   },
@@ -270,7 +271,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   eyebrow: {
-    color: "#7A8791",
+    color: "#526D68",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.2,
@@ -337,14 +338,14 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   disclaimer: {
-    color: "#7A8791",
+    color: "#526D68",
     fontSize: 10,
     lineHeight: 15,
     textAlign: "center",
     marginTop: 11,
   },
   attribution: {
-    color: "#8A949C",
+    color: "#526D68",
     fontSize: 8,
     lineHeight: 12,
     textAlign: "center",
