@@ -6,6 +6,7 @@ const {
 } = require("node:crypto");
 const { Buffer } = require("node:buffer");
 const { promisify } = require("node:util");
+const { createPasswordReset } = require("./password-reset.cjs");
 const { isProgressRecord } = require("../data/activity-progress.cjs");
 
 const scryptAsync = promisify(scrypt);
@@ -108,6 +109,8 @@ function createAuthService({ pool, passwordHasher = hashPassword } = {}) {
   if (!pool || typeof pool.query !== "function") {
     throw new TypeError("Auth servisi için PostgreSQL pool gerekli.");
   }
+
+  const recovery = createPasswordReset({pool,hashPassword:passwordHasher});
 
   async function createSession(userId, executor = pool) {
     const token = randomBytes(32).toString("base64url");
@@ -826,6 +829,8 @@ function createAuthService({ pool, passwordHasher = hashPassword } = {}) {
     saveArticle,
     setUserActive,
     updateProgramDay,
+    requestPasswordReset: recovery.requestReset,
+    resetPassword: recovery.resetPassword,
     updateProfile,
   };
 }

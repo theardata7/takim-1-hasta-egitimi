@@ -394,3 +394,11 @@ export async function updateAdminActivityDay(
     true
   );
 }
+
+
+export async function requestPasswordReset(email:string){
+ return request<{mesaj?:string}>("/api/auth/password-reset/request",{method:"POST",body:JSON.stringify({email})});
+}
+export async function confirmPasswordReset(token:string,password:string){
+ return request("/api/auth/password-reset/confirm",{method:"POST",body:JSON.stringify({token,password})});
+}

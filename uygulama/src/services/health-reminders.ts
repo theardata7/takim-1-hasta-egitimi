@@ -8,7 +8,7 @@ export async function healthReminder(date:Date):Promise<string|null>{
   const current=await Notifications.getPermissionsAsync();
   const p=current.granted?current:await Notifications.requestPermissionsAsync();
   if(!p.granted)return null;
-  return await Notifications.scheduleNotificationAsync({content:{title:"İyi Yaşam",body:"Sağlık takvimindeki hatırlatmanı kontrol et."},trigger:{type:Notifications.SchedulableTriggerInputTypes.DATE,date,...(Platform.OS==="android"?{channelId:"health-calendar"}:{})}});
+  return await Notifications.scheduleNotificationAsync({content:{title:"Esenivo",body:"Sağlık takvimindeki hatırlatmanı kontrol et."},trigger:{type:Notifications.SchedulableTriggerInputTypes.DATE,date,...(Platform.OS==="android"?{channelId:"health-calendar"}:{})}});
  }catch{return null;}
 }
 export async function cancelHealthReminder(id?:string){if(id&&Platform.OS!=="web"){try{const Notifications=await import("expo-notifications");await Notifications.cancelScheduledNotificationAsync(id);}catch{/* no longer scheduled */}}}

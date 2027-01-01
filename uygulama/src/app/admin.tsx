@@ -125,7 +125,7 @@ export default function AdminScreen() {
       >
         <View style={[styles.topbar,!desktop&&styles.topbarMobile]}>
           <View>
-            <Text style={styles.eyebrow}>İYİ YAŞAM • YÖNETİM</Text>
+            <Text style={styles.eyebrow}>ESENIVO • YÖNETİM</Text>
             <Text style={styles.title}>Yönetim paneli</Text>
             <Text style={styles.headerCopy}>Kullanıcılar, kullanım özetleri ve içerik yönetimi</Text>
           </View>

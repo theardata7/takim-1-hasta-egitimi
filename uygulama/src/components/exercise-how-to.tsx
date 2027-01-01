@@ -92,7 +92,7 @@ function Stage({pose, supportType, label, heel, cue, tall=false}:{pose:Pose;supp
   {cue==="breath"&&<G stroke="#A34A32" strokeWidth={1.5} fill="none"><Path d="M50 67 Q40 75 50 85 M46 80 L50 85 L43 85 M110 67 Q120 75 110 85 M114 80 L110 85 L117 85"/></G>}
   {cue==="ankleCircles"&&<Path d="M130 176 C146 165 152 181 139 185 M138 181 L139 185 L144 185" fill="none" stroke="#A34A32" strokeWidth={1.5}/>}
   {cue==="shoulderRoll"&&<Path d="M111 40 C123 33 127 50 116 55 M114 50 L116 55 L121 52" fill="none" stroke="#A34A32" strokeWidth={1.5}/>}
-  <SvgText x={11} y={197} fontSize={5.2} fill="#6E756D">İYİ YAŞAM · HAREKET ATÖLYESİ</SvgText>
+  <SvgText x={11} y={197} fontSize={5.2} fill="#6E756D">ESENIVO · HAREKET ATÖLYESİ</SvgText>
  </Svg>;
 }
 export function ExerciseHowTo({movement}:{movement:ExercisePlan}){

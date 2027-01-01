@@ -1,4 +1,4 @@
-name: İyi Yaşam - Canlı web yayını
+name: Esenivo - Canlı web yayını
 on:
   workflow_dispatch: {}
 jobs:

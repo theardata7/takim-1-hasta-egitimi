@@ -1,4 +1,4 @@
-name: İyi Yaşam - Android APK
+name: Esenivo - Android APK
 on:
   workflow_dispatch: {}
 jobs:

@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "İyi Yaşam",
+    "name": "Esenivo",
     "slug": "uygulama",
     "owner": "theardatas-team",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "uygulama",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/images/icon.png"
     },
     "android": {
       "package": "com.theardata7.iyiyasam",
@@ -20,7 +20,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 8
+      "versionCode": 9
     },
     "web": {
       "output": "server",
@@ -42,7 +42,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "İyi Yaşam, yalnızca yakındaki eczaneleri ve sağlık kuruluşlarını göstermek için konumunuzu kullanır.",
+          "locationWhenInUsePermission": "Esenivo, yalnızca yakındaki eczaneleri ve sağlık kuruluşlarını göstermek için konumunuzu kullanır.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false
@@ -52,10 +52,12 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "İyi Yaşam, yalnızca başlattığınız sesli soru kaydında mikrofonu kullanır.",
+          "microphonePermission": "Esenivo, yalnızca başlattığınız sesli soru kaydında mikrofonu kullanır.",
           "enableBackgroundRecording": false
         }
-      ]
+      ],
+      "expo-asset",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -14,7 +14,14 @@ for(const sign of [-1,1]){
  );
 }
 const meshes=profiles.map(({rings,map,z=0})=>{
- const slices=24,vertices=[];
+ // Extra cross-sections reduce faceting while preserving region boundaries.
+ const refined=[];
+ for(let i=0;i<rings.length-1;i++){
+  const a=rings[i],b=rings[i+1];refined.push(a);
+  if(b[0]-a[0]>7)refined.push(a.map((v,j)=>(v+b[j])/2));
+ }
+ refined.push(rings[rings.length-1]);rings=refined;
+ const slices=32,vertices=[];
  for(const [y,rx,rz,x] of rings)for(let j=0;j<slices;j++){
   const angle=j*2*Math.PI/slices,localZ=Math.sin(angle);
   vertices.push({x:x+rx*Math.cos(angle),y,z:z+rz*localZ,localZ});
@@ -37,9 +44,9 @@ function painRegion(part,group,y){
  return "Ayak";
 }
 function projectBody(angle, muscles=[], zoom=1, selectedRegion){
-  const radians=angle*Math.PI/180, cos=Math.cos(radians), sin=Math.sin(radians);
+  const radians=(Number.isFinite(angle)?angle:0)*Math.PI/180, cos=Math.cos(radians), sin=Math.sin(radians);
   const active=new Set(muscles), output=[];
-  const scale=Math.min(1.55,Math.max(.9,zoom));
+  const scale=Math.min(1.55,Math.max(.9,Number.isFinite(zoom)?zoom:1));
   for(const [part,mesh] of meshes.entries()){
     const points=mesh.vertices.map(p=>{
       const z=p.x*sin+p.z*cos;
@@ -52,10 +59,10 @@ function projectBody(angle, muscles=[], zoom=1, selectedRegion){
       // Face winding may face outward away from the viewer; only near surfaces are rendered.
       if(nz<0.00001)continue;
       const length=Math.hypot(nx,ny,nz)||1;
-      const light=Math.max(0,(-.45*nx-.58*ny+.68*nz)/length);
+      const light=Math.min(1,Math.max(0,(-.42*nx-.42*ny+.78*nz)/length)*.92 + .08);
       const region=painRegion(part,face.group,(a.y+b.y+c.y+d.y)/4);
       const marked=(!!face.group&&active.has(face.group))||selectedRegion===region;
-      const base=marked?[155,48,36]:[86,82,74], spread=marked?[90,92,73]:[138,125,111];
+      const base=marked?[132,38,44]:[67,86,88], spread=marked?[114,100,80]:[148,151,144];
       const fill="rgb("+base.map((v,i)=>Math.round(v+spread[i]*light)).join(",")+")";
       const path="M"+[a,b,c,d].map(p=>(150+p.x*scale).toFixed(2)+","+(178+p.y*scale).toFixed(2)).join("L")+"Z";
       output.push({key:part+"-"+index,path,fill,marked,region,depth:(a.z+b.z+c.z+d.z)/4});

@@ -14,3 +14,8 @@ test("target muscle overlay is distinct",()=>{
  assert.equal(projectBody(0,[]).some(f=>f.marked),false);
  assert.ok(projectBody(0,["chest"]).some(f=>f.marked));
 });
+test("all selectable regions can be highlighted at a visible angle",()=>{
+ const regions=["Baş","Boyun","Omuz","Göğüs","Sırt","Karın","Bel","Kalça","Kol","El / bilek","Uyluk","Diz","Baldır / alt bacak","Ayak bileği","Ayak"];
+ for(const region of regions)assert.ok([0,90,180,270].some(a=>projectBody(a,[],1,region).some(face=>face.marked&&face.region===region)),region);
+ assert.ok(projectBody(NaN,[],NaN).every(f=>!f.path.includes("NaN")));
+});

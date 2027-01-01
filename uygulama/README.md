@@ -1,4 +1,4 @@
-# İyi Yaşam — uygulama
+# Esenivo — uygulama
 
 Expo Router ile geliştirilmiş, sağlık eğitimi ve günlük takip araçları sunan bir React Native uygulaması. Tanı, tedavi veya ilaç/doz önerisi vermez.
 

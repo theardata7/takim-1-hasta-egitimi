@@ -54,9 +54,9 @@ import { getExerciseGuide } from "../data/exercise-guides.cjs";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
-  "https://wa.me/905055787106?text=" +
+  "https://wa.me/?text=" +
   encodeURIComponent(
-    "Merhaba, İyi Yaşam uygulamasındaki 60 günlük fiziksel aktivite programını tamamladım. 360 günlük program hakkında bilgi almak istiyorum."
+    "Merhaba, Esenivo uygulamasındaki 60 günlük fiziksel aktivite programını tamamladım. 360 günlük program hakkında bilgi almak istiyorum."
   );
 const MEDICAL_NOTICE =
   "Bu içerik başlangıç seviyesinde genel eğitim/prototip programıdır; tıbbi rehabilitasyon, tanı veya tedavi değildir. Program sağlık uzmanı incelemesinden geçmemiştir. Bilinen bir sağlık durumun, yakın zamanda geçirdiğin ameliyat, gebelik veya hareket kısıtlılığın varsa başlamadan önce sağlık uzmanına danış.";
@@ -677,11 +677,10 @@ export default function ActivityScreen() {
                   Yeni Bir Yolculuğa Hazır mısın?
                 </Text>
                 <Text style={styles.bodyText}>
-                  360 günlük kişiselleştirilmiş fiziksel aktivite programı
-                  hakkında bilgi almak ister misin?
+                  İlerlemene ilişkin bilgi almak için oluşturulan hazır mesajı kendi seçtiğin uzman veya iletişim kişisine gönderebilirsin.
                 </Text>
                 <Button
-                  label="360 Günlük Program Hakkında Bilgi Al"
+                  label="Hazır mesajı WhatsApp’ta paylaş"
                   onPress={() => void openWhatsApp()}
                 />
               </View>

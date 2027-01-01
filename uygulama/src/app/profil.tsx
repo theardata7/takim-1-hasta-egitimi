@@ -26,7 +26,7 @@ export default function Profile(){
     </GlassCard>
     {error&&<Pressable accessibilityRole="button" onPress={retry}><GlassCard><Text style={s.hint}>Kayıtlar okunamadı. Yeniden dene.</Text></GlassCard></Pressable>}
     <SectionHeader title="Gizlilik"/>
-    <GlassCard style={s.privacy}><View style={s.privacyIcon}><AppIcon name="lock"/></View><View style={{flex:1}}><Text style={s.privacyTitle}>Cihazındaki kayıtlar</Text><Text style={s.privacyBody}>Su, tansiyon, öğün, ilaç ve hareket kayıtları cihazda tutulur. Sağlık asistanına kişisel sağlık bilgisi göndermemelisin.</Text></View></GlassCard>
+    <GlassCard style={s.privacy}><View style={s.privacyIcon}><AppIcon name="lock"/></View><View style={{flex:1}}><Text style={s.privacyTitle}>Cihazındaki kayıtlar</Text><Text style={s.privacyBody}>Su, tansiyon, öğün ve ilaç kayıtları bu cihazda tutulur ve diğer cihazlarla eşitlenmez. Bu prototipte sağlık günlükleri şifreli tıbbi arşiv değildir. Ortak cihazlarda hassas bilgi girme. Sağlık asistanına kişisel sağlık bilgisi gönderme.</Text></View></GlassCard>
    </View>
    <View style={[s.column,wide&&{flex:1}]}>
     <SectionHeader title="Hesap ve ayarlar"/>
@@ -40,7 +40,7 @@ export default function Profile(){
     <AppTool icon="chat" label="Sağlık asistanı" detail="Genel eğitim soruları" onPress={()=>router.navigate("/sor")}/>
    </View>
   </View>
-  <Text style={s.footer}>İyi Yaşam · Sağlık eğitimi ve kişisel takip</Text>
+  <Text style={s.footer}>Esenivo · Sağlık eğitimi ve kişisel takip</Text>
  </ScrollView></AppScreen>;
 }
 const s=StyleSheet.create({safe:{flex:1,backgroundColor:theme.dark},page:{width:"100%",maxWidth:1030,alignSelf:"center",padding:20,paddingBottom:30,gap:10},workspace:{gap:19},column:{minWidth:0,gap:10},profileCard:{alignItems:"center",padding:20,gap:9},avatar:{width:82,height:82,borderRadius:42,borderWidth:3,borderColor:"#F8FFF8",backgroundColor:"#9FCABB",alignItems:"center",justifyContent:"center"},initial:{fontSize:33,color:theme.ink,fontWeight:"700"},name:{fontSize:24,fontWeight:"700",color:theme.ink,textAlign:"center",letterSpacing:-.6},hint:{fontSize:12,lineHeight:18,color:theme.sub,textAlign:"center"},action:{backgroundColor:"#12383D",borderRadius:24,flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:18,paddingHorizontal:15,paddingVertical:14,marginVertical:8},actionText:{fontSize:13,color:theme.white,fontWeight:"700"},counts:{flexDirection:"row",gap:7,width:"100%"},count:{flex:1,minWidth:0,backgroundColor:"#D5E7DB",borderRadius:16,paddingVertical:13,paddingHorizontal:8,alignItems:"center"},number:{fontWeight:"700",color:theme.ink,fontSize:24},countLabel:{fontSize:10,textAlign:"center",color:theme.sub,lineHeight:15,marginTop:4},privacy:{flexDirection:"row",gap:11,alignItems:"flex-start"},privacyIcon:{width:39,height:39,borderRadius:13,justifyContent:"center",alignItems:"center",backgroundColor:"#D2E4DA"},privacyTitle:{color:theme.ink,fontWeight:"700",fontSize:14},privacyBody:{color:theme.sub,fontSize:12,lineHeight:19,marginTop:4},footer:{color:theme.muted,fontSize:12,textAlign:"center",marginTop:18}});
