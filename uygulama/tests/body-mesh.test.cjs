@@ -19,3 +19,10 @@ test("all selectable regions can be highlighted at a visible angle",()=>{
  for(const region of regions)assert.ok([0,90,180,270].some(a=>projectBody(a,[],1,region).some(face=>face.marked&&face.region===region)),region);
  assert.ok(projectBody(NaN,[],NaN).every(f=>!f.path.includes("NaN")));
 });
+test("refined model retains a continuous finite silhouette across a full rotation",()=>{
+ for(let a=0;a<360;a+=15){
+  const faces=projectBody(a,[],1.2,"Diz");
+  assert.ok(faces.length>900);
+  assert.ok(faces.every(f=>/^rgb\(\d+,\d+,\d+\)$/.test(f.fill) && !/NaN|Infinity/.test(f.path)));
+ }
+});

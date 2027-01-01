@@ -13,18 +13,34 @@ for(const sign of [-1,1]){
   {rings:[[108,4.5,6,sign*13],[113,6,9,sign*13],[119,7,13,sign*13],[123,6,12,sign*13],[124,0,0,sign*13]],z:5}
  );
 }
-const meshes=profiles.map(({rings,map,z=0})=>{
+// Smooth sectional curves with bounded interpolation (no shape overshoot).
+function interpolate(a,b,c,d,t){
+ const v=.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t);
+ return Math.max(Math.min(b,c),Math.min(Math.max(b,c),v));
+}
+const meshes=profiles.map(({rings,map,z=0},part)=>{
+
  // Extra cross-sections reduce faceting while preserving region boundaries.
  const refined=[];
  for(let i=0;i<rings.length-1;i++){
   const a=rings[i],b=rings[i+1];refined.push(a);
-  if(b[0]-a[0]>7)refined.push(a.map((v,j)=>(v+b[j])/2));
+  const n=Math.ceil((b[0]-a[0])/5);
+  for(let k=1;k<n;k++){
+   const t=k/n;
+   refined.push([a[0]+(b[0]-a[0])*t,...a.slice(1).map((v,j)=>interpolate(rings[Math.max(0,i-1)][j+1],v,b[j+1],rings[Math.min(rings.length-1,i+2)][j+1],t))]);
+  }
  }
  refined.push(rings[rings.length-1]);rings=refined;
  const slices=32,vertices=[];
  for(const [y,rx,rz,x] of rings)for(let j=0;j<slices;j++){
   const angle=j*2*Math.PI/slices,localZ=Math.sin(angle);
-  vertices.push({x:x+rx*Math.cos(angle),y,z:z+rz*localZ,localZ});
+  const side=Math.cos(angle);
+  // Subtle facial and torso forms, kept schematic rather than clinical.
+  const front=Math.max(0,localZ), nose=part===0?3.4*Math.exp(-((y+142)**2)/13)*front**20:0;
+  const brow=part===0?1.0*Math.exp(-((y+148)**2)/12)*front**5:0;
+  const pec=part===2?2.0*Math.exp(-((y+93)**2)/115)*front**3*Math.sin(Math.PI*Math.abs(side))**2:0;
+  const spine=part===2?1.3*Math.exp(-((y+72)**2)/650)*Math.max(0,-localZ)**8:0;
+  vertices.push({x:x+rx*side,y,z:z+rz*localZ+nose+brow+pec-spine,localZ});
  }
  const faces=[];
  for(let i=0;i<rings.length-1;i++)for(let j=0;j<slices;j++){
@@ -59,10 +75,12 @@ function projectBody(angle, muscles=[], zoom=1, selectedRegion){
       // Face winding may face outward away from the viewer; only near surfaces are rendered.
       if(nz<0.00001)continue;
       const length=Math.hypot(nx,ny,nz)||1;
-      const light=Math.min(1,Math.max(0,(-.42*nx-.42*ny+.78*nz)/length)*.92 + .08);
+      const diffuse=Math.max(0,(-.34*nx-.48*ny+.81*nz)/length);
+      const rim=Math.max(0,1-nz/length);
+      const light=Math.min(1,.22+.68*diffuse+.08*rim);
       const region=painRegion(part,face.group,(a.y+b.y+c.y+d.y)/4);
       const marked=(!!face.group&&active.has(face.group))||selectedRegion===region;
-      const base=marked?[132,38,44]:[67,86,88], spread=marked?[114,100,80]:[148,151,144];
+      const base=marked?[128,30,35]:[43,73,75], spread=marked?[122,118,94]:[180,174,163];
       const fill="rgb("+base.map((v,i)=>Math.round(v+spread[i]*light)).join(",")+")";
       const path="M"+[a,b,c,d].map(p=>(150+p.x*scale).toFixed(2)+","+(178+p.y*scale).toFixed(2)).join("L")+"Z";
       output.push({key:part+"-"+index,path,fill,marked,region,depth:(a.z+b.z+c.z+d.z)/4});

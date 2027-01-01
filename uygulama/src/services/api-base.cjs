@@ -1,6 +1,6 @@
 // Expo Hosting serves web API routes on the same origin.
 // Installed mobile apps use the existing production API over HTTPS by default.
-const PRODUCTION_API = "https://theardatas-team-uygulama--iyi-yasam.expo.app";
+const PRODUCTION_API = "https://theardatas-team-uygulama.expo.app";
 function resolveApiBase({ platform, development = false, webUrl, nativeUrl, hostUri }) {
   const normalize = (value) => typeof value === "string" ? value.trim().replace(/\/+$/, "") : "";
   if (platform === "web") return development ? normalize(webUrl) : "";

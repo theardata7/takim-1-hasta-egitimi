@@ -101,7 +101,7 @@ Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketm
 - Expo Hosting API route'ları Cloudflare Workers üzerinde çalışır. Neon `Pool` her API isteğinde oluşturulup istek bitince kapatılır; bu, Worker WebSocket bağlantılarının istek ömrünü aşmamasını sağlar. `DATABASE_URL` ve `OPENAI_API_KEY` yalnızca sunucu tarafında kullanılır. `node sunucu/migrate.js` önce kök `.env.local`, sonra `sunucu/.env` dosyasını yükler; önceden tanımlı process değişkenleri ve ilk dosyadaki değerler önceliklidir. Migration `DATABASE_URL_UNPOOLED` kullanır ve TLS doğrulamasını `verify-full` olarak zorunlu tutar.
 - EAS Hosting ve OpenAI kullanımında kota/limitler hesaba bağlıdır; sıfır kesinti veya sürekli ücretsiz kullanılabilirlik garantisi yoktur.
 - `eas.json` içindeki `production` profili `com.theardata7.iyiyasam` kimliğiyle dahili APK üretir. Expo projesi/hesap yetkisi, production ortam değişkenleri ve EAS imzalama ayarları gereklidir.
-- EAS projesi `theardatas-team` hesabına bağlıdır. Üretim sitesi [iyi-yasam alias'ında](https://theardatas-team-uygulama--iyi-yasam.expo.app) yayındadır. OpenAI yayını 13 Aralık 2026 tarihinde tamamlandı; canlı soru GPT-6 Luna yanıtı verdi.
+- EAS projesi `theardatas-team` hesabına bağlıdır. Güncel üretim sitesi [ana production adresinde](https://theardatas-team-uygulama.expo.app) yayındadır. Eski iyi-yasam alias'ı geriye uyumluluk için korunur. OpenAI yayını 13 Aralık 2026 tarihinde tamamlandı; canlı soru GPT-6 Luna yanıtı verdi.
 - YouTube Short 2 ve tanıtım sayfası yayınları içerik/web sorumlularının hesap ve incelemesini bekliyor.
 - iPhone/PWA, fiziksel cihaz bildirimleri ve herkese açık API testleri henüz tamamlanmamıştır.
 
@@ -114,7 +114,7 @@ Otomatik OpenAI servis testleri sağlayıcıyı mock'lar ve gerçek kota tüketm
 
    ```powershell
    $env:EXPO_PUBLIC_WEB_API_URL = ""
-   $env:EXPO_PUBLIC_API_URL = "https://theardatas-team-uygulama--iyi-yasam.expo.app"
+   $env:EXPO_PUBLIC_API_URL = "https://theardatas-team-uygulama.expo.app"
    npx.cmd expo export --platform web
    Remove-Item Env:EXPO_PUBLIC_WEB_API_URL
    Remove-Item Env:EXPO_PUBLIC_API_URL

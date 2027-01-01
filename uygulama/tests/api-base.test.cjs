@@ -14,7 +14,7 @@ test("native uses configured API or local Expo host", () => {
 });
 
 test("installed Android and iOS use a safe HTTPS production API without LAN variables", () => {
-  const production = "https://theardatas-team-uygulama--iyi-yasam.expo.app";
+  const production = "https://theardatas-team-uygulama.expo.app";
   assert.equal(resolveApiBase({platform:"android",development:false}),production);
   assert.equal(resolveApiBase({platform:"ios",development:false,hostUri:"192.168.1.5:8081",nativeUrl:"http://localhost:3002"}),production);
   assert.equal(resolveApiBase({platform:"android",development:true,nativeUrl:"http://localhost:3002/"}),"http://localhost:3002");
