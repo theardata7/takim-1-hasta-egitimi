@@ -1,9 +1,10 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
-import React, { useCallback, useEffect, useState } from "react";
+import { AdminAccessGate } from "../components/admin-access-gate";
+import React, { useCallback, useState } from "react";
 import {ActivityIndicator, Alert, KeyboardAvoidingView, Platform, StyleSheet} from "react-native";
 import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import {
   AdminAnnouncement,
   AdminArticle,
@@ -22,6 +23,7 @@ export default function AdminContentScreen() {
   const [content, setContent] = useState<AdminContent | null>(null);
   const [section,setSection]=useState<"program"|"articles"|"announcements">("program");
   const [loading, setLoading] = useState(true);
+  const [verified, setVerified] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -45,6 +47,8 @@ export default function AdminContentScreen() {
   const [dayMinutes, setDayMinutes] = useState("");
 
   const load = useCallback(async () => {
+    setLoading(true);
+    setVerified(false);
     setError("");
     try {
       const user = await getCurrentUser();
@@ -67,7 +71,9 @@ export default function AdminContentScreen() {
       setDayMinutes(
         String(currentDay?.content?.durationMinutes || "")
       );
+      setVerified(true);
     } catch (requestError) {
+      setContent(null);
       setError(
         requestError instanceof AuthApiError
           ? requestError.message
@@ -80,15 +86,7 @@ export default function AdminContentScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    Promise.resolve().then(() => {
-      if (active) void load();
-    });
-    return () => {
-      active = false;
-    };
-  }, [load]);
+  useFocusEffect(useCallback(() => { void load(); }, [load]));
 
   function chooseDay(number: number) {
     const day = content?.program?.days.find((item) => item.day === number);
@@ -128,6 +126,7 @@ export default function AdminContentScreen() {
       await load();
       setNotice("Eğitim içeriği kaydedildi.");
     } catch (requestError) {
+      if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) { setVerified(false); setContent(null); }
       setError(requestError instanceof Error ? requestError.message : "İçerik kaydedilemedi.");
     } finally {
       setSaving(false);
@@ -155,6 +154,7 @@ export default function AdminContentScreen() {
       await load();
       setNotice("Duyuru kaydedildi.");
     } catch (requestError) {
+      if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) { setVerified(false); setContent(null); }
       setError(requestError instanceof Error ? requestError.message : "Duyuru kaydedilemedi.");
     } finally {
       setSaving(false);
@@ -176,6 +176,7 @@ export default function AdminContentScreen() {
       await load();
       setNotice(`${dayNumber}. gün güncellendi.`);
     } catch (requestError) {
+      if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) { setVerified(false); setContent(null); }
       setError(requestError instanceof Error ? requestError.message : "Program günü kaydedilemedi.");
     } finally {
       setSaving(false);
@@ -192,6 +193,7 @@ export default function AdminContentScreen() {
         await load();
         setNotice("Eğitim içeriği silindi.");
       } catch (requestError) {
+        if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) { setVerified(false); setContent(null); }
         setError(requestError instanceof Error ? requestError.message : "İçerik silinemedi.");
       } finally {
         setSaving(false);
@@ -219,6 +221,7 @@ export default function AdminContentScreen() {
         await load();
         setNotice("Duyuru silindi.");
       } catch (requestError) {
+        if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) { setVerified(false); setContent(null); }
         setError(requestError instanceof Error ? requestError.message : "Duyuru silinemedi.");
       } finally {
         setSaving(false);
@@ -242,6 +245,8 @@ export default function AdminContentScreen() {
     setAnnouncementBody(item.body);
     setAnnouncementPublished(item.is_published);
   }
+
+  if (!verified || loading) return <AdminAccessGate loading={loading} error={error} retry={() => void load()} />;
 
   return (
     <AppScreen style={styles.safe}>

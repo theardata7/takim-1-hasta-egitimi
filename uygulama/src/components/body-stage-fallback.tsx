@@ -24,12 +24,12 @@ export function BodyStage({angle,onAngle,zoom=1,muscles=noMuscles,region,onRegio
  const id=React.useId().replace(/[^a-z0-9]/gi,"");
  return <View {...gesture.panHandlers} style={s.stage}>
   <Svg width="100%" height={height} viewBox={`${(300-vw)/2} ${(330-vh)/2} ${vw} ${vh}`} accessibilityLabel={label}>
-   <Defs><RadialGradient id={"stage"+id}><Stop offset="0" stopColor="#3A6669"/><Stop offset="1" stopColor="#102E34"/></RadialGradient></Defs>
+   <Defs><RadialGradient id={"stage"+id}><Stop offset="0" stopColor="#55517B"/><Stop offset="1" stopColor="#19182F"/></RadialGradient></Defs>
    <Rect x={0} y={0} width={300} height={330} fill={`url(#stage${id})`}/>
-   <Ellipse cx={150} cy={310} rx={62} ry={11} fill="none" stroke="#79A29C" strokeWidth={.7} opacity={.30}/>
-   <Ellipse cx={150} cy={310} rx={46} ry={7} fill="#061C23" opacity={.55}/>
+   <Ellipse cx={150} cy={310} rx={62} ry={11} fill="none" stroke="#8B84B7" strokeWidth={.7} opacity={.30}/>
+   <Ellipse cx={150} cy={310} rx={46} ry={7} fill="#14132B" opacity={.55}/>
    {faces.map(f=><Path key={f.key} d={f.path} fill={f.fill} stroke={f.fill} strokeWidth={.55} onPress={onRegion?()=>onRegion(f.region):undefined}/>)}
   </Svg>
  </View>;
 }
-const s=StyleSheet.create({stage:{borderRadius:18,overflow:"hidden",backgroundColor:"#163C42",borderWidth:1,borderColor:"#49777A"}});
+const s=StyleSheet.create({stage:{borderRadius:18,overflow:"hidden",backgroundColor:"#302D53",borderWidth:1,borderColor:"#66608C"}});

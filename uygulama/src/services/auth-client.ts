@@ -2,6 +2,7 @@ import { Platform } from "react-native";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
 import { resolveApiBase } from "./api-base.cjs";
+import { authResponseError, isApiEnvelope } from "./auth-response.cjs";
 
 export type AuthUser = {
   id: string;
@@ -116,11 +117,11 @@ async function request<T>(
   try {
     body = JSON.parse(text) as ApiEnvelope<T>;
   } catch {
-    throw new AuthApiError("Sunucudan geçerli bir yanıt alınamadı.", response.status);
+    throw new AuthApiError(authResponseError(response.status, null), response.status);
   }
-  if (!response.ok || body.basarili === false) {
+  if (!isApiEnvelope(body) || !response.ok || body.basarili === false) {
     throw new AuthApiError(
-      body.hata || "İstek tamamlanamadı. Lütfen tekrar deneyin.",
+      authResponseError(response.status, body),
       response.status
     );
   }

@@ -1,5 +1,6 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
+import { AdminAccessGate } from "../components/admin-access-gate";
 import React, { useCallback, useState } from "react";
 import {ActivityIndicator, RefreshControl, StyleSheet} from "react-native";
 import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
@@ -28,11 +29,14 @@ export default function AdminScreen() {
   const [searchText, setSearchText] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [verified, setVerified] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
+    setLoading(true);
+    setVerified(false);
     setError("");
     try {
       const currentUser = await getCurrentUser();
@@ -51,7 +55,11 @@ export default function AdminScreen() {
       setSummary(nextSummary);
       setUsers(userPage.users);
       setUserTotal(userPage.total);
+      setVerified(true);
     } catch (requestError) {
+      setSummary(null);
+      setUsers([]);
+      setUserTotal(0);
       setError(
         requestError instanceof AuthApiError
           ? requestError.message
@@ -82,6 +90,9 @@ export default function AdminScreen() {
       const nextSummary = await fetchAdminSummary();
       setSummary(nextSummary);
     } catch (requestError) {
+      if (requestError instanceof AuthApiError && [401, 403].includes(requestError.status)) {
+        setVerified(false); setSummary(null); setUsers([]);
+      }
       setError(
         requestError instanceof Error
           ? requestError.message
@@ -100,6 +111,8 @@ export default function AdminScreen() {
     { key: "programStarters", label: "Programa başlayan", icon: "✓" },
     { key: "completedPrograms", label: "Programı bitiren", icon: "✦" },
   ] as const;
+
+  if (!verified || loading) return <AdminAccessGate loading={loading} error={error} retry={() => void load()} />;
 
   return (
     <AppScreen style={styles.safe}>

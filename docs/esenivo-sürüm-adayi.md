@@ -38,4 +38,10 @@
 - Tema başlıkları, ana sayfa, marka simgesi ve alt menü Soft Indigo kimliğine uyarlanmıştır. Önceki Android paket kimliği ve kayıtlar korunur.
 - Sağlık bilgisi göndermeden tema renk karşıtlığı ve önceki işlev testleri çalıştırılır.
 - Sunum için ön yüz: `uygulama/src/app/` (ekranlar, API dosyaları hariç), `uygulama/src/components/` (ortak UI), `uygulama/src/constants/indigo-palette.cjs` ve `uygulama/src/components/indigo-theme.tsx` (tema).
-- Üretim sunucu tarafı: `uygulama/src/app/api/` (Expo Router sunucu API rotaları), `uygulama/src/lib/` (sunucu iş mantığı, yetki ve sağlayıcı bağlantıları), `uygulama/sunucu/` (ayrı Node sunucusu, veri ve şema). İstemci API çağrıları: `uygulama/src/services/`. Gizli anahtarlar kodda gösterilmemelidir.
+- Üretim sunucu tarafı: `uygulama/src/app/api/` (Expo Router sunucu API rotaları), `uygulama/src/ai/` (sunucu iş mantığı, yetki ve sağlayıcı bağlantıları), `uygulama/sunucu/` (ayrı Node sunucusu, veri ve şema). İstemci API çağrıları: `uygulama/src/services/`. Gizli anahtarlar kodda gösterilmemelidir.
+
+## 1.4.0 — Final hazırlığı
+- Günlük takip kartları ana sayfanın üstüne taşındı; arama her zaman erişilebilir, tanıtım kartları daha kısa.
+- Yönetim verileri başarıyla doğrulanmadıkça yönetim paneli ve editör açılmaz. HTTP 429 ve geçersiz API yanıtları için anlaşılır hata mesajı.
+- 3B eğitim sahnesi ve uygulama simgeleri Soft Indigo ile eşleştirildi. Model eğitim amaçlıdır, klinik doğruluk iddiası yoktur.
+- Fiziksel cihaz, gerçek yönetici oturumu ve doğrulanmış e-posta göndericisi ayrı doğrulama gerektirir.

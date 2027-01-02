@@ -29,9 +29,9 @@ void main(){
  float fill=max(dot(n,normalize(vec3(0.8,-0.15,0.45))),0.0);
  float rim=pow(1.0-max(n.z,0.0),2.0);
  float spec=pow(max(dot(n,normalize(light+vec3(0.0,0.0,1.0))),0.0),28.0)*0.17;
- vec3 clay=mix(vec3(0.38,0.54,0.55),vec3(0.78,0.87,0.84),d*.85+fill*.15);
+ vec3 clay=mix(vec3(0.38,0.40,0.54),vec3(0.84,0.85,0.94),d*.85+fill*.15);
  vec3 copper=mix(vec3(0.58,0.19,0.10),vec3(1.0,0.65,0.32),d*.8+fill*.2);
- vec3 color=mix(clay,copper,step(0.5,vMarked))+vec3(spec)+vec3(0.07,0.13,0.13)*rim;
+ vec3 color=mix(clay,copper,step(0.5,vMarked))+vec3(spec)+vec3(0.10,0.09,0.19)*rim;
  gl_FragColor=vec4(color,1.0);
 }`;
 
@@ -112,14 +112,14 @@ export function BodyStage(props:BodyStageProps){
   const faces=projectBody(angle,muscles,zoom,region);
   for(let i=faces.length-1;i>=0;i--){if(ctx.isPointInPath(new Path2D(faces[i].path),x,y)){onRegion(faces[i].region);break;}}
  }
- return <div style={{position:"relative",overflow:"hidden",borderRadius:22,border:"1px solid #547A79",height,background:"radial-gradient(ellipse at 49% 42%, #416A6B 0%, #21494D 44%, #102A32 85%)",isolation:"isolate"}}>
-  <div aria-hidden="true" style={{position:"absolute",inset:"auto 10% 4%",height:"15%",borderRadius:"50%",background:"radial-gradient(ellipse,#072026 0%,#32555a 57%,transparent 72%)",opacity:.85,pointerEvents:"none"}}/>
-  <div aria-hidden="true" style={{position:"absolute",left:16,top:15,color:"#D3EAE3",fontSize:11,fontWeight:700,letterSpacing:".06em",pointerEvents:"none"}}>{angleName(angle)}</div>
+ return <div style={{position:"relative",overflow:"hidden",borderRadius:22,border:"1px solid #66608C",height,background:"radial-gradient(ellipse at 49% 42%, #55517B 0%, #302D53 44%, #19182F 85%)",isolation:"isolate"}}>
+  <div aria-hidden="true" style={{position:"absolute",inset:"auto 10% 4%",height:"15%",borderRadius:"50%",background:"radial-gradient(ellipse,#14132B 0%,#4B446B 57%,transparent 72%)",opacity:.85,pointerEvents:"none"}}/>
+  <div aria-hidden="true" style={{position:"absolute",left:16,top:15,color:"#E6E2FC",fontSize:11,fontWeight:700,letterSpacing:".06em",pointerEvents:"none"}}>{angleName(angle)}</div>
   <canvas ref={ref} role="img" aria-label={label} data-renderer="webgl" style={{position:"relative",width:"100%",height:"100%",display:"block",touchAction:"pan-y",cursor:"grab"}}
    onPointerDown={event=>{if(event.button!==0)return;gesture.current={x:event.clientX,y:event.clientY,start:angle,moved:false};event.currentTarget.setPointerCapture(event.pointerId);}}
    onPointerMove={event=>{const g=gesture.current;if(!g)return;const dx=event.clientX-g.x,dy=event.clientY-g.y;if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.2)g.moved=true;if(g.moved)onAngle(((Math.round((g.start+dx*.8)/3)*3)%360+360)%360);}}
    onPointerUp={event=>{const g=gesture.current;gesture.current=null;if(g&&!g.moved&&Math.abs(event.clientY-g.y)<12)pick(event);}}
    onPointerCancel={()=>{gesture.current=null;}}/>
-  {region&&<div style={{position:"absolute",left:14,bottom:13,padding:"7px 10px",borderRadius:10,background:"#102D34",color:"#F9D6AE",fontSize:12,fontWeight:700,pointerEvents:"none"}}>{region}</div>}
+  {region&&<div style={{position:"absolute",left:14,bottom:13,padding:"7px 10px",borderRadius:10,background:"#25213D",color:"#F9D6AE",fontSize:12,fontWeight:700,pointerEvents:"none"}}>{region}</div>}
  </div>;
 }
