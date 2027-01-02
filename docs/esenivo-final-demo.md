@@ -19,4 +19,4 @@
 
 Web derlemesi: `npx expo export --platform web`. EAS üretim iş akışları GitHub'daki commit'ten yayınlar. Sağlık kayıtları yerel depolamaya dayanır; tam cihazlar arası eşitleme yoktur.
 
-Şifre kurtarma: `uygulama/sunucu/migrations/` şeması uygulanmalı; yalnızca sunucu tarafına `RESEND_API_KEY` ve doğrulanmış `PASSWORD_RESET_FROM` eklenmeli. Yapılandırma yokken bildirim gönderilmez. Gerçek e-posta teslimatı ve gerçek cihaz izinleri fiziksel test gerektirir.
+Şifre kurtarma: `uygulama/sunucu/migrations/` şeması uygulanmalı; yalnızca sunucu tarafına `BREVO_API_KEY` ve doğrulanmış gönderici e-postası `BREVO_FROM_EMAIL` eklenmeli. Alternatif olarak Resend için `RESEND_API_KEY` ve `PASSWORD_RESET_FROM` kullanılabilir. Brevo değişkenleri kısmen ayarlıysa kurtarma kapalı kalır; gönderim başarısız olursa token silinir. Anahtarları GitHub’a veya `EXPO_PUBLIC_*` değişkenlerine eklemeyin. Canlı teslimat ve gerçek cihaz testleri ayrıca doğrulanmalıdır.
