@@ -19,3 +19,9 @@ test('old green surfaces are mapped to indigo and white cards darken',()=>{
  assert.equal(paletteColor('#A13B39','dark','background'),'#A13B39');
  assert.equal(paletteColor('transparent','dark','background'),'transparent');
 });
+
+test("translucent pressure icon remains legible on dark card",()=>{
+ const {paletteColor,contrast}=require("../src/constants/indigo-palette.cjs");
+ const icon=paletteColor("#AE6B5F","dark","foreground","#AE6B5F20");
+ assert.ok(contrast(icon,"#2F2B3D")>=4.5);
+});

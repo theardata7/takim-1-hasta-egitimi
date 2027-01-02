@@ -38,3 +38,21 @@ test("GPU geometry has finite triangle positions, smooth normals and valid regio
  assert.ok(mesh.regions.includes("El / bilek")&&mesh.regions.includes("Baş"));
  assert.ok(mesh.normals.some(n=>n>0.9)&&mesh.normals.some(n=>n<-.9));
 });
+test("sculpt is a single closed connected surface with a bounded mobile triangle count",()=>{
+ const {getIndexedBody}=require("../src/data/body-mesh.cjs");
+ const {points,faces,normals}=getIndexedBody();
+ assert.ok(faces.length>=10000&&faces.length<=12000);
+ const edges=new Map(),adj=points.map(()=>[]);
+ for(const f of faces){
+  assert.equal(new Set(f.ids).size,3);
+  for(let i=0;i<3;i++){
+   const a=f.ids[i],b=f.ids[(i+1)%3];assert.ok(a>=0&&b>=0&&a<points.length&&b<points.length);
+   const key=[Math.min(a,b),Math.max(a,b)].join(":");edges.set(key,(edges.get(key)||0)+1);
+   adj[a].push(b);adj[b].push(a);
+  }
+ }
+ assert.ok([...edges.values()].every(n=>n===2),"every edge is shared by exactly two faces");
+ const seen=new Set([0]),queue=[0];while(queue.length){for(const b of adj[queue.pop()])if(!seen.has(b)){seen.add(b);queue.push(b);}}
+ assert.equal(seen.size,points.length,"all body parts are welded");
+ assert.ok(normals.every(n=>Math.abs(Math.hypot(...n)-1)<1e-5));
+});

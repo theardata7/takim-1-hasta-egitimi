@@ -13,13 +13,23 @@ function rgb(color) {
 function luminance(c){const a=rgb(c);if(!a)return 0;return a.map(x=>x/255).map(x=>x<=0.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);}
 function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 function semantic(c){const v=rgb(c);if(!v)return false;const [r,g,b]=v;const spread=Math.max(...v)-Math.min(...v);return spread>18&&(r>g+10&&r>b+10||b>g+12&&b>r+14||r>g+6&&g>b+20);}
+// The icon color must be compared with the visible surface, not with the
+// opaque RGB components of a translucent tint (e.g. a 12% pressure badge).
+function compositeSurface(value,base){
+ const color=rgb(value),under=rgb(base);if(!color||!under)return value;
+ let alpha=1;
+ if(/^#[0-9a-f]{8}$/i.test(value))alpha=parseInt(value.slice(7,9),16)/255;
+ else if(/^rgba\(/i.test(value)){const match=value.match(/,\s*([\d.]+)\s*\)$/);if(match)alpha=Math.min(1,Math.max(0,Number(match[1])));}
+ if(alpha===1)return value;
+ return "#"+color.map((c,k)=>Math.round(c*alpha+under[k]*(1-alpha)).toString(16).padStart(2,"0")).join("");
+}
 function paletteColor(value,mode,role,bg) {
  if(typeof value!=='string'||value==='transparent')return value;
  const p=palettes[mode], v=rgb(value);if(!v)return value;
  const already=Object.values(p).some(c=>c.toUpperCase()===value.toUpperCase());
  const l=luminance(value), colored=semantic(value);
  if(role==='foreground'){
-  const surface=bg||p.page;
+  const surface=compositeSurface(bg||p.page,p.surface);
   // Preserve meaningful danger, hydration and amber tones when legible.
   if(colored&&contrast(value,surface)>=4.5)return value;
   if(already&&contrast(value,surface)>=4.5)return value;

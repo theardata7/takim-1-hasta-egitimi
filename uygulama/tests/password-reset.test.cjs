@@ -23,6 +23,7 @@ test("request sends secret only via email and stores only its digest",async()=>{
 test("valid reset consumes token and revokes sessions; expired token cannot reset",async()=>{
  const calls=[];let used=false;
  const db={release(){},async query(q,p){calls.push({q,p});
+  if(q.startsWith("SELECT u.id FROM users"))return {rows:used?[]:[{id:7}]};
   if(q.startsWith("DELETE FROM password_reset_tokens WHERE token_hash")){if(used)return {rows:[]};used=true;return {rows:[{user_id:7}]};}
   if(q.startsWith("UPDATE users"))return {rows:[{id:7}]};
   return {rows:[]};

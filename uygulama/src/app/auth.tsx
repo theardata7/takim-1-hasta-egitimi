@@ -23,7 +23,7 @@ export default function AuthScreen() {
     let active = true;
     getCurrentUser()
       .then((user) => {
-        if (active && user) router.replace("/account");
+        if (active && user) router.replace(user.role === "admin" ? "/admin" : "/account");
       })
       .catch((requestError: unknown) => {
         if (active) {

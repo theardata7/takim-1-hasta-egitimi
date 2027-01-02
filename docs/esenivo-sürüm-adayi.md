@@ -45,3 +45,15 @@
 - Yönetim verileri başarıyla doğrulanmadıkça yönetim paneli ve editör açılmaz. HTTP 429 ve geçersiz API yanıtları için anlaşılır hata mesajı.
 - 3B eğitim sahnesi ve uygulama simgeleri Soft Indigo ile eşleştirildi. Model eğitim amaçlıdır, klinik doğruluk iddiası yoktur.
 - Fiziksel cihaz, gerçek yönetici oturumu ve doğrulanmış e-posta göndericisi ayrı doğrulama gerektirir.
+
+## 1.5.0 — Birleşik 3B eğitim modeli ve hesap doğrulama
+- Blender voxel birleştirme, yüzey yumuşatma ve mobil üçgen bütçesiyle oluşturulan özgün model: 5.902 köşe, 11.800 üçgen, tek bağlantılı kapalı yüzey. 15 ağrı bölgesi ve hedef kas etiketleri korunur. WebGL ve yerel çizim aynı geometriyi kullanır.
+- Yönetici hesabı mevcut oturumla giriş ekranından doğrudan panele yönlenir. Şifre kurtarma işlemleri kullanıcı satırını aynı sırada kilitler, kodu bir kez kullanır, eski oturumları iptal eder. Sağlayıcı hatası kullanıcı varlığını ifşa etmez; kullanılmayan token temizlenir.
+- Yerel uçtan uca EAS rota testi gerçek scrypt şifre doğrulaması, cookie, yetki ayrımı, model geometrisi, örnek e-posta alıcısı ve oturum iptalini denetler. Test veritabanı adaptörü ve sahte e-posta sağlayıcısı kullanılır; gerçek canlı yönetici hesabı veya gerçek e-posta teslimatı doğrulanmış sayılmaz.
+- Canlı e-posta hizmeti için sunucuda `RESEND_API_KEY` ve doğrulanmış `PASSWORD_RESET_FROM` gereklidir. Bu anahtarları istemciye veya GitHub'a eklemeyin.
+- Koyu temada yarı saydam tansiyon simgesi gibi yüzeylerin renk karşıtlığı düzeltildi.
+
+Modeli yeniden üretmek (Blender 4.3+):
+1. `cd uygulama; node -e 'require("node:fs").writeFileSync("/tmp/source.json",JSON.stringify(require("./scripts/body-mesh-source.cjs").getBodyGeometry()))'`
+2. `blender -b -t 2 --python scripts/sculpt-body.py -- /tmp/source.json /tmp/sculpt.json`
+3. `node scripts/pack-body-sculpt.cjs /tmp/sculpt.json`

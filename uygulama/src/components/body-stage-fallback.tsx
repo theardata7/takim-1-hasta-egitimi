@@ -28,7 +28,7 @@ export function BodyStage({angle,onAngle,zoom=1,muscles=noMuscles,region,onRegio
    <Rect x={0} y={0} width={300} height={330} fill={`url(#stage${id})`}/>
    <Ellipse cx={150} cy={310} rx={62} ry={11} fill="none" stroke="#8B84B7" strokeWidth={.7} opacity={.30}/>
    <Ellipse cx={150} cy={310} rx={46} ry={7} fill="#14132B" opacity={.55}/>
-   {faces.map(f=><Path key={f.key} d={f.path} fill={f.fill} stroke={f.fill} strokeWidth={.55} onPress={onRegion?()=>onRegion(f.region):undefined}/>)}
+   {faces.map(f=><Path key={f.key} d={f.path} fill={f.fill} stroke={f.fill} strokeWidth={.30} onPress={onRegion?()=>onRegion(f.region):undefined}/>)}
   </Svg>
  </View>;
 }

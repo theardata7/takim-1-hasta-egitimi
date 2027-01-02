@@ -2,3 +2,5 @@ export function projectBody(angle:number,muscles?:string[],zoom?:number,selected
 
 
 export function getBodyGeometry():{positions:number[];normals:number[];regions:string[];groups:string[]};
+
+export function getIndexedBody():{points:number[][]; normals:number[][]; faces:{ids:number[];region:string;group:string}[]};

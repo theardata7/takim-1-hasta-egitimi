@@ -16,7 +16,7 @@ void main(){
  vec3 p=vec3(aPosition.x*c-aPosition.z*s,aPosition.y,aPosition.x*s+aPosition.z*c);
  vNormal=vec3(aNormal.x*c-aNormal.z*s,aNormal.y,aNormal.x*s+aNormal.z*c);
  vMarked=aMarked;
- gl_Position=vec4(p.x*uScale.x*uZoom,-(13.0+p.y*uZoom)*uScale.y,-p.z/180.0,1.0);
+ gl_Position=vec4(p.x*uScale.x*uZoom,-(13.0+p.y)*uZoom*uScale.y,-p.z/180.0,1.0);
 }`;
 const FRAGMENT=`
 precision mediump float;
@@ -28,8 +28,8 @@ void main(){
  float d=max(dot(n,light),0.0);
  float fill=max(dot(n,normalize(vec3(0.8,-0.15,0.45))),0.0);
  float rim=pow(1.0-max(n.z,0.0),2.0);
- float spec=pow(max(dot(n,normalize(light+vec3(0.0,0.0,1.0))),0.0),28.0)*0.17;
- vec3 clay=mix(vec3(0.38,0.40,0.54),vec3(0.84,0.85,0.94),d*.85+fill*.15);
+ float spec=pow(max(dot(n,normalize(light+vec3(0.0,0.0,1.0))),0.0),34.0)*0.10;
+ vec3 clay=mix(vec3(0.37,0.38,0.49),vec3(0.88,0.86,0.94),d*.85+fill*.15);
  vec3 copper=mix(vec3(0.58,0.19,0.10),vec3(1.0,0.65,0.32),d*.8+fill*.2);
  vec3 color=mix(clay,copper,step(0.5,vMarked))+vec3(spec)+vec3(0.10,0.09,0.19)*rim;
  gl_FragColor=vec4(color,1.0);

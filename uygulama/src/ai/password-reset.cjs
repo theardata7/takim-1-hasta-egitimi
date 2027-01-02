@@ -36,8 +36,8 @@ function createPasswordReset({pool,hashPassword,env=process.env,fetchImpl=fetch}
      body:JSON.stringify({from:env.PASSWORD_RESET_FROM,to:[email],subject:"Esenivo şifre sıfırlama",text:"Esenivo uygulamasındaki Şifremi unuttum ekranına bu kodu yapıştır: "+token+"\nKod 15 dakika geçerlidir. Bu isteği sen yapmadıysan e-postayı yok say."}),
      signal:AbortSignal.timeout(10000)
     });
-    if(!response.ok)await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);
-   }catch{await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);}
+    if(!response.ok){console.warn("Password reset delivery failed (provider rejected request).");await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);}
+   }catch{console.warn("Password reset delivery failed (provider unavailable).");await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);}
   }
   return ok();
  }
@@ -49,8 +49,12 @@ function createPasswordReset({pool,hashPassword,env=process.env,fetchImpl=fetch}
   const db=await pool.connect();
   try{
    await db.query("BEGIN");
-   // Delete-and-return makes the token single use even with concurrent requests.
-   const result=await db.query("DELETE FROM password_reset_tokens WHERE token_hash=$1 AND expires_at>NOW() RETURNING user_id",[digest(token)]);
+   // Match the request transaction's lock order (user first, then token) to
+   // prevent overlapping recovery requests and confirmations from deadlocking.
+   const owner=await db.query("SELECT u.id FROM users u JOIN password_reset_tokens t ON t.user_id=u.id WHERE t.token_hash=$1 AND t.expires_at>NOW() AND u.is_active=TRUE FOR UPDATE OF u",[digest(token)]);
+   if(!owner.rows.length){await db.query("ROLLBACK");return fail(400,"Kod geçersiz veya süresi dolmuş.");}
+   // Recheck after acquiring the user's lock. Only one confirmation consumes it.
+   const result=await db.query("DELETE FROM password_reset_tokens WHERE token_hash=$1 AND user_id=$2 AND expires_at>NOW() RETURNING user_id",[digest(token),owner.rows[0].id]);
    if(!result.rows.length){await db.query("ROLLBACK");return fail(400,"Kod geçersiz veya süresi dolmuş.");}
    const id=result.rows[0].user_id;
    const changed=await db.query("UPDATE users SET password_hash=$1,updated_at=NOW() WHERE id=$2 AND is_active=TRUE RETURNING id",[await hashPassword(password),id]);

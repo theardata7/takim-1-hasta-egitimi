@@ -105,12 +105,12 @@ function publicUser(row) {
   };
 }
 
-function createAuthService({ pool, passwordHasher = hashPassword } = {}) {
+function createAuthService({ pool, passwordHasher = hashPassword, recoveryEnv = process.env, recoveryFetch = fetch } = {}) {
   if (!pool || typeof pool.query !== "function") {
     throw new TypeError("Auth servisi için PostgreSQL pool gerekli.");
   }
 
-  const recovery = createPasswordReset({pool,hashPassword:passwordHasher});
+  const recovery = createPasswordReset({pool,hashPassword:passwordHasher,env:recoveryEnv,fetchImpl:recoveryFetch});
 
   async function createSession(userId, executor = pool) {
     const token = randomBytes(32).toString("base64url");
