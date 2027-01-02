@@ -1,18 +1,17 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-} from "react-native";
+import {StyleSheet} from "react-native";
+import {View, TextInput, ScrollView, Pressable} from "../components/indigo-primitives";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   fetchPublishedAnnouncements,
   fetchPublishedArticles,
 } from "../services/auth-client";
+
+import { educationCards, matchesEducation } from "../data/education-library.cjs";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 
 type PublishedArticle = {
   id: string | number;
@@ -26,96 +25,60 @@ type PublishedAnnouncement = {
   body: string;
 };
 
-const egitimler = [
-  {
-    id: "el-hijyeni",
-    baslik: "El Hijyeni",
-    aciklama: "Doğru el yıkama tekniklerini öğren.",
-    ikon: "🧼",
-    kategori: "KİŞİSEL BAKIM",
-    sure: "3 dk",
-    renk: "#E0F5F0",
-    vurgu: "#2859A8",
-  },
-  {
-    id: "saglikli-beslenme",
-    baslik: "Sağlıklı Beslenme",
-    aciklama: "Dengeli beslenmenin temel ilkelerini keşfet.",
-    ikon: "🥗",
-    kategori: "BESLENME",
-    sure: "5 dk",
-    renk: "#FFF0DB",
-    vurgu: "#C77D22",
-  },
-  {
-    id: "fiziksel-aktivite",
-    baslik: "Fiziksel Aktivite",
-    aciklama: "Hareketli yaşam için ilk adımı at.",
-    ikon: "🏃",
-    kategori: "AKTİF YAŞAM",
-    sure: "4 dk",
-    renk: "#E9E8FF",
-    vurgu: "#6B5BD2",
-  },
-] as const;
+const egitimler = educationCards;
+const categories = ["Tümü", ...new Set(egitimler.map(card=>card.kategori)), "Yeni Eğitim"];
 
 export default function EgitimEkrani() {
   const [articles, setArticles] = useState<PublishedArticle[]>([]);
   const [announcements, setAnnouncements] = useState<PublishedAnnouncement[]>([]);
   const [remoteError, setRemoteError] = useState("");
 
+  const [attempt, setAttempt] = useState(0);
+  const [query,setQuery] = useState("");
+  const [category,setCategory] = useState("Tümü");
+  const {width} = useResponsiveWidth();
+  const wide = width >= 800;
+  const visibleCards = egitimler.filter(card=>(category==="Tümü" || card.kategori===category) && matchesEducation(query,card.baslik,card.aciklama,card.kategori));
+  const visibleArticles = articles.filter(article=>(category==="Tümü" || category==="Yeni Eğitim") && matchesEducation(query,article.title,article.body));
+
   useEffect(() => {
     let active = true;
-    Promise.all([fetchPublishedArticles(), fetchPublishedAnnouncements()])
-      .then(([publishedArticles, publishedAnnouncements]) => {
-        if (!active) return;
-        setArticles(publishedArticles);
-        setAnnouncements(publishedAnnouncements);
-      })
-      .catch((error: unknown) => {
-        if (!active) return;
-        setRemoteError(
-          error instanceof Error
-            ? `Ek eğitimler ve duyurular şu an yüklenemedi: ${error.message}`
-            : "Ek eğitimler ve duyurular şu an yüklenemedi."
-        );
-      });
+    const failed = () => {
+      if (active) setRemoteError("Bazı ek içerikler yüklenemedi. Kayıtlı eğitim kartlarını açabilirsin.");
+    };
+    fetchPublishedArticles().then((items) => {
+      if (active) setArticles(items);
+    }).catch(failed);
+    fetchPublishedAnnouncements().then((items) => {
+      if (active) setAnnouncements(items);
+    }).catch(failed);
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <AppScreen style={styles.container}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
         <Pressable
-          onPress={() => router.back()}
+          onPress={() => router.canGoBack() ? router.back() : router.replace("/")}
+          accessibilityRole="button"
           style={styles.backButton}
         >
           <Text style={styles.backText}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.eyebrow}>SAĞLIK KÜTÜPHANESİ</Text>
-        <Text style={styles.title}>Öğren, keşfet,{"\n"}iyi hisset.</Text>
-        <Text style={styles.subtitle}>
-          Günlük yaşamında kullanabileceğin güvenilir
-          ve anlaşılır sağlık eğitimleri.
-        </Text>
-
-        <View style={styles.banner}>
-          <Text style={styles.bannerIcon}>✨</Text>
-          <View style={styles.bannerContent}>
-            <Text style={styles.bannerTitle}>
-              Bilgi, sağlıklı yaşamın ilk adımı.
-            </Text>
-            <Text style={styles.bannerText}>
-              Bir konu seç ve öğrenmeye başla.
-            </Text>
-          </View>
+        <Text style={styles.title}>Eğitim kütüphanesi</Text>
+        <Text style={styles.subtitle}>Sağlık konularını keşfet, eğitimlerde ara.</Text>
+        <View style={styles.searchBox}>
+          <Text style={styles.searchIcon}>⌕</Text>
+          <TextInput accessibilityLabel="Eğitimlerde ara" placeholder="Eğitimlerde ara..." placeholderTextColor="#758A87" value={query} onChangeText={setQuery} style={styles.searchInput}/>
+          {!!query && <Pressable accessibilityRole="button" accessibilityLabel="Aramayı temizle" onPress={()=>setQuery("")}><Text style={styles.clear}>✕</Text></Pressable>}
         </View>
+        <View style={styles.filters}>{categories.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:category===name}} onPress={()=>setCategory(name)} style={[styles.filter,category===name&&styles.filterActive]}><Text style={[styles.filterText,category===name&&styles.filterTextActive]}>{name}</Text></Pressable>)}</View>
 
         {announcements.map((announcement) => (
           <View key={String(announcement.id)} style={styles.announcement}>
@@ -126,25 +89,31 @@ export default function EgitimEkrani() {
         ))}
 
         {!!remoteError && (
-          <Text accessibilityRole="alert" style={styles.remoteError}>
-            {remoteError}
-          </Text>
+          <View>
+            <Text accessibilityRole="alert" style={styles.remoteError}>{remoteError}</Text>
+            <Pressable accessibilityRole="button" style={styles.backButton}
+              onPress={() => { setRemoteError(""); setAttempt((n) => n + 1); }}>
+              <Text style={styles.backText}>Yeniden dene</Text>
+            </Pressable>
+          </View>
         )}
 
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Eğitimler</Text>
           <Text style={styles.count}>
-            {egitimler.length + articles.length} içerik
+            {visibleCards.length + visibleArticles.length} içerik
           </Text>
         </View>
 
-        {egitimler.map((egitim) => (
+        <View style={wide ? styles.cardsWide : undefined}>
+        {visibleCards.map((egitim) => (
           <Pressable
             key={egitim.id}
             style={({ pressed }) => [
-              styles.card,
+              styles.card, wide && styles.cardWide,
               pressed && styles.pressed,
             ]}
+            accessibilityRole="button"
             onPress={() =>
               router.push({
                 pathname: "/egitim-detay",
@@ -168,7 +137,7 @@ export default function EgitimEkrani() {
                   { color: egitim.vurgu },
                 ]}
               >
-                {egitim.kategori}
+                {egitim.kategori.toLocaleUpperCase("tr-TR")}{egitim.source?" · KAYNAKLI":""}
               </Text>
               <Text style={styles.cardTitle}>
                 {egitim.baslik}
@@ -185,10 +154,11 @@ export default function EgitimEkrani() {
           </Pressable>
         ))}
 
-        {articles.map((article) => (
+        {visibleArticles.map((article) => (
           <Pressable
             key={`article-${article.id}`}
-            style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.card, wide && styles.cardWide, pressed && styles.pressed]}
             onPress={() =>
               router.push({
                 pathname: "/egitim-detay",
@@ -215,6 +185,8 @@ export default function EgitimEkrani() {
           </Pressable>
         ))}
 
+        </View>
+        {visibleCards.length+visibleArticles.length===0 && <View style={styles.empty}><Text style={styles.cardTitle}>Sonuç bulunamadı.</Text><Text style={styles.cardDescription}>Başka bir kelime veya kategori deneyebilirsin.</Text><Pressable accessibilityRole="button" onPress={()=>{setCategory("Tümü");setQuery("");}}><Text style={styles.backText}>Filtreleri temizle</Text></Pressable></View>}
         <View style={styles.notice}>
           <Text style={styles.noticeText}>
             Bu uygulama tanı veya tedavi önermez.
@@ -222,16 +194,29 @@ export default function EgitimEkrani() {
           </Text>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  searchBox:{backgroundColor:"white",borderRadius:15,paddingHorizontal:14,minHeight:52,flexDirection:"row",alignItems:"center",gap:10,borderWidth:1,borderColor:"#DCE8E4",marginBottom:12},
+  searchIcon:{fontSize:25,color:"#347567"},searchInput:{flex:1,fontSize:15,color:"#12383D",paddingVertical:12},clear:{fontSize:17,color:"#496B63",padding:5},
+  filters:{flexDirection:"row",flexWrap:"wrap",gap:8,marginBottom:24},filter:{paddingHorizontal:13,paddingVertical:9,borderRadius:18,backgroundColor:"#E5EFEC"},filterActive:{backgroundColor:"#12383D"},filterText:{color:"#345D57",fontSize:12,fontWeight:"700"},filterTextActive:{color:"white"},
+  cardsWide:{flexDirection:"row",flexWrap:"wrap",gap:12},cardWide:{flexBasis:"48%",flexGrow:1,marginBottom:0},empty:{padding:20,backgroundColor:"white",borderRadius:20,marginVertical:16},
+  libraryHero:{backgroundColor:"#12383D",borderRadius:26,padding:25,flexDirection:"row",alignItems:"center",marginBottom:16},
+  libraryEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.5},
+  libraryHeroTitle:{color:"#FFFFFF",fontSize:23,fontWeight:"900",lineHeight:30,marginTop:9},
+  libraryHeroBody:{color:"#D1ECE7",fontSize:12,lineHeight:19,marginTop:9},
+  libraryHeroIcon:{color:"#5EEAD4",fontSize:48,marginLeft:12},
+
   container: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor:"#12383D",
   },
   content: {
+    width:"100%",
+    maxWidth:1000,
+    alignSelf:"center",
     paddingHorizontal: 22,
     paddingTop: 15,
     paddingBottom: 40,
@@ -244,25 +229,25 @@ const styles = StyleSheet.create({
   backText: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#2859A8",
+    color:"#DDF4E8",
   },
   eyebrow: {
     fontSize: 12,
     fontWeight: "800",
     letterSpacing: 2,
-    color: "#0C938D",
+    color:"#BAE4CC",
     marginBottom: 12,
   },
   title: {
-    fontSize: 32,
+    fontSize: 26,
     fontWeight: "900",
     lineHeight: 41,
-    color: "#172B4D",
+    color:"#F5FFFC",
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 15,
-    color: "#74859A",
+    color:"#D2E9E1",
     lineHeight: 24,
     marginBottom: 24,
   },
@@ -301,7 +286,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   remoteError: {
-    color: "#8C3434",
+    color:"#FFDFD4",
     fontSize: 11,
     lineHeight: 16,
     marginBottom: 12,
@@ -333,15 +318,15 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 22,
     fontWeight: "900",
-    color: "#172B4D",
+    color:"#F5FFFC",
   },
   count: {
     fontSize: 13,
-    color: "#8A9AAF",
+    color:"#D2E9E1",
     fontWeight: "600",
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 22,
     padding: 17,
     flexDirection: "row",
@@ -378,7 +363,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 6,
   },
   cardDescription: {
@@ -414,3 +399,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 });
+

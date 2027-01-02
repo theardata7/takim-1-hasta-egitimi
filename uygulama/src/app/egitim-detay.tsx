@@ -1,56 +1,15 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-} from "react-native";
+import {StyleSheet} from "react-native";
+import {View, ScrollView, Pressable} from "../components/indigo-primitives";
 import { router, useLocalSearchParams } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { fetchPublishedArticle } from "../services/auth-client";
 import veri from "../data/veri.json";
 import benzerler from "../data/benzerler.json";
 
-const icerikler = {
-  "el-hijyeni": {
-    baslik: "El Hijyeni",
-    ikon: "🧼",
-    giris: "El hijyeni, mikropların yayılmasını azaltmaya yardımcı olur.",
-    maddeler: [
-      "Ellerinizi temiz, akan suyla ıslatın ve sabunlayın.",
-      "Avuç içlerini, el sırtlarını, parmak aralarını ve tırnak çevresini ovalayın.",
-      "Ellerinizi en az 20 saniye sabunla ovalayın.",
-      "Temiz suyla durulayın ve temiz havluyla kurulayın.",
-      "Yemek hazırlamadan önce ve tuvaletten sonra ellerinizi temizleyin.",
-    ],
-  },
-  "saglikli-beslenme": {
-    baslik: "Sağlıklı Beslenme",
-    ikon: "🥗",
-    giris: "Dengeli beslenme, vücudun ihtiyaç duyduğu besinleri almasını destekler.",
-    maddeler: [
-      "Günlük öğünlerde farklı sebze ve meyvelere yer verin.",
-      "Tam tahıllı besinleri tercih etmeye çalışın.",
-      "Protein kaynaklarını çeşitlendirin.",
-      "Aşırı tuz ve ilave şeker tüketimini sınırlandırın.",
-      "Gün boyunca yeterli miktarda su tüketin.",
-    ],
-  },
-  "fiziksel-aktivite": {
-    baslik: "Fiziksel Aktivite",
-    ikon: "🏃",
-    giris: "Düzenli hareket, genel sağlığı ve yaşam kalitesini destekler.",
-    maddeler: [
-      "Gün içinde uzun süre hareketsiz kalmamaya çalışın.",
-      "Yürüyüş gibi sevdiğiniz hareketlerle başlayın.",
-      "Aktivite süresini ve yoğunluğunu zamanla artırın.",
-      "Kendi fiziksel kapasitenize uygun hareketleri seçin.",
-      "Kronik hastalığınız varsa egzersiz konusunda sağlık uzmanına danışın.",
-    ],
-  },
-};
+const icons: Record<string,string> = {"el-hijyeni":"🧼","saglikli-beslenme":"🥗","fiziksel-aktivite":"🏃"};
 
 export default function EgitimDetayEkrani() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -86,9 +45,10 @@ export default function EgitimDetayEkrani() {
     };
   }, [id]);
 
+  const kart = veri.kaynakliKartlar.find((item) => item.id === id);
   const icerik =
     typeof id === "string"
-      ? icerikler[id as keyof typeof icerikler]
+      ? veri.egitimler.find(item => item.id === id)
       : undefined;
   const benzerIds =
     typeof id === "string"
@@ -99,13 +59,22 @@ export default function EgitimDetayEkrani() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <AppScreen style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Pressable onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" onPress={() => router.canGoBack() ? router.back() : router.replace("/egitim")}>
           <Text style={styles.back}>← Geri</Text>
         </Pressable>
 
-        {dynamicArticle ? (
+        {kart ? (
+          <>
+            <Text style={styles.title}>{kart.konu}</Text>
+            <View style={styles.card}>
+              <Text style={styles.itemText}>{kart.metin}</Text>
+            </View>
+            <View style={{marginTop:24}}><Text style={[styles.sectionTitle,{color:"#F5FFFC"}]}>Kaynaklar</Text></View>
+            <Text selectable style={styles.intro}>{kart.kaynak}</Text>
+          </>
+        ) : dynamicArticle ? (
           <>
             <Text style={styles.icon}>📘</Text>
             <Text style={styles.title}>{dynamicArticle.title}</Text>
@@ -123,7 +92,7 @@ export default function EgitimDetayEkrani() {
           </>
         ) : icerik ? (
           <>
-            <Text style={styles.icon}>{icerik.ikon}</Text>
+            <Text style={styles.icon}>{icons[icerik.id] || "✚"}</Text>
             <Text style={styles.title}>{icerik.baslik}</Text>
             <Text style={styles.intro}>{icerik.giris}</Text>
 
@@ -151,7 +120,7 @@ export default function EgitimDetayEkrani() {
         )}
         {icerik && benzerEgitimler.length > 0 && (
           <View style={styles.relatedSection}>
-            <Text style={styles.sectionTitle}>Benzer öneriler</Text>
+            <Text style={[styles.sectionTitle,{color:"#F5FFFC"}]}>Benzer öneriler</Text>
             {benzerEgitimler.map((egitim) => (
               <Pressable
                 key={egitim.id}
@@ -199,7 +168,7 @@ export default function EgitimDetayEkrani() {
   <Pressable
     onPress={() => router.push("/beslenme")}
     style={{
-      backgroundColor: "#FFFFFF",
+      backgroundColor: "#F6FBF7",
       borderWidth: 2,
       borderColor: "#2859A8",
       padding: 20,
@@ -226,22 +195,23 @@ export default function EgitimDetayEkrani() {
           </Text>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F8FC",
+    backgroundColor:"#12383D",
   },
   content: {
+    width:"100%", maxWidth:850,alignSelf:"center",
     padding: 22,
     paddingBottom: 40,
   },
   back: {
     fontSize: 16,
-    color: "#147D83",
+    color:"#DDF4E8",
     marginBottom: 24,
     fontWeight: "700",
   },
@@ -250,28 +220,28 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   title: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: "800",
-    color: "#172B4D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   intro: {
     fontSize: 16,
-    color: "#65758B",
+    color:"#D2E9E1",
     lineHeight: 25,
     marginBottom: 24,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     padding: 22,
     borderWidth: 1,
-    borderColor: "#E5ECF4",
+    borderColor: "#CBDDD3",
   },
   sectionTitle: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 20,
   },
   listRow: {
@@ -280,7 +250,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   number: {
-    color: "#147D83",
+    color: "#24665E",
     fontWeight: "800",
     fontSize: 15,
   },
@@ -295,10 +265,10 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   relatedCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#E5ECF4",
+    borderColor: "#CBDDD3",
     padding: 16,
     flexDirection: "row",
     alignItems: "center",
@@ -308,18 +278,18 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   relatedCategory: {
-    color: "#147D83",
+    color: "#24665E",
     fontSize: 11,
     fontWeight: "700",
     textTransform: "uppercase",
   },
   relatedTitle: {
-    color: "#172B4D",
+    color: "#12383D",
     fontSize: 16,
     fontWeight: "700",
   },
   relatedArrow: {
-    color: "#147D83",
+    color: "#24665E",
     fontSize: 26,
     marginLeft: 12,
   },

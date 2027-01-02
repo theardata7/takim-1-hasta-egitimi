@@ -192,6 +192,13 @@ async function handle(request, routeParams, dependencies = {}) {
       return sendAuthResult(request, result);
     }
 
+    if(method==="POST"&&["/api/auth/password-reset/request","/api/auth/password-reset/confirm"].includes(pathname)){
+      if(!service)return errorResponse(503,"Hesap hizmeti yapılandırılmamış.");
+      const limited=isAuthLimited(request);if(limited.response)return limited.response;
+      const result=pathname.endsWith("/request")?await service.requestPasswordReset(body):await service.resetPassword(body);
+      return json(result.body,result.status,limited.headers);
+    }
+
     if (method === "POST" && pathname === "/api/auth/logout") {
       const token = getBearerToken(request);
       if (service && token) await service.logout(token);

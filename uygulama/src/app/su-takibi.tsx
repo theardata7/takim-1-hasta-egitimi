@@ -1,23 +1,17 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  KeyboardAvoidingView,
-  Pressable,
-  StyleSheet,
-  Alert,
-  TextInput,
-  Platform,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {KeyboardAvoidingView, StyleSheet, Platform} from "react-native";
+import {View, ScrollView, Pressable, TextInput} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   accountStorageKey,
   migrateLegacyGuestValue,
 } from "../services/account-storage";
+
+import { WaterBottle } from "../components/HealthArt";
 
 const KAYIT_ANAHTARI = "@saglik/su-takibi-v1";
 const BARDAK_ML = 250;
@@ -76,6 +70,7 @@ export default function SuTakibi() {
   );
   const [loadError, setLoadError] = useState("");
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [goalMessage, setGoalMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const [storageKey, setStorageKey] = useState(KAYIT_ANAHTARI);
 
@@ -115,24 +110,27 @@ export default function SuTakibi() {
   useEffect(() => {
     if (loadState !== "ready") return;
 
+    let current = true;
     AsyncStorage.setItem(
       storageKey,
       JSON.stringify({ tarih, bardak, hedef })
-    ).catch(() => {
-      setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
+    ).then(() => {
+      if (current) setFeedback("");
+    }).catch(() => {
+      if (current) setFeedback("Su takibi kaydedilemedi. Depolama alanını kontrol et.");
     });
+    return () => { current = false; };
   }, [tarih, bardak, hedef, loadState, storageKey]);
 
   function bardakDegistir(degisim: number) {
     if (loadState !== "ready") return;
     const simdi = bugun();
-    const mevcut = tarih === simdi ? bardak : 0;
 
     if (tarih !== simdi) {
       setTarih(simdi);
     }
 
-    setBardak(Math.max(0, mevcut + degisim));
+    setBardak((previous) => Math.max(0, (tarih === simdi ? previous : 0) + degisim));
   }
 
   function hedefKaydet() {
@@ -144,16 +142,13 @@ export default function SuTakibi() {
       yeniHedef < 250 ||
       yeniHedef > 10000
     ) {
-      Alert.alert(
-        "Geçersiz hedef",
-        "250 ile 10.000 ml arasında bir hedef gir."
-      );
+      setGoalMessage("250 ile 10.000 ml arasında tam sayı gir.");
       return;
     }
 
     setHedef(yeniHedef);
-    setFeedback("");
-    Alert.alert("Kaydedildi", "Günlük hedef güncellendi.");
+    setHedefGirdisi(String(yeniHedef));
+    setGoalMessage(`Günlük hedef ${yeniHedef.toLocaleString("tr-TR")} ml olarak ayarlandı.`);
   }
 
   const bugunkuBardak = tarih === bugun() ? bardak : 0;
@@ -161,7 +156,7 @@ export default function SuTakibi() {
   const yuzde = Math.min(100, (toplam / hedef) * 100);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <AppScreen style={styles.container}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -172,7 +167,7 @@ export default function SuTakibi() {
         </Pressable>
 
         {loadState === "loading" ? (
-          <Text style={styles.uyari}>Su takibi yükleniyor...</Text>
+          <Text style={[styles.uyari,{color:"#D2E9E1"}]}>Su takibi yükleniyor...</Text>
         ) : loadState === "error" ? (
           <View style={styles.bilgiKarti}>
             <Text style={styles.bilgiBaslik}>Kayıtlar açılamadı</Text>
@@ -186,29 +181,31 @@ export default function SuTakibi() {
           </View>
         ) : null}
 
-        {feedback ? (
-          <Text accessibilityRole="alert" style={styles.uyari}>
-            {feedback}
-          </Text>
-        ) : null}
 
-        <Text style={styles.baslik}>Su Takibi 💧</Text>
+        <Text style={styles.baslik}>Su Takibi</Text>
         <Text style={styles.aciklama}>
           Günlük su tüketimini kolayca takip et.
         </Text>
 
         <View style={styles.kart}>
-          <Text style={styles.kartUst}>BUGÜN İÇİLEN SU</Text>
+          <View style={styles.summary}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.kartUst}>BUGÜN İÇİLEN SU</Text>
 
-          <Text style={styles.miktar}>
-            {toplam.toLocaleString("tr-TR")} ml
-          </Text>
+              <Text style={styles.miktar}>
+                {toplam.toLocaleString("tr-TR")} ml
+              </Text>
 
-          <Text style={styles.hedef}>
-            Günlük hedef: {hedef.toLocaleString("tr-TR")} ml
-          </Text>
+              <Text style={styles.hedef}>
+                Günlük hedef: {hedef.toLocaleString("tr-TR")} ml
+              </Text>
+            </View>
+            <WaterBottle percent={yuzde} />
+          </View>
 
-          <View style={styles.cubukArka}>
+          <View accessibilityRole="progressbar" accessibilityLabel="Günlük su hedefi"
+            accessibilityValue={{ min: 0, max: 100, now: Math.round(yuzde) }}
+            style={styles.cubukArka}>
             <View
               style={[styles.cubuk, { width: `${yuzde}%` }]}
             />
@@ -223,7 +220,7 @@ export default function SuTakibi() {
           <Pressable
             style={[styles.buton, styles.azalt]}
             onPress={() => bardakDegistir(-1)}
-            disabled={loadState !== "ready"}
+            disabled={loadState !== "ready" || bugunkuBardak === 0}
           >
             <Text style={styles.azaltYazi}>− 1 Bardak</Text>
           </Pressable>
@@ -237,6 +234,10 @@ export default function SuTakibi() {
           </Pressable>
         </View>
 
+        <View style={styles.quickMetrics}>
+          <View style={styles.quickMetricCard}><Text style={styles.quickMetricLabel}>BUGÜN</Text><Text style={styles.quickMetricValue}>{bugunkuBardak} bardak</Text><Text style={styles.quickMetricHint}>{toplam.toLocaleString("tr-TR")} ml içildi</Text></View>
+          <View style={styles.quickMetricCard}><Text style={styles.quickMetricLabel}>KALAN HEDEF</Text><Text style={styles.quickMetricValue}>{Math.max(0,hedef-toplam).toLocaleString("tr-TR")} ml</Text><Text style={styles.quickMetricHint}>{Math.max(0,Math.ceil((hedef-toplam)/BARDAK_ML))} bardak kaldı</Text></View>
+        </View>
         <View style={styles.bilgiKarti}>
           <Text style={styles.bilgiBaslik}>Bugünkü kayıt</Text>
           <Text style={styles.bilgiDeger}>
@@ -255,7 +256,11 @@ export default function SuTakibi() {
           <TextInput
             style={styles.input}
             value={hedefGirdisi}
-            onChangeText={setHedefGirdisi}
+            accessibilityLabel="Günlük su hedefi, mililitre"
+            onChangeText={(value) => {
+              setGoalMessage("");
+              setHedefGirdisi(value);
+            }}
             keyboardType="number-pad"
             placeholder="Örneğin 2000"
             maxLength={5}
@@ -269,51 +274,66 @@ export default function SuTakibi() {
           >
             <Text style={styles.kaydetYazi}>Hedefi Kaydet</Text>
           </Pressable>
+          {feedback ? <Text accessibilityRole="alert" style={styles.uyari}>{feedback}</Text> : goalMessage ? (
+            <Text accessibilityLiveRegion="polite" style={styles.bilgiAlt}>{goalMessage}</Text>
+          ) : null}
         </View>
 
-        <Text style={styles.uyari}>
+        <Text style={[styles.uyari,{color:"#D2E9E1"}]}>
           Bu ekran yalnızca kişisel takip amaçlıdır.
           Günlük su ihtiyacı kişiye ve sağlık durumuna göre değişir.
         </Text>
       </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  quickMetrics:{flexDirection:"row",gap:12,flexWrap:"wrap",marginBottom:14},
+  quickMetricCard:{flex:1,minWidth:145,backgroundColor:"#F6FBF7",borderRadius:19,padding:17,borderWidth:1,borderColor:"#D8E9E5"},
+  quickMetricLabel:{color:"#24665E",fontSize:10,fontWeight:"900",letterSpacing:1},
+  quickMetricValue:{color:"#12383D",fontSize:22,fontWeight:"900",marginTop:9},
+  quickMetricHint:{color:"#526E66",fontSize:11,marginTop:5},
+
   container: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
   },
   content: {
-    padding: 22,
+    width: "100%",
+    maxWidth: 760,
+    alignSelf: "center",
+    padding: 20,
     paddingBottom: 45,
   },
   geri: {
     marginBottom: 24,
   },
   geriText: {
-    color: "#2859A8",
+    color:"#DDF4E8",
     fontSize: 17,
     fontWeight: "700",
   },
   baslik: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: "900",
-    color: "#172B4D",
+    color:"#F5FFFC",
   },
   aciklama: {
-    color: "#7C8CA1",
+    color:"#D2E9E1",
     marginTop: 8,
     marginBottom: 24,
   },
+  summary: { flexDirection: "row", alignItems: "center", gap: 8 },
   kart: {
-    backgroundColor: "#2859A8",
-    padding: 26,
+    borderWidth: 1,
+    borderColor: "#275B60",
+    backgroundColor: "#12383D",
+    padding: 20,
     borderRadius: 26,
     marginBottom: 20,
   },
@@ -324,7 +344,7 @@ const styles = StyleSheet.create({
   },
   miktar: {
     color: "#FFFFFF",
-    fontSize: 36,
+    fontSize: 30,
     fontWeight: "900",
     marginTop: 15,
   },
@@ -363,12 +383,12 @@ const styles = StyleSheet.create({
     backgroundColor: "#E4F6F2",
   },
   ekle: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
   },
   azaltYazi: {
     fontSize: 14,
     fontWeight: "800",
-    color: "#2859A8",
+    color: "#24665E",
   },
   ekleYazi: {
     fontSize: 14,
@@ -376,7 +396,7 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
   },
   bilgiKarti: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 22,
     borderRadius: 20,
     marginBottom: 16,
@@ -386,13 +406,13 @@ const styles = StyleSheet.create({
   bilgiBaslik: {
     fontSize: 17,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 12,
   },
   bilgiDeger: {
     fontSize: 27,
     fontWeight: "900",
-    color: "#2859A8",
+    color: "#24665E",
   },
   bilgiAlt: {
     color: "#7C8CA1",
@@ -404,11 +424,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 14,
     fontSize: 16,
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 12,
   },
   kaydet: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     padding: 15,
     borderRadius: 12,
     alignItems: "center",
@@ -425,3 +445,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
 });
+

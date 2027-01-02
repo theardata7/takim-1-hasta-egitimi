@@ -1,6 +1,8 @@
 import { Platform } from "react-native";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
+import { resolveApiBase } from "./api-base.cjs";
+import { authResponseError, isApiEnvelope } from "./auth-response.cjs";
 
 export type AuthUser = {
   id: string;
@@ -17,8 +19,6 @@ type ApiEnvelope<T> = {
 
 const TOKEN_KEY = "iyi-yasam.auth-token";
 const USER_KEY = "iyi-yasam.auth-user";
-const DEFAULT_API_URL =
-  Platform.OS === "web" ? "" : "http://localhost:3002";
 
 export class AuthApiError extends Error {
   constructor(
@@ -31,20 +31,13 @@ export class AuthApiError extends Error {
 }
 
 function apiBaseUrl() {
-  if (Platform.OS === "web") {
-    const webUrl = process.env.EXPO_PUBLIC_WEB_API_URL;
-    if (typeof webUrl === "string") {
-      return webUrl.trim().replace(/\/+$/, "");
-    }
-  }
-  const configured = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
-  if (configured) return configured;
-  if (Platform.OS === "web") return "";
-  const hostUri = Constants.expoConfig?.hostUri;
-  if (hostUri) {
-    return `http://${hostUri.split(":")[0]}:3002`;
-  }
-  return DEFAULT_API_URL;
+  return resolveApiBase({
+    platform: Platform.OS,
+    development: __DEV__,
+    webUrl: process.env.EXPO_PUBLIC_WEB_API_URL,
+    nativeUrl: process.env.EXPO_PUBLIC_API_URL,
+    hostUri: Constants.expoConfig?.hostUri,
+  });
 }
 
 async function readToken() {
@@ -124,11 +117,11 @@ async function request<T>(
   try {
     body = JSON.parse(text) as ApiEnvelope<T>;
   } catch {
-    throw new AuthApiError("Sunucudan geçerli bir yanıt alınamadı.", response.status);
+    throw new AuthApiError(authResponseError(response.status, null), response.status);
   }
-  if (!response.ok || body.basarili === false) {
+  if (!isApiEnvelope(body) || !response.ok || body.basarili === false) {
     throw new AuthApiError(
-      body.hata || "İstek tamamlanamadı. Lütfen tekrar deneyin.",
+      authResponseError(response.status, body),
       response.status
     );
   }
@@ -401,4 +394,12 @@ export async function updateAdminActivityDay(
     { method: "PATCH", body: JSON.stringify(input) },
     true
   );
+}
+
+
+export async function requestPasswordReset(email:string){
+ return request<{mesaj?:string}>("/api/auth/password-reset/request",{method:"POST",body:JSON.stringify({email})});
+}
+export async function confirmPasswordReset(token:string,password:string){
+ return request("/api/auth/password-reset/confirm",{method:"POST",body:JSON.stringify({token,password})});
 }

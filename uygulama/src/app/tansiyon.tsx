@@ -1,20 +1,12 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
+import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  KeyboardAvoidingView,
-  StyleSheet,
-  Alert,
-  Keyboard,
-  Platform,
-} from "react-native";
+import {TouchableOpacity, KeyboardAvoidingView, StyleSheet, Alert, Keyboard, Platform} from "react-native";
+import {View, TextInput, ScrollView} from "../components/indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   accountStorageKey,
   migrateLegacyGuestValue,
@@ -207,7 +199,7 @@ export default function TansiyonEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -224,10 +216,19 @@ export default function TansiyonEkrani() {
         <Text style={styles.geriYazi}>← Geri</Text>
       </TouchableOpacity>
 
-      <Text style={styles.baslik}>❤️ Tansiyon Günlüğü</Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Heart size={60} />
+        <Text style={[styles.baslik, { flex: 1 }]}>Tansiyon Günlüğü</Text>
+      </View>
       <Text style={styles.aciklama}>
         Ölçümlerini kaydet, geçmiş değerlerini takip et.
       </Text>
+
+      <View style={styles.overview}>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>TOPLAM KAYIT</Text><Text style={styles.overviewValue}>{olcumler.length}</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON ÖLÇÜM</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].buyuk+"/"+olcumler[0].kucuk:"—"}</Text><Text style={styles.overviewHint}>mmHg</Text></View>
+        <View style={styles.overviewItem}><Text style={styles.overviewLabel}>SON NABIZ</Text><Text style={styles.overviewValue}>{olcumler.length?olcumler[0].nabiz:"—"}</Text><Text style={styles.overviewHint}>atım/dk</Text></View>
+      </View>
 
       <View style={styles.kart}>
         <Text style={styles.kartBaslik}>Yeni Ölçüm</Text>
@@ -284,7 +285,7 @@ export default function TansiyonEkrani() {
       </Text>
 
       {loadState === "loading" ? (
-        <Text style={styles.bosMetin}>Kayıtlar yükleniyor...</Text>
+        <Text style={[styles.bosMetin,{color:"#D2E9E1"}]}>Kayıtlar yükleniyor...</Text>
       ) : loadState === "error" ? (
         <View style={styles.bosKart}>
           <Text style={styles.bosMetin}>
@@ -350,23 +351,32 @@ export default function TansiyonEkrani() {
       </View>
     </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  overview:{flexDirection:"row",flexWrap:"wrap",gap:10,marginBottom:18},
+  overviewItem:{flexGrow:1,flexBasis:140,backgroundColor:"#E4F5EF",borderRadius:17,padding:17,borderWidth:1,borderColor:"#C7E8DD"},
+  overviewLabel:{color:"#24665E",fontSize:10,fontWeight:"900",letterSpacing:0.8},
+  overviewValue:{color:"#12383D",fontSize:25,fontWeight:"900",marginTop:9},
+  overviewHint:{color:"#58746E",fontSize:11,marginTop:3},
+
   safe: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
   },
   sayfa: {
     flex: 1,
-    backgroundColor: "#F6F9FC",
+    backgroundColor:"transparent",
   },
   icerik: {
+    width: "100%",
+    maxWidth: 900,
+    alignSelf: "center",
     padding: 20,
     paddingTop: 20,
     paddingBottom: 50,
@@ -377,32 +387,32 @@ const styles = StyleSheet.create({
   geriYazi: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#2859A8",
+    color:"#DDF4E8",
   },
   baslik: {
     fontSize: 28,
     fontWeight: "800",
-    color: "#172B4D",
+    color:"#F5FFFC",
     marginBottom: 8,
   },
   aciklama: {
     fontSize: 15,
-    color: "#64748B",
+    color:"#D2E9E1",
     marginBottom: 24,
     lineHeight: 22,
   },
   kart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 20,
     padding: 20,
     marginBottom: 28,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   kartBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 18,
   },
   etiket: {
@@ -412,18 +422,18 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   input: {
-    backgroundColor: "#F8FAFC",
+    backgroundColor: "#F3F8F3",
     borderWidth: 1,
     borderColor: "#CBD5E1",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 13,
     fontSize: 17,
-    color: "#172B4D",
+    color: "#12383D",
     marginBottom: 18,
   },
   kaydetButonu: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     paddingVertical: 16,
     borderRadius: 13,
     alignItems: "center",
@@ -440,16 +450,16 @@ const styles = StyleSheet.create({
   bolumBaslik: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#172B4D",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   bosKart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 16,
     padding: 30,
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   bosIkon: {
     fontSize: 32,
@@ -457,7 +467,7 @@ const styles = StyleSheet.create({
   },
   bosMetin: {
     fontSize: 14,
-    color: "#64748B",
+    color: "#526E66",
     textAlign: "center",
   },
   retryButton: {
@@ -465,19 +475,19 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
   },
   retryText: {
     color: "#FFFFFF",
     fontWeight: "700",
   },
   olcumKart: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 16,
     padding: 18,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: "#CBDDD3",
   },
   olcumUst: {
     flexDirection: "row",
@@ -487,7 +497,7 @@ const styles = StyleSheet.create({
   },
   tarih: {
     fontSize: 13,
-    color: "#64748B",
+    color: "#526E66",
   },
   silYazi: {
     fontSize: 14,
@@ -505,16 +515,16 @@ const styles = StyleSheet.create({
   deger: {
     fontSize: 25,
     fontWeight: "800",
-    color: "#172B4D",
+    color: "#12383D",
   },
   degerEtiket: {
     fontSize: 12,
-    color: "#64748B",
+    color: "#526E66",
     marginTop: 4,
   },
   ayrac: {
     fontSize: 23,
-    color: "#94A3B8",
+    color: "#607D76",
     marginHorizontal: 5,
   },
   nabizKutu: {
@@ -542,3 +552,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+

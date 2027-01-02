@@ -1,0 +1,969 @@
+{
+  "osmDate": "2026-09-29",
+  "checkedDate": "2026-12-28",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0) through subeadresleri.com; independently researched ASM records with per-record source URL.",
+  "pharmacies": [
+    {
+      "id": "osm-n9761507408",
+      "name": "Akdenizli Eczanesi",
+      "address": "Barbaros Cd. No:202, Alanya/Antalya",
+      "phone": "0242 515 31 10",
+      "region": "Alanya",
+      "latitude": 36.474571,
+      "longitude": 32.111371,
+      "source": "https://subeadresleri.com/adres/akdenizli-eczanesi-alanya-antalya-n9761507408"
+    },
+    {
+      "id": "osm-n4346348113",
+      "name": "Erdem Eczanesi",
+      "address": "Barbaros Caddesi, Alanya/Antalya",
+      "phone": "0242 528 46 50",
+      "region": "Alanya",
+      "latitude": 36.478971,
+      "longitude": 32.106116,
+      "source": "https://subeadresleri.com/adres/erdem-eczanesi-alanya-antalya-n4346348113"
+    },
+    {
+      "id": "osm-n10124852619",
+      "name": "Aile Eczanesi",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 528 80 44",
+      "region": "Alanya",
+      "latitude": 36.487443,
+      "longitude": 32.097014,
+      "source": "https://subeadresleri.com/adres/aile-eczanesi-alanya-antalya-n10124852619"
+    },
+    {
+      "id": "osm-n4872694121",
+      "name": "Akgün Eczanesi",
+      "address": "Yaya Yolu yakını, Alanya/Antalya",
+      "phone": "0242 528 67 17",
+      "region": "Alanya",
+      "latitude": 36.488397,
+      "longitude": 32.096645,
+      "source": "https://subeadresleri.com/adres/akgun-eczanesi-alanya-antalya-n4872694121"
+    },
+    {
+      "id": "osm-n10124845118",
+      "name": "Anadolu Eczanesi",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 528 81 88",
+      "region": "Alanya",
+      "latitude": 36.477362,
+      "longitude": 32.108524,
+      "source": "https://subeadresleri.com/adres/anadolu-eczanesi-alanya-antalya-n10124845118"
+    },
+    {
+      "id": "osm-n10124852817",
+      "name": "Aydoğdu Eczanesi",
+      "address": "201 Nolu Sokak yakını, Alanya/Antalya",
+      "phone": "0242 528 73 21",
+      "region": "Alanya",
+      "latitude": 36.486105,
+      "longitude": 32.102754,
+      "source": "https://subeadresleri.com/adres/aydogdu-eczanesi-alanya-antalya-n10124852817"
+    },
+    {
+      "id": "osm-n10124845019",
+      "name": "Burcu Aydoğdu Eczanesi",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 528 58 00",
+      "region": "Alanya",
+      "latitude": 36.481564,
+      "longitude": 32.10307,
+      "source": "https://subeadresleri.com/adres/burcu-aydogdu-eczanesi-alanya-antalya-n10124845019"
+    },
+    {
+      "id": "osm-n10124853017",
+      "name": "Can Eczanesi",
+      "address": "Sahil Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 518 10 68",
+      "region": "Alanya",
+      "latitude": 36.521108,
+      "longitude": 32.057401,
+      "source": "https://subeadresleri.com/adres/can-eczanesi-alanya-antalya-n10124853017"
+    },
+    {
+      "id": "osm-n10124852917",
+      "name": "Cemre Eczanesi",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 528 80 50",
+      "region": "Alanya",
+      "latitude": 36.491792,
+      "longitude": 32.092999,
+      "source": "https://subeadresleri.com/adres/cemre-eczanesi-alanya-antalya-n10124852917"
+    },
+    {
+      "id": "osm-n10124852717",
+      "name": "Derin Eczanesi",
+      "address": "201 Nolu Sokak yakını, Alanya/Antalya",
+      "phone": "0242 528 72 20",
+      "region": "Alanya",
+      "latitude": 36.485939,
+      "longitude": 32.102967,
+      "source": "https://subeadresleri.com/adres/derin-eczanesi-alanya-antalya-n10124852717"
+    },
+    {
+      "id": "osm-n10125655117",
+      "name": "Efe Eczanesi",
+      "address": "Mersin - Antalya Yolu yakını, Alanya/Antalya",
+      "phone": "0242 565 15 14",
+      "region": "Alanya",
+      "latitude": 36.587966,
+      "longitude": 31.86951,
+      "source": "https://subeadresleri.com/adres/efe-eczanesi-alanya-antalya-n10125655117"
+    },
+    {
+      "id": "osm-n10124852919",
+      "name": "Gonca Eczanesi",
+      "address": "İsa Küçülmez Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 518 15 55",
+      "region": "Alanya",
+      "latitude": 36.513123,
+      "longitude": 32.06942,
+      "source": "https://subeadresleri.com/adres/gonca-eczanesi-alanya-antalya-n10124852919"
+    },
+    {
+      "id": "osm-n10124852918",
+      "name": "Göktaş Eczanesi",
+      "address": "Vatan Cd. yakını, Alanya/Antalya",
+      "phone": "0242 528 46 14",
+      "region": "Alanya",
+      "latitude": 36.495228,
+      "longitude": 32.093028,
+      "source": "https://subeadresleri.com/adres/goktas-eczanesi-alanya-antalya-n10124852918"
+    },
+    {
+      "id": "osm-n10124852718",
+      "name": "Gülhan Eczanesi",
+      "address": "Sahil Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 518 20 00",
+      "region": "Alanya",
+      "latitude": 36.51966,
+      "longitude": 32.059414,
+      "source": "https://subeadresleri.com/adres/gulhan-eczanesi-alanya-antalya-n10124852718"
+    },
+    {
+      "id": "osm-n10124845119",
+      "name": "Hacettepe Eczanesi",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 528 60 59",
+      "region": "Alanya",
+      "latitude": 36.479912,
+      "longitude": 32.10495,
+      "source": "https://subeadresleri.com/adres/hacettepe-eczanesi-alanya-antalya-n10124845119"
+    },
+    {
+      "id": "osm-n11190701947",
+      "name": "Merve nur",
+      "address": "Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "",
+      "region": "Alanya",
+      "latitude": 36.489962,
+      "longitude": 32.094464,
+      "source": "https://subeadresleri.com/adres/merve-nur-alanya-antalya-n11190701947"
+    },
+    {
+      "id": "osm-n10125654618",
+      "name": "Murat Eczanesi",
+      "address": "Antalya - Mersin Yolu yakını, Alanya/Antalya",
+      "phone": "0242 565 32 24",
+      "region": "Alanya",
+      "latitude": 36.588975,
+      "longitude": 31.862946,
+      "source": "https://subeadresleri.com/adres/murat-eczanesi-alanya-antalya-n10125654618"
+    },
+    {
+      "id": "osm-n10125654619",
+      "name": "Numan Eczanesi",
+      "address": "Vatan Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 565 20 01",
+      "region": "Alanya",
+      "latitude": 36.591368,
+      "longitude": 31.858384,
+      "source": "https://subeadresleri.com/adres/numan-eczanesi-alanya-antalya-n10125654619"
+    },
+    {
+      "id": "osm-n3823991899",
+      "name": "Alper Eczanesi",
+      "address": "Şekerhane Mahallesi, Sevket Tokus Caddesi, Alanya/Antalya",
+      "phone": "0242 512 88 14",
+      "region": "Alanya",
+      "latitude": 36.547395,
+      "longitude": 31.997256,
+      "source": "https://subeadresleri.com/adres/alper-eczanesi-alanya-antalya-n3823991899"
+    },
+    {
+      "id": "osm-n3889639165",
+      "name": "Burcu Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Ahmet Tokuş Bulvarı No:63/D, 07400 Alanya/Antalya",
+      "phone": "0242 511 41 59",
+      "region": "Alanya",
+      "latitude": 36.544051,
+      "longitude": 32.00931,
+      "source": "https://subeadresleri.com/adres/burcu-eczanesi-alanya-antalya-n3889639165"
+    },
+    {
+      "id": "osm-n4299327089",
+      "name": "Damla Eczanesi",
+      "address": "Saray Mahallesi, Atatürk Bulvarı, Alanya/Antalya",
+      "phone": "0242 513 49 13",
+      "region": "Alanya",
+      "latitude": 36.546535,
+      "longitude": 31.9889,
+      "source": "https://subeadresleri.com/adres/damla-eczanesi-alanya-antalya-n4299327089"
+    },
+    {
+      "id": "osm-n4011228073",
+      "name": "Damlataş Eczanesi",
+      "address": "Saray Mahallesi, Ataturk Bulvari No:164/B, Alanya/Antalya",
+      "phone": "0242 511 17 47",
+      "region": "Alanya",
+      "latitude": 36.549425,
+      "longitude": 31.98084,
+      "source": "https://subeadresleri.com/adres/damlatas-eczanesi-alanya-antalya-n4011228073"
+    },
+    {
+      "id": "osm-n3066058537",
+      "name": "Kargıcak Eczanesi",
+      "address": "Kargıcak Mahallesi, Gazipaşa Cd. No:11, 07400 Alanya/Antalya",
+      "phone": "0242 526 26 27",
+      "region": "Alanya",
+      "latitude": 36.46658,
+      "longitude": 32.119187,
+      "source": "https://subeadresleri.com/adres/kargicak-eczanesi-alanya-antalya-n3066058537"
+    },
+    {
+      "id": "osm-n3823991898",
+      "name": "Kübra Eczanesi",
+      "address": "Şekerhane Mahallesi, Sevket Tokus Caddesi, Alanya/Antalya",
+      "phone": "0242 513 65 67",
+      "region": "Alanya",
+      "latitude": 36.547079,
+      "longitude": 31.997606,
+      "source": "https://subeadresleri.com/adres/kubra-eczanesi-alanya-antalya-n3823991898"
+    },
+    {
+      "id": "osm-n3715070866",
+      "name": "Noyan Eczanesi",
+      "address": "Şekerhane Mahallesi, Sevket Tokus Caddesi, Alanya/Antalya",
+      "phone": "0242 513 49 08",
+      "region": "Alanya",
+      "latitude": 36.54732,
+      "longitude": 32.001779,
+      "source": "https://subeadresleri.com/adres/noyan-eczanesi-alanya-antalya-n3715070866"
+    },
+    {
+      "id": "osm-n9260216089",
+      "name": "Parlayüksel Eczanesi",
+      "address": "Oba Mahallesi, Fidanlık Cd., 07460 Alanya/Antalya",
+      "phone": "0242 502 48 40",
+      "region": "Alanya",
+      "latitude": 36.541619,
+      "longitude": 32.04253,
+      "source": "https://subeadresleri.com/adres/parlayuksel-eczanesi-alanya-antalya-n9260216089"
+    },
+    {
+      "id": "osm-n856313576",
+      "name": "Sipahioğlu Eczanesi",
+      "address": "Şekerhane Mahallesi, yes, Alanya/Antalya",
+      "phone": "0242 513 19 27",
+      "region": "Alanya",
+      "latitude": 36.545547,
+      "longitude": 32.000096,
+      "source": "https://subeadresleri.com/adres/sipahioglu-eczanesi-alanya-antalya-n856313576"
+    },
+    {
+      "id": "osm-n4862217226",
+      "name": "Tezcan Eczanesi",
+      "address": "Şekerhane Mahallesi, Eczacılar Sokak, Alanya/Antalya",
+      "phone": "0242 513 78 59",
+      "region": "Alanya",
+      "latitude": 36.544082,
+      "longitude": 31.999787,
+      "source": "https://subeadresleri.com/adres/tezcan-eczanesi-alanya-antalya-n4862217226"
+    },
+    {
+      "id": "osm-n3301948292",
+      "name": "Turunç Eczanesi",
+      "address": "Kızlar Pınarı Mahallesi, Stad Caddesi No:8, Alanya/Antalya",
+      "phone": "0242 522 05 77",
+      "region": "Alanya",
+      "latitude": 36.555142,
+      "longitude": 31.990436,
+      "source": "https://subeadresleri.com/adres/turunc-eczanesi-alanya-antalya-n3301948292"
+    },
+    {
+      "id": "osm-n3823991900",
+      "name": "İrem Eczanesi",
+      "address": "Şekerhane Mahallesi, Sevket Tokus Caddesi, Alanya/Antalya",
+      "phone": "0242 513 62 79",
+      "region": "Alanya",
+      "latitude": 36.547409,
+      "longitude": 31.998144,
+      "source": "https://subeadresleri.com/adres/irem-eczanesi-alanya-antalya-n3823991900"
+    },
+    {
+      "id": "osm-n10125629120",
+      "name": "Akçalıoğlu Eczanesi",
+      "address": "Saray Mahallesi, Yunus Emre Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 86 45",
+      "region": "Alanya",
+      "latitude": 36.547381,
+      "longitude": 31.994136,
+      "source": "https://subeadresleri.com/adres/akcalioglu-eczanesi-alanya-antalya-n10125629120"
+    },
+    {
+      "id": "osm-n10124873119",
+      "name": "Alaiye Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Gemici Sk. yakını, Alanya/Antalya",
+      "phone": "0242 519 34 35",
+      "region": "Alanya",
+      "latitude": 36.551202,
+      "longitude": 32.012663,
+      "source": "https://subeadresleri.com/adres/alaiye-eczanesi-alanya-antalya-n10124873119"
+    },
+    {
+      "id": "osm-n4453782592",
+      "name": "Alanya Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Eşref Kahvecioğlu Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 20 07",
+      "region": "Alanya",
+      "latitude": 36.544267,
+      "longitude": 32.007602,
+      "source": "https://subeadresleri.com/adres/alanya-eczanesi-alanya-antalya-n4453782592"
+    },
+    {
+      "id": "osm-n10124877919",
+      "name": "Alaydın Eczanesi",
+      "address": "Şekerhane Mahallesi, Can Sokak yakını, Alanya/Antalya",
+      "phone": "0242 513 03 97",
+      "region": "Alanya",
+      "latitude": 36.545504,
+      "longitude": 32.002651,
+      "source": "https://subeadresleri.com/adres/alaydin-eczanesi-alanya-antalya-n10124877919"
+    },
+    {
+      "id": "osm-n10125629618",
+      "name": "Altunbaş Eczanesi",
+      "address": "Küçükhasbahçe Mahallesi, 610. Cd. yakını, Alanya/Antalya",
+      "phone": "0242 513 60 67",
+      "region": "Alanya",
+      "latitude": 36.557741,
+      "longitude": 31.9999,
+      "source": "https://subeadresleri.com/adres/altunbas-eczanesi-alanya-antalya-n10125629618"
+    },
+    {
+      "id": "osm-n8483971741",
+      "name": "Anılgan Eczanesi",
+      "address": "Kargıcak Mahallesi, Namık Kemal Cd. yakını, Alanya/Antalya",
+      "phone": "0242 528 62 00",
+      "region": "Alanya",
+      "latitude": 36.46886,
+      "longitude": 32.117419,
+      "source": "https://subeadresleri.com/adres/anilgan-eczanesi-alanya-antalya-n8483971741"
+    },
+    {
+      "id": "osm-n4350246392",
+      "name": "Ay Eczanesi",
+      "address": "Cikcilli Mahallesi, Hacıbaba Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 515 17 18",
+      "region": "Alanya",
+      "latitude": 36.547044,
+      "longitude": 32.026437,
+      "source": "https://subeadresleri.com/adres/ay-eczanesi-alanya-antalya-n4350246392"
+    },
+    {
+      "id": "osm-n10124852721",
+      "name": "Aydoğan Eczanesi",
+      "address": "Oba Mahallesi, Fatih Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 36 26",
+      "region": "Alanya",
+      "latitude": 36.5343,
+      "longitude": 32.038422,
+      "source": "https://subeadresleri.com/adres/aydogan-eczanesi-alanya-antalya-n10124852721"
+    },
+    {
+      "id": "osm-n10074322920",
+      "name": "Aynur Eczanesi",
+      "address": "Oba Mahallesi, ALKÜ hastane Caddesi yakını, Alanya/Antalya",
+      "phone": "",
+      "region": "Alanya",
+      "latitude": 36.540259,
+      "longitude": 32.041392,
+      "source": "https://subeadresleri.com/adres/aynur-eczanesi-alanya-antalya-n10074322920"
+    },
+    {
+      "id": "osm-n4864211228",
+      "name": "Ayyüce Eczanesi",
+      "address": "Saray Mahallesi, Canyol Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 15 61",
+      "region": "Alanya",
+      "latitude": 36.546854,
+      "longitude": 31.993825,
+      "source": "https://subeadresleri.com/adres/ayyuce-eczanesi-alanya-antalya-n4864211228"
+    },
+    {
+      "id": "osm-n4023186622",
+      "name": "Azakoğlu Eczanesi",
+      "address": "Cumhuriyet Mahallesi, Alanya/Antalya",
+      "phone": "0242 515 29 96",
+      "region": "Alanya",
+      "latitude": 36.543674,
+      "longitude": 32.032322,
+      "source": "https://subeadresleri.com/adres/azakoglu-eczanesi-alanya-antalya-n4023186622"
+    },
+    {
+      "id": "osm-n4350712590",
+      "name": "Başak Eczanesi",
+      "address": "Kızlar Pınarı Mahallesi, Stad Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 522 20 72",
+      "region": "Alanya",
+      "latitude": 36.555228,
+      "longitude": 31.990268,
+      "source": "https://subeadresleri.com/adres/basak-eczanesi-alanya-antalya-n4350712590"
+    },
+    {
+      "id": "osm-n4866656021",
+      "name": "Berna Akçalıoğlu Eczanesi",
+      "address": "Saray Mahallesi, Stad Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 05 55",
+      "region": "Alanya",
+      "latitude": 36.553653,
+      "longitude": 31.992024,
+      "source": "https://subeadresleri.com/adres/berna-akcalioglu-eczanesi-alanya-antalya-n4866656021"
+    },
+    {
+      "id": "osm-n5761380421",
+      "name": "Büke Eczanesi",
+      "address": "Saray Mahallesi, 923. Sokak yakını, Alanya/Antalya",
+      "phone": "0242 519 33 55",
+      "region": "Alanya",
+      "latitude": 36.546741,
+      "longitude": 31.992667,
+      "source": "https://subeadresleri.com/adres/buke-eczanesi-alanya-antalya-n5761380421"
+    },
+    {
+      "id": "osm-n10125629117",
+      "name": "Cadde Eczanesi",
+      "address": "Şekerhane Mahallesi, Alaiye Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 64 64",
+      "region": "Alanya",
+      "latitude": 36.551217,
+      "longitude": 31.998246,
+      "source": "https://subeadresleri.com/adres/cadde-eczanesi-alanya-antalya-n10125629117"
+    },
+    {
+      "id": "osm-n10124877918",
+      "name": "Defne Eczanesi",
+      "address": "Şekerhane Mahallesi, Şevket Tokuş Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 511 57 24",
+      "region": "Alanya",
+      "latitude": 36.547545,
+      "longitude": 32.004998,
+      "source": "https://subeadresleri.com/adres/defne-eczanesi-alanya-antalya-n10124877918"
+    },
+    {
+      "id": "osm-n10125629623",
+      "name": "Derman Eczanesi",
+      "address": "Şekerhane Mahallesi, Bostancıpınarı Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 49 11",
+      "region": "Alanya",
+      "latitude": 36.542287,
+      "longitude": 31.997532,
+      "source": "https://subeadresleri.com/adres/derman-eczanesi-alanya-antalya-n10125629623"
+    },
+    {
+      "id": "osm-n3803903947",
+      "name": "Ece Eczanesi",
+      "address": "Fığla Mahallesi, Alanya/Antalya",
+      "phone": "0242 512 12 28",
+      "region": "Alanya",
+      "latitude": 36.546813,
+      "longitude": 32.019562,
+      "source": "https://subeadresleri.com/adres/ece-eczanesi-alanya-antalya-n3803903947"
+    },
+    {
+      "id": "osm-n8010696707",
+      "name": "Elif Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Ahmet Tokuş Bulvarı yakını, Alanya/Antalya",
+      "phone": "0242 511 05 19",
+      "region": "Alanya",
+      "latitude": 36.543976,
+      "longitude": 32.012174,
+      "source": "https://subeadresleri.com/adres/elif-eczanesi-alanya-antalya-n8010696707"
+    },
+    {
+      "id": "osm-n10124852621",
+      "name": "Emre Eczanesi",
+      "address": "Oba Mahallesi, Fidanlık Cd. yakını, Alanya/Antalya",
+      "phone": "0242 538 74 72",
+      "region": "Alanya",
+      "latitude": 36.540677,
+      "longitude": 32.041798,
+      "source": "https://subeadresleri.com/adres/emre-eczanesi-alanya-antalya-n10124852621"
+    },
+    {
+      "id": "osm-n5626393321",
+      "name": "Enerji Eczanesi",
+      "address": "Şekerhane Mahallesi, Hayate Hanım Caddesi yakını, Alanya/Antalya",
+      "phone": "0553 131 71 23",
+      "region": "Alanya",
+      "latitude": 36.543016,
+      "longitude": 31.999497,
+      "source": "https://subeadresleri.com/adres/enerji-eczanesi-alanya-antalya-n5626393321"
+    },
+    {
+      "id": "osm-n13722595601",
+      "name": "Erenleroba Eczanesi",
+      "address": "Oba Mahallesi, Çarşamba Cd. yakını, Alanya/Antalya",
+      "phone": "0242 538 70 68",
+      "region": "Alanya",
+      "latitude": 36.555742,
+      "longitude": 32.06312,
+      "source": "https://subeadresleri.com/adres/erenleroba-eczanesi-alanya-antalya-n13722595601"
+    },
+    {
+      "id": "osm-n10125629121",
+      "name": "Ergün Eczanesi",
+      "address": "Kadıpaşa Mahallesi, Bostancıpınarı Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 511 25 16",
+      "region": "Alanya",
+      "latitude": 36.542804,
+      "longitude": 31.997372,
+      "source": "https://subeadresleri.com/adres/ergun-eczanesi-alanya-antalya-n10125629121"
+    },
+    {
+      "id": "osm-n10124852922",
+      "name": "Eyüp Eczanesi",
+      "address": "Cikcilli Mahallesi, Alanya/Antalya",
+      "phone": "0242 515 31 30",
+      "region": "Alanya",
+      "latitude": 36.547561,
+      "longitude": 32.033358,
+      "source": "https://subeadresleri.com/adres/eyup-eczanesi-alanya-antalya-n10124852922"
+    },
+    {
+      "id": "osm-n10125629622",
+      "name": "Filiz Eczanesi",
+      "address": "Saray Mahallesi, Terziler Sokak yakını, Alanya/Antalya",
+      "phone": "0242 513 04 04",
+      "region": "Alanya",
+      "latitude": 36.546625,
+      "longitude": 31.994694,
+      "source": "https://subeadresleri.com/adres/filiz-eczanesi-alanya-antalya-n10125629622"
+    },
+    {
+      "id": "osm-n4958333921",
+      "name": "Gül Eczanesi",
+      "address": "Çarşı Mahallesi, Damlataş Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 519 31 33",
+      "region": "Alanya",
+      "latitude": 36.542074,
+      "longitude": 31.996486,
+      "source": "https://subeadresleri.com/adres/gul-eczanesi-alanya-antalya-n4958333921"
+    },
+    {
+      "id": "osm-n4350177269",
+      "name": "Gülay Eczanesi",
+      "address": "Cikcilli Mahallesi, Alanya/Antalya",
+      "phone": "0242 515 13 63",
+      "region": "Alanya",
+      "latitude": 36.5476,
+      "longitude": 32.033002,
+      "source": "https://subeadresleri.com/adres/gulay-eczanesi-alanya-antalya-n4350177269"
+    },
+    {
+      "id": "osm-n10124852820",
+      "name": "Güler Eczanesi",
+      "address": "Oba Mahallesi, Fidanlık Cd. yakını, Alanya/Antalya",
+      "phone": "0242 511 39 04",
+      "region": "Alanya",
+      "latitude": 36.540837,
+      "longitude": 32.041892,
+      "source": "https://subeadresleri.com/adres/guler-eczanesi-alanya-antalya-n10124852820"
+    },
+    {
+      "id": "osm-n6264203787",
+      "name": "Güleryüz Eczanesi",
+      "address": "Kızlar Pınarı Mahallesi, 1504. Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 90 05",
+      "region": "Alanya",
+      "latitude": 36.554822,
+      "longitude": 31.973911,
+      "source": "https://subeadresleri.com/adres/guleryuz-eczanesi-alanya-antalya-n6264203787"
+    },
+    {
+      "id": "osm-n10124873120",
+      "name": "Güven Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Hasan Akçalıoğlu Cd. yakını, Alanya/Antalya",
+      "phone": "0242 511 24 92",
+      "region": "Alanya",
+      "latitude": 36.547544,
+      "longitude": 32.010721,
+      "source": "https://subeadresleri.com/adres/guven-eczanesi-alanya-antalya-n10124873120"
+    },
+    {
+      "id": "osm-n4865976021",
+      "name": "Hacıhamdioğlu Eczanesi",
+      "address": "Saray Mahallesi, Hacihamdioğlu Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 511 78 91",
+      "region": "Alanya",
+      "latitude": 36.544804,
+      "longitude": 31.987613,
+      "source": "https://subeadresleri.com/adres/hacihamdioglu-eczanesi-alanya-antalya-n4865976021"
+    },
+    {
+      "id": "osm-n883520108",
+      "name": "Hayat Eczanesi",
+      "address": "Şekerhane Mahallesi, Tevfikiye Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 48 14",
+      "region": "Alanya",
+      "latitude": 36.546023,
+      "longitude": 32.000161,
+      "source": "https://subeadresleri.com/adres/hayat-eczanesi-alanya-antalya-n883520108"
+    },
+    {
+      "id": "osm-n10124877917",
+      "name": "Kasapoğlu Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Hasan Akçalıoğlu Cd. yakını, Alanya/Antalya",
+      "phone": "0242 511 85 55",
+      "region": "Alanya",
+      "latitude": 36.547159,
+      "longitude": 32.0062,
+      "source": "https://subeadresleri.com/adres/kasapoglu-eczanesi-alanya-antalya-n10124877917"
+    },
+    {
+      "id": "osm-n10124853018",
+      "name": "Lavanta Eczanesi",
+      "address": "Oba Mahallesi, Alanya/Antalya",
+      "phone": "0242 565 37 54",
+      "region": "Alanya",
+      "latitude": 36.540765,
+      "longitude": 32.046633,
+      "source": "https://subeadresleri.com/adres/lavanta-eczanesi-alanya-antalya-n10124853018"
+    },
+    {
+      "id": "osm-n10124852921",
+      "name": "Maya Eczanesi",
+      "address": "Cumhuriyet Mahallesi, Alanya/Antalya",
+      "phone": "0242 514 23 83",
+      "region": "Alanya",
+      "latitude": 36.541903,
+      "longitude": 32.030317,
+      "source": "https://subeadresleri.com/adres/maya-eczanesi-alanya-antalya-n10124852921"
+    },
+    {
+      "id": "osm-n10124873118",
+      "name": "Meltem Eczanesi",
+      "address": "Güller Pınarı Mahallesi, Gemici Sk. yakını, Alanya/Antalya",
+      "phone": "0242 511 00 73",
+      "region": "Alanya",
+      "latitude": 36.550765,
+      "longitude": 32.01339,
+      "source": "https://subeadresleri.com/adres/meltem-eczanesi-alanya-antalya-n10124873118"
+    },
+    {
+      "id": "osm-n10125629119",
+      "name": "Merve Nur Eczanesi",
+      "address": "Saray Mahallesi, Mehmet Akif Ersoy Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 85 65",
+      "region": "Alanya",
+      "latitude": 36.550921,
+      "longitude": 31.988065,
+      "source": "https://subeadresleri.com/adres/merve-nur-eczanesi-alanya-antalya-n10125629119"
+    },
+    {
+      "id": "osm-n10124852722",
+      "name": "Naz Eczanesi",
+      "address": "Oba Mahallesi, Fidanlık Cd. yakını, Alanya/Antalya",
+      "phone": "0242 513 21 10",
+      "region": "Alanya",
+      "latitude": 36.540217,
+      "longitude": 32.041512,
+      "source": "https://subeadresleri.com/adres/naz-eczanesi-alanya-antalya-n10124852722"
+    },
+    {
+      "id": "osm-n10124878017",
+      "name": "Nil Eczanesi",
+      "address": "Şekerhane Mahallesi, 1100. Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 75 79",
+      "region": "Alanya",
+      "latitude": 36.543458,
+      "longitude": 32.001415,
+      "source": "https://subeadresleri.com/adres/nil-eczanesi-alanya-antalya-n10124878017"
+    },
+    {
+      "id": "osm-n10124852720",
+      "name": "Nilgün Eczanesi",
+      "address": "Oba Mahallesi, Fatih Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 514 26 27",
+      "region": "Alanya",
+      "latitude": 36.53371,
+      "longitude": 32.040191,
+      "source": "https://subeadresleri.com/adres/nilgun-eczanesi-alanya-antalya-n10124852720"
+    },
+    {
+      "id": "osm-n3823231858",
+      "name": "Nisa Eczanesi",
+      "address": "Saray Mahallesi, Yunus Emre Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 25 26",
+      "region": "Alanya",
+      "latitude": 36.547374,
+      "longitude": 31.994426,
+      "source": "https://subeadresleri.com/adres/nisa-eczanesi-alanya-antalya-n3823231858"
+    },
+    {
+      "id": "osm-n10124852620",
+      "name": "Oğuzhan Eczanesi",
+      "address": "Oba Mahallesi, Eski Gazipaşa Cd. yakını, Alanya/Antalya",
+      "phone": "0242 522 44 55",
+      "region": "Alanya",
+      "latitude": 36.539675,
+      "longitude": 32.041052,
+      "source": "https://subeadresleri.com/adres/oguzhan-eczanesi-alanya-antalya-n10124852620"
+    },
+    {
+      "id": "osm-n10124852819",
+      "name": "Palmiye Eczanesi",
+      "address": "Tosmur Mahallesi, 9. Sokak yakını, Alanya/Antalya",
+      "phone": "0242 512 27 14",
+      "region": "Alanya",
+      "latitude": 36.53074,
+      "longitude": 32.045078,
+      "source": "https://subeadresleri.com/adres/palmiye-eczanesi-alanya-antalya-n10124852819"
+    },
+    {
+      "id": "osm-n10125629620",
+      "name": "Sahil Eczanesi",
+      "address": "Kızlar Pınarı Mahallesi, 1504. Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 24 44",
+      "region": "Alanya",
+      "latitude": 36.554525,
+      "longitude": 31.973759,
+      "source": "https://subeadresleri.com/adres/sahil-eczanesi-alanya-antalya-n10125629620"
+    },
+    {
+      "id": "osm-n4864214926",
+      "name": "Sare Eczanesi",
+      "address": "Oba Mahallesi, Fidanlık Cd. yakını, Alanya/Antalya",
+      "phone": "0242 538 81 00",
+      "region": "Alanya",
+      "latitude": 36.541941,
+      "longitude": 32.044118,
+      "source": "https://subeadresleri.com/adres/sare-eczanesi-alanya-antalya-n4864214926"
+    },
+    {
+      "id": "osm-n10125629617",
+      "name": "Sağlık Eczanesi",
+      "address": "Kadıpaşa Mahallesi, Tel Sokak yakını, Alanya/Antalya",
+      "phone": "0242 513 66 67",
+      "region": "Alanya",
+      "latitude": 36.55279,
+      "longitude": 31.99584,
+      "source": "https://subeadresleri.com/adres/saglik-eczanesi-alanya-antalya-n10125629617"
+    },
+    {
+      "id": "osm-n10125629018",
+      "name": "Selcen Eczanesi",
+      "address": "Şekerhane Mahallesi, Tokuşlar Sokak yakını, Alanya/Antalya",
+      "phone": "0242 519 07 85",
+      "region": "Alanya",
+      "latitude": 36.546846,
+      "longitude": 32.00103,
+      "source": "https://subeadresleri.com/adres/selcen-eczanesi-alanya-antalya-n10125629018"
+    },
+    {
+      "id": "osm-n4861674321",
+      "name": "Sevim Eczanesi",
+      "address": "Saray Mahallesi, Sipahioğlu Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 75 54",
+      "region": "Alanya",
+      "latitude": 36.546925,
+      "longitude": 31.985487,
+      "source": "https://subeadresleri.com/adres/sevim-eczanesi-alanya-antalya-n4861674321"
+    },
+    {
+      "id": "osm-n10125629122",
+      "name": "Sevindi Eczanesi",
+      "address": "Kadıpaşa Mahallesi, Hayate Hanım Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 21 57",
+      "region": "Alanya",
+      "latitude": 36.542901,
+      "longitude": 31.997115,
+      "source": "https://subeadresleri.com/adres/sevindi-eczanesi-alanya-antalya-n10125629122"
+    },
+    {
+      "id": "osm-n10125629118",
+      "name": "Tuna Eczanesi",
+      "address": "Kadıpaşa Mahallesi, Tel Sokak yakını, Alanya/Antalya",
+      "phone": "0242 519 03 11",
+      "region": "Alanya",
+      "latitude": 36.554105,
+      "longitude": 31.995864,
+      "source": "https://subeadresleri.com/adres/tuna-eczanesi-alanya-antalya-n10125629118"
+    },
+    {
+      "id": "osm-n3823231859",
+      "name": "Tuğba Eczanesi",
+      "address": "Saray Mahallesi, Yunus Emre Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 513 33 49",
+      "region": "Alanya",
+      "latitude": 36.547385,
+      "longitude": 31.994302,
+      "source": "https://subeadresleri.com/adres/tugba-eczanesi-alanya-antalya-n3823231859"
+    },
+    {
+      "id": "osm-n13722595701",
+      "name": "Uysal Eczanesi",
+      "address": "Çıplaklı Mahallesi, Barbaros Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 512 23 65",
+      "region": "Alanya",
+      "latitude": 36.563069,
+      "longitude": 32.050238,
+      "source": "https://subeadresleri.com/adres/uysal-eczanesi-alanya-antalya-n13722595701"
+    },
+    {
+      "id": "osm-n10125629619",
+      "name": "Vera Eczanesi",
+      "address": "Küçükhasbahçe Mahallesi, 610. Cd. yakını, Alanya/Antalya",
+      "phone": "0242 503 55 88",
+      "region": "Alanya",
+      "latitude": 36.55798,
+      "longitude": 31.998645,
+      "source": "https://subeadresleri.com/adres/vera-eczanesi-alanya-antalya-n10125629619"
+    },
+    {
+      "id": "osm-n4011228323",
+      "name": "Vitamin Eczanesi",
+      "address": "Saray Mahallesi, Oral Sokak yakını, Alanya/Antalya",
+      "phone": "0242 511 71 71",
+      "region": "Alanya",
+      "latitude": 36.550857,
+      "longitude": 31.988198,
+      "source": "https://subeadresleri.com/adres/vitamin-eczanesi-alanya-antalya-n4011228323"
+    },
+    {
+      "id": "osm-n9260216074",
+      "name": "Yazan Eczanesi",
+      "address": "Oba Mahallesi, ALKÜ hastane Caddesi yakını, Alanya/Antalya",
+      "phone": "0242 538 70 07",
+      "region": "Alanya",
+      "latitude": 36.540671,
+      "longitude": 32.040798,
+      "source": "https://subeadresleri.com/adres/yazan-eczanesi-alanya-antalya-n9260216074"
+    }
+  ],
+  "healthcare": [
+    {
+      "id": "osm-n8094141646",
+      "name": "Alara medical plaza",
+      "address": "Kızlar Pınarı Mahallesi, Uğurlu Sokak No:3, Alanya/Antalya",
+      "phone": "",
+      "region": "Klinik",
+      "latitude": 36.551441,
+      "longitude": 31.978167,
+      "source": "https://subeadresleri.com/adres/alara-medical-plaza-alanya-antalya-n8094141646"
+    },
+    {
+      "id": "osm-n11143750760",
+      "name": "Cure Plus Medical Clinic",
+      "address": "Okurcalar Mahallesi, Atatürk Bulvarı No:9, 07415 Alanya/Antalya",
+      "phone": "0242 504 26 28",
+      "region": "Klinik",
+      "latitude": 36.653394,
+      "longitude": 31.681673,
+      "source": "https://subeadresleri.com/adres/cure-plus-medical-clinic-alanya-antalya-n11143750760"
+    },
+    {
+      "id": "osm-w314811573",
+      "name": "Özel Alanya Anadolu Hastanesi",
+      "address": "Kadıpaşa Mahallesi, Stad Caddesi, Alanya/Antalya",
+      "phone": "0242 522 62 62",
+      "region": "Hastane",
+      "latitude": 36.555763,
+      "longitude": 31.990594,
+      "source": "https://subeadresleri.com/adres/ozel-alanya-anadolu-hastanesi-alanya-antalya-w314811573"
+    },
+    {
+      "id": "osm-w367597704",
+      "name": "Özel Yaşam Hastanesi",
+      "address": "Şekerhane Mahallesi, Refik Bakalım Sokak No:3, Alanya/Antalya",
+      "phone": "0242 212 05 55",
+      "region": "Hastane",
+      "latitude": 36.547684,
+      "longitude": 32.001697,
+      "source": "https://subeadresleri.com/adres/ozel-yasam-hastanesi-alanya-antalya-w367597704"
+    },
+    {
+      "id": "osm-w495124232",
+      "name": "ALKÜ Alanya Eğitim Araştırma Hastahanesi",
+      "address": "Oba Mahallesi, Alanya/Antalya",
+      "phone": "",
+      "region": "Hastane",
+      "latitude": 36.540893,
+      "longitude": 32.043941,
+      "source": "https://subeadresleri.com/adres/alku-alanya-egitim-arastirma-hastahanesi-alanya-antalya-w495124232"
+    },
+    {
+      "id": "osm-w378952761",
+      "name": "Başkent Üniversitesi Alanya Uygulama ve Araştırma Merkezi",
+      "address": "Saray Mahallesi, Yunus Emre Caddesi yakını, Alanya/Antalya",
+      "phone": "",
+      "region": "Hastane",
+      "latitude": 36.546951,
+      "longitude": 31.99443,
+      "source": "https://subeadresleri.com/adres/baskent-universitesi-alanya-uygulama-ve-arastirma-merkezi-alanya-antalya-w378952761"
+    },
+    {
+      "name": "Cumhuriyet Aile Sağlığı Merkezi",
+      "address": "Cumhuriyet, Yaşar Doğu Cd. No:51, Alanya/Antalya",
+      "phone": "0242 514 14 94",
+      "latitude": 36.54155,
+      "longitude": 32.030569,
+      "source": "https://ilceler.org/antalya/alanya/saglik-ocagi/cumhuriyet-aile-sagligi-merkezi-85-saglik-ocagi",
+      "id": "asm-source-1",
+      "region": "Aile sağlığı merkezi"
+    },
+    {
+      "name": "Mahmutlar Oktay Cebeci Aile Sağlığı Merkezi",
+      "address": "Mahmutlar, Atatürk Cad., Alanya/Antalya",
+      "phone": "0242 528 33 39",
+      "latitude": 36.486284,
+      "longitude": 32.102995,
+      "source": "https://ilceler.org/antalya/alanya/saglik-ocagi/mahmutlar-oktay-cebeci-aile-sagligi-merkezi-85-saglik-ocagi",
+      "id": "asm-source-2",
+      "region": "Aile sağlığı merkezi"
+    },
+    {
+      "name": "Türkler Nebibe Köşdere Aile Sağlığı Merkezi",
+      "address": "Türkler, D400, Alanya/Antalya",
+      "phone": "",
+      "latitude": 36.601252,
+      "longitude": 31.804049,
+      "source": "https://ilceler.org/antalya/alanya/saglik-ocagi/turkler-nebibe-kosdere-aile-saglik-mer-85-saglik-ocagi",
+      "id": "asm-source-3",
+      "region": "Aile sağlığı merkezi"
+    },
+    {
+      "name": "Türkler Mahmut-Nedim İrengün Aile Sağlığı Merkezi",
+      "address": "Türkler Mah. Türek Caddesi Sağlık Sokak, Alanya/Antalya",
+      "phone": "0242 534 11 00",
+      "latitude": 36.600554,
+      "longitude": 31.813298,
+      "source": "https://ilceler.org/antalya/alanya/saglik-ocagi/turkler-mahmut-nedim-irengun-aile-sagligi-merkezi-85-saglik-ocagi",
+      "id": "asm-source-4",
+      "region": "Aile sağlığı merkezi"
+    },
+    {
+      "name": "Tosmur Aile Sağlığı Merkezi",
+      "address": "Tosmur, Çevre Yolu Cd., Alanya/Antalya",
+      "phone": "",
+      "latitude": 36.530346,
+      "longitude": 32.04696,
+      "source": "https://ilceler.org/antalya/alanya/saglik-ocagi/tosmur-aile-sagligi-mer-85-saglik-ocagi",
+      "id": "asm-source-5",
+      "region": "Aile sağlığı merkezi"
+    }
+  ]
+}

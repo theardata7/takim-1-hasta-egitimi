@@ -11,6 +11,9 @@
       "environment": "production",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://theardatas-team-uygulama.expo.app"
       }
     }
   }

@@ -1,5 +1,12 @@
 ﻿# CHANGELOG
 
+## 20 Aralık 2026 — Final için sürüm adayı
+
+- Ana sayfa ve tansiyon ekranına üç boyutlu kalp modelinin SVG izdüşümü eklendi. Menü ve araç kartlarında simgeler ortaklaştırıldı.
+- Su şişesi günlük hedefe göre doluyor. Hedef uyarıları formda görünüyor. Sıfır bardakta azaltma düğmesi devre dışı.
+- Hipertansiyon kartı yerel kaynaklardan açılıyor. Ek eğitimler ve duyurular ayrı yükleniyor. Bağlantı hatasında tekrar deneme eklendi.
+- Dört dakikalık demo planı, telefon kaydı ve doğrulama listesi eklendi.
+
 ## 8 Aralık 2026 — API sağlayıcı yönü
 
 - Sor ekranının sunucu ve Expo API route'ları, kullanıcı seçimiyle mevcut Groq sohbet servisine bağlandı; durum mesajları ve kullanıcı bilgilendirmesi Groq ile tutarlı hale getirildi.

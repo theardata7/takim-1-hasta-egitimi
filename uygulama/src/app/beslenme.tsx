@@ -1,19 +1,13 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 
-import React, { useEffect, useMemo, useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  ScrollView,
-  KeyboardAvoidingView,
-  StyleSheet,
-  Keyboard,
-  Alert,
-  Platform,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import {KeyboardAvoidingView, StyleSheet, Keyboard, Alert, Platform} from "react-native";
+import {View, TextInput, Pressable, ScrollView} from "../components/indigo-primitives";
+import { router, useLocalSearchParams } from "expo-router";
+import {RecipePhoto} from "../components/recipe-photo";
+import {recipes} from "../data/recipe-library.cjs";
+import {calculateRecipeNutrition,recipeById,recipeNutritionById} from "../data/recipe-nutrition.cjs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   yemekAdiEslesir,
@@ -28,6 +22,7 @@ type Yemek = {
   kategori: string;
   etiketler: string[];
   veriTuru?: "usda" | "tahmini" | "veri-yok";
+  tarifId?: string;
   kalori?: number;
   protein?: number;
   karbonhidrat?: number;
@@ -51,6 +46,8 @@ type Ogun = {
   ogunTuru?: string;
   veriTuru?: "usda" | "tahmini";
   gram: number;
+  tarifId?: string;
+  tarifPorsiyon?: number;
   kalori: number;
   protein: number;
   karbonhidrat: number;
@@ -74,7 +71,18 @@ function hasRequiredMacros(
   );
 }
 
-const yemekler = yemekKatalogu.besinler as Yemek[];
+const MUTFAK_TARIFLERI = "Mutfak tarifleri";
+const tarifYemekleri: Yemek[] = recipes.map((recipe) => {
+  const nutrition = recipeNutritionById.get(recipe.id)!;
+  return {
+    id: "recipe-" + recipe.id, tarifId: recipe.id, ad: recipe.title,
+    mutfak: MUTFAK_TARIFLERI, kategori: recipe.category,
+    etiketler: [recipe.cuisine, ...recipe.ingredients.map(i => i.name)],
+    veriTuru: "tahmini", ...nutrition,
+  };
+});
+const tarifYemekById = new Map(tarifYemekleri.map(y => [y.tarifId, y]));
+const yemekler = [...tarifYemekleri, ...yemekKatalogu.besinler as Yemek[]];
 const usdaBesinAlanlari = yemekKatalogu.bilgi.usdaBesinAlanlari as BesinAlani[];
 
 const GUNLUK_HEDEF = 2200;
@@ -110,6 +118,10 @@ function isOgun(value: unknown): value is Ogun {
     typeof record.gram === "number" &&
     record.gram > 0 &&
     record.gram <= 5000 &&
+    (record.tarifId === undefined || (
+      typeof record.tarifId === "string" && typeof record.tarifPorsiyon === "number" &&
+      Number.isFinite(record.tarifPorsiyon) && record.tarifPorsiyon > 0 && record.tarifPorsiyon <= 24
+    )) &&
     (record.ogunTuru === undefined ||
       OGUN_TURLERI.includes(record.ogunTuru as (typeof OGUN_TURLERI)[number])) &&
     ["kalori", "protein", "karbonhidrat", "yag"].every(
@@ -125,7 +137,12 @@ function isOgun(value: unknown): value is Ogun {
 }
 
 export default function BeslenmeEkrani() {
+  const {tarif} = useLocalSearchParams<{tarif?:string}>();
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const jumpToTarif = useRef(false);
   const [arama, setArama] = useState("");
+  const [tarifPorsiyon,setTarifPorsiyon] = useState("1");
+  const [sonucLimit,setSonucLimit] = useState(30);
   const [seciliYemek, setSeciliYemek] = useState<Yemek | null>(null);
   const [besinDetaylariAcik, setBesinDetaylariAcik] = useState(false);
   const [gram, setGram] = useState("100");
@@ -141,6 +158,17 @@ export default function BeslenmeEkrani() {
   const [storageBaseKey, setStorageBaseKey] = useState(KAYIT_ANAHTARI);
 
   const bugun = bugununAnahtari();
+
+  useEffect(() => {
+    if (typeof tarif !== "string") return;
+    const item=tarifYemekById.get(tarif);
+    if (!item) return;
+    const timer = setTimeout(() => {
+      jumpToTarif.current=true;
+      setSeciliYemek(item);setArama(item.ad);setTarifPorsiyon("1");setSeciliMutfak(MUTFAK_TARIFLERI);setBesinDetaylariAcik(false);
+    },0);
+    return () => clearTimeout(timer);
+  }, [tarif]);
 
   useEffect(() => {
     let active = true;
@@ -189,7 +217,7 @@ export default function BeslenmeEkrani() {
 const sonuclar = useMemo(() => {
   const sorgu = arama.trim();
 
-  if (sorgu.length < 2 || seciliYemek) {
+  if ((sorgu.length < 2 && seciliMutfak !== MUTFAK_TARIFLERI) || seciliYemek) {
     return [];
   }
 
@@ -203,12 +231,13 @@ const sonuclar = useMemo(() => {
         yemek.kategori,
         ...yemek.etiketler,
       ].join(" ");
-      return mutfakUygun && yemekAdiEslesir(aranabilirMetin, sorgu);
-    })
-    .slice(0, 30);
+      return mutfakUygun && (sorgu.length < 2 || yemekAdiEslesir(aranabilirMetin, sorgu));
+    });
 }, [arama, seciliYemek, seciliMutfak]);
 
-  const miktar = Number(gram.replace(",", "."));
+  const selectedRecipe = seciliYemek?.tarifId ? recipeById.get(seciliYemek.tarifId) : undefined;
+  const porsiyonMiktari = Number(tarifPorsiyon.replace(",", "."));
+  const miktar = selectedRecipe ? recipeNutritionById.get(selectedRecipe.id)!.inputGrams * porsiyonMiktari : Number(gram.replace(",", "."));
 
   const hesap = useMemo(() => {
     if (
@@ -220,6 +249,20 @@ const sonuclar = useMemo(() => {
       return null;
     }
 
+    if (selectedRecipe) {
+      if (!Number.isFinite(porsiyonMiktari) || porsiyonMiktari < 0.1 || porsiyonMiktari > 24) return null;
+      const nutrition=calculateRecipeNutrition(selectedRecipe,porsiyonMiktari);
+      return {
+        kalori:sayi(nutrition.kalori), protein:sayi(nutrition.protein),
+        karbonhidrat:sayi(nutrition.karbonhidrat), yag:sayi(nutrition.yag),
+        lif:nutrition.lif===undefined?undefined:sayi(nutrition.lif),
+        seker:nutrition.seker===undefined?undefined:sayi(nutrition.seker),
+        sodyum:nutrition.sodyum===undefined?undefined:sayi(nutrition.sodyum),
+        potasyum:nutrition.potasyum===undefined?undefined:sayi(nutrition.potasyum),
+        kalsiyum:nutrition.kalsiyum===undefined?undefined:sayi(nutrition.kalsiyum),
+        demir:nutrition.demir===undefined?undefined:sayi(nutrition.demir),
+      };
+    }
     const carpan = miktar / 100;
 
     return {
@@ -246,7 +289,7 @@ const sonuclar = useMemo(() => {
         ? undefined
         : sayi(seciliYemek.demir * carpan),
     };
-  }, [seciliYemek, miktar]);
+  }, [seciliYemek, miktar, selectedRecipe, porsiyonMiktari]);
 
   const toplam = useMemo(
     () =>
@@ -284,6 +327,7 @@ const sonuclar = useMemo(() => {
     setBesinDetaylariAcik(false);
     setArama(yemek.ad);
     setGram("100");
+    setTarifPorsiyon("1");
     Keyboard.dismiss();
   }
 
@@ -292,6 +336,7 @@ const sonuclar = useMemo(() => {
     setBesinDetaylariAcik(false);
     setArama("");
     setGram("100");
+    setTarifPorsiyon("1");
   }
 
   async function ogunEkle() {
@@ -306,7 +351,8 @@ const sonuclar = useMemo(() => {
         mutfak: seciliYemek.mutfak,
         veriTuru,
         ogunTuru,
-        gram: miktar,
+        gram: sayi(miktar),
+        ...(selectedRecipe ? {tarifId:selectedRecipe.id, tarifPorsiyon:porsiyonMiktari}:{}),
         ...hesap,
       },
     ];
@@ -387,12 +433,13 @@ const sonuclar = useMemo(() => {
   );
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
@@ -400,7 +447,17 @@ const sonuclar = useMemo(() => {
           <Text style={styles.geri}>← Geri</Text>
         </Pressable>
 
-        <Text style={styles.baslik}>🥗 Beslenme günlüğü</Text>
+        <View style={styles.nutritionHero}>
+          <Text style={styles.nutritionEyebrow}>GÜNLÜK BESLENME MERKEZİ</Text>
+          <Text style={styles.nutritionTitle}>🥗 Dengeli beslenme, adım adım.</Text>
+          <Text style={styles.nutritionBody}>Öğünlerini kaydet, besin değerlerini incele ve yeni tarifler keşfet.</Text>
+          <View style={styles.nutritionHeroStats}>
+            <View><Text style={styles.nutritionStatValue}>{ogunler.length}</Text><Text style={styles.nutritionStatLabel}>Öğün kaydı</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.kalori)}</Text><Text style={styles.nutritionStatLabel}>Bugünkü kcal</Text></View>
+            <View><Text style={styles.nutritionStatValue}>{Math.round(toplam.protein)} g</Text><Text style={styles.nutritionStatLabel}>Protein</Text></View>
+          </View>
+        </View>
+        <Text style={styles.baslik}>Beslenme günlüğü</Text>
         <Text style={styles.altBaslik}>
           Türk mutfağından ve dünyadan yemekleri ara, porsiyonunu ekle ve
           günlük besin değerlerini takip et.
@@ -463,11 +520,14 @@ const sonuclar = useMemo(() => {
             <Text style={styles.mikroAyirici}>·</Text>
             <Text style={styles.mikroDeger}>Sodyum {Math.round(toplam.sodyum)} mg</Text>
           </View>
+          {ogunler.some(o=>[o.lif,o.seker,o.sodyum,o.potasyum,o.kalsiyum,o.demir].some(v=>v===undefined))&&<Text style={styles.hesapKaynak}>Bazı öğünlerde mikro besin verisi eksiktir; aşağıdaki ve yukarıdaki toplamlar yalnızca bilinen değerleri içerir.</Text>}
           <Text style={styles.mikroAltSatir}>
             Potasyum {Math.round(toplam.potasyum)} mg · Kalsiyum{" "}
             {Math.round(toplam.kalsiyum)} mg · Demir {sayi(toplam.demir)} mg
           </Text>
         </View>
+
+        <Pressable accessibilityRole="button" onPress={() => router.push("/tarifler")} style={{ backgroundColor: "#0F766E", borderRadius: 18, padding: 18, marginTop: 14, marginBottom: 12 }}><Text style={{ color: "#FFFFFF", fontSize: 19, fontWeight: "800" }}>Tarif kütüphanesi →</Text><Text style={{ color: "#CCFBF1", marginTop: 6 }}>Tarif seç, elindeki malzemeleri eşleştir ve alışveriş listeni oluştur.</Text></Pressable>
 
         <Text style={styles.bolum}>🍽️ Öğün türü</Text>
         <ScrollView
@@ -507,7 +567,7 @@ const sonuclar = useMemo(() => {
               key={mutfak}
               accessibilityRole="button"
               accessibilityState={{ selected: seciliMutfak === mutfak }}
-              onPress={() => setSeciliMutfak(mutfak)}
+              onPress={() => {setSeciliMutfak(mutfak);setSonucLimit(30);setSeciliYemek(null);setArama("");}}
               style={[
                 styles.chip,
                 seciliMutfak === mutfak && styles.chipSelected,
@@ -534,10 +594,11 @@ const sonuclar = useMemo(() => {
           onChangeText={(metin) => {
             setArama(metin);
             setSeciliYemek(null);
+            setSonucLimit(30);
           }}
         />
 
-        {arama.trim().length < 2 && !seciliYemek && (
+        {arama.trim().length < 2 && seciliMutfak !== MUTFAK_TARIFLERI && !seciliYemek && (
           <View style={styles.hizliAlan}>
             <Text style={styles.hizliBaslik}>Sık eklenenler</Text>
             <View style={styles.hizliGrid}>
@@ -558,20 +619,21 @@ const sonuclar = useMemo(() => {
           </View>
         )}
 
-        {!seciliYemek && arama.trim().length >= 2 && (
+        {!seciliYemek && (arama.trim().length >= 2 || seciliMutfak === MUTFAK_TARIFLERI) && (
           <View style={styles.sonucKutusu}>
             <Text style={styles.sonucBaslik}>
               {sonuclar.length > 0
-                ? "Eşleşen yemekler"
+                ? (seciliMutfak === MUTFAK_TARIFLERI ? sonuclar.length + " mutfak tarifi" : "Eşleşen yemekler")
                 : "Yemek bulunamadı"}
             </Text>
 
-            {sonuclar.map((yemek) => (
+            {sonuclar.slice(0,sonucLimit).map((yemek) => (
               <Pressable
                 key={yemek.id}
                 style={styles.sonuc}
                 onPress={() => yemekSec(yemek)}
               >
+                {yemek.tarifId && <RecipePhoto id={yemek.tarifId} size={56}/>}
                 <View style={{ flex: 1 }}>
                   <Text style={styles.yemekAdi}>
                     {yemek.ad}
@@ -580,24 +642,31 @@ const sonuclar = useMemo(() => {
                     {yemek.mutfak === "Genel besinler"
                       ? yemek.kategori
                       : `${yemek.mutfak} · ${yemek.kategori}`}{" "}
-                    · 100 g ·{" "}
+                    · {yemek.tarifId ? "1 porsiyon" : "100 g"} ·{" "}
                     {yemek.kalori === undefined
                       ? "besin değeri yok"
-                      : `${yemek.kalori} kcal`}
+                      : `${yemek.tarifId ? Math.round(yemek.kalori) : yemek.kalori} kcal`}
                     {yemek.veriTuru === "tahmini" ? " · tahmini" : ""}
                   </Text>
                   <Text style={styles.resultMacros}>
-                    P {yemek.protein ?? "—"} g · K {yemek.karbonhidrat ?? "—"} g · Y {yemek.yag ?? "—"} g
+                    P {yemek.protein===undefined?"—":sayi(yemek.protein)} g · K {yemek.karbonhidrat===undefined?"—":sayi(yemek.karbonhidrat)} g · Y {yemek.yag===undefined?"—":sayi(yemek.yag)} g
                   </Text>
                 </View>
                 <Text style={styles.arti}>＋</Text>
               </Pressable>
             ))}
+            {sonucLimit<sonuclar.length&&<Pressable style={styles.buton} onPress={()=>setSonucLimit(n=>n+30)}><Text style={styles.butonYazi}>Daha fazla göster ({sonuclar.length-sonucLimit} kaldı)</Text></Pressable>}
           </View>
         )}
 
         {seciliYemek && (
-          <View style={styles.kart}>
+          <View style={styles.kart} onLayout={(event) => {
+            if (jumpToTarif.current && selectedRecipe) {
+              jumpToTarif.current=false;
+              scrollRef.current?.scrollTo({y:event.nativeEvent.layout.y,animated:true});
+            }
+          }}>
+            {selectedRecipe&&<RecipePhoto id={selectedRecipe.id} size={96}/>}
             <Text style={styles.secimBaslik}>
               {seciliYemek.ad}
             </Text>
@@ -609,24 +678,25 @@ const sonuclar = useMemo(() => {
             </Pressable>
 
             <Text style={styles.etiket}>
-              Kaç gram yedin?
+              {selectedRecipe ? "Kaç porsiyon yedin?" : "Kaç gram yedin?"}
             </Text>
 
             <TextInput
               style={styles.input}
-              value={gram}
-              onChangeText={setGram}
+              value={selectedRecipe?tarifPorsiyon:gram}
+              onChangeText={selectedRecipe?setTarifPorsiyon:setGram}
               keyboardType="decimal-pad"
-              placeholder="Örn: 200"
+              placeholder={selectedRecipe?"Örn: 1,5":"Örn: 200"}
               maxLength={6}
             />
 
-            {Number.isFinite(miktar) && (miktar <= 0 || miktar > 5000) ? (
+            {(!Number.isFinite(miktar) || miktar <= 0 || miktar > 5000 || (selectedRecipe && (porsiyonMiktari<0.1 || porsiyonMiktari>24))) ? (
               <Text style={styles.inputError}>
-                1 ile 5.000 gram arasında geçerli bir miktar gir.
+                {selectedRecipe?"Geçerli bir porsiyon miktarı gir (0,1–24; en fazla 5 kg malzeme karşılığı).":"1 ile 5.000 gram arasında geçerli bir miktar gir."}
               </Text>
             ) : null}
 
+            {selectedRecipe&&<Text style={styles.hesapKaynak}>1 porsiyon, tarifin {selectedRecipe.servings} kişilik malzeme listesinin 1/{selectedRecipe.servings} payıdır. İstersen yarım porsiyon için 0,5 yaz.</Text>}
             {hesap && (
               <View style={styles.hesapKutusu}>
                 <Text style={styles.hesapKalori}>
@@ -658,7 +728,7 @@ const sonuclar = useMemo(() => {
                     : ` · Demir: ${sayi(hesap.demir)} mg`}
                 </Text>
                 <Text style={styles.hesapKaynak}>
-                  {seciliYemek.veriTuru === "tahmini"
+                  {selectedRecipe ? "Tarifin malzeme gramlarından hesaplanan tahmin; gerçek pişmiş ağırlık değildir." : seciliYemek.veriTuru === "tahmini"
                     ? "tarif varsayımına dayalı tahmini değer / 100 g"
                     : "USDA FNDDS kaynak değeri / 100 g"}
                 </Text>
@@ -788,7 +858,7 @@ const sonuclar = useMemo(() => {
                     <View style={{ flex: 1 }}>
                       <Text style={styles.yemekAdi}>{ogun.ad}</Text>
                       <Text style={styles.yemekKalori}>
-                        {ogun.gram} g · {ogun.kalori} kcal
+                        {ogun.tarifPorsiyon===undefined?`${ogun.gram} g`:`${ogun.tarifPorsiyon} porsiyon`} · {ogun.kalori} kcal
                         {ogun.mutfak ? ` · ${ogun.mutfak}` : ""}
                         {ogun.veriTuru === "tahmini" ? " · tahmini" : ""}
                       </Text>
@@ -820,23 +890,32 @@ const sonuclar = useMemo(() => {
           kaynak verisidir;
           &quot;tahmini&quot; işaretli yemeklerin makro ve mikro değerleri genel tarif
           varsayımlarıyla yaklaşık hesaplanmıştır, doğrulanmış ölçüm değildir.
-          Kaynağın 65 besin alanı seçilen yemeğin ayrıntılarında bulunur. Tüm
-          değerler 100 g içindir; tarif, marka ve pişirme yöntemine göre
-          değişebilir.
+          Kaynağın 65 besin alanı seçilen yemeğin ayrıntılarında bulunur.
+          Genel katalog değerleri 100 g içindir; mutfak tarifleri porsiyon
+          başına, listelenen malzemelerin gramajıyla hesaplanır. Marka, ek
+          malzemeler ve pişirme yöntemine göre değişebilir.
           {` `}2200 kcal hedefi örnektir; kişisel veya tıbbi öneri değildir.
           Günlük kayıtlar bu cihazda saklanır. Tanı veya tedavi için sağlık
           uzmanına danışın.
         </Text>
       </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  nutritionHero:{backgroundColor:"#12383D",padding:23,borderRadius:26,marginBottom:20},
+  nutritionEyebrow:{color:"#5EEAD4",fontSize:10,fontWeight:"900",letterSpacing:1.2},
+  nutritionTitle:{color:"#FFFFFF",fontSize:25,fontWeight:"900",marginTop:10},
+  nutritionBody:{color:"#C6E7E1",fontSize:13,lineHeight:20,marginTop:9},
+  nutritionHeroStats:{flexDirection:"row",justifyContent:"space-between",flexWrap:"wrap",gap:14,marginTop:22,paddingTop:16,borderTopWidth:1,borderTopColor:"#39646A"},
+  nutritionStatValue:{color:"#FFFFFF",fontSize:21,fontWeight:"900"},
+  nutritionStatLabel:{color:"#A8D7D0",fontSize:11,marginTop:5},
+
   safe: {
     flex: 1,
-    backgroundColor: "#F4F8FA",
+    backgroundColor:"#12383D",
   },
   keyboard: {
     flex: 1,
@@ -846,17 +925,17 @@ const styles = StyleSheet.create({
     paddingBottom: 50,
   },
   geri: {
-    color: "#2859A8",
+    color:"#DDF4E8",
     fontWeight: "700",
     marginBottom: 20,
   },
   baslik: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#123047",
+    color:"#F5FFFC",
   },
   altBaslik: {
-    color: "#64748B",
+    color:"#D2E9E1",
     marginTop: 8,
     marginBottom: 24,
   },
@@ -877,40 +956,42 @@ const styles = StyleSheet.create({
     lineHeight: 19,
   },
   kart: {
-    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#CDE9E2",
+    backgroundColor: "#F6FBF7",
     padding: 20,
     borderRadius: 22,
     marginBottom: 20,
   },
   kucuk: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 12,
     fontWeight: "800",
   },
   buyuk: {
     fontSize: 34,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
     marginVertical: 12,
   },
   birim: {
     fontSize: 15,
-    color: "#94A3B8",
+    color: "#607D76",
   },
   cubuk: {
     height: 12,
-    backgroundColor: "#E2E8F0",
+    backgroundColor: "#CBDDD3",
     borderRadius: 20,
     overflow: "hidden",
   },
   doluluk: {
     height: "100%",
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     borderRadius: 20,
   },
   kalan: {
     marginTop: 10,
-    color: "#2859A8",
+    color: "#24665E",
     fontWeight: "700",
   },
   makrolar: {
@@ -926,13 +1007,13 @@ const styles = StyleSheet.create({
     padding: 11,
   },
   makroEtiket: {
-    color: "#64748B",
+    color: "#526E66",
     fontSize: 9,
     fontWeight: "800",
     letterSpacing: 0.3,
   },
   makroDeger: {
-    color: "#123047",
+    color: "#12383D",
     fontSize: 15,
     fontWeight: "800",
     marginTop: 5,
@@ -962,7 +1043,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   hizliBaslik: {
-    color: "#52677B",
+    color:"#F5FFFC",
     fontSize: 13,
     fontWeight: "800",
     marginBottom: 9,
@@ -975,19 +1056,19 @@ const styles = StyleSheet.create({
   hizliKart: {
     width: "48%",
     flexGrow: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderWidth: 1,
     borderColor: "#E3ECEE",
     borderRadius: 13,
     padding: 12,
   },
   hizliYemek: {
-    color: "#123047",
+    color: "#12383D",
     fontSize: 12,
     fontWeight: "700",
   },
   hizliDetay: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 10,
     marginTop: 5,
   },
@@ -997,15 +1078,15 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: "#DCE6EA",
-    backgroundColor: "#FFFFFF",
+    borderColor: "#CBDDD3",
+    backgroundColor: "#F6FBF7",
     borderRadius: 22,
     paddingVertical: 9,
     paddingHorizontal: 15,
     marginBottom: 2,
   },
   chipSelected: {
-    borderColor: "#2859A8",
+    borderColor: "#24665E",
     backgroundColor: "#E4F6F2",
   },
   chipText: {
@@ -1014,36 +1095,37 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   chipTextSelected: {
-    color: "#2859A8",
+    color: "#24665E",
   },
   bolum: {
     fontSize: 19,
     fontWeight: "900",
-    color: "#123047",
+    color:"#F5FFFC",
     marginBottom: 14,
   },
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderWidth: 1,
-    borderColor: "#DCE6EA",
+    borderColor: "#CBDDD3",
     borderRadius: 15,
     padding: 16,
     fontSize: 16,
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 12,
   },
   sonucKutusu: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     marginBottom: 20,
     padding: 12,
   },
   sonucBaslik: {
-    color: "#64748B",
+    color: "#526E66",
     fontWeight: "700",
     marginBottom: 10,
   },
   sonuc: {
+    gap: 12,
     paddingVertical: 14,
     borderBottomWidth: 1,
     borderBottomColor: "#EEF2F4",
@@ -1051,12 +1133,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   yemekAdi: {
-    color: "#123047",
+    color: "#12383D",
     fontWeight: "700",
     fontSize: 14,
   },
   yemekKalori: {
-    color: "#64748B",
+    color: "#526E66",
     marginTop: 5,
     fontSize: 12,
   },
@@ -1067,22 +1149,22 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   arti: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 25,
   },
   secimBaslik: {
     fontSize: 18,
     fontWeight: "900",
-    color: "#123047",
+    color: "#12383D",
   },
   degistir: {
-    color: "#2859A8",
+    color: "#24665E",
     marginTop: 8,
     marginBottom: 20,
   },
   etiket: {
     fontWeight: "700",
-    color: "#123047",
+    color: "#12383D",
     marginBottom: 10,
   },
   inputError: {
@@ -1100,7 +1182,7 @@ const styles = StyleSheet.create({
   hesapKalori: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#2859A8",
+    color: "#24665E",
     marginBottom: 10,
   },
   hesapMakro: {
@@ -1114,7 +1196,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   hesapKaynak: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 11,
     fontWeight: "700",
     marginTop: 12,
@@ -1126,7 +1208,7 @@ const styles = StyleSheet.create({
     borderTopColor: "#D8E9E4",
   },
   nutrientToggleText: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 12,
     fontWeight: "900",
   },
@@ -1179,7 +1261,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   buton: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     padding: 18,
     borderRadius: 15,
     alignItems: "center",
@@ -1190,21 +1272,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   bos: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 25,
     borderRadius: 18,
     marginBottom: 20,
   },
   bosYazi: {
     textAlign: "center",
-    color: "#94A3B8",
+    color: "#607D76",
   },
   retryButton: {
     marginTop: 14,
     paddingVertical: 10,
     paddingHorizontal: 18,
     borderRadius: 10,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     alignSelf: "center",
   },
   retryText: {
@@ -1212,7 +1294,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   ogun: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 16,
     borderRadius: 16,
     marginBottom: 10,
@@ -1223,7 +1305,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   ogunBaslik: {
-    color: "#2859A8",
+    color:"#F5FFFC",
     fontSize: 14,
     fontWeight: "800",
     marginBottom: 8,
@@ -1234,9 +1316,10 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   uyari: {
-    color: "#94A3B8",
+    color: "#607D76",
     fontSize: 11,
     lineHeight: 18,
     marginTop: 20,
   },
 });
+

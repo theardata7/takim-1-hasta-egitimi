@@ -1,6 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getStoredUser } from "./auth-client";
 import { parseMedicineStorage } from "../data/medicines.cjs";
+import { cancelHealthReminder } from "./health-reminders";
+import { restore } from "../data/health-records.cjs";
 import { cancelMedicineReminders } from "../features/medicine-notifications";
 
 export async function accountStorageKey(namespace: string) {
@@ -32,6 +34,18 @@ export async function clearAccountLocalData(userId: string) {
 export async function cancelAccountMedicineReminders(userId: string) {
   const key = `@iyi-yasam/ilaclarim-v1/account-${encodeURIComponent(userId)}`;
   const serialized = await AsyncStorage.getItem(key);
+  const healthKey = `@iyi-yasam/health-center-v1/account-${encodeURIComponent(userId)}`;
+  const healthRaw=await AsyncStorage.getItem(healthKey);
+  if(healthRaw){
+    const health=restore(healthRaw);
+    for(const record of Object.values(health.records)){
+      const reminders=[...(record.appointments||[]),...(record.vaccines||[])];
+      await Promise.all(reminders.map(item=>cancelHealthReminder(item.notificationId)));
+      record.appointments=(record.appointments||[]).map(item=>({...item,notificationId:undefined}));
+      record.vaccines=(record.vaccines||[]).map(item=>({...item,notificationId:undefined}));
+    }
+    await AsyncStorage.setItem(healthKey,JSON.stringify(health));
+  }
   if (serialized === null) return;
   const medicines = parseMedicineStorage(serialized);
   await cancelMedicineReminders(
@@ -42,3 +56,4 @@ export async function cancelAccountMedicineReminders(userId: string) {
     JSON.stringify(medicines.map((medicine) => ({ ...medicine, notificationIds: [] })))
   );
 }
+

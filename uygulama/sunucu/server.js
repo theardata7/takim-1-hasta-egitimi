@@ -147,6 +147,17 @@ function createApp({
     return sendAuthResult(req, res, result);
   });
 
+  app.post("/api/auth/password-reset/request",async(req,res)=>{
+    if(!authService)return authUnavailable(res);
+    if(limitAuthRequest(req,res))return;
+    const result=await authService.requestPasswordReset(req.body);return res.status(result.status).json(result.body);
+  });
+  app.post("/api/auth/password-reset/confirm",async(req,res)=>{
+    if(!authService)return authUnavailable(res);
+    if(limitAuthRequest(req,res))return;
+    const result=await authService.resetPassword(req.body);return res.status(result.status).json(result.body);
+  });
+
   app.get("/api/auth/me", async (req, res) => {
     const user = await authenticatedUser(req, res);
     if (!user) return;

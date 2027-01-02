@@ -23,13 +23,14 @@ export function GET() {
         ? "OpenAI API anahtarı yapılandırıldı; bağlantı ilk soruda doğrulanır."
         : "OpenAI API anahtarı sunucu ortamında tanımlı değil.",
     },
-    { status: apiAnahtariYapilandirilmis ? 200 : 503 }
+    { status: apiAnahtariYapilandirilmis ? 200 : 503, headers: { "Cache-Control": "no-store" } }
   );
 }
 
 export async function POST(request: Request) {
   const limit = rateLimit(rateLimitKey(request));
   const headers = {
+    "Cache-Control": "no-store",
     "RateLimit-Limit": "20",
     "RateLimit-Remaining": String(limit.remaining),
   };

@@ -1,0 +1,15 @@
+export type Wallet={blood:string;allergies:string;conditions:string};
+export type Schedule={id:string;name:string;at:string;note:string;notificationId?:string};
+export type Vaccine={id:string;name:string;at:string;note:string;next?:string;notificationId?:string};
+export type Pulse={id:string;at:string;bpm:number;note:string};
+export type Mood={id:string;at:string;mood:string;note:string};
+export type Contact={id:string;name:string;phone:string};
+export type RecordData={wallet:Wallet;appointments:Schedule[];vaccines:Vaccine[];pulse:Pulse[];moods:Mood[];contacts:Contact[]};
+export type HealthData={active:string;profiles:{id:string;name:string}[];records:Record<string,RecordData>};
+export function initial():HealthData;
+export function emptyRecord():RecordData;
+export function restore(value:string|null):HealthData;
+export function readRecord(data:HealthData,id:string):RecordData;
+export function localDate(s:string):Date|null;
+export function pulseValue(s:string):number|null;
+export function reportHtml(name:string,record:RecordData,summary?:unknown):string;

@@ -100,6 +100,18 @@
       "konu": "Antibiyotik kullanımı",
       "metin": "Antibiyotikler bakteri enfeksiyonlarında işe yarar; grip ve soğuk algınlığı gibi virüs enfeksiyonlarında yararı yoktur. Hekimin yazdığı antibiyotik, tam olarak söylediği şekilde kullanılır; kullanımı kendi kararınızla bırakmayın veya değiştirmeyin, ne zaman bırakacağınızı hekiminize veya eczacınıza sorun. Dikkat edilecekler: Hekim önermeden antibiyotik başlamayın; artan ilacı saklamayın ve başkasıyla paylaşmayın. Döküntü gibi bir yan etki fark ederseniz sağlık kuruluşuna veya eczacınıza danışın; nefes darlığı veya yüzde şişlik gibi şiddetli belirtilerde acile başvurun.",
       "kaynak": "CDC, Antibiotic Do's and Don'ts (cdc.gov/antibiotic-use/about/index.html)"
+    },
+    {
+      "id": "k11",
+      "konu": "Uyku düzeni ve uyku kalitesi",
+      "metin": "Düzenli uyku için her gün benzer saatlerde yatıp kalkmaya çalışın. Yatak odasını sessiz, rahat ve serin tutun. Yatmadan en az yarım saat önce ekranları kapatmak, öğleden sonra ve akşam kafeinden kaçınmak, yatmadan hemen önce ağır yemek ve alkol tüketmemek uyku alışkanlıklarını destekleyebilir. Gündüzleri düzenli hareket edin. Sürekli uykuya dalma güçlüğü, gece sık uyanma veya yeterince uyuduğunuz hâlde gündüz yorgunluğu yaşıyorsanız sağlık uzmanına danışın.",
+      "kaynak": "CDC, About Sleep (https://www.cdc.gov/sleep/about/)"
+    },
+    {
+      "id": "k12",
+      "konu": "Kalp sağlığını koruma",
+      "metin": "Kalp sağlığını desteklemek için çeşitli sebze, meyve ve lifli besinleri tercih edin; fazla tuz, ilave şeker ve doymuş yağ tüketimini sınırlayın. Düzenli, durumunuza uygun fiziksel aktivite yapın. Tütün kullanmamak veya bırakmak kalp hastalığı riskini azaltır; bırakma desteği için sağlık uzmanına başvurabilirsiniz. Kan basıncı, kan şekeri ve kolesterol kontrollerinin sıklığını sağlık ekibinizle belirleyin. Mevcut tedavinizi kendi kararınızla değiştirmeyin.",
+      "kaynak": "CDC, Preventing Heart Disease (https://www.cdc.gov/heart-disease/prevention/index.html)"
     }
   ]
 }

@@ -1,0 +1,14 @@
+export type Ingredient = {id:string;name:string;grams:number;category:string};
+export type Recipe = {id:string;title:string;category:string;cuisine:string;minutes:number;servings:number;difficulty:string;description:string;ingredients:Ingredient[];steps:string[];allergens:string[];tips:string[]};
+export type ShoppingItem = {id:string;grams:number;done:boolean};
+export type Preferences = {pantry:string[];favorites:string[];shopping:ShoppingItem[]};
+export type Match = {have:number;missing:Ingredient[];total:number;percent:number};
+export const recipes: Recipe[];
+export const ingredients: Omit<Ingredient,"grams">[];
+export function normalize(value:unknown):string;
+export function emptyPrefs():Preferences;
+export function parsePreferences(raw:string|null):Preferences;
+export function recipeMatch(recipe:Recipe,pantry:string[]):Match;
+export function filterRecipes(options?:{query?:string;category?:string;quick?:boolean;favoritesOnly?:boolean;favorites?:string[];pantry?:string[];matchOnly?:boolean}):{recipe:Recipe;match:Match}[];
+export function scaleIngredients(recipe:Recipe,servings:number):Ingredient[];
+export function addToShopping(items:ShoppingItem[],additions:Ingredient[]):ShoppingItem[];

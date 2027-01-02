@@ -1,20 +1,10 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import {ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import {
   medicineTakenKey,
   parseMedicineStorage,
@@ -343,7 +333,7 @@ export default function IlaclarimEkrani() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
@@ -360,6 +350,7 @@ export default function IlaclarimEkrani() {
 
         <Text style={styles.eyebrow}>GÜNLÜK RUTİN</Text>
         <Text style={styles.title}>İlaçlarım 💊</Text>
+        <Pressable accessibilityRole="button" onPress={()=>router.navigate("/eczaneler")} style={{alignSelf:"flex-start",backgroundColor:"#DDF4E8",borderRadius:16,padding:12,marginTop:10}}><Text style={{color:"#12383D",fontWeight:"700"}}>Yakındaki ve nöbetçi eczaneler →</Text></Pressable>
         <Text style={styles.subtitle}>
           Kendi sağlık uzmanından aldığın ilaç adı ve saat bilgilerini
           kaydedebilirsin.
@@ -423,7 +414,7 @@ export default function IlaclarimEkrani() {
 
         {loadState === "loading" ? (
           <View style={styles.emptyCard}>
-            <ActivityIndicator color="#2859A8" />
+            <ActivityIndicator color="#0F766E" />
             <Text style={styles.emptyText}>Kayıtlar yükleniyor...</Text>
           </View>
         ) : loadState === "error" ? (
@@ -609,12 +600,12 @@ export default function IlaclarimEkrani() {
           </View>
         </KeyboardAvoidingView>
       </Modal>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   content: {
     width: "100%",
     maxWidth: 760,
@@ -624,15 +615,15 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   backButton: { alignSelf: "flex-start", paddingVertical: 10, marginBottom: 18 },
-  backText: { color: "#2859A8", fontSize: 16, fontWeight: "800" },
+  backText: { color:"#DDF4E8", fontSize: 16, fontWeight: "800" },
   eyebrow: {
-    color: "#2859A8",
+    color:"#BAE4CC",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.6,
   },
-  title: { color: "#203657", fontSize: 30, fontWeight: "900", marginTop: 8 },
-  subtitle: { color: "#718581", fontSize: 14, lineHeight: 22, marginTop: 8 },
+  title: { color:"#F5FFFC", fontSize: 26, fontWeight: "900", marginTop: 8 },
+  subtitle: { color:"#D2E9E1", fontSize: 14, lineHeight: 22, marginTop: 8 },
   notice: {
     backgroundColor: "#FFF4E4",
     borderRadius: 16,
@@ -651,7 +642,7 @@ const styles = StyleSheet.create({
     padding: 14,
     marginTop: 12,
   },
-  statusIcon: { color: "#2859A8", fontSize: 23, marginRight: 12 },
+  statusIcon: { color: "#24665E", fontSize: 23, marginRight: 12 },
   statusCopy: { flex: 1 },
   statusTitle: { color: "#1F504D", fontSize: 12, fontWeight: "900" },
   statusText: { color: "#557B76", fontSize: 12, marginTop: 3 },
@@ -667,10 +658,10 @@ const styles = StyleSheet.create({
     marginTop: 28,
     marginBottom: 14,
   },
-  sectionTitle: { color: "#203657", fontSize: 19, fontWeight: "900" },
-  sectionHint: { color: "#82928E", fontSize: 12, marginTop: 4 },
+  sectionTitle: { color:"#F5FFFC", fontSize: 19, fontWeight: "900" },
+  sectionHint: { color:"#D2E9E1", fontSize: 12, marginTop: 4 },
   addButton: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     borderRadius: 13,
     paddingHorizontal: 15,
     paddingVertical: 11,
@@ -680,14 +671,14 @@ const styles = StyleSheet.create({
     minHeight: 155,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     borderWidth: 1,
     borderColor: "#E7EFEC",
     padding: 24,
   },
   emptyIcon: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 30,
     fontWeight: "700",
     marginBottom: 8,
@@ -701,7 +692,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   retryButton: {
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 11,
@@ -709,7 +700,7 @@ const styles = StyleSheet.create({
   },
   retryText: { color: "#FFFFFF", fontSize: 13, fontWeight: "800" },
   medicineCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     borderWidth: 1,
     borderColor: "#E7EFEC",
@@ -731,7 +722,7 @@ const styles = StyleSheet.create({
   medicineName: { color: "#203B3A", fontSize: 15, fontWeight: "900" },
   medicineMeta: { color: "#84938F", fontSize: 11, marginTop: 4 },
   actionButton: { paddingHorizontal: 8, paddingVertical: 8 },
-  editText: { color: "#2859A8", fontWeight: "800", fontSize: 12 },
+  editText: { color: "#24665E", fontWeight: "800", fontSize: 12 },
   timeRow: {
     minHeight: 46,
     borderTopWidth: 1,
@@ -750,7 +741,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     marginBottom: 4,
   },
-  takenButtonDone: { backgroundColor: "#2859A8" },
+  takenButtonDone: { backgroundColor: "#1B5C56" },
   takenButtonText: { color: "#176B70", fontSize: 11, fontWeight: "900" },
   takenButtonTextDone: { color: "#FFFFFF" },
   deleteButton: {
@@ -770,7 +761,7 @@ const styles = StyleSheet.create({
     maxWidth: 620,
     maxHeight: "90%",
     alignSelf: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderTopLeftRadius: 25,
     borderTopRightRadius: 25,
     paddingHorizontal: 22,
@@ -778,13 +769,13 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
   },
   modalEyebrow: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.5,
   },
   modalTitle: {
-    color: "#203657",
+    color: "#12383D",
     fontSize: 22,
     fontWeight: "900",
     marginTop: 7,
@@ -822,7 +813,7 @@ const styles = StyleSheet.create({
   saveButton: {
     flex: 1,
     minHeight: 48,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     borderRadius: 13,
     alignItems: "center",
     justifyContent: "center",
@@ -830,3 +821,4 @@ const styles = StyleSheet.create({
   saveText: { color: "#FFFFFF", fontSize: 14, fontWeight: "900" },
   disabledButton: { opacity: 0.6 },
 });
+

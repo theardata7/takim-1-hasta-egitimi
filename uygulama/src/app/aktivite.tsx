@@ -1,21 +1,10 @@
+import { clampModelZoom, maxModelZoom } from "../data/model-viewport.cjs";
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  useWindowDimensions,
-} from "react-native";
+import {ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Modal, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import {
   PHASES,
@@ -48,13 +37,16 @@ import {
   migrateLegacyGuestValue,
 } from "../services/account-storage";
 import { ExerciseAvatar } from "../components/exercise-avatar";
+import { ExerciseModel3D } from "../components/exercise-model-3d";
+import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { ExerciseHowTo } from "../components/exercise-how-to";
+import { getExerciseGuide } from "../data/exercise-guides.cjs";
 
 const STORAGE_KEY = "@iyi-yasam/activity-progress-v1";
 const WHATSAPP_URL =
-  "https://wa.me/905055787106?text=" +
+  "https://wa.me/?text=" +
   encodeURIComponent(
-    "Merhaba, İyi Yaşam uygulamasındaki 60 günlük fiziksel aktivite programını tamamladım. 360 günlük program hakkında bilgi almak istiyorum."
+    "Merhaba, Esenivo uygulamasındaki 60 günlük fiziksel aktivite programını tamamladım. 360 günlük program hakkında bilgi almak istiyorum."
   );
 const MEDICAL_NOTICE =
   "Bu içerik başlangıç seviyesinde genel eğitim/prototip programıdır; tıbbi rehabilitasyon, tanı veya tedavi değildir. Program sağlık uzmanı incelemesinden geçmemiştir. Bilinen bir sağlık durumun, yakın zamanda geçirdiğin ameliyat, gebelik veya hareket kısıtlılığın varsa başlamadan önce sağlık uzmanına danış.";
@@ -166,6 +158,7 @@ function MovementCard({
   movement: ExercisePlan;
   onPreview: (movement: ExercisePlan) => void;
 }) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
   return (
     <View style={styles.movementCard}>
       <View style={styles.movementHeading}>
@@ -181,44 +174,31 @@ function MovementCard({
           </Text>
         </View>
       </View>
-      <View style={styles.guidePanel}>
-        <ExerciseHowTo movement={movement} />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${movement.name} için hedef kas gruplarını incele`}
-          onPress={() => onPreview(movement)}
-          style={({ pressed }) => [
-            styles.avatarPreviewButton,
-            pressed && styles.buttonPressed,
-          ]}
-        >
-          <View style={styles.avatarPlayIcon}>
-            <Text style={styles.avatarPlayText}>▶</Text>
-          </View>
-          <View style={styles.avatarPreviewCopy}>
-            <Text style={styles.avatarPreviewTitle}>Kas grupları analizi</Text>
-            <Text style={styles.avatarPreviewSubtitle}>
-              Ön ve arka görünüşte hedef bölgeleri incele
-            </Text>
-          </View>
-          <Text style={styles.avatarPreviewArrow}>›</Text>
+      <View style={styles.compactActions}>
+        <Pressable accessibilityRole="button" accessibilityState={{expanded:detailsOpen}} onPress={() => setDetailsOpen(value => !value)} style={styles.compactPrimary}>
+          <Text style={styles.compactPrimaryText}>{detailsOpen ? "Rehberi gizle ↑" : "Hareketi nasıl yaparım? ↓"}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => onPreview(movement)} style={styles.compactSecondary}>
+          <Text style={styles.compactSecondaryText}>Kas haritası ↗</Text>
         </Pressable>
       </View>
-      <Text style={styles.bodyText}>{movement.form}</Text>
-      <Text style={styles.alternativeText}>
-        Daha hafif seçenek: {movement.alternative}
-      </Text>
-      <Text style={styles.accessibilityNote}>
-        Kas vurgusu yaklaşık anatomik gösterimdir; kişiye özel egzersiz talimatı
-        değildir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında
-        hemen dur.
-      </Text>
+      {detailsOpen && (
+        <View style={styles.guidePanel}>
+          <ExerciseHowTo movement={movement} />
+          <Text style={styles.bodyText}>{movement.form}</Text>
+          <Text style={styles.alternativeText}>Daha hafif seçenek: {movement.alternative}</Text>
+          <Text style={styles.accessibilityNote}>
+            Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.
+            Bu genel eğitim içeriği kişiye özel egzersiz önerisi değildir.
+          </Text>
+        </View>
+      )}
     </View>
   );
 }
 
 export default function ActivityScreen() {
-  const { width } = useWindowDimensions();
+  const { width } = useResponsiveWidth();
   const desktop = width >= 900;
   const [progress, setProgress] = useState<ActivityProgress>(
     createEmptyProgress()
@@ -241,7 +221,12 @@ export default function ActivityScreen() {
   const [previewMovement, setPreviewMovement] = useState<ExercisePlan | null>(
     null
   );
+  const [anatomyView,setAnatomyView]=useState<"front"|"back">("front");
+  const [anatomyZoom,setAnatomyZoom]=useState(1);
+  const [anatomyMode,setAnatomyMode]=useState<"atlas"|"model">("model");
   const [progressStorageKey, setProgressStorageKey] = useState(STORAGE_KEY);
+  const [phaseFilter, setPhaseFilter] = useState<number | null>(null);
+  const [showCompleted, setShowCompleted] = useState(true);
 
   const summary = useMemo(() => getActivitySummary(progress), [progress]);
   const week = useMemo(() => getLastSevenDays(progress), [progress]);
@@ -545,7 +530,7 @@ export default function ActivityScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <ScrollView
         contentContainerStyle={[styles.page, desktop && styles.pageDesktop]}
         showsVerticalScrollIndicator={false}
@@ -559,10 +544,9 @@ export default function ActivityScreen() {
           >
             <Text style={styles.backText}>‹ Geri</Text>
           </Pressable>
-          <Text style={styles.eyebrow}>GÜNLÜK HAREKET PROGRAMI</Text>
+          <Text style={styles.eyebrow}>60 GÜNLÜK PROGRAM</Text>
           <Text style={styles.title}>
-            60 Günde Zinde Kal{"\n"}
-            <Text style={styles.titleAccent}>Sağlığına Geri Dön</Text>
+            Hareket programın
           </Text>
           <Text style={styles.subtitle}>
             Başlangıç seviyesine uygun, küçük adımlarla ilerleyen bir hareket
@@ -582,7 +566,7 @@ export default function ActivityScreen() {
 
         {loadState === "loading" ? (
           <View style={styles.stateCard}>
-            <ActivityIndicator color="#2859A8" />
+            <ActivityIndicator color="#24665E" />
             <Text style={styles.bodyText}>İlerlemen yükleniyor…</Text>
           </View>
         ) : loadState === "error" ? (
@@ -595,20 +579,15 @@ export default function ActivityScreen() {
             <View style={[styles.hero, desktop && styles.heroDesktop]}>
               <View style={styles.progressRing}>
                 <Text style={styles.progressNumber}>{summary.percent}%</Text>
-                <Text style={styles.progressCaption}>ilerleme</Text>
+                <Text style={styles.progressCaption}>tamamlandı</Text>
               </View>
               <View style={styles.heroCopy}>
-                <Text style={styles.heroEyebrow}>60 GÜNLÜK YOLCULUK</Text>
-                <Text style={styles.heroTitle}>
-                  {summary.completedDays} gün tamamlandı
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.remainingDays} gün kaldı · {summary.totalMinutes} dk
-                  planlı hareket · {summary.currentStreak} günlük seri
-                </Text>
-                <Text style={styles.heroText}>
-                  {summary.completedExercises} tamamlanan günlük egzersiz planı
-                </Text>
+                <Text style={styles.heroEyebrow}>60 GÜNLÜK HAREKET YOLCULUĞU</Text>
+                <Text style={styles.heroTitle}>{summary.completedDays===60?"Hedef tamamlandı!": "Her hareket bir adım."}</Text>
+                <Text style={styles.heroText}>{summary.completedDays} / 60 gün · {summary.remainingDays} gün kaldı</Text>
+                <View style={styles.heroProgressTrack}><View style={[styles.heroProgressFill,{width:`${Math.max(0,Math.min(100,summary.percent))}%`}]}/></View>
+                <View style={styles.heroMilestones}>{[1,15,30,45,60].map(day=><Text key={day} style={styles.heroMilestone}>{day}</Text>)}</View>
+                {summary.nextDay ? <Pressable accessibilityRole="button" onPress={()=>setSelectedDayNumber(summary.nextDay)} style={styles.heroStart}><Text style={styles.heroStartText}>▶ {summary.nextDay}. günün programını incele</Text></Pressable>:null}
               </View>
             </View>
 
@@ -688,11 +667,10 @@ export default function ActivityScreen() {
                   Yeni Bir Yolculuğa Hazır mısın?
                 </Text>
                 <Text style={styles.bodyText}>
-                  360 günlük kişiselleştirilmiş fiziksel aktivite programı
-                  hakkında bilgi almak ister misin?
+                  İlerlemene ilişkin bilgi almak için oluşturulan hazır mesajı kendi seçtiğin uzman veya iletişim kişisine gönderebilirsin.
                 </Text>
                 <Button
-                  label="360 Günlük Program Hakkında Bilgi Al"
+                  label="Hazır mesajı WhatsApp’ta paylaş"
                   onPress={() => void openWhatsApp()}
                 />
               </View>
@@ -770,7 +748,12 @@ export default function ActivityScreen() {
                 <Text style={styles.sectionTitle}>Program takvimi</Text>
               </View>
             </View>
-            {PHASES.map((phase) => (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.phaseFilters}>
+              <Pressable accessibilityRole="button" accessibilityState={{selected:phaseFilter===null}} onPress={()=>setPhaseFilter(null)} style={[styles.phaseFilter,phaseFilter===null&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===null&&styles.phaseFilterTextActive]}>Tüm aşamalar</Text></Pressable>
+              {PHASES.map(phase=><Pressable key={phase.start} accessibilityRole="button" accessibilityState={{selected:phaseFilter===phase.start}} onPress={()=>setPhaseFilter(phase.start)} style={[styles.phaseFilter,phaseFilter===phase.start&&styles.phaseFilterActive]}><Text style={[styles.phaseFilterText,phaseFilter===phase.start&&styles.phaseFilterTextActive]}>{phase.title}</Text></Pressable>)}
+            </ScrollView>
+            <Pressable accessibilityRole="checkbox" accessibilityState={{checked:showCompleted}} onPress={()=>setShowCompleted(v=>!v)} style={styles.completedToggle}><Text style={[styles.bodyText,{color:"#D2E9E1"}]}>{showCompleted?"☑":"☐"} Tamamlanan günleri göster</Text></Pressable>
+            {PHASES.filter(phase=>phaseFilter===null||phaseFilter===phase.start).map((phase) => (
               <View key={phase.start} style={styles.phaseCard}>
                 <View style={styles.phaseHeading}>
                   <View
@@ -786,9 +769,11 @@ export default function ActivityScreen() {
                     </Text>
                   </View>
                 </View>
+                <View style={styles.phaseProgressRow}><Text style={styles.phaseProgressText}>{progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length} / {phase.end-phase.start+1} gün tamamlandı</Text><Text style={styles.phaseProgressText}>{Math.round(100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1))}%</Text></View>
+                <View style={styles.phaseProgressTrack}><View style={[styles.phaseProgressFill,{width:`${100*progress.completedDays.filter(day=>day>=phase.start&&day<=phase.end).length/(phase.end-phase.start+1)}%`,backgroundColor:phase.color}]}/></View>
                 <View style={styles.daysGrid}>
                   {activityDays.filter(
-                    (day) => day.day >= phase.start && day.day <= phase.end
+                    (day) => day.day >= phase.start && day.day <= phase.end && (showCompleted || !progress.completedDays.includes(day.day))
                   ).map((day) => {
                     const complete = progress.completedDays.includes(day.day);
                     return (
@@ -866,12 +851,12 @@ export default function ActivityScreen() {
       </ScrollView>
 
       <Modal
-        animationType="slide"
-        visible={!!selectedDay && !sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={!!selectedDay && !sessionOpen && !previewMovement}
         onRequestClose={() => setSelectedDayNumber(null)}
       >
         {selectedDay && (
-          <SafeAreaView style={styles.modalSafe}>
+          <AppScreen style={styles.modalSafe}>
             <ScrollView contentContainerStyle={styles.modalContent}>
               <Pressable
                 accessibilityRole="button"
@@ -885,7 +870,7 @@ export default function ActivityScreen() {
                 {selectedDay.day}. GÜN
               </Text>
               <Text style={styles.modalTitle}>{selectedDay.title}</Text>
-              <Text style={styles.todayMotivation}>{selectedDay.motivation}</Text>
+              <Text style={[styles.todayMotivation,{color:"#D2E9E1"}]}>{selectedDay.motivation}</Text>
               <View style={styles.detailMeta}>
                 <Text style={styles.metaChip}>
                   ◷ Yaklaşık {selectedDay.durationMinutes} dk
@@ -945,24 +930,24 @@ export default function ActivityScreen() {
                 />
               </View>
             </ScrollView>
-          </SafeAreaView>
+          </AppScreen>
         )}
       </Modal>
 
       <Modal
-        animationType="slide"
-        visible={sessionOpen}
+        animationType={Platform.OS==="web"?"none":"slide"}
+        visible={sessionOpen && !previewMovement}
         onRequestClose={() => {
           setRunning(false);
           setSessionOpen(false);
         }}
       >
-        <SafeAreaView style={styles.modalSafe}>
+        <AppScreen style={styles.modalSafe}>
           {sessionFinished ? (
             <View style={styles.sessionPage}>
               <Text style={styles.completionEmoji}>✓</Text>
               <Text style={styles.modalTitle}>Hareket akışı tamamlandı</Text>
-              <Text style={styles.bodyText}>
+              <Text style={[styles.bodyText,{color:"#D2E9E1"}]}>
                 İyi iş. İstersen günü tamamlandı olarak kaydet veya bugün için
                 burada dur.
               </Text>
@@ -992,6 +977,8 @@ export default function ActivityScreen() {
               <Text style={styles.modalTitle}>
                 {activeStep.isRest ? "Dinlen ve nefesini düzenle" : activeStep.movement.name}
               </Text>
+              <View style={styles.sessionProgressTrack}><View style={[styles.sessionProgressFill,{width:`${Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%`}]}/></View>
+              <View style={styles.sessionProgressLabels}><Text style={styles.sessionProgressLabel}>Antrenman ilerlemesi</Text><Text style={styles.sessionProgressLabel}>{Math.round(100*sessionIndex/Math.max(1,sessionSteps.length))}%</Text></View>
               <View style={styles.timerCard}>
                 <View style={styles.timerIllustration}>
                   <Text style={styles.timerIllustrationIcon}>
@@ -1020,6 +1007,7 @@ export default function ActivityScreen() {
                   </Text>
                 )}
               </View>
+              {!activeStep.isRest && <Pressable accessibilityRole="button" onPress={()=>{setRunning(false);setPreviewMovement(activeStep.movement);}} style={styles.sessionMuscleButton}><Text style={styles.sessionMuscleButtonText}>◎  Hareketin kas haritasını aç</Text><Text style={styles.sessionMuscleButtonText}>↗</Text></Pressable>}
               <View style={styles.timerButtons}>
                 <Button
                   label={running ? "Duraklat" : "Başlat / devam et"}
@@ -1044,29 +1032,29 @@ export default function ActivityScreen() {
                   secondary
                 />
               </View>
-              <Text style={styles.accessibilityNote}>
+              <Text style={[styles.accessibilityNote,{color:"#D2E9E1"}]}>
                 Kas grubu analizi isteğe bağlıdır; sayaç ve metin
                 açıklamaları görselden bağımsızdır. Sayaç tahmini uygulama
                 süresidir; tekrar sayısında kendi temponda ilerle.
               </Text>
-              <Text style={styles.progressText}>
+              <Text style={[styles.progressText,{color:"#D2E9E1"}]}>
                 Tamamlanan sayaç adımı: {finishedSteps.length}
               </Text>
             </ScrollView>
           ) : (
             <View style={styles.sessionPage}>
-              <ActivityIndicator color="#2859A8" />
+              <ActivityIndicator color="#24665E" />
             </View>
           )}
-        </SafeAreaView>
+        </AppScreen>
       </Modal>
 
       <Modal
-        animationType="slide"
+        animationType={Platform.OS==="web"?"none":"slide"}
         visible={previewMovement !== null}
         onRequestClose={() => setPreviewMovement(null)}
       >
-        <SafeAreaView style={styles.avatarModalSafe}>
+        <AppScreen style={styles.avatarModalSafe}>
           <View style={styles.avatarModalContent}>
             <View style={styles.avatarModalHeader}>
               <View style={styles.flex}>
@@ -1086,19 +1074,45 @@ export default function ActivityScreen() {
                 <Text style={styles.avatarCloseText}>Kapat</Text>
               </Pressable>
             </View>
-            {previewMovement && (
-              <ExerciseAvatar
-                key={previewMovement.name}
-                movementName={previewMovement.name}
-              />
-            )}
+            <ScrollView style={{flex:1}} contentContainerStyle={[styles.anatomyWorkspace,width>=960&&styles.anatomyWorkspaceDesktop]}>
+              <View style={[styles.anatomyCanvas,width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
+                <View style={styles.anatomyToolbar}>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="atlas"}} onPress={()=>setAnatomyMode("atlas")} style={[styles.anatomyTool,anatomyMode==="atlas"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="atlas"&&styles.anatomyToolTextActive]}>Atlas</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyMode==="model"}} onPress={()=>{setAnatomyMode("model");setAnatomyZoom(v=>clampModelZoom("model",v));}} style={[styles.anatomyTool,anatomyMode==="model"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyMode==="model"&&styles.anatomyToolTextActive]}>3B Model</Text></Pressable>
+                  {anatomyMode==="atlas"&&<><Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="front"}} onPress={()=>setAnatomyView("front")} style={[styles.anatomyTool,anatomyView==="front"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="front"&&styles.anatomyToolTextActive]}>Ön</Text></Pressable>
+                  <Pressable accessibilityRole="button" accessibilityState={{selected:anatomyView==="back"}} onPress={()=>setAnatomyView("back")} style={[styles.anatomyTool,anatomyView==="back"&&styles.anatomyToolActive]}><Text style={[styles.anatomyToolText,anatomyView==="back"&&styles.anatomyToolTextActive]}>Arka</Text></Pressable></>}
+                  <Pressable accessibilityRole="button" accessibilityLabel="Uzaklaştır" disabled={anatomyZoom<=1} accessibilityState={{disabled:anatomyZoom<=1}} onPress={()=>setAnatomyZoom(v=>clampModelZoom(anatomyMode,Math.round((v-.25)*100)/100))} style={[styles.anatomyTool,anatomyZoom<=1&&{opacity:.45}]}><Text style={styles.anatomyToolText}>−</Text></Pressable>
+                  <Text style={styles.anatomyZoomText}>%{Math.round(anatomyZoom*100)}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Yakınlaştır" disabled={anatomyZoom>=maxModelZoom(anatomyMode)} accessibilityState={{disabled:anatomyZoom>=maxModelZoom(anatomyMode)}} onPress={()=>setAnatomyZoom(v=>clampModelZoom(anatomyMode,Math.round((v+.25)*100)/100))} style={[styles.anatomyTool,anatomyZoom>=maxModelZoom(anatomyMode)&&{opacity:.45}]}><Text style={styles.anatomyToolText}>+</Text></Pressable>
+                </View>
+                {previewMovement && (anatomyMode==="atlas"?<ExerciseAvatar key={previewMovement.name} movementName={previewMovement.name} view={anatomyView} zoom={anatomyZoom}/>:<ExerciseModel3D key={previewMovement.name} movementName={previewMovement.name} zoom={anatomyZoom} tall={width>=960}/>)}
+              </View>
+              <View style={[styles.anatomyInstructions,{padding:18},width<960&&{flexGrow:0,flexShrink:0,flexBasis:"auto"}]}>
+                <Text style={styles.anatomySideEyebrow}>HAREKET REHBERİ</Text>
+                <Text style={styles.anatomySideTitle}>{previewMovement?.name}</Text>
+                {previewMovement && <>
+                  <Text style={styles.anatomySideSection}>Nasıl yapılır?</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.form}</Text>
+                  <Text style={styles.anatomySideSection}>Daha hafif seçenek</Text>
+                  <Text style={styles.anatomySideBody}>{previewMovement.alternative}</Text>
+                  <Text style={styles.anatomySideSection}>Adım adım uygulama</Text>
+                  {(getExerciseGuide(previewMovement.name)?.steps ?? [previewMovement.form]).map((step: string, index: number) => (
+                    <View key={`${previewMovement.name}-${index}`} style={styles.anatomyStepRow}>
+                      <View style={styles.anatomyStepNumber}><Text style={styles.anatomyStepNumberText}>{index + 1}</Text></View>
+                      <Text style={styles.anatomyStepText}>{step}</Text>
+                    </View>
+                  ))}
+                </>}
+                <Text style={styles.anatomySideWarning}>Kas vurguları yaklaşık eğitim gösterimidir. Ağrı, baş dönmesi, göğüs ağrısı veya ciddi nefes darlığında dur.</Text>
+              </View>
+            </ScrollView>
             <Text style={styles.avatarModalNote}>
-              Kırmızı vurgular bu harekette çalışması beklenen kas gruplarını
+              Renkli vurgular bu harekette çalışması beklenen kas gruplarını
               şematik olarak gösterir; tıbbi değerlendirme veya kişiye özel
               egzersiz talimatı değildir.
             </Text>
           </View>
-        </SafeAreaView>
+        </AppScreen>
       </Modal>
 
       <Modal
@@ -1124,12 +1138,77 @@ export default function ActivityScreen() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F4F8F6" },
+  phaseProgressRow:{flexDirection:"row",justifyContent:"space-between",marginTop:12},
+  phaseProgressText:{color:"#475569",fontSize:12,fontWeight:"700"},
+  phaseProgressTrack:{height:7,backgroundColor:"#E2E8F0",borderRadius:8,overflow:"hidden",marginTop:7,marginBottom:12},
+  phaseProgressFill:{height:7,borderRadius:8},
+  anatomyWorkspace:{flexGrow:1,gap:12,minHeight:0},
+  anatomyStepRow:{flexDirection:"row",alignItems:"flex-start",gap:12,backgroundColor:"#DCEAE4",borderRadius:14,padding:13,marginBottom:9},
+  anatomyStepNumber:{width:28,height:28,borderRadius:14,backgroundColor:"#12383D",alignItems:"center",justifyContent:"center"},
+  anatomyStepNumberText:{color:"#FFFFFF",fontSize:13,fontWeight:"900"},
+  anatomyStepText:{flex:1,color:"#294B47",fontSize:13,lineHeight:21},
+  anatomyWorkspaceDesktop:{flexDirection:"row"},
+  anatomyCanvas:{flex:1,minWidth:0,backgroundColor:"#EAE5DA",borderRadius:20,overflow:"hidden"},
+  anatomyToolbar:{flexDirection:"row",justifyContent:"center",alignItems:"center",gap:7,padding:12,flexWrap:"wrap"},
+  anatomyTool:{minHeight:44,justifyContent:"center",paddingHorizontal:14,paddingVertical:10,borderRadius:11,backgroundColor:"#F6FBF7"},
+  anatomyToolActive:{backgroundColor:"#12383D"},
+  anatomyToolText:{color:"#134E4A",fontWeight:"900"},
+  anatomyToolTextActive:{color:"#FFFFFF"},
+  anatomyZoomText:{fontSize:12,color:"#134E4A",fontWeight:"800"},
+  anatomyInstructions:{flex:1,minWidth:0,backgroundColor:"#F6FBF7",borderRadius:20},
+  anatomySideEyebrow:{color:"#12383D",fontSize:11,fontWeight:"900",letterSpacing:1},
+  anatomySideTitle:{color:"#123F46",fontSize:22,fontWeight:"900",marginTop:8},
+  anatomySideSection:{color:"#134E4A",fontSize:16,fontWeight:"900",marginTop:20,marginBottom:8},
+  anatomySideBody:{color:"#475569",fontSize:14,lineHeight:23},
+  anatomySideWarning:{color:"#92400E",fontSize:12,lineHeight:19,marginTop:20},
+  sessionProgressTrack:{height:10,backgroundColor:"#DDEAE7",borderRadius:10,overflow:"hidden",marginTop:6},
+  sessionProgressFill:{height:10,backgroundColor:"#0D9488",borderRadius:10},
+  sessionProgressLabels:{flexDirection:"row",justifyContent:"space-between",marginTop:3,marginBottom:6},
+  sessionProgressLabel:{fontSize:11,color:"#D2E9E1",fontWeight:"800"},
+  sessionMuscleButton:{backgroundColor:"#DDF5EE",borderRadius:15,padding:16,flexDirection:"row",alignItems:"center",justifyContent:"space-between"},
+  sessionMuscleButtonText:{color:"#115E59",fontSize:14,fontWeight:"900"},
+  compactActions:{flexDirection:"row",flexWrap:"wrap",gap:10,marginTop:15},
+  compactPrimary:{backgroundColor:"#12383D",paddingVertical:13,paddingHorizontal:16,borderRadius:14,flexGrow:1,alignItems:"center"},
+  compactPrimaryText:{color:"#FFFFFF",fontSize:12,fontWeight:"900"},
+  compactSecondary:{backgroundColor:"#CFE3D8",paddingVertical:13,paddingHorizontal:16,borderRadius:14,alignItems:"center"},
+  compactSecondaryText:{color:"#12383D",fontSize:12,fontWeight:"900"},
+  motionHero:{width:"100%",backgroundColor:"#12383D",borderRadius:20,padding:18,flexDirection:"row",alignItems:"center",gap:10},
+  motionHeroCopy:{flex:1},
+  motionEyebrow:{color:"#7DE4D3",fontSize:10,fontWeight:"900",letterSpacing:1},
+  motionTitle:{color:"#FFFFFF",fontSize:19,fontWeight:"900",marginTop:8},
+  motionCaption:{color:"#C1E7E2",fontSize:12,lineHeight:18,marginTop:6},
+  motionAction:{backgroundColor:"#BAE4CC",borderRadius:12,paddingHorizontal:14,paddingVertical:11,alignSelf:"flex-start",marginTop:14},
+  motionActionText:{color:"#083344",fontSize:12,fontWeight:"900"},
+  motionFigure:{width:90,height:128,borderRadius:18,backgroundColor:"#1B4B52",alignItems:"center",justifyContent:"center"},
+  motionFigureText:{color:"#BAE4CC",fontSize:64,fontWeight:"300"},
+  motionFigureSub:{color:"#CFFAF2",fontSize:13,fontWeight:"900"},
+  heroProgressTrack:{height:10,backgroundColor:"rgba(255,255,255,0.2)",borderRadius:9,overflow:"hidden",marginTop:17},
+  heroProgressFill:{height:10,backgroundColor:"#BAE4CC",borderRadius:9},
+  heroMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:8},
+  heroMilestone:{color:"#F1E4D2",fontSize:11,fontWeight:"800"},
+  heroStart:{backgroundColor:"#BAE4CC",paddingVertical:13,paddingHorizontal:16,borderRadius:13,alignSelf:"flex-start",marginTop:17},
+  heroStartText:{color:"#083344",fontWeight:"900",fontSize:13},
+  journeyCard:{backgroundColor:"#12383D",borderRadius:24,padding:22,marginBottom:18},
+  journeyEyebrow:{color:"#BAE4CC",fontSize:12,fontWeight:"800",letterSpacing:1.5},
+  journeyTitle:{color:"#FFFFFF",fontSize:24,fontWeight:"900",marginTop:8,marginBottom:18},
+  journeyTrack:{height:14,backgroundColor:"#31535B",borderRadius:12,overflow:"hidden"},
+  journeyFill:{height:14,backgroundColor:"#BAE4CC",borderRadius:12},
+  journeyMilestones:{flexDirection:"row",justifyContent:"space-between",marginTop:10},
+  journeyMilestone:{color:"#CDECE8",fontSize:11},
+  journeyAction:{backgroundColor:"#BAE4CC",padding:14,borderRadius:14,alignItems:"center",marginTop:20},
+  journeyActionText:{color:"#083344",fontSize:15,fontWeight:"800"},
+  phaseFilters:{gap:8,paddingVertical:12},
+  phaseFilter:{paddingHorizontal:15,paddingVertical:10,borderRadius:20,backgroundColor:"#E5F0EA"},
+  phaseFilterActive:{backgroundColor:"#12383D"},
+  phaseFilterText:{color:"#28516A",fontWeight:"700"},
+  phaseFilterTextActive:{color:"#FFFFFF"},
+  completedToggle:{paddingVertical:10,alignSelf:"flex-start"},
+  safe: { flex: 1, backgroundColor:"#12383D" },
   page: {
     width: "100%",
     maxWidth: 820,
@@ -1138,56 +1217,56 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 42,
   },
-  pageDesktop: { maxWidth: 1180, paddingHorizontal: 42 },
+  pageDesktop: { maxWidth: 1300, paddingHorizontal: 42 },
   topbar: { marginBottom: 22 },
   backButton: {
     alignSelf: "flex-start",
     paddingVertical: 9,
     paddingHorizontal: 12,
     borderRadius: 12,
-    backgroundColor: "#E8F2EF",
+    backgroundColor: "#CFE3D8",
     marginBottom: 18,
   },
-  backText: { color: "#2859A8", fontSize: 13, fontWeight: "800" },
+  backText: { color: "#24665E", fontSize: 13, fontWeight: "800" },
   eyebrow: {
-    color: "#2859A8",
+    color:"#D2E9E1",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.8,
     marginBottom: 9,
   },
   title: {
-    color: "#203657",
-    fontSize: 30,
-    lineHeight: 37,
-    fontWeight: "900",
-    letterSpacing: -0.8,
+    color:"#F5FFFC",
+    fontSize: 29,
+    lineHeight: 36,
+    fontWeight: "700",
+    letterSpacing: -1.5,
   },
-  titleAccent: { color: "#2859A8" },
+  titleAccent: { color: "#24665E" },
   subtitle: {
-    color: "#718782",
+    color:"#D2E9E1",
     fontSize: 14,
     lineHeight: 22,
     marginTop: 10,
     maxWidth: 620,
   },
   safetyCard: {
-    backgroundColor: "#FFF7E9",
-    borderColor: "#F4E4C8",
+    backgroundColor: "#F9EDDF",
+    borderColor: "#E4CFB5",
     borderWidth: 1,
     padding: 17,
-    borderRadius: 18,
+    borderRadius: 22,
     marginBottom: 18,
   },
   safetyTitle: { color: "#754B16", fontSize: 14, fontWeight: "900" },
   safetyText: {
     color: "#795E38",
-    fontSize: 12,
-    lineHeight: 19,
+    fontSize: 13,
+    lineHeight: 21,
     marginTop: 7,
   },
   stateCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor:"#E8F2EE",
     padding: 22,
     borderRadius: 20,
     alignItems: "center",
@@ -1198,8 +1277,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 20,
-    backgroundColor: "#2859A8",
-    borderRadius: 24,
+    backgroundColor: "#12383D",
+    borderRadius: 22,
     padding: 23,
     marginBottom: 15,
     overflow: "hidden",
@@ -1210,7 +1289,7 @@ const styles = StyleSheet.create({
     height: 104,
     borderRadius: 52,
     borderWidth: 7,
-    borderColor: "#A7E0CE",
+    borderColor: "#BAE4CC",
     backgroundColor: "rgba(255,255,255,0.12)",
     alignItems: "center",
     justifyContent: "center",
@@ -1219,15 +1298,15 @@ const styles = StyleSheet.create({
   progressCaption: { color: "#D8F3ED", fontSize: 10, fontWeight: "800" },
   heroCopy: { flex: 1 },
   heroEyebrow: {
-    color: "#D4E4FF",
+    color: "#D2EBE0",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.4,
   },
   heroTitle: {
     color: "#FFFFFF",
-    fontSize: 22,
-    fontWeight: "900",
+    fontSize: 24,
+    fontWeight: "700",
     marginTop: 6,
   },
   heroText: { color: "#DCF3EE", fontSize: 12, marginTop: 7, lineHeight: 18 },
@@ -1235,15 +1314,15 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     minHeight: 105,
-    borderRadius: 17,
-    backgroundColor: "#FFFFFF",
+    borderRadius: 22,
+    backgroundColor:"#E8F2EE",
     padding: 14,
     borderWidth: 1,
     borderColor: "#EAF0EE",
   },
   statIcon: { color: "#0C9B89", fontSize: 17, fontWeight: "900" },
-  statValue: { color: "#203D3A", fontSize: 17, fontWeight: "900", marginTop: 6 },
-  statLabel: { color: "#8A9B97", fontSize: 10, marginTop: 3 },
+  statValue: { color: "#12383D", fontSize: 24, fontWeight: "700", marginTop: 6 },
+  statLabel: { color: "#526E66", fontSize: 10, marginTop: 3 },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "flex-end",
@@ -1252,22 +1331,22 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionEyebrow: {
-    color: "#2859A8",
+    color:"#D2E9E1",
     fontSize: 9,
     fontWeight: "900",
     letterSpacing: 1.4,
     marginBottom: 5,
   },
   sectionTitle: {
-    color: "#203D3A",
-    fontSize: 19,
-    fontWeight: "900",
+    color:"#F5FFFC",
+    fontSize: 20,
+    fontWeight: "700",
     marginBottom: 12,
   },
   todayCard: {
-    backgroundColor: "#FFFFFF",
-    padding: 16,
-    borderRadius: 20,
+    backgroundColor:"#E8F2EE",
+    padding: 20,
+    borderRadius: 22,
     borderWidth: 1,
     borderColor: "#E8EFEC",
     flexDirection: "row",
@@ -1284,7 +1363,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  todayNumberText: { color: "#2859A8", fontSize: 24, fontWeight: "900" },
+  todayNumberText: { color: "#24665E", fontSize: 24, fontWeight: "900" },
   todayNumberCaption: {
     color: "#71928B",
     fontSize: 8,
@@ -1292,9 +1371,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   flex: { flex: 1 },
-  phaseLabel: { color: "#2859A8", fontSize: 10, fontWeight: "800" },
-  todayTitle: { color: "#203D3A", fontSize: 15, fontWeight: "900", marginTop: 4 },
-  bodyText: { color: "#718782", fontSize: 12, lineHeight: 19, marginTop: 5 },
+  phaseLabel: { color: "#24665E", fontSize: 10, fontWeight: "800" },
+  todayTitle: { color: "#12383D", fontSize: 15, fontWeight: "900", marginTop: 4 },
+  bodyText: { color: "#56635D", fontSize: 14, lineHeight: 22, marginTop: 5 },
   todayMotivation: {
     color: "#4F6F69",
     fontSize: 13,
@@ -1304,7 +1383,7 @@ const styles = StyleSheet.create({
   button: {
     minHeight: 42,
     borderRadius: 13,
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
     paddingHorizontal: 16,
     alignItems: "center",
     justifyContent: "center",
@@ -1314,9 +1393,9 @@ const styles = StyleSheet.create({
   buttonDisabled: { opacity: 0.48 },
   buttonPressed: { opacity: 0.82 },
   buttonText: { color: "#FFFFFF", fontSize: 12, fontWeight: "900" },
-  buttonTextSecondary: { color: "#2859A8" },
+  buttonTextSecondary: { color: "#24665E" },
   completionCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 22,
     padding: 23,
     alignItems: "center",
@@ -1360,13 +1439,13 @@ const styles = StyleSheet.create({
     marginTop: 9,
   },
   feedback: {
-    color: "#2859A8",
+    color:"#D2E9E1",
     fontSize: 12,
     lineHeight: 18,
     marginVertical: 10,
   },
   weekCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor:"#E8F2EE",
     padding: 16,
     borderRadius: 19,
     borderWidth: 1,
@@ -1404,7 +1483,7 @@ const styles = StyleSheet.create({
   badgeCard: {
     flexGrow: 1,
     flexBasis: 105,
-    backgroundColor: "#EAF6F2",
+    backgroundColor:"#E8F2EE",
     borderRadius: 15,
     padding: 12,
     alignItems: "center",
@@ -1414,7 +1493,7 @@ const styles = StyleSheet.create({
   badgeTitle: { color: "#294A45", fontSize: 11, fontWeight: "900", marginTop: 5 },
   badgeCaption: { color: "#7A918B", fontSize: 9, marginTop: 3 },
   phaseCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 18,
     padding: 15,
     borderWidth: 1,
@@ -1423,7 +1502,7 @@ const styles = StyleSheet.create({
   },
   phaseHeading: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 13 },
   phaseDot: { width: 12, height: 32, borderRadius: 6 },
-  phaseTitle: { color: "#23433F", fontSize: 13, fontWeight: "900" },
+  phaseTitle: { color: "#12383D", fontSize: 13, fontWeight: "900" },
   phaseDates: { color: "#879995", fontSize: 10, marginTop: 3 },
   daysGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   dayCell: {
@@ -1439,51 +1518,51 @@ const styles = StyleSheet.create({
   dayCellComplete: { backgroundColor: "#DDF5EC" },
   dayCellNext: { borderColor: "#0D9B87", borderWidth: 2 },
   dayCellNumber: { color: "#627A74", fontSize: 12, fontWeight: "800" },
-  dayCellNumberComplete: { color: "#2859A8" },
+  dayCellNumberComplete: { color: "#24665E" },
   reminderCard: {
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
     gap: 10,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     padding: 16,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: "#E8EFEC",
     marginTop: 14,
   },
-  reminderTitle: { color: "#23433F", fontSize: 14, fontWeight: "900" },
+  reminderTitle: { color: "#12383D", fontSize: 14, fontWeight: "900" },
   timeInput: {
     height: 42,
     width: 78,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: "#D7E4E0",
-    color: "#23433F",
+    color: "#12383D",
     textAlign: "center",
     fontWeight: "800",
     paddingHorizontal: 8,
   },
   footer: {
-    color: "#8B9B97",
+    color:"#D2E9E1",
     fontSize: 10,
     lineHeight: 16,
     textAlign: "center",
     marginTop: 22,
   },
-  modalSafe: { flex: 1, backgroundColor: "#F3F6FC" },
+  modalSafe: { flex: 1, backgroundColor:"#12383D" },
   modalContent: {
     padding: 20,
     paddingBottom: 40,
     width: "100%",
-    maxWidth: 800,
+    maxWidth: 1150,
     alignSelf: "center",
   },
-  avatarModalSafe: { flex: 1, backgroundColor: "#F4F8F6" },
+  avatarModalSafe: { flex: 1, backgroundColor:"#12383D" },
   avatarModalContent: {
     flex: 1,
     width: "100%",
-    maxWidth: 840,
+    maxWidth: 1350,
     alignSelf: "center",
     justifyContent: "center",
     padding: 20,
@@ -1495,13 +1574,13 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   avatarModalEyebrow: {
-    color: "#2859A8",
+    color:"#D2E9E1",
     fontSize: 10,
     fontWeight: "900",
     letterSpacing: 1.4,
   },
   avatarModalTitle: {
-    color: "#203D3A",
+    color:"#F5FFFC",
     fontSize: 22,
     fontWeight: "900",
     marginTop: 4,
@@ -1514,22 +1593,22 @@ const styles = StyleSheet.create({
   },
   avatarCloseText: { color: "#31574D", fontSize: 12, fontWeight: "900" },
   avatarModalNote: {
-    color: "#718782",
+    color:"#D2E9E1",
     fontSize: 12,
     lineHeight: 18,
     marginTop: 14,
     textAlign: "center",
   },
   modalTitle: {
-    color: "#203D3A",
-    fontSize: 26,
-    fontWeight: "900",
+    color:"#F5FFFC",
+    fontSize: 28,
+    fontWeight: "700",
     marginBottom: 7,
   },
   detailMeta: { flexDirection: "row", flexWrap: "wrap", gap: 7, marginVertical: 14 },
   metaChip: {
-    color: "#2859A8",
-    backgroundColor: "#E5F4EF",
+    color: "#24665E",
+    backgroundColor: "#CFE3D8",
     borderRadius: 20,
     paddingHorizontal: 11,
     paddingVertical: 7,
@@ -1538,10 +1617,10 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   movementCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 18,
+    backgroundColor:"#E8F2EE",
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: "#E7EFEC",
+    borderColor: "#B8D1C5",
     padding: 15,
     marginVertical: 7,
   },
@@ -1549,17 +1628,17 @@ const styles = StyleSheet.create({
   movementIcon: {
     width: 42,
     height: 42,
-    backgroundColor: "#E5F4EF",
+    backgroundColor: "#CFE3D8",
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },
-  movementIconText: { color: "#2859A8", fontSize: 21, fontWeight: "900" },
-  movementName: { color: "#23433F", fontSize: 13, fontWeight: "900" },
-  movementDose: { color: "#0C8C80", fontSize: 10, fontWeight: "800", marginTop: 4 },
+  movementIconText: { color: "#24665E", fontSize: 21, fontWeight: "900" },
+  movementName: { color: "#12383D", fontSize: 17, fontWeight: "700" },
+  movementDose: { color: "#24665E", fontSize: 13, fontWeight: "600", marginTop: 4 },
   guidePanel: {
-    backgroundColor: "#F4F8F6",
-    borderRadius: 14,
+    backgroundColor: "#DCEAE4",
+    borderRadius: 22,
     paddingVertical: 14,
     paddingHorizontal: 12,
     marginTop: 13,
@@ -1575,7 +1654,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 13,
     borderRadius: 14,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderWidth: 1,
     borderColor: "#DCEBE5",
   },
@@ -1585,33 +1664,33 @@ const styles = StyleSheet.create({
     borderRadius: 19,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#2859A8",
+    backgroundColor: "#1B5C56",
   },
   avatarPlayText: { color: "#FFFFFF", fontSize: 13, fontWeight: "900" },
   avatarPreviewCopy: { flex: 1 },
   avatarPreviewTitle: {
-    color: "#23433F",
+    color: "#12383D",
     fontSize: 12,
     fontWeight: "900",
   },
   avatarPreviewSubtitle: {
-    color: "#718782",
+    color: "#526E66",
     fontSize: 10,
     marginTop: 3,
   },
   avatarPreviewArrow: {
-    color: "#2859A8",
+    color: "#24665E",
     fontSize: 25,
     fontWeight: "400",
   },
   alternativeText: {
-    color: "#386D62",
+    color: "#5A655E",
     fontSize: 11,
     lineHeight: 17,
     marginTop: 8,
   },
   accessibilityNote: {
-    color: "#899995",
+    color: "#626B64",
     fontSize: 10,
     lineHeight: 16,
     marginTop: 8,
@@ -1628,7 +1707,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   timerCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor:"#E8F2EE",
     borderRadius: 24,
     padding: 22,
     alignItems: "center",
@@ -1643,8 +1722,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  timerIllustrationIcon: { color: "#2859A8", fontSize: 56, fontWeight: "900" },
-  timerIllustrationText: { color: "#386D62", fontSize: 11, fontWeight: "800" },
+  timerIllustrationIcon: { color: "#24665E", fontSize: 56, fontWeight: "900" },
+  timerIllustrationText: { color: "#5A655E", fontSize: 11, fontWeight: "800" },
   timerText: {
     color: "#193B38",
     fontSize: 54,
@@ -1665,7 +1744,7 @@ const styles = StyleSheet.create({
   milestoneCard: {
     width: "100%",
     maxWidth: 440,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#F6FBF7",
     borderRadius: 24,
     padding: 25,
     alignItems: "center",

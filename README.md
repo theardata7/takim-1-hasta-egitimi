@@ -27,7 +27,7 @@ Uygulama; eğitim kartları, tansiyon, su ve beslenme takibi ile genel sağlık 
 
 ## Benimseme
 
-Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır eğitim içeriği arayan yetişkinler ve yakınları tarafından kullanılması hedefleniyor. Ücretsiz ve kolay erişilebilir olması, kişinin eğitim kartlarını ve günlük takip araçlarını tek yerde bulmasını sağlayabilir. Kullanıcılar profesyonel görüşün yerini tutmadığı, kişisel durumlarına özel tavsiye vermediği veya henüz ilaç hatırlatma özelliği sunmadığı için uygulamayı tercih etmeyebilir; bu nedenle içerik her zaman sağlık uzmanına danışma seçeneğini açıkça belirtir.
+Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır eğitim içeriği arayan yetişkinler ve yakınları tarafından kullanılması hedefleniyor. Ücretsiz ve kolay erişilebilir olması, kişinin eğitim kartlarını ve günlük takip araçlarını tek yerde bulmasını sağlayabilir. Kullanıcılar profesyonel görüşün yerini tutmadığı, kişisel durumlarına özel tavsiye vermediği veya web sürümü ilaç bildirimi göndermediği için uygulamayı tercih etmeyebilir; bu nedenle içerik her zaman sağlık uzmanına danışma seçeneğini açıkça belirtir.
 
 ## Ekranlar ve özellikler
 
@@ -43,7 +43,7 @@ Uygulamanın, sağlık bilgisine ihtiyaç duyduğu anda kısa ve anlaşılır e�
 - Hesap oluşturma/giriş, kullanıcıya özel aktivite ilerlemesi, profil ve yönetici paneli
 - Yönetici paneli: kullanıcı hesap durumu, anonim özetler, eğitim içerikleri, duyurular ve günlük program metinleri
 
-Eğitim ekranında üç genel kart, sohbet asistanının bağlamında ise ayrıca `uygulama/src/data/veri.json` içindeki 10 kaynaklı sağlık kartı bulunur. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
+Eğitim ekranında üç genel kart ve yerel Hipertansiyon kartı, sohbet asistanının bağlamında ise ayrıca `uygulama/src/data/veri.json` içindeki 10 kaynaklı sağlık kartı bulunur. İçerik ve test cevapları ürün sahibi tarafından sağlık kaynaklarıyla doğrulanmalıdır.
 
 ## Canlı bağlantılar
 
@@ -149,6 +149,10 @@ Hafta hafta yapılanlar, tamamlanmayan ekip işleri ve sunum özeti [AI kullanı
 
 ## Katkı ve proje notları
 
+**Arda Ataseven · Uygulama geliştiricisi** — Hasta eğitimi, ilaç takibi ve soru ekranlarını geliştirdim. API bağlantısı ve kullanıcı onayı akışları üzerinde çalıştım. Final hazırlığında ana sayfa ve tansiyon günlüğü için üç boyutlu kalp görseli, su takibi için hedefe bağlı şişe göstergesi ve web'de görünür hedef geri bildirimi ekledim. [İlk uygulama çalışmaları](https://github.com/theardata7/takim-1-hasta-egitimi/pull/2) · [Final demosu ve kontroller](./docs/hafta-14.md)
+
+Katkı beyanları tüm ekip tarafından gözden geçirilecek.
+
 Değişiklikleri küçük ve gözden geçirilebilir pull request'lerle gönderin. API anahtarlarını, kişisel bilgileri veya gerçek hasta verilerini commit etmeyin. Bu proje bir ders çalışmasıdır; sağlık profesyonelinin değerlendirmesinin yerine geçmez.
 
 Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/87_GpNLORtR3pk_3YoLMDB9LL-DQKO9mbmcs-nkoatw.apk). Derleme tamamlandı; kullanıcı telefona kurup denediğini ve sorun olmadığını bildirdi. Cihaz modeli ve ayrıntılı adımlar paylaşılmadı.
@@ -156,3 +160,8 @@ Güncel Android APK (13 Aralık 2026): [İndir](https://expo.dev/artifacts/eas/8
 ## 13 Aralık 2026 doğrulama güncellemesi
 
 Şevval GPT yanıtlarının puanlarını doğruladı; sonuçlar değişmedi. Kullanıcı APK'yı telefona kurup denediğini ve sorun olmadığını bildirdi. GPT ekip tarafından yeterli bulundu; Gemini/Claude karşılaştırması yapılmayacak. Kullanıcı, üç katılımcılı görev bazlı kullanıcı testi ve test sonrası düzeltmelerin tamamlandığını bildirdi. Katılımcı sonuçları ve düzeltme ayrıntıları henüz paylaşılmadı. Production Playwright API ilk 75 testte 60 başarılı, 15 başarısız sonuç verdi; düzeltme ve deployment sonrasında bu 15 senaryonun tekrarında 15/15 başarılı oldu. Otomatik test gerçek katılımcı testi değildir. Ayrıntılar [ilk raporda](./docs/kullanici-test-raporu.md) ve [tekrar CSV'sinde](./docs/test-sonuclari-duzeltme-sonrasi-2026-12-13.csv).
+
+
+## 27 Aralık sürüm adayı
+
+[Final kontrolü, yeni özellikler ve yayın durumu](docs/final-kontrol-2026-12-27.md).

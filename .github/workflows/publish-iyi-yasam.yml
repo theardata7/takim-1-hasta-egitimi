@@ -1,0 +1,43 @@
+name: Publish İyi Yaşam web (requested release)
+on:
+  push:
+    branches: ["ozellik/final-14"]
+permissions:
+  contents: read
+concurrency:
+  group: iyi-yasam-production-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, '[deploy iyi-yasam]')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: uygulama
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: uygulama/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: uygulama/sunucu
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          EXPO_PUBLIC_API_URL: https://theardatas-team-uygulama--iyi-yasam.expo.app
+          EXPO_PUBLIC_WEB_API_URL: ""
+      - name: Publish to the existing Expo alias
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Expo deployment needs an authorized EXPO_TOKEN configured in repository secrets."
+            exit 1
+          fi
+          npx --yes eas-cli@latest whoami
+          npx --yes eas-cli@latest deploy --environment production --prod --alias iyi-yasam --non-interactive

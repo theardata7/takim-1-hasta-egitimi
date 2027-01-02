@@ -1,16 +1,8 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import {
   AuthApiError,
@@ -127,17 +119,17 @@ export default function AccountScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe}>
+      <AppScreen style={styles.safe}>
         <View style={styles.loading}>
           <ActivityIndicator size="large" color="#1D765F" />
-          <Text style={styles.muted}>Hesap bilgilerin yükleniyor...</Text>
+          <Text style={[styles.muted,{color:"#D2E9E1"}]}>Hesap bilgilerin yükleniyor...</Text>
         </View>
-      </SafeAreaView>
+      </AppScreen>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -236,7 +228,7 @@ export default function AccountScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
@@ -270,7 +262,7 @@ function Button({
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -282,20 +274,20 @@ const styles = StyleSheet.create({
   loading: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
   muted: { color: "#70817C", fontSize: 14 },
   back: { paddingVertical: 12, marginBottom: 24, alignSelf: "flex-start" },
-  backText: { color: "#45655D", fontWeight: "700" },
-  eyebrow: { color: "#1D765F", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
-  title: { color: "#193B33", fontSize: 30, fontWeight: "900", marginTop: 10 },
-  subtitle: { color: "#70817C", fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 24 },
-  card: { backgroundColor: "#FFFFFF", borderRadius: 22, padding: 20, borderColor: "#E6EEEB", borderWidth: 1, marginBottom: 12 },
+  backText: { color:"#DDF4E8", fontWeight: "700" },
+  eyebrow: { color:"#BAE4CC", letterSpacing: 1.4, fontSize: 11, fontWeight: "900" },
+  title: { color:"#F5FFFC", fontSize: 26, fontWeight: "900", marginTop: 10 },
+  subtitle: { color:"#D2E9E1", fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 24 },
+  card: { backgroundColor: "#F6FBF7", borderRadius: 22, padding: 20, borderColor: "#CADDD3", borderWidth: 1, marginBottom: 12 },
   label: { color: "#45655D", fontWeight: "800", fontSize: 13 },
   email: { color: "#203D35", fontSize: 16, marginTop: 8 },
   nameLabel: { marginTop: 22, marginBottom: 8 },
   input: { minHeight: 50, borderRadius: 13, borderColor: "#DFE9E5", borderWidth: 1, paddingHorizontal: 14, color: "#203D35", fontSize: 15 },
   error: { color: "#9E3535", marginTop: 12, fontSize: 13 },
-  success: { color: "#1D765F", marginTop: 12, fontSize: 13 },
-  button: { minHeight: 50, borderRadius: 14, backgroundColor: "#1D765F", alignItems: "center", justifyContent: "center", marginTop: 10, paddingHorizontal: 16 },
+  success: { color: "#24665E", marginTop: 12, fontSize: 13 },
+  button: { minHeight: 50, borderRadius: 14, backgroundColor: "#1B5C56", alignItems: "center", justifyContent: "center", marginTop: 10, paddingHorizontal: 16 },
   buttonText: { color: "#FFFFFF", fontWeight: "800", fontSize: 14 },
-  secondaryButton: { backgroundColor: "#FFFFFF", borderWidth: 1, borderColor: "#DDE8E4" },
+  secondaryButton: { backgroundColor: "#F6FBF7", borderWidth: 1, borderColor: "#DDE8E4" },
   secondaryText: { color: "#36534B" },
   disabled: { opacity: 0.6 },
   dangerCard: { backgroundColor: "#FFF7F7", borderColor: "#F1D9D9", borderWidth: 1, borderRadius: 18, padding: 18, marginTop: 22 },
@@ -303,8 +295,9 @@ const styles = StyleSheet.create({
   dangerText: { color: "#855F5F", fontSize: 13, lineHeight: 20, marginTop: 8, marginBottom: 14 },
   deleteButton: { minHeight: 44, backgroundColor: "#A83939", borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 14 },
   deleteButtonText: { color: "#FFFFFF", fontSize: 12, fontWeight: "800" },
-  passwordInput: { minHeight: 48, borderRadius: 12, backgroundColor: "#FFFFFF", borderColor: "#E9CACA", borderWidth: 1, paddingHorizontal: 13, color: "#442222", marginBottom: 10 },
+  passwordInput: { minHeight: 48, borderRadius: 12, backgroundColor: "#F6FBF7", borderColor: "#E9CACA", borderWidth: 1, paddingHorizontal: 13, color: "#442222", marginBottom: 10 },
   actions: { flexDirection: "row", justifyContent: "flex-end", gap: 8 },
   cancelButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: 14 },
   cancelText: { color: "#785B5B", fontWeight: "700" },
 });
+

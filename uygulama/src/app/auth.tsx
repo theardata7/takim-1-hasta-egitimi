@@ -1,20 +1,12 @@
+import { AppText as Text } from "../components/accessibility";
+import { AppScreen, BrandMark } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import { router } from "expo-router";
-import { getCurrentUser, login, register } from "../services/auth-client";
+import { getCurrentUser, login, register, requestPasswordReset, confirmPasswordReset, AuthApiError } from "../services/auth-client";
 
-type Mode = "login" | "register";
+type Mode = "login" | "register" | "recover" | "confirm";
 
 export default function AuthScreen() {
   const [mode, setMode] = useState<Mode>("login");
@@ -22,6 +14,8 @@ export default function AuthScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [token,setToken]=useState("");
+  const [message,setMessage]=useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -29,7 +23,7 @@ export default function AuthScreen() {
     let active = true;
     getCurrentUser()
       .then((user) => {
-        if (active && user) router.replace("/account");
+        if (active && user) router.replace(user.role === "admin" ? "/admin" : "/account");
       })
       .catch((requestError: unknown) => {
         if (active) {
@@ -47,19 +41,26 @@ export default function AuthScreen() {
 
   async function submit() {
     if (busy) return;
-    setError("");
+    setError("");setMessage("");
     if (mode === "register" && !termsAccepted) {
       setError("Devam etmek için kullanım koşulları ve gizlilik bildirimini onayla.");
       return;
     }
     setBusy(true);
     try {
+      if(mode==="recover"){
+       const result=await requestPasswordReset(email.trim());setMessage(result.mesaj||"E-postanı kontrol et.");setMode("confirm");setPassword("");return;
+      }
+      if(mode==="confirm"){
+       await confirmPasswordReset(token,password);setToken("");setPassword("");setMode("login");setMessage("Şifren güncellendi. Yeni şifrenle giriş yap.");return;
+      }
       const user =
         mode === "login"
           ? await login(email.trim(), password)
           : await register(fullName.trim(), email.trim(), password);
       router.replace(user.role === "admin" ? "/admin" : "/");
     } catch (requestError) {
+      if(mode==="recover" && requestError instanceof AuthApiError && requestError.status===503){setError("Şifre kurtarma şu anda etkin değil. Hesabına erişemiyorsan ekip yöneticisiyle iletişime geç; yeni bir hesap oluşturmadan önce mevcut hesabını kurtarmayı dene.");return;}
       setError(
         requestError instanceof Error
           ? requestError.message
@@ -71,8 +72,9 @@ export default function AuthScreen() {
   }
 
   const registering = mode === "register";
+  const recovering=mode==="recover",confirming=mode==="confirm";
   return (
-    <SafeAreaView style={styles.safe}>
+    <AppScreen style={styles.safe}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -86,16 +88,16 @@ export default function AuthScreen() {
           </Pressable>
 
           <View style={styles.brandIcon}>
-            <Text style={styles.brandIconText}>✚</Text>
+            <BrandMark size={52}/>
           </View>
-          <Text style={styles.eyebrow}>İYİ YAŞAM HESABI</Text>
+          <Text style={styles.eyebrow}>ESENIVO HESABI</Text>
           <Text style={styles.title}>
-            {registering ? "Sağlık yolculuğuna katıl." : "Tekrar hoş geldin."}
+            {recovering?"Şifreni kurtar":confirming?"Yeni şifreni belirle":registering ? "Sağlık yolculuğuna katıl." : "Tekrar hoş geldin."}
           </Text>
           <Text style={styles.subtitle}>
-            Kişisel ilerlemeni güvenli biçimde sakla ve kaldığın yerden devam et.
+            Hesabını yönet ve hareket ilerlemeni takip et. Sağlık günlükleri bu cihazda kalır.
           </Text>
-          {!registering && (
+          {mode==="login" && (
             <Text style={styles.adminHint}>
               Yönetici hesabı da bu ekrandan giriş yapar; panel erişimi
               veritabanındaki yönetici rolüne göre açılır.
@@ -111,7 +113,7 @@ export default function AuthScreen() {
                   accessibilityState={{ selected: mode === value }}
                   onPress={() => {
                     setMode(value);
-                    setError("");
+                    setError("");setMessage("");
                   }}
                   style={[styles.modeButton, mode === value && styles.modeActive]}
                 >
@@ -126,7 +128,9 @@ export default function AuthScreen() {
                 </Pressable>
               ))}
             </View>
-
+            {mode==="login"&&<Pressable accessibilityRole="button" onPress={()=>{setMode("recover");setError("");setMessage("");setPassword("");}} style={{paddingVertical:12}}><Text style={{color:"#145B54",fontWeight:"700",fontSize:14}}>Şifremi unuttum</Text></Pressable>}
+            {(recovering||confirming)&&<Pressable accessibilityRole="button" onPress={()=>{setMode("login");setError("");setMessage("");setToken("");setPassword("");}} style={{paddingVertical:12}}><Text style={{color:"#145B54",fontWeight:"700"}}>Girişe dön</Text></Pressable>}
+            {!!message&&<Text accessibilityRole="alert" style={{color:"#145B54",fontSize:14,marginBottom:12}}>{message}</Text>}
             {registering && (
               <View style={styles.fieldGroup}>
                 <Text style={styles.label}>Ad ve soyad</Text>
@@ -144,7 +148,7 @@ export default function AuthScreen() {
               </View>
             )}
 
-            <View style={styles.fieldGroup}>
+            {!confirming&&<View style={styles.fieldGroup}>
               <Text style={styles.label}>E-posta</Text>
               <TextInput
                 autoComplete="email"
@@ -157,12 +161,12 @@ export default function AuthScreen() {
                 style={styles.input}
                 returnKeyType="next"
               />
-            </View>
-
-            <View style={styles.fieldGroup}>
-              <Text style={styles.label}>Şifre</Text>
+            </View>}
+            {confirming&&<View style={styles.fieldGroup}><Text style={styles.label}>E-posta sıfırlama kodu</Text><TextInput accessibilityLabel="Sıfırlama kodu" value={token} onChangeText={setToken} autoCapitalize="none" autoCorrect={false} maxLength={100} style={styles.input}/></View>}
+            {!recovering&&<View style={styles.fieldGroup}>
+              <Text style={styles.label}>{confirming?"Yeni şifre":"Şifre"}</Text>
               <TextInput
-                autoComplete={registering ? "new-password" : "current-password"}
+                autoComplete={registering||confirming ? "new-password" : "current-password"}
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -175,7 +179,7 @@ export default function AuthScreen() {
               <Text style={styles.helper}>
                 En az 12, en fazla 128 karakter kullan.
               </Text>
-            </View>
+            </View>}
 
             {registering && (
               <Pressable
@@ -188,8 +192,7 @@ export default function AuthScreen() {
                   {termsAccepted && <Text style={styles.checkmark}>✓</Text>}
                 </View>
                 <Text style={styles.termsText}>
-                  Kullanım koşullarını ve gizlilik bildirimini okudum, kabul
-                  ediyorum.
+                  Esenivo’nun eğitim ve kayıt amaçlı olduğunu; kişisel sağlık bilgilerini yapay zekâya göndermemem gerektiğini ve sağlık kayıtlarının bu cihazda tutulduğunu anladım.
                 </Text>
               </Pressable>
             )}
@@ -213,7 +216,7 @@ export default function AuthScreen() {
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
                 <Text style={styles.submitText}>
-                  {registering ? "Güvenli hesap oluştur" : "Giriş yap"}
+                  {recovering?"Sıfırlama kodu gönder":confirming?"Şifremi güncelle":registering ? "Güvenli hesap oluştur" : "Giriş yap"}
                 </Text>
               )}
             </Pressable>
@@ -225,12 +228,12 @@ export default function AuthScreen() {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F3F6FC" },
+  safe: { flex: 1, backgroundColor:"#12383D" },
   flex: { flex: 1 },
   content: {
     width: "100%",
@@ -241,47 +244,47 @@ const styles = StyleSheet.create({
     paddingBottom: 48,
   },
   back: { alignSelf: "flex-start", paddingVertical: 12, marginBottom: 28 },
-  backText: { color: "#45655D", fontSize: 14, fontWeight: "700" },
+  backText: { color:"#DDF4E8", fontSize: 14, fontWeight: "700" },
   brandIcon: {
     width: 52,
     height: 52,
     borderRadius: 18,
-    backgroundColor: "#1D765F",
+    backgroundColor: "#1B5C56",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 20,
   },
   brandIconText: { color: "#FFFFFF", fontSize: 25, fontWeight: "800" },
   eyebrow: {
-    color: "#1D765F",
+    color:"#BAE4CC",
     fontSize: 11,
     letterSpacing: 1.4,
     fontWeight: "900",
   },
   title: {
-    color: "#193B33",
-    fontSize: 31,
+    color:"#F5FFFC",
+    fontSize: 26,
     lineHeight: 38,
     fontWeight: "900",
     marginTop: 10,
   },
   subtitle: {
-    color: "#70817C",
+    color:"#D2E9E1",
     fontSize: 15,
     lineHeight: 23,
     marginTop: 10,
     marginBottom: 26,
   },
   adminHint: {
-    color: "#45655D",
+    color:"#D2E9E1",
     fontSize: 12,
     lineHeight: 18,
     marginTop: -14,
     marginBottom: 18,
   },
   card: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#E6EEEB",
+    backgroundColor: "#F6FBF7",
+    borderColor: "#CADDD3",
     borderWidth: 1,
     borderRadius: 24,
     padding: 20,
@@ -305,9 +308,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  modeActive: { backgroundColor: "#FFFFFF", elevation: 1 },
+  modeActive: { backgroundColor: "#F6FBF7", elevation: 1 },
   modeText: { color: "#75847F", fontWeight: "700", fontSize: 13 },
-  modeTextActive: { color: "#1D765F" },
+  modeTextActive: { color: "#24665E" },
   fieldGroup: { marginBottom: 18 },
   label: { color: "#36534B", fontSize: 13, fontWeight: "800", marginBottom: 8 },
   input: {
@@ -332,7 +335,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  checked: { backgroundColor: "#1D765F", borderColor: "#1D765F" },
+  checked: { backgroundColor: "#1B5C56", borderColor: "#24665E" },
   checkmark: { color: "#FFFFFF", fontWeight: "900", fontSize: 14 },
   termsText: { flex: 1, color: "#64746E", fontSize: 12, lineHeight: 18 },
   errorBox: {
@@ -345,7 +348,7 @@ const styles = StyleSheet.create({
   submit: {
     minHeight: 54,
     borderRadius: 15,
-    backgroundColor: "#1D765F",
+    backgroundColor: "#1B5C56",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 4,
@@ -360,3 +363,4 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
 });
+

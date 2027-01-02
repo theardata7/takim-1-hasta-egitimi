@@ -1,0 +1,2306 @@
+{
+  "source": "USDA National Nutrient Database, Standard Reference ABBREV (mirrored dataset); supplementary Turkish product labels",
+  "sourceUrl": "https://github.com/mgurdal/DietAI/blob/master/ABBREV.csv",
+  "fields": [
+    "kalori",
+    "protein",
+    "karbonhidrat",
+    "yag",
+    "lif",
+    "seker",
+    "sodyum",
+    "potasyum",
+    "kalsiyum",
+    "demir"
+  ],
+  "reference": {
+    "M170": {
+      "ndb": "09302",
+      "reference": "RASPBERRIES,RAW",
+      "values": [
+        52,
+        1.2,
+        11.94,
+        0.65,
+        6.5,
+        4.42,
+        1,
+        151,
+        25,
+        0.69
+      ]
+    },
+    "M178": {
+      "ndb": "12151",
+      "reference": "PISTACHIO NUTS,RAW",
+      "values": [
+        562,
+        20.27,
+        27.51,
+        45.39,
+        10.3,
+        7.66,
+        1,
+        1025,
+        105,
+        3.92
+      ]
+    },
+    "M153": {
+      "ndb": "09252",
+      "reference": "PEARS,RAW",
+      "values": [
+        57,
+        0.36,
+        15.23,
+        0.14,
+        3.1,
+        9.75,
+        1,
+        116,
+        9,
+        0.18
+      ]
+    },
+    "M085": {
+      "ndb": "09037",
+      "reference": "AVOCADOS,RAW,ALL COMM VAR",
+      "values": [
+        160,
+        2,
+        8.53,
+        14.66,
+        6.7,
+        0.66,
+        7,
+        485,
+        12,
+        0.55
+      ]
+    },
+    "M186": {
+      "ndb": "12036",
+      "reference": "SUNFLOWER SD KRNLS,DRIED",
+      "values": [
+        584,
+        20.78,
+        20,
+        51.46,
+        8.6,
+        2.62,
+        9,
+        645,
+        78,
+        5.25
+      ]
+    },
+    "M107": {
+      "ndb": "04506",
+      "reference": "OIL,SUNFLOWER,LINOLEIC,(APPROX. 65%)",
+      "values": [
+        884,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "M100": {
+      "ndb": "12061",
+      "reference": "ALMONDS",
+      "values": [
+        575,
+        21.22,
+        21.67,
+        49.42,
+        12.2,
+        3.89,
+        1,
+        705,
+        264,
+        3.72
+      ]
+    },
+    "M070": {
+      "ndb": "19296",
+      "reference": "HONEY",
+      "values": [
+        304,
+        0.3,
+        82.4,
+        0,
+        0.2,
+        82.12,
+        4,
+        52,
+        6,
+        0.42
+      ]
+    },
+    "M037": {
+      "ndb": "11422",
+      "reference": "PUMPKIN,RAW",
+      "values": [
+        26,
+        1,
+        6.5,
+        0.1,
+        0.5,
+        2.76,
+        1,
+        340,
+        21,
+        0.8
+      ]
+    },
+    "M030": {
+      "ndb": "16019",
+      "reference": "BEANS,CRANBERRY (ROMAN),MATURE SEEDS,RAW",
+      "values": [
+        335,
+        23.03,
+        60.05,
+        1.23,
+        24.7,
+        null,
+        6,
+        1332,
+        127,
+        5
+      ]
+    },
+    "M240": {
+      "ndb": "20444",
+      "reference": "RICE,WHITE,LONG-GRAIN,REG,RAW,UNENR",
+      "values": [
+        365,
+        7.13,
+        79.95,
+        0.66,
+        1.3,
+        0.12,
+        5,
+        115,
+        28,
+        0.8
+      ]
+    },
+    "M096": {
+      "ndb": "11109",
+      "reference": "CABBAGE,RAW",
+      "values": [
+        25,
+        1.28,
+        5.8,
+        0.1,
+        2.5,
+        3.2,
+        18,
+        170,
+        40,
+        0.47
+      ]
+    },
+    "M012": {
+      "ndb": "01019",
+      "reference": "CHEESE,FETA",
+      "values": [
+        264,
+        14.21,
+        4.09,
+        21.28,
+        0,
+        4.09,
+        1116,
+        62,
+        493,
+        0.65
+      ]
+    },
+    "M066": {
+      "ndb": "11304",
+      "reference": "PEAS,GREEN,RAW",
+      "values": [
+        81,
+        5.42,
+        14.45,
+        0.4,
+        5.1,
+        5.67,
+        5,
+        244,
+        25,
+        1.47
+      ]
+    },
+    "M019": {
+      "ndb": "11333",
+      "reference": "PEPPERS,SWT,GRN,RAW",
+      "values": [
+        20,
+        0.86,
+        4.64,
+        0.17,
+        1.7,
+        2.4,
+        3,
+        175,
+        10,
+        0.34
+      ]
+    },
+    "M095": {
+      "ndb": "11090",
+      "reference": "BROCCOLI,RAW",
+      "values": [
+        34,
+        2.82,
+        6.64,
+        0.37,
+        2.6,
+        1.7,
+        33,
+        316,
+        47,
+        0.73
+      ]
+    },
+    "M020": {
+      "ndb": "20012",
+      "reference": "BULGUR,DRY",
+      "values": [
+        342,
+        12.29,
+        75.87,
+        1.33,
+        18.3,
+        0.41,
+        17,
+        410,
+        35,
+        2.46
+      ]
+    },
+    "M050": {
+      "ndb": "12155",
+      "reference": "WALNUTS,ENGLISH",
+      "values": [
+        654,
+        15.23,
+        13.71,
+        65.21,
+        6.7,
+        2.61,
+        2,
+        441,
+        98,
+        2.91
+      ]
+    },
+    "M184": {
+      "ndb": "12006",
+      "reference": "CHIA SEEDS,DRIED",
+      "values": [
+        486,
+        16.54,
+        42.12,
+        30.74,
+        34.4,
+        null,
+        16,
+        407,
+        631,
+        7.72
+      ]
+    },
+    "M179": {
+      "ndb": "12147",
+      "reference": "NUTS,PINE NUTS,DRIED",
+      "values": [
+        673,
+        13.69,
+        13.08,
+        68.37,
+        3.7,
+        3.59,
+        2,
+        597,
+        16,
+        5.53
+      ]
+    },
+    "M265": {
+      "ndb": "02004",
+      "reference": "SPICES,BAY LEAF",
+      "values": [
+        313,
+        7.61,
+        74.97,
+        8.36,
+        26.3,
+        null,
+        23,
+        529,
+        834,
+        43
+      ]
+    },
+    "M059": {
+      "ndb": "02045",
+      "reference": "DILL WEED,FRSH",
+      "values": [
+        43,
+        3.46,
+        7.02,
+        1.12,
+        2.1,
+        null,
+        61,
+        738,
+        208,
+        6.59
+      ]
+    },
+    "M309": {
+      "ndb": "11531",
+      "reference": "TOMATOES,RED,RIPE,CND,PACKED IN TOMATO JUC",
+      "values": [
+        17,
+        0.78,
+        4,
+        0.13,
+        1,
+        2.38,
+        143,
+        188,
+        31,
+        0.97
+      ]
+    },
+    "M001": {
+      "ndb": "11529",
+      "reference": "TOMATOES,RED,RIPE,RAW,YEAR RND AVERAGE",
+      "values": [
+        18,
+        0.88,
+        3.89,
+        0.2,
+        1.2,
+        2.63,
+        5,
+        237,
+        10,
+        0.27
+      ]
+    },
+    "M110": {
+      "ndb": "18069",
+      "reference": "BREAD,WHITE,COMMLY PREP (INCL SOFT BREAD CRUMBS)",
+      "values": [
+        265,
+        9.15,
+        49.06,
+        3.19,
+        2.7,
+        5.07,
+        491,
+        115,
+        260,
+        3.59
+      ]
+    },
+    "M204": {
+      "ndb": "01056",
+      "reference": "CREAM,SOUR,CULTURED",
+      "values": [
+        193,
+        2.07,
+        2.88,
+        19.73,
+        0,
+        2.88,
+        80,
+        141,
+        110,
+        0.17
+      ]
+    },
+    "M086": {
+      "ndb": "09003",
+      "reference": "APPLES,RAW,WITH SKIN",
+      "values": [
+        52,
+        0.26,
+        13.81,
+        0.17,
+        2.4,
+        10.39,
+        1,
+        107,
+        6,
+        0.12
+      ]
+    },
+    "M302": {
+      "ndb": "02048",
+      "reference": "VINEGAR,CIDER",
+      "values": [
+        21,
+        0,
+        0.93,
+        0,
+        0,
+        0.4,
+        5,
+        73,
+        7,
+        0.2
+      ]
+    },
+    "M042": {
+      "ndb": "11007",
+      "reference": "ARTICHOKES,(GLOBE OR FRENCH),RAW",
+      "values": [
+        47,
+        3.27,
+        10.51,
+        0.15,
+        5.4,
+        0.99,
+        94,
+        370,
+        44,
+        1.28
+      ]
+    },
+    "M285": {
+      "ndb": "19334",
+      "reference": "SUGARS,BROWN",
+      "values": [
+        380,
+        0.12,
+        98.09,
+        0,
+        0,
+        97.02,
+        28,
+        133,
+        83,
+        0.71
+      ]
+    },
+    "M069": {
+      "ndb": "02003",
+      "reference": "SPICES,BASIL,DRIED",
+      "values": [
+        233,
+        22.98,
+        47.75,
+        4.07,
+        37.7,
+        1.71,
+        76,
+        2630,
+        2240,
+        89.8
+      ]
+    },
+    "M099": {
+      "ndb": "12120",
+      "reference": "HAZELNUTS OR FILBERTS",
+      "values": [
+        628,
+        14.95,
+        16.7,
+        60.75,
+        9.7,
+        4.34,
+        0,
+        680,
+        114,
+        4.7
+      ]
+    },
+    "M275": {
+      "ndb": "02024",
+      "reference": "SPICES,MUSTARD SD,GROUND",
+      "values": [
+        508,
+        26.08,
+        28.09,
+        36.24,
+        12.2,
+        6.79,
+        13,
+        738,
+        266,
+        9.21
+      ]
+    },
+    "M008": {
+      "ndb": "11124",
+      "reference": "CARROTS,RAW",
+      "values": [
+        41,
+        0.93,
+        9.58,
+        0.24,
+        2.8,
+        4.74,
+        69,
+        320,
+        33,
+        0.3
+      ]
+    },
+    "M182": {
+      "ndb": "12108",
+      "reference": "COCONUT MEAT,DRIED (DESICCATED),NOT SWTND",
+      "values": [
+        660,
+        6.88,
+        23.65,
+        64.53,
+        16.3,
+        7.35,
+        37,
+        543,
+        26,
+        3.32
+      ]
+    },
+    "M083": {
+      "ndb": "12118",
+      "reference": "COCONUT MILK,CND (LIQ EXPRESSED FROM GRATED MEAT&H2O)",
+      "values": [
+        197,
+        2.02,
+        2.81,
+        21.33,
+        null,
+        null,
+        13,
+        220,
+        18,
+        3.3
+      ]
+    },
+    "M311": {
+      "ndb": "04047",
+      "reference": "OIL,COCNT",
+      "values": [
+        862,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.04
+      ]
+    },
+    "M015": {
+      "ndb": "11457",
+      "reference": "SPINACH,RAW",
+      "values": [
+        23,
+        2.86,
+        3.63,
+        0.39,
+        2.2,
+        0.42,
+        79,
+        558,
+        99,
+        2.71
+      ]
+    },
+    "M031": {
+      "ndb": "11477",
+      "reference": "SQUASH,SMMR,ZUCCHINI,INCL SKN,RAW",
+      "values": [
+        17,
+        1.21,
+        3.11,
+        0.32,
+        1,
+        2.5,
+        8,
+        261,
+        16,
+        0.37
+      ]
+    },
+    "M054": {
+      "ndb": "18370",
+      "reference": "LEAVENING AGENTS,BAKING PDR,DOUBLE-ACTING,STRAIGHT PO4",
+      "values": [
+        51,
+        0.1,
+        24.1,
+        0,
+        0.2,
+        0,
+        7893,
+        5,
+        7364,
+        11.27
+      ]
+    },
+    "M134": {
+      "ndb": "11821",
+      "reference": "PEPPERS,SWT,RED,RAW",
+      "values": [
+        31,
+        0.99,
+        6.03,
+        0.3,
+        2.1,
+        4.2,
+        4,
+        211,
+        7,
+        0.43
+      ]
+    },
+    "M006": {
+      "ndb": "02030",
+      "reference": "PEPPER,BLACK",
+      "values": [
+        251,
+        10.39,
+        63.95,
+        3.26,
+        25.3,
+        0.64,
+        20,
+        1329,
+        443,
+        9.71
+      ]
+    },
+    "M238": {
+      "ndb": "20008",
+      "reference": "BUCKWHEAT",
+      "values": [
+        343,
+        13.25,
+        71.5,
+        3.4,
+        10,
+        null,
+        1,
+        460,
+        18,
+        2.2
+      ]
+    },
+    "M289": {
+      "ndb": "18372",
+      "reference": "LEAVENING AGENTS,BAKING SODA",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        27360,
+        0,
+        0,
+        0
+      ]
+    },
+    "M094": {
+      "ndb": "11135",
+      "reference": "CAULIFLOWER,RAW",
+      "values": [
+        25,
+        1.92,
+        4.97,
+        0.28,
+        2,
+        1.91,
+        30,
+        299,
+        22,
+        0.42
+      ]
+    },
+    "M162": {
+      "ndb": "09326",
+      "reference": "WATERMELON,RAW",
+      "values": [
+        30,
+        0.61,
+        7.55,
+        0.15,
+        0.4,
+        6.2,
+        1,
+        112,
+        7,
+        0.24
+      ]
+    },
+    "M163": {
+      "ndb": "09181",
+      "reference": "MELONS,CANTALOUPE,RAW",
+      "values": [
+        34,
+        0.84,
+        8.16,
+        0.19,
+        0.9,
+        7.86,
+        16,
+        267,
+        9,
+        0.21
+      ]
+    },
+    "M048": {
+      "ndb": "02027",
+      "reference": "SPICES,OREGANO,DRIED",
+      "values": [
+        265,
+        9,
+        68.92,
+        4.28,
+        42.5,
+        4.09,
+        25,
+        1260,
+        1597,
+        36.8
+      ]
+    },
+    "M187": {
+      "ndb": "12098",
+      "reference": "CHESTNUTS,EUROPEAN,RAW,PEELED",
+      "values": [
+        196,
+        1.63,
+        44.17,
+        1.25,
+        null,
+        null,
+        2,
+        484,
+        19,
+        0.94
+      ]
+    },
+    "M139": {
+      "ndb": "11266",
+      "reference": "MUSHROOMS,BROWN,ITALIAN,OR CRIMINI,RAW",
+      "values": [
+        22,
+        2.5,
+        4.3,
+        0.1,
+        0.6,
+        1.72,
+        6,
+        448,
+        18,
+        0.4
+      ]
+    },
+    "M026": {
+      "ndb": "02031",
+      "reference": "PEPPER,RED OR CAYENNE",
+      "values": [
+        318,
+        12.01,
+        56.63,
+        17.27,
+        27.2,
+        10.34,
+        30,
+        2014,
+        148,
+        7.8
+      ]
+    },
+    "M040": {
+      "ndb": "11112",
+      "reference": "CABBAGE,RED,RAW",
+      "values": [
+        31,
+        1.43,
+        7.37,
+        0.16,
+        2.1,
+        3.83,
+        27,
+        243,
+        45,
+        0.8
+      ]
+    },
+    "M007": {
+      "ndb": "16144",
+      "reference": "LENTILS,PINK,RAW",
+      "values": [
+        345,
+        24.95,
+        59.15,
+        2.17,
+        10.8,
+        null,
+        7,
+        578,
+        41,
+        7.56
+      ]
+    },
+    "M016": {
+      "ndb": "23567",
+      "reference": "BEEF,GROUND,85% LN MEAT / 15% FAT,RAW",
+      "values": [
+        215,
+        18.59,
+        0,
+        15,
+        0,
+        0,
+        66,
+        295,
+        15,
+        2.09
+      ]
+    },
+    "M010": {
+      "ndb": "02014",
+      "reference": "CUMIN SEED",
+      "values": [
+        375,
+        17.81,
+        44.24,
+        22.27,
+        10.5,
+        2.25,
+        168,
+        1788,
+        931,
+        66.36
+      ]
+    },
+    "M109": {
+      "ndb": "20035",
+      "reference": "QUINOA,UNCKD",
+      "values": [
+        368,
+        14.12,
+        64.16,
+        6.07,
+        7,
+        null,
+        5,
+        563,
+        47,
+        4.57
+      ]
+    },
+    "M063": {
+      "ndb": "11172",
+      "reference": "CORN,SWT,YEL,CND,WHL KERNEL,DRND SOL",
+      "values": [
+        79,
+        2.46,
+        17.77,
+        1.11,
+        1.9,
+        3.04,
+        186,
+        138,
+        4,
+        0.55
+      ]
+    },
+    "M068": {
+      "ndb": "02015",
+      "reference": "CURRY POWDER",
+      "values": [
+        325,
+        12.66,
+        58.15,
+        13.81,
+        33.2,
+        2.76,
+        52,
+        1543,
+        478,
+        29.59
+      ]
+    },
+    "M057": {
+      "ndb": "01052",
+      "reference": "CREAM,FLUID,LT WHIPPING",
+      "values": [
+        292,
+        2.17,
+        2.96,
+        30.91,
+        0,
+        0.11,
+        34,
+        97,
+        69,
+        0.03
+      ]
+    },
+    "M235": {
+      "ndb": "16052",
+      "reference": "BROADBEANS (FAVA BEANS),MATURE SEEDS,RAW",
+      "values": [
+        341,
+        26.12,
+        58.29,
+        1.53,
+        25,
+        5.7,
+        13,
+        1062,
+        103,
+        6.7
+      ]
+    },
+    "M064": {
+      "ndb": "16049",
+      "reference": "BEANS,WHITE,MATURE SEEDS,RAW",
+      "values": [
+        333,
+        23.36,
+        60.27,
+        0.85,
+        15.2,
+        2.11,
+        16,
+        1795,
+        240,
+        10.44
+      ]
+    },
+    "M047": {
+      "ndb": "02066",
+      "reference": "SPEARMINT,DRIED",
+      "values": [
+        285,
+        19.93,
+        52.04,
+        6.03,
+        29.8,
+        null,
+        344,
+        1924,
+        1488,
+        87.47
+      ]
+    },
+    "M033": {
+      "ndb": "20028",
+      "reference": "COUSCOUS,DRY",
+      "values": [
+        376,
+        12.76,
+        77.43,
+        0.64,
+        5,
+        null,
+        10,
+        166,
+        24,
+        1.08
+      ]
+    },
+    "M177": {
+      "ndb": "09085",
+      "reference": "CURRANTS,ZANTE,DRIED",
+      "values": [
+        283,
+        4.08,
+        74.08,
+        0.27,
+        6.8,
+        67.28,
+        8,
+        892,
+        86,
+        3.26
+      ]
+    },
+    "M065": {
+      "ndb": "18041",
+      "reference": "BREAD,PITA,WHITE,ENRICHED",
+      "values": [
+        275,
+        9.1,
+        55.7,
+        1.2,
+        2.2,
+        1.3,
+        536,
+        120,
+        86,
+        2.62
+      ]
+    },
+    "M034": {
+      "ndb": "15091",
+      "reference": "SEA BASS,MXD SP,RAW",
+      "values": [
+        97,
+        18.43,
+        0,
+        2,
+        0,
+        0,
+        68,
+        256,
+        10,
+        0.29
+      ]
+    },
+    "M024": {
+      "ndb": "09150",
+      "reference": "LEMONS,RAW,WITHOUT PEEL",
+      "values": [
+        29,
+        1.1,
+        9.32,
+        0.3,
+        2.8,
+        2.5,
+        2,
+        138,
+        26,
+        0.6
+      ]
+    },
+    "M111": {
+      "ndb": "01036",
+      "reference": "CHEESE,RICOTTA,WHOLE MILK",
+      "values": [
+        174,
+        11.26,
+        3.04,
+        12.98,
+        0,
+        0.27,
+        84,
+        105,
+        207,
+        0.38
+      ]
+    },
+    "M013": {
+      "ndb": "20499",
+      "reference": "MACARONI,DRY,UNENRICHED",
+      "values": [
+        371,
+        13.04,
+        74.67,
+        1.51,
+        3.2,
+        2.67,
+        6,
+        223,
+        21,
+        1.3
+      ]
+    },
+    "M036": {
+      "ndb": "11260",
+      "reference": "MUSHROOMS,WHITE,RAW",
+      "values": [
+        22,
+        3.09,
+        3.26,
+        0.34,
+        1,
+        1.98,
+        5,
+        318,
+        3,
+        0.5
+      ]
+    },
+    "M060": {
+      "ndb": "11253",
+      "reference": "LETTUCE,GRN LEAF,RAW",
+      "values": [
+        15,
+        1.36,
+        2.87,
+        0.15,
+        1.3,
+        0.78,
+        28,
+        194,
+        36,
+        0.86
+      ]
+    },
+    "M028": {
+      "ndb": "11297",
+      "reference": "PARSLEY,FRSH",
+      "values": [
+        36,
+        2.97,
+        6.33,
+        0.79,
+        3.3,
+        0.85,
+        56,
+        554,
+        138,
+        6.2
+      ]
+    },
+    "M052": {
+      "ndb": "20027",
+      "reference": "CORNSTARCH",
+      "values": [
+        381,
+        0.26,
+        91.27,
+        0.05,
+        0.9,
+        0,
+        9,
+        3,
+        2,
+        0.47
+      ]
+    },
+    "M092": {
+      "ndb": "20020",
+      "reference": "CORNMEAL,WHOLE-GRAIN,YEL",
+      "values": [
+        362,
+        8.12,
+        76.89,
+        3.59,
+        7.3,
+        0.64,
+        35,
+        287,
+        6,
+        3.45
+      ]
+    },
+    "M130": {
+      "ndb": "11282",
+      "reference": "ONIONS,RAW",
+      "values": [
+        40,
+        1.1,
+        9.34,
+        0.1,
+        1.7,
+        4.24,
+        4,
+        146,
+        23,
+        0.21
+      ]
+    },
+    "M079": {
+      "ndb": "01026",
+      "reference": "CHEESE,MOZZARELLA,WHL MILK",
+      "values": [
+        300,
+        22.17,
+        2.19,
+        22.35,
+        0,
+        1.03,
+        627,
+        76,
+        505,
+        0.44
+      ]
+    },
+    "M087": {
+      "ndb": "09040",
+      "reference": "BANANAS,RAW",
+      "values": [
+        89,
+        1.09,
+        22.84,
+        0.33,
+        2.6,
+        12.23,
+        1,
+        358,
+        5,
+        0.26
+      ]
+    },
+    "M035": {
+      "ndb": "16056",
+      "reference": "CHICKPEAS (GARBANZO BNS,BENGAL GM),MATURE SEEDS,RAW",
+      "values": [
+        364,
+        19.3,
+        60.65,
+        6.04,
+        17.4,
+        10.7,
+        24,
+        875,
+        105,
+        6.24
+      ]
+    },
+    "M080": {
+      "ndb": "01033",
+      "reference": "CHEESE,PARMESAN,HARD",
+      "values": [
+        392,
+        35.75,
+        3.22,
+        25.83,
+        0,
+        0.8,
+        1602,
+        92,
+        1184,
+        0.82
+      ]
+    },
+    "M043": {
+      "ndb": "11354",
+      "reference": "POTATOES,WHITE,FLESH & SKN,RAW",
+      "values": [
+        69,
+        1.68,
+        15.71,
+        0.1,
+        2.4,
+        1.15,
+        16,
+        407,
+        9,
+        0.52
+      ]
+    },
+    "M023": {
+      "ndb": "11209",
+      "reference": "EGGPLANT,RAW",
+      "values": [
+        25,
+        0.98,
+        5.88,
+        0.18,
+        3,
+        3.53,
+        2,
+        229,
+        9,
+        0.23
+      ]
+    },
+    "M125": {
+      "ndb": "11147",
+      "reference": "CHARD,SWISS,RAW",
+      "values": [
+        19,
+        1.8,
+        3.74,
+        0.2,
+        1.6,
+        1.1,
+        213,
+        379,
+        51,
+        1.8
+      ]
+    },
+    "M093": {
+      "ndb": "11246",
+      "reference": "LEEKS,(BULB&LOWER LEAF-PORTION),RAW",
+      "values": [
+        61,
+        1.5,
+        14.15,
+        0.3,
+        1.8,
+        3.9,
+        20,
+        180,
+        59,
+        2.1
+      ]
+    },
+    "M017": {
+      "ndb": "20450",
+      "reference": "RICE,WHITE,MEDIUM-GRAIN,RAW,UNENR",
+      "values": [
+        360,
+        6.61,
+        79.34,
+        0.58,
+        null,
+        null,
+        1,
+        86,
+        9,
+        0.8
+      ]
+    },
+    "M088": {
+      "ndb": "09200",
+      "reference": "ORANGES,RAW,ALL COMM VAR",
+      "values": [
+        47,
+        0.94,
+        11.75,
+        0.12,
+        2.4,
+        9.35,
+        0,
+        181,
+        40,
+        0.1
+      ]
+    },
+    "M195": {
+      "ndb": "01036",
+      "reference": "CHEESE,RICOTTA,WHOLE MILK",
+      "values": [
+        174,
+        11.26,
+        3.04,
+        12.98,
+        0,
+        0.27,
+        84,
+        105,
+        207,
+        0.38
+      ]
+    },
+    "M241": {
+      "ndb": "20452",
+      "reference": "RICE,WHITE,SHORT-GRAIN,RAW,UNENR",
+      "values": [
+        358,
+        6.5,
+        79.15,
+        0.52,
+        null,
+        null,
+        1,
+        76,
+        3,
+        0.8
+      ]
+    },
+    "M114": {
+      "ndb": "11959",
+      "reference": "ARUGULA,RAW",
+      "values": [
+        25,
+        2.58,
+        3.65,
+        0.66,
+        1.6,
+        2.05,
+        27,
+        369,
+        160,
+        1.46
+      ]
+    },
+    "M197": {
+      "ndb": "01039",
+      "reference": "CHEESE,ROQUEFORT",
+      "values": [
+        369,
+        21.54,
+        2,
+        30.64,
+        0,
+        null,
+        1809,
+        91,
+        662,
+        0.56
+      ]
+    },
+    "M203": {
+      "ndb": "01003",
+      "reference": "BUTTER OIL,ANHYDROUS",
+      "values": [
+        876,
+        0.28,
+        0,
+        99.48,
+        0,
+        0,
+        2,
+        5,
+        4,
+        0
+      ]
+    },
+    "M027": {
+      "ndb": "11205",
+      "reference": "CUCUMBER,WITH PEEL,RAW",
+      "values": [
+        15,
+        0.65,
+        3.63,
+        0.11,
+        0.5,
+        1.67,
+        2,
+        147,
+        16,
+        0.28
+      ]
+    },
+    "M021": {
+      "ndb": "11546",
+      "reference": "TOMATO PRODUCTS,CND,PASTE,WO/ SALT ADDED",
+      "values": [
+        82,
+        4.32,
+        18.91,
+        0.47,
+        4.1,
+        12.18,
+        59,
+        1014,
+        36,
+        2.98
+      ]
+    },
+    "M014": {
+      "ndb": "11215",
+      "reference": "GARLIC,RAW",
+      "values": [
+        149,
+        6.36,
+        33.06,
+        0.5,
+        2.1,
+        1,
+        17,
+        401,
+        181,
+        1.7
+      ]
+    },
+    "M029": {
+      "ndb": "11427",
+      "reference": "PURSLANE,RAW",
+      "values": [
+        20,
+        2.03,
+        3.39,
+        0.36,
+        null,
+        null,
+        45,
+        494,
+        65,
+        1.99
+      ]
+    },
+    "M135": {
+      "ndb": "11670",
+      "reference": "PEPPERS,HOT CHILI,GRN,RAW",
+      "values": [
+        40,
+        2,
+        9.46,
+        0.2,
+        1.5,
+        5.1,
+        7,
+        340,
+        18,
+        1.2
+      ]
+    },
+    "M106": {
+      "ndb": "09193",
+      "reference": "OLIVES,RIPE,CND (SMALL-EXTRA LRG)",
+      "values": [
+        115,
+        0.84,
+        6.26,
+        10.68,
+        3.2,
+        0,
+        735,
+        8,
+        88,
+        3.3
+      ]
+    },
+    "M002": {
+      "ndb": "11282",
+      "reference": "ONIONS,RAW",
+      "values": [
+        40,
+        1.1,
+        9.34,
+        0.1,
+        1.7,
+        4.24,
+        4,
+        146,
+        23,
+        0.21
+      ]
+    },
+    "M073": {
+      "ndb": "15236",
+      "reference": "SALMON,ATLANTIC,FARMED,RAW",
+      "values": [
+        208,
+        20.42,
+        0,
+        13.42,
+        0,
+        null,
+        59,
+        363,
+        9,
+        0.34
+      ]
+    },
+    "M056": {
+      "ndb": "16123",
+      "reference": "SOY SAU MADE FROM SOY&WHEAT (SHOYU)",
+      "values": [
+        53,
+        8.14,
+        4.93,
+        0.57,
+        0.8,
+        0.4,
+        5493,
+        435,
+        33,
+        1.45
+      ]
+    },
+    "M205": {
+      "ndb": "16222",
+      "reference": "SOYMILK (ALL FLAVORS),UNSWTND,W/ ADDED CA,VITAMINS A & D",
+      "values": [
+        33,
+        2.86,
+        1.74,
+        1.61,
+        0.5,
+        0.41,
+        37,
+        120,
+        124,
+        0.46
+      ]
+    },
+    "M081": {
+      "ndb": "12023",
+      "reference": "SESAME SEEDS,WHOLE,DRIED",
+      "values": [
+        573,
+        17.73,
+        23.45,
+        49.67,
+        11.8,
+        0.3,
+        11,
+        468,
+        975,
+        14.55
+      ]
+    },
+    "M044": {
+      "ndb": "01211",
+      "reference": "MILK,WHL,3.25% MILKFAT,WO/ ADDED VIT A & VITAMIN D",
+      "values": [
+        61,
+        3.15,
+        4.78,
+        3.27,
+        0,
+        5.05,
+        43,
+        132,
+        113,
+        0.03
+      ]
+    },
+    "M039": {
+      "ndb": "12166",
+      "reference": "SESAME BUTTER,TAHINI,FROM RSTD&TSTD KRNLS (MOST COMMON TYPE)",
+      "values": [
+        595,
+        17,
+        21.19,
+        53.76,
+        9.3,
+        0.49,
+        115,
+        414,
+        426,
+        8.95
+      ]
+    },
+    "M049": {
+      "ndb": "02010",
+      "reference": "CINNAMON,GROUND",
+      "values": [
+        247,
+        3.99,
+        80.59,
+        1.24,
+        53.1,
+        2.17,
+        10,
+        431,
+        1002,
+        8.32
+      ]
+    },
+    "M032": {
+      "ndb": "05096",
+      "reference": "CHICKEN,BROILERS OR FRYERS,DK MEAT,THIGH,MEAT ONLY,RAW",
+      "values": [
+        119,
+        19.26,
+        0,
+        4.11,
+        0,
+        0,
+        89,
+        245,
+        9,
+        0.8
+      ]
+    },
+    "M018": {
+      "ndb": "05062",
+      "reference": "CHICKEN,BROILERS OR FRYERS,BREAST,MEAT ONLY,RAW",
+      "values": [
+        114,
+        21.23,
+        0,
+        2.59,
+        0,
+        0,
+        116,
+        370,
+        5,
+        0.37
+      ]
+    },
+    "M097": {
+      "ndb": "11052",
+      "reference": "BEANS,SNAP,GREEN,RAW",
+      "values": [
+        31,
+        1.83,
+        6.97,
+        0.22,
+        2.7,
+        3.26,
+        6,
+        211,
+        37,
+        1.03
+      ]
+    },
+    "M148": {
+      "ndb": "02044",
+      "reference": "BASIL,FRESH",
+      "values": [
+        23,
+        3.15,
+        2.65,
+        0.64,
+        1.6,
+        0.3,
+        4,
+        295,
+        177,
+        3.17
+      ]
+    },
+    "M156": {
+      "ndb": "09089",
+      "reference": "FIGS,RAW",
+      "values": [
+        74,
+        0.75,
+        19.18,
+        0.3,
+        2.9,
+        16.26,
+        1,
+        232,
+        35,
+        0.37
+      ]
+    },
+    "M128": {
+      "ndb": "11165",
+      "reference": "CORIANDER (CILANTRO) LEAVES,RAW",
+      "values": [
+        23,
+        2.13,
+        3.67,
+        0.52,
+        2.8,
+        0.87,
+        46,
+        521,
+        67,
+        1.77
+      ]
+    },
+    "M147": {
+      "ndb": "02065",
+      "reference": "SPEARMINT,FRESH",
+      "values": [
+        44,
+        3.29,
+        8.41,
+        0.73,
+        6.8,
+        null,
+        30,
+        458,
+        199,
+        11.87
+      ]
+    },
+    "M082": {
+      "ndb": "11216",
+      "reference": "GINGER ROOT,RAW",
+      "values": [
+        80,
+        1.82,
+        17.77,
+        0.75,
+        2,
+        1.7,
+        13,
+        415,
+        16,
+        0.6
+      ]
+    },
+    "M067": {
+      "ndb": "20499",
+      "reference": "MACARONI,DRY,UNENRICHED",
+      "values": [
+        371,
+        13.04,
+        74.67,
+        1.51,
+        3.2,
+        2.67,
+        6,
+        223,
+        21,
+        1.3
+      ]
+    },
+    "M127": {
+      "ndb": "11203",
+      "reference": "CRESS,GARDEN,RAW",
+      "values": [
+        32,
+        2.6,
+        5.5,
+        0.7,
+        1.1,
+        4.4,
+        14,
+        606,
+        81,
+        1.3
+      ]
+    },
+    "M003": {
+      "ndb": "01145",
+      "reference": "BUTTER,WITHOUT SALT",
+      "values": [
+        717,
+        0.85,
+        0.06,
+        81.11,
+        0,
+        0.06,
+        11,
+        24,
+        24,
+        0.02
+      ]
+    },
+    "M084": {
+      "ndb": "16426",
+      "reference": "TOFU,RAW,FIRM,PREP W/CA SULFATE",
+      "values": [
+        145,
+        15.78,
+        4.27,
+        8.72,
+        2.3,
+        null,
+        14,
+        237,
+        683,
+        2.66
+      ]
+    },
+    "M062": {
+      "ndb": "15121",
+      "reference": "FISH,TUNA,LT,CND IN H2O,DRND SOL",
+      "values": [
+        86,
+        19.44,
+        0,
+        0.96,
+        0,
+        0,
+        247,
+        179,
+        17,
+        1.63
+      ]
+    },
+    "M045": {
+      "ndb": "19335",
+      "reference": "SUGARS,GRANULATED",
+      "values": [
+        387,
+        0,
+        99.98,
+        0,
+        0,
+        99.8,
+        1,
+        2,
+        1,
+        0.05
+      ]
+    },
+    "M005": {
+      "ndb": "02047",
+      "reference": "SALT,TABLE",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        38758,
+        8,
+        24,
+        0.33
+      ]
+    },
+    "M004": {
+      "ndb": "20481",
+      "reference": "WHEAT FLR,WHITE,ALL-PURPOSE,UNENR",
+      "values": [
+        364,
+        10.33,
+        76.31,
+        0.98,
+        2.7,
+        0.27,
+        2,
+        107,
+        15,
+        1.17
+      ]
+    },
+    "M055": {
+      "ndb": "02068",
+      "reference": "VINEGAR,RED WINE",
+      "values": [
+        19,
+        0.04,
+        0.27,
+        0,
+        0,
+        0,
+        8,
+        39,
+        6,
+        0.45
+      ]
+    },
+    "M180": {
+      "ndb": "16087",
+      "reference": "PEANUTS,ALL TYPES,RAW",
+      "values": [
+        567,
+        25.8,
+        16.13,
+        49.24,
+        8.5,
+        3.97,
+        18,
+        705,
+        92,
+        4.58
+      ]
+    },
+    "M113": {
+      "ndb": "16398",
+      "reference": "PEANUT BUTTER,SMOOTH STYLE,WO/SALT",
+      "values": [
+        588,
+        25.09,
+        19.56,
+        50.39,
+        6,
+        9.22,
+        17,
+        649,
+        43,
+        1.87
+      ]
+    },
+    "M038": {
+      "ndb": "16069",
+      "reference": "LENTILS,RAW",
+      "values": [
+        353,
+        25.8,
+        60.08,
+        1.06,
+        30.5,
+        2.03,
+        6,
+        955,
+        56,
+        7.54
+      ]
+    },
+    "M058": {
+      "ndb": "11291",
+      "reference": "ONIONS,SPRING OR SCALLIONS (INCL TOPS&BULB),RAW",
+      "values": [
+        32,
+        1.83,
+        7.34,
+        0.19,
+        2.6,
+        2.33,
+        16,
+        276,
+        72,
+        1.48
+      ]
+    },
+    "M025": {
+      "ndb": "01116",
+      "reference": "YOGURT,PLN,WHL MILK,8 GRAMS PROT PER 8 OZ",
+      "values": [
+        61,
+        3.47,
+        4.66,
+        3.25,
+        0,
+        4.66,
+        46,
+        155,
+        121,
+        0.05
+      ]
+    },
+    "M077": {
+      "ndb": "18338",
+      "reference": "PHYLLO DOUGH",
+      "values": [
+        299,
+        7.1,
+        52.6,
+        6,
+        1.9,
+        0.18,
+        483,
+        74,
+        11,
+        3.21
+      ]
+    },
+    "M102": {
+      "ndb": "08120",
+      "reference": "CEREALS,OATS,REG & QUICK,NOT FORT,DRY",
+      "values": [
+        379,
+        13.15,
+        67.7,
+        6.52,
+        10.1,
+        0.99,
+        6,
+        362,
+        52,
+        4.25
+      ]
+    },
+    "M011": {
+      "ndb": "01123",
+      "reference": "EGG,WHL,RAW,FRSH",
+      "values": [
+        143,
+        12.56,
+        0.72,
+        9.51,
+        0,
+        0.37,
+        142,
+        138,
+        56,
+        1.75
+      ]
+    },
+    "M251": {
+      "ndb": "20409",
+      "reference": "NOODLES,EGG,DRY,UNENR",
+      "values": [
+        384,
+        14.16,
+        71.27,
+        4.44,
+        3.3,
+        1.88,
+        21,
+        244,
+        35,
+        1.9
+      ]
+    },
+    "M091": {
+      "ndb": "02043",
+      "reference": "TURMERIC,GROUND",
+      "values": [
+        354,
+        7.83,
+        64.93,
+        9.88,
+        21.1,
+        3.21,
+        38,
+        2525,
+        183,
+        41.42
+      ]
+    },
+    "M009": {
+      "ndb": "04053",
+      "reference": "OIL,OLIVE,SALAD OR COOKING",
+      "values": [
+        884,
+        0,
+        0,
+        100,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0.56
+      ]
+    },
+    "M035-cooked": {
+      "ndb": "16057",
+      "reference": "CHICKPEAS ,MATURE SEEDS,CKD,BLD,WO/SALT",
+      "values": [
+        164,
+        8.86,
+        27.42,
+        2.59,
+        7.6,
+        4.8,
+        7,
+        291,
+        49,
+        2.89
+      ]
+    },
+    "M030-cooked": {
+      "ndb": "16020",
+      "reference": "BEANS,CRANBERRY (ROMAN),MATURE SEEDS,CKD,BLD,WO/SALT",
+      "values": [
+        136,
+        9.34,
+        24.46,
+        0.46,
+        10,
+        null,
+        1,
+        387,
+        50,
+        2.09
+      ]
+    },
+    "M235-cooked": {
+      "ndb": "16053",
+      "reference": "BROADBEANS (FAVA BNS),MATURE SEEDS,CKD,BLD,WO/SALT",
+      "values": [
+        110,
+        7.6,
+        19.65,
+        0.4,
+        5.4,
+        1.82,
+        5,
+        268,
+        36,
+        1.5
+      ]
+    },
+    "M069-fresh": {
+      "ndb": "02044",
+      "reference": "BASIL,FRESH",
+      "values": [
+        23,
+        3.15,
+        2.65,
+        0.64,
+        1.6,
+        0.3,
+        4,
+        295,
+        177,
+        3.17
+      ]
+    },
+    "M046": {
+      "reference": "Pınar taze kaşar",
+      "url": "https://www.pinar.com.tr/urunler/detay-sut/Pinar-Taze-Kasar/3699/138/0",
+      "values": [
+        343,
+        25,
+        1,
+        26.5,
+        0,
+        1,
+        600,
+        null,
+        785,
+        null
+      ]
+    },
+    "M201": {
+      "reference": "Sütaş Kaf sade kefir (yaklaşık 100 g ≈ 100 ml)",
+      "url": "https://www.sutas.com.tr/sutas-kaf-kefir-sade-1-l",
+      "values": [
+        47,
+        2.7,
+        3,
+        2.7,
+        0,
+        3,
+        40,
+        null,
+        null,
+        null
+      ]
+    },
+    "M189": {
+      "reference": "Pınar labne",
+      "url": "https://www.pinar.com.tr/urunler/detay-sut/Pinar-Labne/457/128/0tarifler/",
+      "values": [
+        194,
+        4.5,
+        3.5,
+        18,
+        0,
+        null,
+        280,
+        null,
+        354,
+        null
+      ]
+    },
+    "M191": {
+      "reference": "Enka olgunlaştırılmış tulum peyniri",
+      "url": "https://www.enkasut.com/tam-yagli-olgunlastirilmis-tulum-peyniri/",
+      "values": [
+        343.54,
+        23.45,
+        2.81,
+        26.5,
+        0,
+        2.81,
+        1284,
+        null,
+        null,
+        null
+      ]
+    },
+    "M199": {
+      "reference": "Sütaş süzme yoğurt",
+      "url": "https://www.sutas.com.tr/sutas-suzme-yogurt-375-g",
+      "values": [
+        97,
+        8,
+        3.9,
+        5.5,
+        0,
+        3.9,
+        0,
+        null,
+        280,
+        null
+      ]
+    },
+    "M089": {
+      "reference": "Carrefour %100 nar ekşisi (nar suyu konsantresi)",
+      "url": "https://www.carrefoursa.com/carrefour-100-nar-eksisi-250-ml-p-30483558",
+      "values": [
+        296,
+        1.2,
+        72.1,
+        0.2,
+        0.6,
+        50.7,
+        40,
+        null,
+        null,
+        null
+      ]
+    },
+    "M090": {
+      "reference": "Dancourt %100 öğütülmüş sumak (üretici teorik referansı)",
+      "url": "https://www.mocofoodservices.com.au/globalassets/25844_sumac_dancourt.pdf",
+      "values": [
+        103.72848948374761,
+        4,
+        15,
+        3,
+        null,
+        null,
+        31,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}
