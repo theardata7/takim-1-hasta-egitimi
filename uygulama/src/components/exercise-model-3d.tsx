@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import {StyleSheet} from "react-native";
+import {Pressable, View} from "./indigo-primitives";
 import { AppText as Text } from "./accessibility";
 import { BodyStage } from "./body-stage";
 import { getExerciseMuscles } from "../data/exercise-muscles.cjs";

@@ -1,6 +1,7 @@
 import { AppText as Text } from "./accessibility";
 import React,{useCallback,useEffect,useMemo,useState} from "react";
-import {ActivityIndicator,Linking,Platform,Pressable,ScrollView,StyleSheet,TextInput,View} from "react-native";
+import {ActivityIndicator, Linking, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "./indigo-primitives";
 import {router,useFocusEffect} from "expo-router";
 import * as Location from "expo-location";
 import Constants from "expo-constants";

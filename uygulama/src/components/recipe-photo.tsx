@@ -1,5 +1,6 @@
 import React from "react";
-import { Image, View } from "react-native";
+import {Image} from "react-native";
+import {View} from "./indigo-primitives";
 import { AppIcon, theme } from "./app-ui";
 import photoIds from "../data/recipe-photo-ids.json";
 

@@ -1,6 +1,7 @@
 import {AppText as Text,useAccessibility} from "../components/accessibility";
 import React,{useCallback,useEffect,useState} from "react";
-import {ActivityIndicator,Linking,Platform,Pressable,StyleSheet,View} from "react-native";
+import {ActivityIndicator, Linking, Platform, StyleSheet} from "react-native";
+import {Pressable, View} from "../components/indigo-primitives";
 import {router,useFocusEffect} from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Print from "expo-print";

@@ -2,12 +2,8 @@ import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-} from "react-native";
+import {StyleSheet} from "react-native";
+import {View, ScrollView, Pressable} from "../components/indigo-primitives";
 import { router, useLocalSearchParams } from "expo-router";
 import { fetchPublishedArticle } from "../services/auth-client";
 import veri from "../data/veri.json";

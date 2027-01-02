@@ -2,15 +2,8 @@ import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  View,
-  ScrollView,
-  KeyboardAvoidingView,
-  Pressable,
-  StyleSheet,
-  TextInput,
-  Platform,
-} from "react-native";
+import {KeyboardAvoidingView, StyleSheet, Platform} from "react-native";
+import {View, ScrollView, Pressable, TextInput} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {

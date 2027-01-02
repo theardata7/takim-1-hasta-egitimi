@@ -3,7 +3,7 @@
     "name": "Esenivo",
     "slug": "uygulama",
     "owner": "theardatas-team",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "uygulama",
@@ -14,13 +14,13 @@
     "android": {
       "package": "com.theardata7.iyiyasam",
       "adaptiveIcon": {
-        "backgroundColor": "#12383D",
+        "backgroundColor": "#6558D3",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 12
+      "versionCode": 13
     },
     "web": {
       "output": "server",
@@ -31,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#12383D",
+          "backgroundColor": "#6558D3",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }

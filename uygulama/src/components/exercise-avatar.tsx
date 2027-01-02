@@ -1,12 +1,8 @@
 import { atlasViewport } from "../data/model-viewport.cjs";
 import React, { useEffect, useState } from "react";
 import { AppText as Text } from "./accessibility";
-import {
-  Animated,
-  Easing,
-  StyleSheet,
-  View,
-} from "react-native";
+import {Animated, Easing, StyleSheet} from "react-native";
+import {View} from "./indigo-primitives";
 import Svg, { ClipPath, Defs, G, Image, Path, Rect } from "react-native-svg";
 import {
   getExerciseMuscles,

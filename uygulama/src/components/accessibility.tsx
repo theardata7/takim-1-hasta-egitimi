@@ -1,5 +1,6 @@
 import React,{createContext,useContext,useEffect,useState} from "react";
-import {StyleSheet,Text as NativeText,type TextProps} from "react-native";
+import {StyleSheet,type TextProps} from "react-native";
+import {Text as NativeText} from "./indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 type Settings={large:boolean;contrast:boolean;readAloud:boolean};
 const defaults:Settings={large:false,contrast:false,readAloud:false};

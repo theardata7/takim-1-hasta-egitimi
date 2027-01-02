@@ -1,6 +1,7 @@
 import { AppText as Text } from "../components/accessibility";
 import React, {useCallback,useMemo,useRef,useState} from "react";
-import {ActivityIndicator,Image,Linking,Pressable,ScrollView,StyleSheet,TextInput,View} from "react-native";
+import {ActivityIndicator, Image, Linking, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import {router,useFocusEffect} from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {AppScreen,AppHeader,AppIcon,GlassCard,SectionHeader,theme,type IconName} from "../components/app-ui";

@@ -1,6 +1,7 @@
 import { AppText as Text } from "./accessibility";
 import React, {useMemo,useState} from "react";
-import {View,Pressable,StyleSheet,Platform,Linking} from "react-native";
+import {StyleSheet, Platform, Linking} from "react-native";
+import {View, Pressable} from "./indigo-primitives";
 import {Image} from "expo-image";
 import {AppIcon,theme} from "./app-ui";
 import {tilePoint,validPoint,OSM_URL,type Pharmacy,type Point} from "../data/pharmacies.cjs";

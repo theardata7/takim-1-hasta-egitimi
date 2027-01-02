@@ -1,6 +1,8 @@
+import {ThemePreferences} from "../components/theme-switch";
 import { AppText as Text } from "../components/accessibility";
 import React from "react";
-import {View,ScrollView,StyleSheet,Pressable,StatusBar} from "react-native";
+import {StyleSheet} from "react-native";
+import {View, ScrollView, Pressable, StatusBar} from "../components/indigo-primitives";
 import {router} from "expo-router";
 import {useHealthSummary} from "../hooks/use-health-summary";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";
@@ -29,7 +31,7 @@ export default function Profile(){
     <GlassCard style={s.privacy}><View style={s.privacyIcon}><AppIcon name="lock"/></View><View style={{flex:1}}><Text style={s.privacyTitle}>Cihazındaki kayıtlar</Text><Text style={s.privacyBody}>Su, tansiyon, öğün ve ilaç kayıtları bu cihazda tutulur ve diğer cihazlarla eşitlenmez. Bu prototipte sağlık günlükleri şifreli tıbbi arşiv değildir. Ortak cihazlarda hassas bilgi girme. Sağlık asistanına kişisel sağlık bilgisi gönderme.</Text></View></GlassCard>
    </View>
    <View style={[s.column,wide&&{flex:1}]}>
-    <SectionHeader title="Hesap ve ayarlar"/>
+    <SectionHeader title="Görünüm"/><GlassCard><ThemePreferences/></GlassCard><SectionHeader title="Hesap ve ayarlar"/>
     <AppTool icon="settings" label="Sağlık merkezi ve erişilebilirlik" detail="Aile profilleri, büyük yazı ve kontrast" onPress={()=>router.navigate("/saglik-merkezi")}/>
     <AppTool icon="profile" label={user?"Hesap bilgileri":"Giriş ve kayıt"} detail={user?"İsmini güncelle, çıkış yap veya hesabını yönet":"Kendi hesabına eriş"} onPress={()=>router.navigate(user?"/account":"/auth")}/>
     <AppTool icon="pill" label="İlaç hatırlatmaları" detail="İlaç planı ve saatler" onPress={()=>router.navigate("/ilaclarim")}/>

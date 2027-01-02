@@ -3,17 +3,8 @@ import { AppScreen } from "../components/app-ui";
 
 import { Heart } from "../components/HealthArt";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  View,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-  KeyboardAvoidingView,
-  StyleSheet,
-  Alert,
-  Keyboard,
-  Platform,
-} from "react-native";
+import {TouchableOpacity, KeyboardAvoidingView, StyleSheet, Alert, Keyboard, Platform} from "react-native";
+import {View, TextInput, ScrollView} from "../components/indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import {

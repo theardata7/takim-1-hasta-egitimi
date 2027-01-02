@@ -2,13 +2,8 @@ import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  TextInput,
-  ScrollView,
-  Pressable,
-  StyleSheet,
-} from "react-native";
+import {StyleSheet} from "react-native";
+import {View, TextInput, ScrollView, Pressable} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import {
   fetchPublishedAnnouncements,

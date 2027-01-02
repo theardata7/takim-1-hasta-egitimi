@@ -1,6 +1,7 @@
 import { AppText as Text } from "../components/accessibility";
 import React,{useState} from "react";
-import {ActivityIndicator,Linking,View,Pressable} from "react-native";
+import {ActivityIndicator, Linking} from "react-native";
+import {View, Pressable} from "../components/indigo-primitives";
 import {BodyStage} from "../components/body-stage";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";
 import {router} from "expo-router";

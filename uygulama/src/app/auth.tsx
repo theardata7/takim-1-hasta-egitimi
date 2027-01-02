@@ -1,17 +1,8 @@
 import { AppText as Text } from "../components/accessibility";
-import { AppScreen } from "../components/app-ui";
+import { AppScreen, BrandMark } from "../components/app-ui";
 import React, { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Image,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import {ActivityIndicator, KeyboardAvoidingView, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import { getCurrentUser, login, register, requestPasswordReset, confirmPasswordReset, AuthApiError } from "../services/auth-client";
 
@@ -97,7 +88,7 @@ export default function AuthScreen() {
           </Pressable>
 
           <View style={styles.brandIcon}>
-            <Image source={require("../../assets/images/esenivo-mark.png")} accessibilityLabel="Esenivo" style={{width:52,height:52,borderRadius:18}}/>
+            <BrandMark size={52}/>
           </View>
           <Text style={styles.eyebrow}>ESENIVO HESABI</Text>
           <Text style={styles.title}>

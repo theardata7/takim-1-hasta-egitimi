@@ -1,6 +1,7 @@
 import { AppText as Text } from "../components/accessibility";
 import React from "react";
-import { ScrollView, View, StyleSheet, Pressable, StatusBar } from "react-native";
+import {StyleSheet} from "react-native";
+import {ScrollView, View, Pressable, StatusBar} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import { useHealthSummary } from "../hooks/use-health-summary";
 import {useResponsiveWidth} from "../hooks/use-responsive-width";

@@ -1,6 +1,7 @@
 import { AppText as Text } from "./accessibility";
 import React from "react";
-import {View,Pressable,TextInput,ScrollView,StyleSheet,type TextInputProps} from "react-native";
+import {StyleSheet, type TextInputProps} from "react-native";
+import {View, Pressable, TextInput, ScrollView} from "./indigo-primitives";
 import {router} from "expo-router";
 import {AppHeader,AppIcon,AppScreen,theme} from "./app-ui";
 export function HealthPage({title,subtitle,children}:{title:string;subtitle?:string;children:React.ReactNode}){

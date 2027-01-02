@@ -1,15 +1,8 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useCallback, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import {ActivityIndicator, RefreshControl, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import { router, useFocusEffect } from "expo-router";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { onayIste } from "../lib/onay";

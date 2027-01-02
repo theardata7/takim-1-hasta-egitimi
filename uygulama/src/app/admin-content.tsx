@@ -1,17 +1,8 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import {ActivityIndicator, Alert, KeyboardAvoidingView, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import {
   AdminAnnouncement,

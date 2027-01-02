@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View, Platform } from "react-native";
+import {StyleSheet, Platform} from "react-native";
+import {Pressable, Text, View} from "./indigo-primitives";
 import Svg, { Circle, Ellipse, Line, Path, Rect, G, Text as SvgText } from "react-native-svg";
 import type { ExercisePlan } from "../data/activity-program.cjs";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";

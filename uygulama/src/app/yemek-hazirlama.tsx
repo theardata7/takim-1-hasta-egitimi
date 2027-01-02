@@ -1,7 +1,8 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useMemo, useState } from "react";
-import { ScrollView, View, Pressable, StyleSheet, TextInput, Image, type ImageSourcePropType } from "react-native";
+import {StyleSheet, Image, type ImageSourcePropType} from "react-native";
+import {ScrollView, View, Pressable, TextInput} from "../components/indigo-primitives";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { router } from "expo-router";
 

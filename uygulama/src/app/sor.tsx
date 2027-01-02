@@ -2,16 +2,8 @@ import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useRef, useState } from "react";
-import {
-  View,
-  TextInput,
-  Pressable,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-  ActivityIndicator,
-} from "react-native";
+import {KeyboardAvoidingView, Platform, StyleSheet, ActivityIndicator} from "react-native";
+import {View, TextInput, Pressable, ScrollView} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import Constants from "expo-constants";
 import { resolveApiBase } from "../services/api-base.cjs";

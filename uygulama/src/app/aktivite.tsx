@@ -2,19 +2,8 @@ import { clampModelZoom, maxModelZoom } from "../data/model-viewport.cjs";
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import {ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Modal, Platform, StyleSheet} from "react-native";
+import {Pressable, ScrollView, TextInput, View} from "../components/indigo-primitives";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import {

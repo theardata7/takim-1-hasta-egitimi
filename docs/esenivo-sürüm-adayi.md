@@ -31,3 +31,11 @@
 - Parola kurtarma e-posta yapılandırması yoksa açık hata mesajı; güvenlik denetimleri korunur.
 - Önceki 1.1.0 üretiminde sentetik tahlil PDF ve WAV ses isteği başarıyla yanıtlandı. Bu sürümde yeni ücretli API isteği yapılmadı.
 - Fiziksel Android cihazı, gerçek yönetici oturumu, doğrulanmış e-posta göndericisi ve gerçek katılımcı testi ayrıca gereklidir.
+
+## 1.3.0 — Soft Indigo
+- Açık (varsayılan), koyu ve sistem görünümü; tercih cihazda saklanır. Ana sayfa kısayolu ve Profil > Görünüm seçimleri.
+- Ortak tema sağlayıcısı ve renk rolleri tüm ekranlarda, gezinmede, kartlarda, metinlerde ve giriş alanlarında uygulanır. Anatomik çizimler, fotoğraflar ve güvenlik uyarılarının anlamları korunur.
+- Tema başlıkları, ana sayfa, marka simgesi ve alt menü Soft Indigo kimliğine uyarlanmıştır. Önceki Android paket kimliği ve kayıtlar korunur.
+- Sağlık bilgisi göndermeden tema renk karşıtlığı ve önceki işlev testleri çalıştırılır.
+- Sunum için ön yüz: `uygulama/src/app/` (ekranlar, API dosyaları hariç), `uygulama/src/components/` (ortak UI), `uygulama/src/constants/indigo-palette.cjs` ve `uygulama/src/components/indigo-theme.tsx` (tema).
+- Üretim sunucu tarafı: `uygulama/src/app/api/` (Expo Router sunucu API rotaları), `uygulama/src/lib/` (sunucu iş mantığı, yetki ve sağlayıcı bağlantıları), `uygulama/sunucu/` (ayrı Node sunucusu, veri ve şema). İstemci API çağrıları: `uygulama/src/services/`. Gizli anahtarlar kodda gösterilmemelidir.

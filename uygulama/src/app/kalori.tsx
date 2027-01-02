@@ -1,7 +1,8 @@
 import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 import React, { useRef, useState } from "react";
-import { View, ScrollView, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform } from "react-native";
+import {StyleSheet, KeyboardAvoidingView, Platform} from "react-native";
+import {View, ScrollView, TextInput, Pressable} from "../components/indigo-primitives";
 import { router } from "expo-router";
 import { useResponsiveWidth } from "../hooks/use-responsive-width";
 import { estimateEnergy, type EnergyErrors, type EnergyResult, type EnergyInput } from "../data/energy-calculator.cjs";

@@ -1,6 +1,7 @@
 import { AppText as Text } from "../components/accessibility";
 import React,{useEffect,useState} from "react";
-import {ActivityIndicator,View,Platform} from "react-native";
+import {ActivityIndicator, Platform} from "react-native";
+import {View} from "../components/indigo-primitives";
 import * as DocumentPicker from "expo-document-picker";
 import {File as NativeFile, Paths} from "expo-file-system";
 import {GlassCard} from "../components/app-ui";

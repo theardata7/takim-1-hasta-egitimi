@@ -2,17 +2,8 @@ import { AppText as Text } from "../components/accessibility";
 import { AppScreen } from "../components/app-ui";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import {
-  View,
-  TextInput,
-  Pressable,
-  ScrollView,
-  KeyboardAvoidingView,
-  StyleSheet,
-  Keyboard,
-  Alert,
-  Platform,
-} from "react-native";
+import {KeyboardAvoidingView, StyleSheet, Keyboard, Alert, Platform} from "react-native";
+import {View, TextInput, Pressable, ScrollView} from "../components/indigo-primitives";
 import { router, useLocalSearchParams } from "expo-router";
 import {RecipePhoto} from "../components/recipe-photo";
 import {recipes} from "../data/recipe-library.cjs";

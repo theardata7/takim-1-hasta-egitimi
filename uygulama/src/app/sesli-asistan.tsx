@@ -1,6 +1,7 @@
 import { AppText as Text } from "../components/accessibility";
 import React,{useEffect,useRef,useState} from "react";
-import {ActivityIndicator,Platform,View} from "react-native";
+import {ActivityIndicator, Platform} from "react-native";
+import {View} from "../components/indigo-primitives";
 import {AudioModule,RecordingPresets,setAudioModeAsync,useAudioRecorder,useAudioRecorderState} from "expo-audio";
 import * as Speech from "expo-speech";
 import {File} from "expo-file-system";

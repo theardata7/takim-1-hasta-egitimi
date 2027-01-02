@@ -1,13 +1,16 @@
 import { AppText as Text, useAccessibility } from "./accessibility";
 import React from "react";
-import { View, StyleSheet, Pressable, Platform, type ViewStyle, type StyleProp } from "react-native";
-import Svg,{Circle,Path,Rect,Defs,LinearGradient,Stop,RadialGradient} from "react-native-svg";
-import { SafeAreaView, type SafeAreaViewProps } from "react-native-safe-area-context";
+import {StyleSheet, Platform, type ViewStyle, type StyleProp} from "react-native";
+import {View, Pressable,SafeAreaView,useIndigoColor} from "./indigo-primitives";
+import Svg,{Circle,Path,Rect,Defs,LinearGradient,Stop} from "react-native-svg";
+import type { SafeAreaViewProps } from "react-native-safe-area-context";
+import {useIndigo} from "./indigo-theme";
 import type {DashboardSummary} from "../data/dashboard.cjs";
 
 export const theme={ink:"#102D32",dark:"#12383D",deep:"#0A222B",mint:"#DDF4E8",pale:"#DCECE5",glass:"#F6FBF7",line:"#BDCEC7",sub:"#45656A",white:"#F6FFFC",muted:"#CCE1D8",amber:"#E3BA87"};
 export type IconName="home"|"activity"|"stats"|"chat"|"profile"|"water"|"heart"|"pill"|"food"|"book"|"energy"|"recipe"|"arrow"|"search"|"spark"|"clock"|"check"|"settings"|"lock"|"back"|"close"|"pharmacy"|"location";
 export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:number;color?:string}){
+ const stroke=useIndigoColor(color);
  const paths:Record<IconName,string>={
   home:"M3 10.5 12 3l9 7.5M5 9.8v10.1h5v-5.7h4v5.7h5V9.8",
   activity:"M13.1 4.2h.1M4 13l4-4 4 2.3 3.5 4.2 5.2-1.4M10 20l2.2-4.4-4-3.3M15.5 7.6l-3.7 2.1",
@@ -33,29 +36,28 @@ export function AppIcon({name,size=22,color=theme.ink}:{name:IconName;size?:numb
   pharmacy:"M5 3h14v18H5zM12 7v10M7 12h10",
   location:"M12 22s7-6 7-13a7 7 0 1 0-14 0c0 7 7 13 7 13zM12 6v6m-3-3h6"
  };
- return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={paths[name]} stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none"/>{name==="activity"&&<Circle cx={14.2} cy={4.1} r={1.8} fill={color}/>}</Svg>;
+ return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d={paths[name]} stroke={stroke} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" fill="none"/>{name==="activity"&&<Circle cx={14.2} cy={4.1} r={1.8} fill={stroke}/>}</Svg>;
 }
 
+export function BrandMark({size=46}:{size?:number}){
+ const {palette}=useIndigo();
+ return <View accessibilityLabel="Esenivo" accessible style={{width:size,height:size,borderRadius:Math.round(size*.34),alignItems:"center",justifyContent:"center",backgroundColor:palette.primaryStrong}}><AppIcon name="heart" color="#FFFFFF" size={Math.round(size*.66)}/></View>;
+}
 export function AppBackdrop(){
  const {settings}=useAccessibility();
+ const {palette,mode}=useIndigo();
  const uid=React.useId().replace(/[^A-Za-z0-9_-]/g,"");
- const bg="bg-"+uid,glow="glow-"+uid;
- if(settings.contrast)return <View pointerEvents="none" style={[StyleSheet.absoluteFill,{backgroundColor:"#081F25"}]}/>;
  return <View pointerEvents="none" style={StyleSheet.absoluteFill}>
   <Svg width="100%" height="100%" viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice">
-   <Defs>
-    <LinearGradient id={bg} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#294F55"/><Stop offset=".42" stopColor="#12383D"/><Stop offset="1" stopColor="#091F2A"/></LinearGradient>
-    <RadialGradient id={glow}><Stop offset="0" stopColor="#CBDFCB" stopOpacity=".22"/><Stop offset="1" stopColor="#C3DBD0" stopOpacity="0"/></RadialGradient>
-   </Defs>
-   <Rect width="500" height="800" fill={`url(#${bg})`}/>
-   <Circle cx="72" cy="60" r="280" fill={`url(#${glow})`}/>
-   <Circle cx="470" cy="560" r="230" fill={`url(#${glow})`} opacity=".35"/>
+    <Defs><LinearGradient id={uid} x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor={settings.contrast?palette.page:mode==="light"?"#EEEBFC":"#191B32"}/><Stop offset=".6" stopColor={palette.page}/><Stop offset="1" stopColor={palette.page}/></LinearGradient></Defs>
+    <Rect width="500" height="800" fill={`url(#${uid})`}/>
   </Svg>
  </View>;
 }
 // Every route and full-screen modal uses the same viewport-sized background.
 export function AppScreen({children,style,edges,...props}:SafeAreaViewProps){
- return <SafeAreaView {...props} edges={edges} style={[{flex:1,backgroundColor:theme.dark},style]}><AppBackdrop/>{children}</SafeAreaView>;
+ const {palette}=useIndigo();
+ return <SafeAreaView {...props} edges={edges} style={[{flex:1},style,{backgroundColor:palette.page}]}><AppBackdrop/>{children}</SafeAreaView>;
 }
 export function GlassCard({children,style}:{children:React.ReactNode;style?:StyleProp<ViewStyle>}){
  return <View style={[u.glass,style]}>{children}</View>;
@@ -82,7 +84,7 @@ export function AppTool({icon,label,detail,onPress,accent="#DEEBE4"}:{icon:IconN
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[u.tool,pressed&&{opacity:.78}]}><View style={[u.toolIcon,{backgroundColor:accent}]}><AppIcon name={icon} size={21}/></View><View style={{flex:1,minWidth:0}}><Text style={u.toolTitle}>{label}</Text>{detail&&<Text style={u.toolDetail}>{detail}</Text>}</View><AppIcon name="arrow" size={16} color="#527871"/></Pressable>;
 }
 export const u=StyleSheet.create({
- glass:{backgroundColor:theme.glass,borderWidth:1,borderColor:"rgba(255,255,255,0.85)",borderRadius:25,padding:18,...Platform.select({web:{boxShadow:"0px 10px 24px rgba(7,35,38,0.15)"},default:{shadowColor:"#082B2D",shadowOpacity:.12,shadowOffset:{width:0,height:4},shadowRadius:10,elevation:3}})},
+ glass:{backgroundColor:theme.glass,borderWidth:1,borderColor:"rgba(255,255,255,0.85)",borderRadius:25,padding:18,...Platform.select({web:{boxShadow:"0px 6px 18px rgba(44,35,93,0.08)"},default:{shadowColor:"#082B2D",shadowOpacity:.12,shadowOffset:{width:0,height:4},shadowRadius:10,elevation:3}})},
  header:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:12,marginBottom:17},headerTitle:{fontSize:29,lineHeight:36,fontWeight:"800",color:theme.white,letterSpacing:-.9},headerSub:{fontSize:14,lineHeight:22,color:theme.muted,marginTop:4},headerButton:{width:45,height:45,alignItems:"center",justifyContent:"center",borderRadius:24,borderColor:"#A3C4BA",borderWidth:1,backgroundColor:"#28575B"},
  sectionHeader:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",gap:8,marginBottom:11},sectionTitle:{fontSize:19,fontWeight:"800",color:theme.white,letterSpacing:-.25},sectionAction:{flexDirection:"row",alignItems:"center",gap:4,paddingVertical:4},sectionLink:{color:theme.mint,fontSize:13,fontWeight:"600"},
  chartCard:{gap:12,padding:17},chartHeader:{flexDirection:"row",alignItems:"center",gap:10},cardLabel:{fontSize:13,color:theme.sub,fontWeight:"600"},chartValue:{fontSize:33,fontWeight:"700",letterSpacing:-1.2,color:theme.ink,marginTop:4},chartUnit:{fontSize:14,color:theme.sub,fontWeight:"600"},chartChip:{flexDirection:"row",alignItems:"center",gap:5,backgroundColor:"#F9FFFB",borderRadius:16,paddingHorizontal:10,paddingVertical:8},chartChipText:{fontSize:11,color:theme.ink,fontWeight:"600"},chartBars:{flexDirection:"row",alignItems:"flex-end",justifyContent:"space-between",gap:7},chartCol:{flex:1,alignItems:"center",gap:5,minWidth:0},barNumber:{fontSize:10,color:theme.sub},barSlot:{width:"100%",height:96,justifyContent:"flex-end",alignItems:"center",backgroundColor:"#D2E2DA",borderRadius:10,overflow:"hidden"},bar:{width:"100%",borderRadius:9,borderWidth:1,borderColor:"#D7E6DC"},barDay:{fontSize:10,color:theme.sub},chartNote:{fontSize:12,color:theme.sub,lineHeight:18},
