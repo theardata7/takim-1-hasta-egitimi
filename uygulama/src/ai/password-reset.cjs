@@ -6,7 +6,30 @@ const fail = (status,hata) => ({status,body:{basarili:false,hata}});
 const emailLimit = createFixedWindowLimiter({limit:3,windowMs:60*60*1000});
 
 function createPasswordReset({pool,hashPassword,env=process.env,fetchImpl=fetch}){
- const configured=()=>Boolean(env.RESEND_API_KEY?.trim()&&env.PASSWORD_RESET_FROM?.trim());
+ // Prefer Brevo when explicitly configured; never send through a second provider
+ // after a failure. Keep the original Resend path for existing deployments.
+ const brevoKey=env.BREVO_API_KEY?.trim();
+ const brevoFrom=env.BREVO_FROM_EMAIL?.trim();
+ const resendKey=env.RESEND_API_KEY?.trim();
+ const resendFrom=env.PASSWORD_RESET_FROM?.trim();
+ const brevoSelected=Boolean(brevoKey||brevoFrom);
+ const configured=()=>brevoSelected
+  ? Boolean(brevoKey&&brevoFrom&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brevoFrom))
+  : Boolean(resendKey&&resendFrom);
+ async function deliverReset(email,token){
+  const subject="Esenivo şifre sıfırlama";
+  const text="Esenivo uygulamasındaki Şifremi unuttum ekranına bu kodu yapıştır: "+token+"\nKod 15 dakika geçerlidir. Bu isteği sen yapmadıysan e-postayı yok say.";
+  const signal=AbortSignal.timeout(10000);
+  if(brevoSelected)return fetchImpl("https://api.brevo.com/v3/smtp/email",{
+   method:"POST",headers:{"api-key":brevoKey,"Content-Type":"application/json",Accept:"application/json"},
+   body:JSON.stringify({sender:{name:"Esenivo",email:brevoFrom},to:[{email}],subject,textContent:text,
+    tags:["password-reset"]}),signal
+  });
+  return fetchImpl("https://api.resend.com/emails",{
+   method:"POST",headers:{Authorization:"Bearer "+resendKey,"Content-Type":"application/json"},
+   body:JSON.stringify({from:resendFrom,to:[email],subject,text}),signal
+  });
+ }
  async function requestReset(body){
   if(!configured())return fail(503,"E-posta ile şifre kurtarma henüz yapılandırılmadı.");
   const email=typeof body?.email==="string"?body.email.trim().toLowerCase():"";
@@ -31,11 +54,7 @@ function createPasswordReset({pool,hashPassword,env=process.env,fetchImpl=fetch}
   }catch(error){await db.query("ROLLBACK");throw error;}finally{db.release();}
   if(created){
    try{
-    const response=await fetchImpl("https://api.resend.com/emails",{
-     method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},
-     body:JSON.stringify({from:env.PASSWORD_RESET_FROM,to:[email],subject:"Esenivo şifre sıfırlama",text:"Esenivo uygulamasındaki Şifremi unuttum ekranına bu kodu yapıştır: "+token+"\nKod 15 dakika geçerlidir. Bu isteği sen yapmadıysan e-postayı yok say."}),
-     signal:AbortSignal.timeout(10000)
-    });
+    const response=await deliverReset(email,token);
     if(!response.ok){console.warn("Password reset delivery failed (provider rejected request).");await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);}
    }catch{console.warn("Password reset delivery failed (provider unavailable).");await pool.query("DELETE FROM password_reset_tokens WHERE token_hash=$1",[digest(token)]);}
   }
